@@ -260,7 +260,7 @@ const PRODUCT_VISUAL = {
     <div class="mini-row"><span class="mn">Customer intent</span><span class="score-pill sp-b">EMI date change</span></div>
     <div class="mini-row"><span class="mn">Next best action</span><span class="score-pill sp-g">Offer one-time shift</span></div>
     <div class="mini-row"><span class="mn">Compliance</span><span class="score-pill sp-y">Read late-fee disclosure</span></div>
-    <div style="font-size:10.5px;color:var(--w45);margin-top:10px;font-family:var(--fm)">in development &mdash; every suggestion cites its source</div>
+    <div style="font-size:10.5px;color:var(--w45);margin-top:10px;font-family:var(--fm)">coming soon &mdash; every suggestion cites its source</div>
   </div>`,
   'case-management': `<div class="fh-visual">
     <div class="mini-row"><span class="mn">Case #4821 &middot; Billing</span><span class="score-pill sp-y">P2 &middot; SLA 6h</span></div>
@@ -477,7 +477,7 @@ ${phero({
   eyebrow: `${statusPill('dev')} &middot; Contact Center Softphone`,
   h1: 'A softphone for <span class="gr">your existing telephony</span>, with AI built in',
   lead: 'A browser-based softphone that connects to the telephony or CCaaS you already run &mdash; full call control, customer context on screen-pop and an inline AI copilot. PolyglotCX does not provide telephony or carrier services; you keep your existing SIP trunk or CCaaS voice connection. In active development with design partners.',
-  extra: `<div style="margin-top:24px"><span class="pill-new">In development &middot; browser + mobile</span></div><div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:24px"><a class="btn-xl primary" href="/contact/">Join the early-access list &rarr;</a><a class="btn-xl outline" href="/products/">See all products</a></div>`,
+  extra: `<div style="margin-top:24px"><span class="pill-new">Coming soon &middot; browser + mobile</span></div><div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:24px"><a class="btn-xl primary" href="/contact/">Join the early-access list &rarr;</a><a class="btn-xl outline" href="/products/">See all products</a></div>`,
 })}
 <section class="wrap">
   <div class="eyebrow reveal">One softphone, any CCaaS</div>
@@ -564,7 +564,7 @@ ${phero({
   eyebrow: `${statusPill('dev')} &middot; Agent Workspace`,
   h1: 'Every channel, every tool &mdash; <span class="gr">one browser tab</span>',
   lead: 'A unified agent workspace: an embedded softphone, omnichannel queues, full customer context, an inline AI copilot and one-click wrap-up &mdash; connected to the telephony and CCaaS you already run. In active development.',
-  extra: `<div style="margin-top:24px"><span class="pill-new">In development &middot; browser-based</span></div><div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:24px"><a class="btn-xl primary" href="/contact/">Join the early-access list &rarr;</a><a class="btn-xl outline" href="/products/">See all products</a></div>`,
+  extra: `<div style="margin-top:24px"><span class="pill-new">Coming soon &middot; browser-based</span></div><div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:24px"><a class="btn-xl primary" href="/contact/">Join the early-access list &rarr;</a><a class="btn-xl outline" href="/products/">See all products</a></div>`,
 })}
 <section class="wrap">
   <div class="eyebrow reveal">One workspace, any CCaaS</div>
@@ -637,7 +637,7 @@ ${phero({
   eyebrow: `${statusPill('dev')} &middot; Realtime Agent Assist`,
   h1: 'Help agents get it right <span class="gr">while the customer is still on the line</span>',
   lead: 'Live transcription, next-best actions, knowledge answers and compliance prompts that update as the conversation unfolds &mdash; on top of the telephony and CCaaS you already run. Built on the same multilingual speech, grounding and guardrails as AI Quality Management.',
-  extra: `<div style="margin-top:24px"><span class="pill-new">In development &middot; design partners onboarding</span></div><div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:24px"><a class="btn-xl primary" href="/contact/">Join the early-access list &rarr;</a><a class="btn-xl outline" href="/products/ai-quality-management/">See what&rsquo;s live today</a></div>`,
+  extra: `<div style="margin-top:24px"><span class="pill-new">Coming soon &middot; design partners onboarding</span></div><div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:24px"><a class="btn-xl primary" href="/contact/">Join the early-access list &rarr;</a><a class="btn-xl outline" href="/products/ai-quality-management/">See what&rsquo;s live today</a></div>`,
 })}
 <section class="wrap">
   <div class="eyebrow reveal">Why real time</div>
@@ -680,7 +680,7 @@ ${phero({
   <div class="eyebrow reveal">Where it&rsquo;s going</div>
   <h2 class="h2 reveal">Development <span class="bl">&amp; roadmap</span></h2>
   ${cardGrid([
-    { icon: 'rocket', title: 'In development now', body: 'Live transcript, next-best actions with grounded knowledge answers, and scorecard-driven compliance prompts &mdash; with design partners.', tags: ['In Development'] },
+    { icon: 'rocket', title: 'In development now', body: 'Live transcript, next-best actions with grounded knowledge answers, and scorecard-driven compliance prompts &mdash; with design partners.', tags: ['Coming Soon'] },
     { icon: 'headset', title: 'Roadmap &middot; supervisor live view', body: 'See live calls across a queue, with alerts when a call is going badly or a compliance step is missed, so supervisors can step in at the right moment.', tags: ['Roadmap'] },
     { icon: 'edit', title: 'Roadmap &middot; automatic wrap-up', body: 'Summary, disposition and CRM case drafted the moment the call ends, using the voice-to-ticket engine already live in AI Quality Management.', tags: ['Roadmap'] },
   ], 3)}

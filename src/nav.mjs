@@ -42,7 +42,7 @@ export const INTEGRATIONS = [
   { slug: 'twilio', name: 'Twilio', desc: 'Signed RecordingStatusCallback ingestion.' },
 ];
 
-const STATUS_LABEL = { live: 'Available Now', dev: 'In Development', road: 'Roadmap' };
+const STATUS_LABEL = { live: 'Available Now', dev: 'Coming Soon', road: 'Roadmap' };
 export const statusLabel = (s) => STATUS_LABEL[s] || '';
 
 const npLink = (href, title, desc, dot) =>
