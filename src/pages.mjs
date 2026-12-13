@@ -123,8 +123,8 @@ const productHubCard = (p) => `<a class="prod-card reveal" href="/products/${p.s
 
 const home = {
   path: '/',
-  title: 'Contact Center Transformation Platform | AI QA, Softphone & Agent Workspace | PolyglotCX',
-  description: 'PolyglotCX is a contact center transformation platform: AI quality management, a softphone and an agent workspace that connect to your existing telephony and CCaaS (Amazon Connect, Genesys, Twilio and more).',
+  title: 'AI Contact Center QA & Transformation Platform | PolyglotCX',
+  description: 'AI quality management for 100% of calls, chats and emails in any language, plus a softphone, agent workspace and agent assist on your existing CCaaS.',
   jsonLd: [orgJsonLd(), websiteJsonLd(), homeFaq.jsonLd, videoJsonLd()],
   body: `
 <section class="hero">
@@ -278,8 +278,8 @@ const PRODUCT_VISUAL = {
 
 const productsHub = {
   path: '/products/',
-  title: 'Contact Center Transformation Products | AI QA, Softphone & Agent Workspace | PolyglotCX',
-  description: 'The PolyglotCX product line for contact center transformation: AI Quality Management, a Contact Center Softphone, an Agent Workspace and Realtime Agent Assist, with Case Management and CRM on the roadmap.',
+  title: 'AI Contact Center Products & Roadmap | PolyglotCX',
+  description: 'AI Quality Management is live today. Softphone, Agent Workspace and Realtime Agent Assist are in development; Case Management and CRM are on the roadmap.',
   breadcrumbs: bc({ name: 'Home', href: '/' }, { name: 'Products' }),
   jsonLd: [webPageJsonLd({ name: 'PolyglotCX Products', description: 'The PolyglotCX contact-center transformation product line.', url: '/products/' })],
   body: `
@@ -327,7 +327,7 @@ const aiqmFaq = faq([
 const aiqm = {
   path: '/products/ai-quality-management/',
   title: 'AI Contact Center QA & Quality Management | PolyglotCX',
-  description: 'PolyglotCX AI Quality Management delivers automated call QA, speech analytics, evidence-backed AI call scoring and agent coaching for 100% of calls, in any language.',
+  description: 'Automated AI QA for 100% of calls, chats and emails in any language: evidence-backed scoring, speech analytics, voice bot QA and agent coaching.',
   breadcrumbs: bc({ name: 'Home', href: '/' }, { name: 'Products', href: '/products/' }, { name: 'AI Quality Management' }),
   ogType: 'product',
   jsonLd: [
@@ -464,8 +464,8 @@ const softphoneFaq = faq([
 
 const softphone = {
   path: '/products/softphone/',
-  title: 'Contact Center Softphone | Agent Calling on Your Existing Telephony | PolyglotCX',
-  description: 'PolyglotCX Softphone is a browser-based call-control client for agents, connecting to your existing telephony or CCaaS (Amazon Connect, Genesys, Twilio, SIP) with customer context and an AI copilot. Not a telephony or carrier service. In development.',
+  title: 'Contact Center Softphone for Your Telephony | PolyglotCX',
+  description: 'A browser softphone for agents on your existing telephony or CCaaS (Amazon Connect, Genesys, Twilio, SIP) with screen-pop and AI copilot. In development.',
   breadcrumbs: bc({ name: 'Home', href: '/' }, { name: 'Products', href: '/products/' }, { name: 'Contact Center Softphone' }),
   ogType: 'product',
   jsonLd: [
@@ -551,8 +551,8 @@ const deskFaq = faq([
 
 const agentDesktop = {
   path: '/products/agent-desktop/',
-  title: 'Contact Center Agent Workspace | Unified Workspace for Agents | PolyglotCX',
-  description: 'PolyglotCX Agent Workspace is a unified agent workspace: an embedded softphone connected to your existing telephony, omnichannel queues, customer context, an inline AI copilot and one-click wrap-up. In development.',
+  title: 'Unified Contact Center Agent Workspace | PolyglotCX',
+  description: 'One browser workspace for agents: embedded softphone, voice, chat and email in one queue, customer context, AI copilot and one-click wrap-up. In development.',
   breadcrumbs: bc({ name: 'Home', href: '/' }, { name: 'Products', href: '/products/' }, { name: 'Agent Workspace' }),
   ogType: 'product',
   jsonLd: [
@@ -624,8 +624,8 @@ const assistFaq = faq([
 
 const agentAssist = {
   path: '/products/realtime-agent-assist/',
-  title: 'Realtime Agent Assist | Live AI Guidance for Contact Center Agents | PolyglotCX',
-  description: 'PolyglotCX Realtime Agent Assist gives agents live transcription, next-best actions, grounded knowledge answers and compliance prompts during the call, on top of your existing CCaaS. In development.',
+  title: 'Realtime Agent Assist: Live AI Agent Guidance | PolyglotCX',
+  description: 'Live transcription, next-best actions, grounded knowledge answers and compliance prompts for agents during the call, on your existing CCaaS. In development.',
   breadcrumbs: bc({ name: 'Home', href: '/' }, { name: 'Products', href: '/products/' }, { name: 'Realtime Agent Assist' }),
   ogType: 'product',
   jsonLd: [
@@ -699,8 +699,8 @@ ${ctaBand({ h2: 'Shape real-time assist with us', p: 'We&rsquo;re onboarding des
 
 const caseMgmt = {
   path: '/products/case-management/',
-  title: 'Contact Center Case Management | Customer Service Workflows | PolyglotCX',
-  description: 'Contact center case management on the PolyglotCX roadmap: customer cases, workflows, SLA tracking and escalation, connected to the conversations that created them.',
+  title: 'Contact Center Case Management (Roadmap) | PolyglotCX',
+  description: 'Contact center case management on the PolyglotCX roadmap: cases, workflows, SLA tracking and escalation, linked to the conversations that created them.',
   breadcrumbs: bc({ name: 'Home', href: '/' }, { name: 'Products', href: '/products/' }, { name: 'Case Management' }),
   jsonLd: [webPageJsonLd({ name: 'PolyglotCX Case Management', description: 'Contact center case management on the PolyglotCX roadmap.', url: '/products/case-management/' })],
   body: `
@@ -730,7 +730,7 @@ ${ctaBand({ h2: 'Tell us how you run cases today', p: 'A short call on your curr
 const crm = {
   path: '/products/crm/',
   title: 'Contact Center CRM & Customer 360 | PolyglotCX',
-  description: 'A contact center CRM and Customer 360 on the PolyglotCX roadmap: customer profiles, interaction history and full contact-center context in one record. Integrates with your CRM today.',
+  description: 'A contact center CRM and Customer 360 on the PolyglotCX roadmap: profiles, interaction history and contact-center context in one record.',
   breadcrumbs: bc({ name: 'Home', href: '/' }, { name: 'Products', href: '/products/' }, { name: 'CRM & Customer 360' }),
   jsonLd: [webPageJsonLd({ name: 'PolyglotCX CRM & Customer 360', description: 'A contact center CRM and Customer 360 on the PolyglotCX roadmap.', url: '/products/crm/' })],
   body: `
@@ -775,7 +775,7 @@ const SOLUTION_PAGES = {
   },
   'bpo': {
     title: 'Contact Center QA Software for BPOs & Outsourcers | PolyglotCX',
-    description: 'Multi-client contact center quality management for BPOs: per-client isolation, token quotas and billing, evidence-backed scoring and reporting across every campaign.',
+    description: 'Multi-client QA for BPOs: per-client isolation, quotas and billing, evidence-backed scoring and reporting across every campaign.',
     h1: 'QA and reporting <span class="gr">across every client</span>',
     lead: 'BPOs live or die on quality scores and client trust. PolyglotCX is multi-tenant at the core &mdash; run every client from one deployment with hard isolation, per-client quotas and billing, and client-ready reporting.',
     values: [
@@ -789,7 +789,7 @@ const SOLUTION_PAGES = {
     products: ['ai-quality-management', 'agent-desktop'],
   },
   'enterprise': {
-    title: 'Enterprise Contact Center AI Software | Security & Governance | PolyglotCX',
+    title: 'Enterprise Contact Center AI Software | PolyglotCX',
     description: 'An enterprise contact center AI platform with SSO, RBAC, tamper-evident audit, data-residency routing and pre-LLM PII redaction across every product.',
     h1: 'Enterprise contact center AI, <span class="gr">governed properly</span>',
     lead: 'One security and governance model across quality management, the softphone and the agent workspace. Built for regulated industries and multi-region rollouts.',
@@ -805,7 +805,7 @@ const SOLUTION_PAGES = {
   },
   'government': {
     title: 'Government & Public Sector Contact Center AI | PolyglotCX',
-    description: 'Multilingual, auditable contact center AI for government and public sector: transparent scoring, PII redaction, data residency and code-switching speech analytics.',
+    description: 'Multilingual, auditable contact center AI for government: transparent scoring, PII redaction, data residency and code-switching speech analytics.',
     h1: 'Public service that <span class="gr">speaks every language</span>',
     lead: 'Citizen contact centers handle many languages and high scrutiny. PolyglotCX brings multilingual analytics, transparent evidence-backed scoring and a full audit trail &mdash; with data residency and PII protection built in.',
     values: [
@@ -852,7 +852,7 @@ ${ctaBand({ h2: `See PolyglotCX for ${s.name.toLowerCase()}`, p: 'A 30-minute se
 const solutionsHub = {
   path: '/solutions/',
   title: 'Contact Center Solutions by Team & Sector | PolyglotCX',
-  description: 'PolyglotCX solutions for contact centers, BPOs, enterprise and government &mdash; AI quality management, agent tooling and multilingual analytics mapped to your use case.',
+  description: 'PolyglotCX solutions for contact centers, BPOs, enterprise and government: AI quality management, agent tooling and multilingual analytics.',
   breadcrumbs: bc({ name: 'Home', href: '/' }, { name: 'Solutions' }),
   jsonLd: [webPageJsonLd({ name: 'PolyglotCX Solutions', description: 'Contact center solutions by team and sector.', url: '/solutions/' })],
   body: `
@@ -880,7 +880,7 @@ ${ctaBand({ h2: 'Find the right starting point', p: 'Tell us your sector, teleph
 
 const INTEGRATION_PAGES = {
   'amazon-connect': {
-    title: 'Amazon Connect Integration | Recording & QA Ingestion | PolyglotCX',
+    title: 'Amazon Connect Integration for AI QA | PolyglotCX',
     description: 'Integrate Amazon Connect with PolyglotCX: CTR event ingestion and S3 recording pickup for automated quality management, speech analytics and AI call scoring.',
     h1: 'PolyglotCX for <span class="gr">Amazon Connect</span>',
     lead: 'Calls land in PolyglotCX the moment Amazon Connect writes them &mdash; agent ID, queue and metadata included &mdash; and flow straight into the AI Quality Management pipeline.',
@@ -892,8 +892,8 @@ const INTEGRATION_PAGES = {
     roadmap: 'An embedded softphone / agent-workspace experience for Amazon Connect (via the CCP and amazon-connect-streams) is part of the Softphone and Agent Workspace development track.',
   },
   'genesys-cloud': {
-    title: 'Genesys Cloud Integration | AudioHook Streaming & QA | PolyglotCX',
-    description: 'Integrate Genesys Cloud CX with PolyglotCX: AudioHook v2 WebSocket streaming for real-time capture, feeding automated quality management and multilingual speech analytics.',
+    title: 'Genesys Cloud Integration for AI QA | PolyglotCX',
+    description: 'Integrate Genesys Cloud CX with PolyglotCX: AudioHook v2 streaming into automated quality management and multilingual speech analytics.',
     h1: 'PolyglotCX for <span class="gr">Genesys Cloud CX</span>',
     lead: 'Real-time audio capture over AudioHook v2, authenticated by organisation ID, streaming straight into transcription, PII redaction and evidence-backed QA scoring.',
     supported: [
@@ -904,8 +904,8 @@ const INTEGRATION_PAGES = {
     roadmap: 'A Genesys embeddable / WebRTC-station agent experience is part of the Softphone and Agent Workspace development track.',
   },
   'twilio': {
-    title: 'Twilio Integration | RecordingStatusCallback Ingestion & QA | PolyglotCX',
-    description: 'Integrate Twilio with PolyglotCX: signature-validated RecordingStatusCallback ingestion feeding automated quality management, AI call scoring and speech analytics.',
+    title: 'Twilio Recording Integration for AI QA | PolyglotCX',
+    description: 'Integrate Twilio with PolyglotCX: signature-validated recording callbacks feeding automated quality management, AI call scoring and speech analytics.',
     h1: 'PolyglotCX for <span class="gr">Twilio</span>',
     lead: 'Recordings flow into PolyglotCX as they complete, via a signature-validated RecordingStatusCallback &mdash; no polling, no missed calls.',
     supported: [
@@ -953,8 +953,8 @@ ${ctaBand({ h2: `Connect ${it.name} in a day`, p: 'Bring one real recording and 
 
 const integrationsHub = {
   path: '/integrations/',
-  title: 'Contact Center Integrations | Amazon Connect, Genesys, Twilio | PolyglotCX',
-  description: 'PolyglotCX integrations: ingest conversations from Amazon Connect, Genesys Cloud, NICE CXone, Five9, Dynamics 365, Twilio, SIPREC, Kafka and Kinesis, and write QA results back to Salesforce, ServiceNow, Zendesk, Freshdesk, Zoho Desk, HubSpot and Dynamics 365.',
+  title: 'Contact Center & CRM Integrations | PolyglotCX',
+  description: 'Connect Amazon Connect, Genesys, NICE CXone, Five9, Twilio and SIPREC, and write QA results back to Salesforce, ServiceNow, Zendesk and more.',
   breadcrumbs: bc({ name: 'Home', href: '/' }, { name: 'Integrations' }),
   jsonLd: [webPageJsonLd({ name: 'PolyglotCX Integrations', description: 'Contact center telephony and event-stream integrations.', url: '/integrations/' })],
   body: `
@@ -1001,8 +1001,8 @@ const SERVICE_ICON = { 'professional-services': 'settings', 'managed-services': 
 
 const servicesHub = {
   path: '/services/',
-  title: 'Contact Center Services | Professional & Managed Services | PolyglotCX',
-  description: 'PolyglotCX services: Professional Services for contact center transformation — advisory, CCaaS migration and implementation — and Managed Services to run your quality operations for you.',
+  title: 'Professional & Managed Contact Center Services | PolyglotCX',
+  description: 'Professional Services for contact center transformation (advisory, CCaaS migration, implementation) and Managed Services to run your QA operations.',
   breadcrumbs: bc({ name: 'Home', href: '/' }, { name: 'Services' }),
   jsonLd: [webPageJsonLd({ name: 'PolyglotCX Services', description: 'Professional Services and Managed Services for the contact center.', url: '/services/' })],
   body: `
@@ -1042,8 +1042,8 @@ const psFaq = faq([
 
 const professionalServices = {
   path: '/services/professional-services/',
-  title: 'Contact Center Transformation | Professional Services | PolyglotCX',
-  description: 'PolyglotCX Professional Services for contact center transformation: advisory, target operating model, CCaaS migration, platform implementation, integration engineering, and training.',
+  title: 'Contact Center Transformation Services | PolyglotCX',
+  description: 'Contact center transformation services: advisory, target operating model, CCaaS migration, implementation, integration engineering and training.',
   breadcrumbs: bc({ name: 'Home', href: '/' }, { name: 'Services', href: '/services/' }, { name: 'Professional Services' }),
   ogType: 'website',
   jsonLd: [
@@ -1101,7 +1101,7 @@ const msFaq = faq([
 const managedServices = {
   path: '/services/managed-services/',
   title: 'Managed Contact Center QA Services | PolyglotCX',
-  description: 'PolyglotCX Managed Services runs your quality operations: platform operations, weekly human calibration, executive insight reporting, compliance escalation and coaching program design.',
+  description: 'Managed contact center QA: platform operations, weekly human calibration, executive reporting, compliance escalation and coaching program design.',
   breadcrumbs: bc({ name: 'Home', href: '/' }, { name: 'Services', href: '/services/' }, { name: 'Managed Services' }),
   ogType: 'website',
   jsonLd: [
@@ -1177,7 +1177,7 @@ const GUIDES = [
 const resourcesHub = {
   path: '/resources/',
   title: 'Contact Center Resources & Guides | PolyglotCX',
-  description: 'Automated AI quality management, evidence-backed call scoring, voice bot QA, agent coaching and speech analytics are available today. Plus guides on contact center technology, in production.',
+  description: 'AI quality management, call scoring, voice bot QA, agent coaching and speech analytics available today, plus contact center guides in production.',
   breadcrumbs: bc({ name: 'Home', href: '/' }, { name: 'Resources' }),
   jsonLd: [webPageJsonLd({ name: 'PolyglotCX Resources', description: 'Available AI quality management and coaching capabilities, plus guides on contact center technology.', url: '/resources/' })],
   body: `
@@ -1261,7 +1261,7 @@ ${ctaBand({ h2: 'Not sure which plan fits?', p: 'Tell us your monthly call volum
 const company = {
   path: '/company/',
   title: 'About PolyglotCX | Contact Center Transformation Platform',
-  description: 'PolyglotCX is a contact center transformation platform, built by people who have run contact centers &mdash; multilingual, evidence-first and provider-agnostic. We are a software provider, not a telecommunications carrier.',
+  description: 'PolyglotCX is a contact center transformation platform built by people who have run contact centers: multilingual, evidence-first and provider-agnostic.',
   breadcrumbs: bc({ name: 'Home', href: '/' }, { name: 'Company' }),
   jsonLd: [webPageJsonLd({ name: 'About PolyglotCX', description: 'About the PolyglotCX platform and team.', url: '/company/' })],
   body: `
@@ -1296,7 +1296,7 @@ ${ctaBand({ h2: 'The proof is your own audio', p: 'Bring your hardest call &mdas
 const contact = {
   path: '/contact/',
   title: 'Contact PolyglotCX | Book a Contact Center Transformation Demo',
-  description: 'Book a PolyglotCX demo. 30 minutes: we run your recording through the live AI Quality Management pipeline, size your ROI and map the integration to your telephony.',
+  description: 'Book a 30-minute PolyglotCX demo: we run your recording through live AI Quality Management, size your ROI and map the integration to your telephony.',
   breadcrumbs: bc({ name: 'Home', href: '/' }, { name: 'Contact' }),
   jsonLd: [webPageJsonLd({ name: 'Contact PolyglotCX', description: 'Contact the PolyglotCX team.', url: '/contact/' })],
   body: `

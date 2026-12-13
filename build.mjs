@@ -18,7 +18,8 @@ import { PAGES } from './src/pages.mjs';
 import { INDEXNOW_KEY } from './src/indexnow-key.mjs';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
-const LASTMOD = '2026-09-10';
+// Sitemap <lastmod>: the build date, so search engines see when the site last changed.
+const LASTMOD = new Date().toISOString().slice(0, 10);
 
 function outFileFor(path) {
   if (path === '/') return 'index.html';
