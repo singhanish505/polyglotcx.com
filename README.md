@@ -56,5 +56,5 @@ Products are labelled by stage and never oversold:
 | **In Development**| Building with design partners            | `SoftwareApplication`    |
 | **Roadmap**      | Planned; not sold today                   | `WebPage` only           |
 
-Today: AI Quality Management is *Available Now*; Softphone and Agent Desktop are
+Today: AI Quality Management is *Available Now*; Softphone, Agent Desktop and Realtime Agent Assist are
 *In Development*; Case Management and CRM / Customer 360 are *Roadmap*.
