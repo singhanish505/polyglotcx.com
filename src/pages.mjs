@@ -2,6 +2,7 @@ import { SITE, PRODUCTS, SOLUTIONS, SERVICES, INTEGRATIONS, statusLabel } from '
 import {
   phero, section, ctaBand, cardGrid, cardHtml, vlist, faq, statusPill,
   orgJsonLd, websiteJsonLd, softwareAppJsonLd, webPageJsonLd, serviceJsonLd,
+  videoBlock, videoJsonLd,
 } from './ui.mjs';
 
 const bc = (...items) => items;
@@ -123,7 +124,7 @@ const home = {
   path: '/',
   title: 'Contact Center Transformation Platform | AI QA, Softphone & Agent Workspace | PolyglotCX',
   description: 'PolyglotCX is a contact center transformation platform: AI quality management, a softphone and an agent workspace that connect to your existing telephony and CCaaS (Amazon Connect, Genesys, Twilio and more).',
-  jsonLd: [orgJsonLd(), websiteJsonLd(), homeFaq.jsonLd],
+  jsonLd: [orgJsonLd(), websiteJsonLd(), homeFaq.jsonLd, videoJsonLd()],
   body: `
 <section class="hero">
   <div class="hero-grid-bg" aria-hidden="true"></div>
@@ -143,7 +144,13 @@ const home = {
 
 ${STATS_BAND}
 
-<section class="wrap">
+${videoBlock({
+  eyebrow: 'See it in action',
+  h2: 'AI quality management <span class="gr">in 73 seconds</span>',
+  sub: 'Transcribe every call in any language, score 100% of them with evidence, turn each evaluation into a coaching plan and land the findings in your CRM.',
+})}
+
+<section class="wrap" style="padding-top:0">
   <div class="eyebrow reveal">The platform</div>
   <h2 class="h2 reveal">One platform for <span class="gr">contact center transformation</span></h2>
   <p class="sub reveal">PolyglotCX started with automated quality management and is expanding into a broader transformation suite that layers onto the telephony and CCaaS you already run &mdash; we don&rsquo;t provide telephony or carrier services ourselves. Every product shares the same provider-agnostic backend, security model and AI services, and each is labelled by stage so you always know what is available.</p>
@@ -314,6 +321,7 @@ const aiqm = {
   jsonLd: [
     softwareAppJsonLd({ name: 'PolyglotCX AI Quality Management', description: 'Automated contact center QA, speech analytics, evidence-backed AI call scoring and agent coaching for 100% of calls in any language.', url: '/products/ai-quality-management/', os: 'Web' }),
     aiqmFaq.jsonLd,
+    videoJsonLd(),
   ],
   body: `
 ${phero({
@@ -323,7 +331,12 @@ ${phero({
   extra: `<div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:26px"><a class="btn-xl primary" href="/contact/">Book a Demo &rarr;</a><a class="btn-xl outline" href="/pricing/">See pricing</a></div>`,
 })}
 ${STATS_BAND}
-<section class="wrap">
+${videoBlock({
+  eyebrow: 'Product walkthrough',
+  h2: 'From raw call to <span class="gr">coaching plan</span>',
+  sub: 'A 73-second tour: multilingual transcription, evidence-backed scoring, automatic coaching and CRM write-back.',
+})}
+<section class="wrap" style="padding-top:0">
   <div class="eyebrow reveal">The pipeline</div>
   <h2 class="h2 reveal">Eight stages that turn <span class="gr">audio into action</span></h2>
   <p class="sub reveal">Every call &mdash; from any source, in any language &mdash; flows through the same intelligence pipeline and lands as structured, evidence-backed output your team can act on immediately.</p>

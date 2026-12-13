@@ -138,3 +138,37 @@ export const serviceJsonLd = ({ name, description, url, serviceType }) => ({
   provider: { '@id': ORG_ID },
   areaServed: 'Worldwide',
 });
+
+// ── product walkthrough video (click-to-play; has voiceover, so never autoplays) ──
+export const DEMO_VIDEO = {
+  src: '/assets/video/polyglotcx-ai-qa-overview.mp4',
+  poster: '/assets/video/polyglotcx-ai-qa-overview-poster.jpg',
+  name: 'PolyglotCX AI Quality Management in 73 seconds',
+  description: 'How PolyglotCX transcribes every call in any language, scores 100% of calls with evidence, turns evaluations into coaching plans and writes findings back to your CRM.',
+  duration: 'PT1M13S',
+  uploadDate: '2026-12-13',
+};
+
+export function videoBlock({ eyebrow, h2, sub, style = '' } = {}) {
+  const v = DEMO_VIDEO;
+  return section({
+    eyebrow, h2, sub, style,
+    body: `<figure class="vid-frame reveal">
+    <video controls preload="none" playsinline poster="${v.poster}" width="1920" height="1080" aria-label="${esc(v.name)}">
+      <source src="${v.src}" type="video/mp4">
+      <a href="${v.src}">Download the video</a>
+    </video>
+  </figure>`,
+  });
+}
+
+export const videoJsonLd = () => {
+  const v = DEMO_VIDEO;
+  return {
+    '@context': 'https://schema.org', '@type': 'VideoObject',
+    name: v.name, description: v.description,
+    thumbnailUrl: SITE + v.poster, contentUrl: SITE + v.src,
+    uploadDate: v.uploadDate, duration: v.duration,
+    publisher: { '@id': ORG_ID },
+  };
+};
