@@ -49,7 +49,8 @@ const priorityFor = (p) => {
   if (p.startsWith('/solutions/')) return '0.7';
   if (p.startsWith('/integrations/')) return '0.7';
   if (p === '/pricing/' || p === '/contact/' || p === '/company/') return '0.6';
-  if (p === '/resources/') return '0.5';
+  if (p === '/resources/') return '0.6';
+  if (p.startsWith('/resources/')) return '0.6';
   return '0.5';
 };
 const urls = PAGES
@@ -89,6 +90,38 @@ if (INDEXNOW_KEY) {
   written.push(write(`${INDEXNOW_KEY}.txt`, INDEXNOW_KEY + '\n'));
   written.push(write('assets/' + INDEXNOW_KEY + '.txt', INDEXNOW_KEY + '\n'));
 }
+
+// ── llms.txt + llms-full.txt (llmstxt.org: a plain summary for AI assistants and answer engines) ──
+const decode = (t) => t
+  .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&rsquo;|&lsquo;/g, "'").replace(/&ldquo;|&rdquo;/g, '"')
+  .replace(/&mdash;/g, '—').replace(/&ndash;/g, '–').replace(/&middot;/g, '·').replace(/&rarr;/g, '→').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"');
+const toText = (html) => decode(html
+  .replace(/<(script|style|svg)[\s\S]*?<\/\1>/g, ' ')
+  .replace(/<h([1-3])[^>]*>/g, (m, l) => '\n\n' + '#'.repeat(Number(l) + 1) + ' ')
+  .replace(/<\/(p|li|h[1-6]|div|section|article)>/g, '\n')
+  .replace(/<li[^>]*>/g, '- ')
+  .replace(/<[^>]+>/g, ' '))
+  .replace(/[ \t]+/g, ' ').replace(/ *\n */g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+const indexable = PAGES.filter((p) => !p.noindex && p.path !== '/404.html');
+const group = (prefix) => indexable.filter((p) => p.path.startsWith(prefix) && p.path !== prefix);
+const line = (p) => `- [${p.title.replace(/ \| PolyglotCX$/, '')}](${SITE}${p.path}): ${decode(p.description)}`;
+const llms = [
+  '# PolyglotCX',
+  '',
+  '> PolyglotCX is an AI-powered contact center transformation platform. Its generally available product, AI Quality Management, transcribes and scores 100% of calls, chats and emails with evidence-backed QA, coaching and pre-LLM PII redaction. It auto-detects 40+ languages including code-switched speech such as Hinglish, with Sarvam available for India\'s 22 scheduled languages. It connects to existing telephony and CCaaS (Amazon Connect, Genesys Cloud CX, Twilio, SIP). Softphone, Agent Workspace and Realtime Agent Assist are in development. PolyglotCX is a software provider, not a telecom carrier. Based in Bengaluru, India, serving India, Singapore and APAC.',
+  '',
+  `Contact: contactus@polyglotcx.com · LinkedIn: https://www.linkedin.com/company/polyglotcx/`,
+  '',
+  '## Products', ...group('/products/').map(line), '',
+  '## Solutions', ...group('/solutions/').map(line), '',
+  '## Integrations', ...group('/integrations/').map(line), '',
+  '## Guides', ...group('/resources/').map(line), '',
+  '## Company', ...indexable.filter((p) => ['/services/', '/pricing/', '/company/', '/contact/'].includes(p.path)).map(line), '',
+  '## Optional', `- [Full site text](${SITE}/llms-full.txt): every page as plain text`, '',
+].join('\n');
+written.push(write('llms.txt', llms));
+written.push(write('llms-full.txt', '# PolyglotCX — full site text\n\n' + indexable.map((p) =>
+  `---\nURL: ${SITE}${p.path}\nTitle: ${p.title}\n\n${toText(p.body)}`).join('\n\n') + '\n'));
 
 // ── .nojekyll (skip GitHub Pages Jekyll processing) ──
 if (!existsSync(join(ROOT, '.nojekyll'))) written.push(write('.nojekyll', ''));

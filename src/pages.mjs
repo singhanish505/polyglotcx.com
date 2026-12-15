@@ -4,6 +4,7 @@ import {
   orgJsonLd, websiteJsonLd, softwareAppJsonLd, webPageJsonLd, serviceJsonLd,
   videoBlock, videoJsonLd,
 } from './ui.mjs';
+import { ARTICLES, ARTICLE_PAGES } from './articles.mjs';
 
 const bc = (...items) => items;
 
@@ -1165,10 +1166,9 @@ const CAPABILITIES = [
 
 // How-to articles / explainers — genuinely still being written.
 const GUIDES = [
-  ['Guide', 'AI contact center QA: a buyer&rsquo;s guide', 'What to evaluate in automated call QA, and the questions that expose weak vendors.'],
   ['Guide', 'Contact center softphone guide', 'WebRTC, CTI, provider abstraction and what "browser-based" really means.'],
   ['Guide', 'What is a unified agent workspace?', 'Bringing voice, digital, context and AI assistance into one workspace.'],
-  ['Guide', 'Amazon Connect softphone &amp; QA guide', 'CTR events, S3 recordings, the CCP, and adding automated quality management.'],
+  ['Guide', 'Amazon Connect softphone guide', 'The CCP, amazon-connect-streams and embedding an agent softphone in Amazon Connect.'],
   ['Guide', 'Genesys Cloud softphone &amp; QA guide', 'AudioHook streaming, embeddables and layering AI QA on Genesys.'],
   ['Explainer', 'Contact center case management', 'Voice-to-ticket, workflows, SLAs and escalation.'],
   ['Explainer', 'Contact center CRM &amp; Customer 360', 'Why service teams need an interaction-first customer record.'],
@@ -1177,11 +1177,11 @@ const GUIDES = [
 const resourcesHub = {
   path: '/resources/',
   title: 'Contact Center Resources & Guides | PolyglotCX',
-  description: 'AI quality management, call scoring, voice bot QA, agent coaching and speech analytics available today, plus contact center guides in production.',
+  description: 'Guides on AI contact center QA, Hinglish and code-switched speech analytics, QA for BPOs in India and Amazon Connect, plus PolyglotCX capabilities available today.',
   breadcrumbs: bc({ name: 'Home', href: '/' }, { name: 'Resources' }),
   jsonLd: [webPageJsonLd({ name: 'PolyglotCX Resources', description: 'Available AI quality management and coaching capabilities, plus guides on contact center technology.', url: '/resources/' })],
   body: `
-${phero({ eyebrow: 'Resources', h1: 'Learn the <span class="gr">modern contact center</span>', lead: 'Automated AI quality management &mdash; scoring, speech analytics and agent coaching for voice conversations &mdash; is available on the platform today. Written guides and explainers are in production alongside it.' })}
+${phero({ eyebrow: 'Resources', h1: 'Learn the <span class="gr">modern contact center</span>', lead: 'Automated AI quality management &mdash; scoring, speech analytics and agent coaching for voice conversations &mdash; is available on the platform today. Our guides cover multilingual and Hinglish QA, QA for BPOs, Amazon Connect and how to choose a vendor.' })}
 <section class="wrap">
   <div class="eyebrow reveal">Available on the platform today</div>
   <h2 class="h2 reveal">Automated AI QA &amp; coaching &mdash; <span class="gr">live now</span></h2>
@@ -1191,8 +1191,15 @@ ${phero({ eyebrow: 'Resources', h1: 'Learn the <span class="gr">modern contact c
   </div>
 </section>
 <section class="wrap" style="padding-top:0">
+  <div class="eyebrow reveal">Guides</div>
+  <h2 class="h2 reveal">Read now</h2>
+  <div class="res-grid">
+    ${ARTICLES.map((a) => `<a class="res-card is-live reveal" href="/resources/${a.slug}/"><div class="rk">${a.kicker}</div><h3>${a.h1.replace(/<[^>]+>/g, '')}</h3><p>${a.card}</p><span class="badge-live">Read guide</span></a>`).join('')}
+  </div>
+</section>
+<section class="wrap" style="padding-top:0">
   <div class="eyebrow reveal">Guides &amp; explainers</div>
-  <h2 class="h2 reveal">In production</h2>
+  <h2 class="h2 reveal">More in production</h2>
   <p class="sub reveal">Deep-dive articles on the topics below. The capability exists today where it maps to a shipping feature &mdash; these are the written guides that are still on the way.</p>
   <div class="res-grid">
     ${GUIDES.map(([k, t, d]) => `<article class="res-card reveal"><div class="rk">${k}</div><h3>${t}</h3><p>${d}</p><span class="badge-soon">Coming soon</span></article>`).join('')}
@@ -1357,6 +1364,7 @@ export const PAGES = [
   integrationsHub,
   ...INTEGRATIONS.map((i) => integrationPage(i.slug)),
   resourcesHub,
+  ...ARTICLE_PAGES,
   pricing,
   company,
   contact,

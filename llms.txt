@@ -1,0 +1,39 @@
+# PolyglotCX
+
+> PolyglotCX is an AI-powered contact center transformation platform. Its generally available product, AI Quality Management, transcribes and scores 100% of calls, chats and emails with evidence-backed QA, coaching and pre-LLM PII redaction. It auto-detects 40+ languages including code-switched speech such as Hinglish, with Sarvam available for India's 22 scheduled languages. It connects to existing telephony and CCaaS (Amazon Connect, Genesys Cloud CX, Twilio, SIP). Softphone, Agent Workspace and Realtime Agent Assist are in development. PolyglotCX is a software provider, not a telecom carrier. Based in Bengaluru, India, serving India, Singapore and APAC.
+
+Contact: contactus@polyglotcx.com · LinkedIn: https://www.linkedin.com/company/polyglotcx/
+
+## Products
+- [AI Contact Center QA & Quality Management](https://polyglotcx.com/products/ai-quality-management/): Automated AI QA for 100% of calls, chats and emails in any language: evidence-backed scoring, speech analytics, voice bot QA and agent coaching.
+- [Contact Center Softphone for Your Telephony](https://polyglotcx.com/products/softphone/): A browser softphone for agents on your existing telephony or CCaaS (Amazon Connect, Genesys, Twilio, SIP) with screen-pop and AI copilot. In development.
+- [Unified Contact Center Agent Workspace](https://polyglotcx.com/products/agent-desktop/): One browser workspace for agents: embedded softphone, voice, chat and email in one queue, customer context, AI copilot and one-click wrap-up. In development.
+- [Realtime Agent Assist: Live AI Agent Guidance](https://polyglotcx.com/products/realtime-agent-assist/): Live transcription, next-best actions, grounded knowledge answers and compliance prompts for agents during the call, on your existing CCaaS. In development.
+- [Contact Center Case Management (Roadmap)](https://polyglotcx.com/products/case-management/): Contact center case management on the PolyglotCX roadmap: cases, workflows, SLA tracking and escalation, linked to the conversations that created them.
+- [Contact Center CRM & Customer 360](https://polyglotcx.com/products/crm/): A contact center CRM and Customer 360 on the PolyglotCX roadmap: profiles, interaction history and contact-center context in one record.
+
+## Solutions
+- [Contact Center Transformation Software](https://polyglotcx.com/solutions/contact-center/): Modernize your contact center with AI quality management, a softphone and a unified agent workspace that connect to your existing telephony and CCaaS.
+- [Contact Center QA Software for BPOs & Outsourcers](https://polyglotcx.com/solutions/bpo/): Multi-client QA for BPOs: per-client isolation, quotas and billing, evidence-backed scoring and reporting across every campaign.
+- [Enterprise Contact Center AI Software](https://polyglotcx.com/solutions/enterprise/): An enterprise contact center AI platform with SSO, RBAC, tamper-evident audit, data-residency routing and pre-LLM PII redaction across every product.
+- [Government & Public Sector Contact Center AI](https://polyglotcx.com/solutions/government/): Multilingual, auditable contact center AI for government: transparent scoring, PII redaction, data residency and code-switching speech analytics.
+
+## Integrations
+- [Amazon Connect Integration for AI QA](https://polyglotcx.com/integrations/amazon-connect/): Integrate Amazon Connect with PolyglotCX: CTR event ingestion and S3 recording pickup for automated quality management, speech analytics and AI call scoring.
+- [Genesys Cloud Integration for AI QA](https://polyglotcx.com/integrations/genesys-cloud/): Integrate Genesys Cloud CX with PolyglotCX: AudioHook v2 streaming into automated quality management and multilingual speech analytics.
+- [Twilio Recording Integration for AI QA](https://polyglotcx.com/integrations/twilio/): Integrate Twilio with PolyglotCX: signature-validated recording callbacks feeding automated quality management, AI call scoring and speech analytics.
+
+## Guides
+- [Hinglish Speech Analytics for Contact Centers](https://polyglotcx.com/resources/hinglish-code-switching-speech-analytics/): Why most speech analytics breaks on Hinglish and other code-switched calls, and how to run accurate, evidence-backed QA across Indian languages.
+- [AI QA for BPOs in India: A Practical Guide](https://polyglotcx.com/resources/ai-quality-assurance-for-bpos-india/): How Indian BPOs can move from 2% manual call sampling to 100% AI-scored QA across clients, campaigns and languages, without losing client trust.
+- [Amazon Connect QA: Score 100% of Calls](https://polyglotcx.com/resources/amazon-connect-automated-qa/): How to add automated, evidence-backed quality management to Amazon Connect using CTR events and S3 call recordings, in any language.
+- [AI Contact Center QA: A Buyer’s Guide (2026)](https://polyglotcx.com/resources/ai-contact-center-qa-buyers-guide/): What to evaluate in automated call QA software, and the questions that expose weak vendors: coverage, evidence, languages, privacy, workflow and cost.
+
+## Company
+- [Professional & Managed Contact Center Services](https://polyglotcx.com/services/): Professional Services for contact center transformation (advisory, CCaaS migration, implementation) and Managed Services to run your QA operations.
+- [Pricing | AI Contact Center Quality Management](https://polyglotcx.com/pricing/): PolyglotCX pricing for AI Quality Management: simple monthly plans sized by call volume, with the full pipeline, custom scorecards and BYOK on every tier.
+- [About PolyglotCX | Contact Center Transformation Platform](https://polyglotcx.com/company/): PolyglotCX is a contact center transformation platform built by people who have run contact centers: multilingual, evidence-first and provider-agnostic.
+- [Contact PolyglotCX | Book a Contact Center Transformation Demo](https://polyglotcx.com/contact/): Book a 30-minute PolyglotCX demo: we run your recording through live AI Quality Management, size your ROI and map the integration to your telephony.
+
+## Optional
+- [Full site text](https://polyglotcx.com/llms-full.txt): every page as plain text

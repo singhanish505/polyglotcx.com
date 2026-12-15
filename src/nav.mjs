@@ -157,6 +157,7 @@ export function footerHtml() {
       ['Contact', '/contact/'],
       ['Book a demo', '/contact/'],
       ['contactus@polyglotcx.com', 'mailto:contactus@polyglotcx.com'],
+      ['LinkedIn', 'https://www.linkedin.com/company/polyglotcx/'],
     ])}
   </div>
   <div class="foot-b">

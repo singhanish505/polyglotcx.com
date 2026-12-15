@@ -76,6 +76,7 @@ export function faq(pairs) {
 }
 
 // ── structured data ──
+export const LINKEDIN_URL = 'https://www.linkedin.com/company/polyglotcx/';
 export const ORG_ID = SITE + '/#organization';
 export const orgJsonLd = () => ({
   '@context': 'https://schema.org',
@@ -95,6 +96,7 @@ export const orgJsonLd = () => ({
     availableLanguage: ['English'],
   },
   address: { '@type': 'PostalAddress', addressLocality: 'Bengaluru', addressCountry: 'IN' },
+  sameAs: [LINKEDIN_URL],
 });
 
 export const websiteJsonLd = () => ({
@@ -172,3 +174,19 @@ export const videoJsonLd = () => {
     publisher: { '@id': ORG_ID },
   };
 };
+
+export const articleJsonLd = ({ headline, description, url, datePublished, dateModified }) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline,
+  description,
+  url: SITE + url,
+  mainEntityOfPage: SITE + url,
+  datePublished,
+  dateModified: dateModified || datePublished,
+  inLanguage: 'en',
+  image: SITE + '/assets/og-default.jpg',
+  author: { '@id': ORG_ID },
+  publisher: { '@id': ORG_ID },
+  isPartOf: { '@id': SITE + '/#website' },
+});
