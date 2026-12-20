@@ -10,7 +10,7 @@ Contact: contactus@polyglotcx.com · LinkedIn: https://www.linkedin.com/company/
 - [Unified Contact Center Agent Workspace](https://polyglotcx.com/products/agent-desktop/): One browser workspace for agents: embedded softphone, voice, chat and email in one queue, customer context, AI copilot and one-click wrap-up. In development.
 - [Realtime Agent Assist: Live AI Agent Guidance](https://polyglotcx.com/products/realtime-agent-assist/): Live transcription, next-best actions, grounded knowledge answers and compliance prompts for agents during the call, on your existing CCaaS. In development.
 - [Contact Center Case Management (Roadmap)](https://polyglotcx.com/products/case-management/): Contact center case management on the PolyglotCX roadmap: cases, workflows, SLA tracking and escalation, linked to the conversations that created them.
-- [Contact Center CRM & Customer 360](https://polyglotcx.com/products/crm/): A contact center CRM and Customer 360 on the PolyglotCX roadmap: profiles, interaction history and contact-center context in one record.
+- [Contact Center CRM & Customer 360 (Roadmap)](https://polyglotcx.com/products/crm/): A contact center CRM and Customer 360 on the PolyglotCX roadmap: profiles, interaction history and contact-center context in one record.
 
 ## Solutions
 - [Contact Center Transformation Software](https://polyglotcx.com/solutions/contact-center/): Modernize your contact center with AI quality management, a softphone and a unified agent workspace that connect to your existing telephony and CCaaS.

@@ -13,7 +13,7 @@ Modernize your contact center with AI quality management , a softphone and a uni
 Book a Demo →
 Explore Platform
 
-AI Quality Management is live · Softphone, Agent Workspace & Realtime Agent Assist in development →
+AI Quality Management is live · Softphone, Agent Workspace & Realtime Agent Assist coming soon →
 Connects to Amazon Connect, Genesys Cloud, Twilio and any telephony source in under a day
 
 Amazon Connect Genesys Cloud CX Twilio SIPREC · RFC 7866 NICE CXone Talkdesk Five9 Dynamics 365 Avaya Cisco Kafka · Kinesis Salesforce ServiceNow Zendesk
@@ -1198,7 +1198,7 @@ Talk to us →
 
 ---
 URL: https://polyglotcx.com/products/crm/
-Title: Contact Center CRM & Customer 360 | PolyglotCX
+Title: Contact Center CRM & Customer 360 (Roadmap) | PolyglotCX
 
 Roadmap · CRM & Customer 360
 

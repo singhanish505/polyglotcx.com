@@ -125,7 +125,7 @@ const productHubCard = (p) => `<a class="prod-card reveal" href="/products/${p.s
 const home = {
   path: '/',
   title: 'AI Contact Center QA & Transformation Platform | PolyglotCX',
-  description: 'AI quality management for 100% of calls, chats and emails in any language, plus a softphone, agent workspace and agent assist on your existing CCaaS.',
+  description: 'AI quality management for 100% of calls, chats and emails in any language on your existing CCaaS. Softphone, agent workspace and agent assist coming soon.',
   jsonLd: [orgJsonLd(), websiteJsonLd(), homeFaq.jsonLd, videoJsonLd()],
   body: `
 <section class="hero">
@@ -138,7 +138,7 @@ const home = {
     <a class="btn-xl primary" href="/contact/">Book a Demo &rarr;</a>
     <a class="btn-xl outline" href="/products/">Explore Platform</a>
   </div>
-  <a class="hero-announce" href="/products/"><span class="ico" data-ico="sparkles" style="width:14px;height:14px;color:var(--purple)"></span> <b>AI Quality Management</b> is live &middot; Softphone, Agent Workspace &amp; Realtime Agent Assist in development <span>&rarr;</span></a>
+  <a class="hero-announce" href="/products/"><span class="ico" data-ico="sparkles" style="width:14px;height:14px;color:var(--purple)"></span> <b>AI Quality Management</b> is live &middot; Softphone, Agent Workspace &amp; Realtime Agent Assist coming soon <span>&rarr;</span></a>
   <p class="hero-trust">Connects to Amazon Connect, Genesys Cloud, Twilio and any telephony source in under a day</p>
   <div class="marquee"><div class="marquee-track" data-loop><span class="marquee-item">Amazon Connect</span><span class="marquee-item">Genesys Cloud CX</span><span class="marquee-item">Twilio</span><span class="marquee-item">SIPREC &middot; RFC 7866</span><span class="marquee-item">NICE CXone</span><span class="marquee-item">Talkdesk</span><span class="marquee-item">Five9</span><span class="marquee-item">Dynamics 365</span><span class="marquee-item">Avaya</span><span class="marquee-item">Cisco</span><span class="marquee-item">Kafka &middot; Kinesis</span><span class="marquee-item">Salesforce</span><span class="marquee-item">ServiceNow</span><span class="marquee-item">Zendesk</span></div></div>
   ${PIPELINE}
@@ -730,7 +730,7 @@ ${ctaBand({ h2: 'Tell us how you run cases today', p: 'A short call on your curr
 
 const crm = {
   path: '/products/crm/',
-  title: 'Contact Center CRM & Customer 360 | PolyglotCX',
+  title: 'Contact Center CRM & Customer 360 (Roadmap) | PolyglotCX',
   description: 'A contact center CRM and Customer 360 on the PolyglotCX roadmap: profiles, interaction history and contact-center context in one record.',
   breadcrumbs: bc({ name: 'Home', href: '/' }, { name: 'Products', href: '/products/' }, { name: 'CRM & Customer 360' }),
   jsonLd: [webPageJsonLd({ name: 'PolyglotCX CRM & Customer 360', description: 'A contact center CRM and Customer 360 on the PolyglotCX roadmap.', url: '/products/crm/' })],

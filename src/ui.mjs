@@ -78,13 +78,14 @@ export function faq(pairs) {
 // ── structured data ──
 export const LINKEDIN_URL = 'https://www.linkedin.com/company/polyglotcx/';
 export const ORG_ID = SITE + '/#organization';
+const ORG_REF = { '@type': 'Organization', '@id': ORG_ID, name: 'PolyglotCX', url: SITE + '/' };
 export const orgJsonLd = () => ({
   '@context': 'https://schema.org',
   '@type': 'Organization',
   '@id': ORG_ID,
   name: 'PolyglotCX',
   url: SITE + '/',
-  logo: SITE + '/assets/icon-512.png',
+  logo: { '@type': 'ImageObject', url: SITE + '/assets/icon-512.png', width: 512, height: 512 },
   description:
     'AI-powered contact center transformation platform: AI quality management, a softphone and an agent workspace that connect to the telephony and CCaaS you already run. PolyglotCX is a software provider, not a telecommunications carrier.',
   email: 'contactus@polyglotcx.com',
@@ -105,7 +106,7 @@ export const websiteJsonLd = () => ({
   '@id': SITE + '/#website',
   url: SITE + '/',
   name: 'PolyglotCX',
-  publisher: { '@id': ORG_ID },
+  publisher: ORG_REF,
   inLanguage: 'en',
 });
 
@@ -117,7 +118,7 @@ export const softwareAppJsonLd = ({ name, description, url, category = 'Business
   url: SITE + url,
   applicationCategory: category,
   operatingSystem: os,
-  provider: { '@id': ORG_ID },
+  provider: ORG_REF,
 });
 
 export const webPageJsonLd = ({ name, description, url }) => ({
@@ -127,7 +128,7 @@ export const webPageJsonLd = ({ name, description, url }) => ({
   description,
   url: SITE + url,
   isPartOf: { '@id': SITE + '/#website' },
-  publisher: { '@id': ORG_ID },
+  publisher: ORG_REF,
 });
 
 export const serviceJsonLd = ({ name, description, url, serviceType }) => ({
@@ -137,7 +138,7 @@ export const serviceJsonLd = ({ name, description, url, serviceType }) => ({
   description,
   serviceType,
   url: SITE + url,
-  provider: { '@id': ORG_ID },
+  provider: ORG_REF,
   areaServed: 'Worldwide',
 });
 
@@ -171,7 +172,7 @@ export const videoJsonLd = () => {
     name: v.name, description: v.description,
     thumbnailUrl: SITE + v.poster, contentUrl: SITE + v.src,
     uploadDate: v.uploadDate, duration: v.duration,
-    publisher: { '@id': ORG_ID },
+    publisher: ORG_REF,
   };
 };
 
@@ -186,7 +187,7 @@ export const articleJsonLd = ({ headline, description, url, datePublished, dateM
   dateModified: dateModified || datePublished,
   inLanguage: 'en',
   image: SITE + '/assets/og-default.jpg',
-  author: { '@id': ORG_ID },
-  publisher: { '@id': ORG_ID },
+  author: ORG_REF,
+  publisher: ORG_REF,
   isPartOf: { '@id': SITE + '/#website' },
 });

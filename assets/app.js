@@ -4,7 +4,7 @@
   var RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ─────────── ICON SYSTEM ─────────── */
-  var _s = 'viewBox="0 0 24 24"';
+  var _s = 'viewBox="0 0 24 24" aria-hidden="true" focusable="false"';
   var ICONS = {
     shield: '<svg ' + _s + '><path d="M12 3l7 3v5c0 4.6-3 7.7-7 9-4-1.3-7-4.4-7-9V6z"/></svg>',
     lock: '<svg ' + _s + '><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/><path d="M12 15v2"/></svg>',
