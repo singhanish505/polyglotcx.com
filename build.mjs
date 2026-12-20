@@ -9,6 +9,7 @@
  * site.webmanifest / .nojekyll. Output is committed and served by GitHub Pages.
  */
 import { writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -18,8 +19,20 @@ import { PAGES } from './src/pages.mjs';
 import { INDEXNOW_KEY } from './src/indexnow-key.mjs';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
-// Sitemap <lastmod>: the build date, so search engines see when the site last changed.
-const LASTMOD = new Date().toISOString().slice(0, 10);
+// Sitemap <lastmod> is per page: today if the page's built HTML differs from the
+// last commit (or is new), otherwise the date of the last commit that changed it.
+// Rebuilding without editing a page therefore leaves its date alone.
+const TODAY = new Date().toISOString().slice(0, 10);
+const git = (...args) => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+function lastmodFor(rel) {
+  try {
+    if (!git('ls-files', '--', rel)) return TODAY;                          // not committed yet
+    try { git('diff', '--quiet', 'HEAD', '--', rel); } catch { return TODAY; } // changed since last commit
+    return git('log', '-1', '--format=%cs', '--', rel) || TODAY;
+  } catch {
+    return TODAY;                                                           // no git available
+  }
+}
 
 function outFileFor(path) {
   if (path === '/') return 'index.html';
@@ -42,24 +55,12 @@ for (const page of PAGES) {
   written.push(write(outFileFor(page.path), html));
 }
 
-// ── sitemap.xml (indexable pages only) ──
-const priorityFor = (p) => {
-  if (p === '/') return '1.0';
-  if (p.startsWith('/products/')) return p === '/products/' ? '0.9' : '0.8';
-  if (p.startsWith('/solutions/')) return '0.7';
-  if (p.startsWith('/integrations/')) return '0.7';
-  if (p === '/pricing/' || p === '/contact/' || p === '/company/') return '0.6';
-  if (p === '/resources/') return '0.6';
-  if (p.startsWith('/resources/')) return '0.6';
-  return '0.5';
-};
+// ── sitemap.xml (indexable pages only; Google ignores changefreq/priority, so they are omitted) ──
 const urls = PAGES
   .filter((p) => !p.noindex && p.path !== '/404.html')
   .map((p) => `  <url>
     <loc>${SITE}${p.path}</loc>
-    <lastmod>${LASTMOD}</lastmod>
-    <changefreq>${p.path === '/' || p.path === '/resources/' ? 'weekly' : 'monthly'}</changefreq>
-    <priority>${priorityFor(p.path)}</priority>
+    <lastmod>${lastmodFor(outFileFor(p.path))}</lastmod>
   </url>`)
   .join('\n');
 written.push(write('sitemap.xml',

@@ -1,3 +1,8 @@
+/* Metric-matched local fallbacks: until the Google web fonts arrive, text renders in Arial scaled to the
+   web font's width, so lines wrap the same way and the font swap causes no layout shift (CLS).
+   size-adjust measured in Chrome against the site's own hero copy (DM Sans 400 / Plus Jakarta Sans 600 vs Arial). */
+@font-face{font-family:'DM Sans Fallback';src:local('Arial'),local('ArialMT'),local('Liberation Sans'),local('Arimo');size-adjust:103.6%}
+@font-face{font-family:'Plus Jakarta Sans Fallback';src:local('Arial'),local('ArialMT'),local('Liberation Sans'),local('Arimo');size-adjust:99.8%}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
   --navy:#FAFAFC;--navy2:#FFFFFF;--navy3:#F3F4F8;--navy4:#E9EBF2;
@@ -11,7 +16,7 @@
   --shadow-md:0 8px 24px -8px rgba(16,24,54,.14),0 3px 10px -4px rgba(16,24,54,.08);
   --shadow-lg:0 32px 72px -22px rgba(24,33,86,.24),0 14px 34px -14px rgba(24,33,86,.14);
   --ease:cubic-bezier(.16,.84,.44,1);
-  --fd:'Plus Jakarta Sans',ui-sans-serif,system-ui,sans-serif;--fb:'DM Sans',ui-sans-serif,system-ui,sans-serif;--fm:'JetBrains Mono',ui-monospace,monospace;
+  --fd:'Plus Jakarta Sans','Plus Jakarta Sans Fallback',ui-sans-serif,system-ui,sans-serif;--fb:'DM Sans','DM Sans Fallback',ui-sans-serif,system-ui,sans-serif;--fm:'JetBrains Mono',ui-monospace,monospace;
   --px:clamp(20px,5vw,72px);
 }
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -137,9 +142,10 @@ main{display:block}
 @keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(16,185,129,.5)}50%{opacity:.6;box-shadow:0 0 0 6px rgba(16,185,129,0)}}
 .hero h1{font-family:var(--fd);font-size:clamp(33px,4.5vw,56px);font-weight:600;line-height:1.06;letter-spacing:-.032em;max-width:16ch;animation:fadeUp .7s .08s ease both}
 .hero h1 br{display:none}
-@media(min-width:760px){.hero h1{max-width:960px}.hero h1 br{display:inline}}
+@media(min-width:760px){.hero h1{max-width:960px;min-height:2.32em}.hero h1 br{display:inline}} /* min-height: reserve the 2-line heading height so the web-font swap does not shift the hero (CLS) */
 .hero-sub{font-size:clamp(15px,1.55vw,18.5px);color:var(--w70);max-width:620px;line-height:1.68;margin-top:24px;animation:fadeUp .7s .16s ease both}
 .hero-sub b{color:var(--white);font-weight:600}
+@media(min-width:1200px){.hero-sub{min-height:8.4em}} /* reserve the 5 lines the intro wraps to once DM Sans loads (font size is fixed at 18.5px here), so the swap does not shift the hero */
 .hero-ctas{display:flex;gap:14px;margin-top:38px;flex-wrap:wrap;justify-content:center;animation:fadeUp .7s .24s ease both}
 .btn-xl{padding:15px 32px;border-radius:13px;font-size:15.5px;font-weight:600;cursor:pointer;transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s var(--ease);border:none;position:relative;overflow:hidden}
 .btn-xl.primary{background:var(--grad);color:#fff;box-shadow:0 8px 24px -8px rgba(79,107,255,.55),inset 0 1px 0 rgba(255,255,255,.2)}
@@ -541,3 +547,6 @@ a.res-card.is-live:hover h3{color:var(--blue)}
 .vid-frame{max-width:1040px;margin:34px auto 0;border-radius:20px;overflow:hidden;background:#0B1020;border:1px solid var(--line);box-shadow:var(--shadow-lg);aspect-ratio:16/9}
 .vid-frame video{display:block;width:100%;height:100%;object-fit:cover;background:#0B1020}
 @media(max-width:560px){.vid-frame{border-radius:14px;margin-top:24px}}
+/* ── "Sample data" tag on illustrative product mockups ── */
+.fh-visual.is-sample{padding-bottom:44px}
+.fh-visual.is-sample::after{content:'Sample data';position:absolute;right:16px;bottom:14px;font-family:var(--fm);font-size:10px;letter-spacing:.06em;color:var(--w45);background:var(--w04);border:1px solid var(--w08);border-radius:999px;padding:3px 10px}

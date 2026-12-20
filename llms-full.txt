@@ -606,7 +606,7 @@ TeleSouth BPO Standard · 84% used
 
 GovServe SG Enterprise · BYOK
 
-Cross-tenant data leaks 0 · enforced at API
+Cross-tenant access blocked at the API
 
 ROI calculator
 
