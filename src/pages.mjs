@@ -140,7 +140,7 @@ const home = {
   </div>
   <a class="hero-announce" href="/products/"><span class="ico" data-ico="sparkles" style="width:14px;height:14px;color:var(--purple)"></span> <b>AI Quality Management</b> is live &middot; Softphone, Agent Workspace &amp; Realtime Agent Assist coming soon <span>&rarr;</span></a>
   <p class="hero-trust">Connects to Amazon Connect, Genesys Cloud, Twilio and any telephony source in under a day</p>
-  <div class="marquee"><div class="marquee-track" data-loop><span class="marquee-item">Amazon Connect</span><span class="marquee-item">Genesys Cloud CX</span><span class="marquee-item">Twilio</span><span class="marquee-item">SIPREC &middot; RFC 7866</span><span class="marquee-item">NICE CXone</span><span class="marquee-item">Talkdesk</span><span class="marquee-item">Five9</span><span class="marquee-item">Dynamics 365</span><span class="marquee-item">Avaya</span><span class="marquee-item">Cisco</span><span class="marquee-item">Kafka &middot; Kinesis</span><span class="marquee-item">Salesforce</span><span class="marquee-item">ServiceNow</span><span class="marquee-item">Zendesk</span></div></div>
+  <div class="marquee"><div class="marquee-track" data-loop><span class="marquee-item">Amazon Connect</span><span class="marquee-item">Genesys Cloud CX</span><span class="marquee-item">Twilio</span><span class="marquee-item">SIPREC &middot; RFC 7866</span><span class="marquee-item">NICE CXone</span><span class="marquee-item">Five9</span><span class="marquee-item">Dynamics 365</span><span class="marquee-item">Avaya</span><span class="marquee-item">Cisco</span><span class="marquee-item">Kafka &middot; Kinesis</span><span class="marquee-item">Salesforce</span><span class="marquee-item">ServiceNow</span><span class="marquee-item">Zendesk</span></div></div>
   ${PIPELINE}
 </section>
 
@@ -176,7 +176,7 @@ ${videoBlock({
       <div class="cmp-li"><span class="y">&check;</span><span><b>Every call</b> scored automatically &mdash; <a href="/products/ai-quality-management/" style="color:var(--blue)">AI Quality Management</a></span></div>
       <div class="cmp-li"><span class="y">&check;</span><span>Voice, context and AI assistance in <b>one workspace</b> &mdash; <a href="/products/agent-desktop/" style="color:var(--blue)">Agent Workspace</a></span></div>
       <div class="cmp-li"><span class="y">&check;</span><span>Auto language detection with custom vocabulary &mdash; <b>multilingual by design</b></span></div>
-      <div class="cmp-li"><span class="y">&check;</span><span>Compliance risks flagged <b>within seconds</b> of the call ending</span></div>
+      <div class="cmp-li"><span class="y">&check;</span><span>Compliance risks flagged <b>within minutes</b> of the call ending</span></div>
     </div>
   </div>
 </section>
@@ -198,7 +198,7 @@ ${videoBlock({
     <div class="int-c reveal"><div class="int-ic" data-ico="cloud"></div><div><div class="int-n">Amazon Connect</div><div class="int-d">CTR events + S3 recordings</div></div></div>
     <div class="int-c reveal"><div class="int-ic" data-ico="globe"></div><div><div class="int-n">Genesys Cloud CX</div><div class="int-d">AudioHook WebSocket v2</div></div></div>
     <div class="int-c reveal"><div class="int-ic" data-ico="phone"></div><div><div class="int-n">Twilio</div><div class="int-d">RecordingStatusCallback</div></div></div>
-    <div class="int-c reveal"><div class="int-ic" data-ico="plug"></div><div><div class="int-n">SIPREC (RFC 7866)</div><div class="int-d">Avaya &middot; Cisco &middot; Oracle SBC</div></div></div>
+    <div class="int-c reveal"><div class="int-ic" data-ico="plug"></div><div><div class="int-n">SIPREC (RFC 7866)</div><div class="int-d">Cisco &middot; Avaya &middot; Asterisk &middot; FreeSWITCH</div></div></div>
     <div class="int-c reveal"><div class="int-ic" data-ico="refresh"></div><div><div class="int-n">Kafka / Kinesis</div><div class="int-d">HMAC-verified streams</div></div></div>
     <div class="int-c reveal"><div class="int-ic" data-ico="database"></div><div><div class="int-n">S3 / Directory watchers</div><div class="int-d">auto-ingest on drop</div></div></div>
   </div>
@@ -321,7 +321,7 @@ const aiqmFaq = faq([
   ['Will supervisors trust AI scores?', 'Every score carries evidence: a justification plus a direct transcript quote per criterion. Supervisors can calibrate any score, and both the AI score and the calibrated score are kept side by side.'],
   ['How accurate is it on multilingual and code-switched calls?', 'Language is auto-detected per call and mixed-language speech is transcribed natively. Custom vocabulary — product names, acronyms, competitor terms — is scoped per queue or organisation and applied at transcription time and as post-ASR correction.'],
   ['What is Screen Behaviour QA?', 'Upload an agent screen recording and vision AI scores how the call was actually worked: CRM vs idle vs distraction time, hold overuse, after-call work duration and eight behaviour flags, with a frame-by-frame coaching timeline.'],
-  ['How does it connect to our telephony?', 'Nine ingestion paths — Amazon Connect CTR + S3, Genesys AudioHook, Twilio callbacks, SIPREC, Kafka/Kinesis, S3 and directory watchers, REST and WebSocket. Every source is validated, deduplicated by content hash and processed identically.'],
+  ['How does it connect to our telephony?', 'Native connectors for Genesys Cloud, Amazon Connect, NICE CXone, Five9 and Dynamics 365 Contact Center, plus Genesys AudioHook, Twilio callbacks, SIPREC, Kafka/Kinesis, S3 and directory watchers, REST and WebSocket. Every source is validated, deduplicated by content hash and processed identically.'],
   ['How fast can we go live?', 'A typical 5-minute call processes end-to-end in under 90 seconds. A new organisation is onboarded in under 5 minutes and most telephony integrations connect within a day.'],
 ]);
 
@@ -796,6 +796,13 @@ ${ctaBand({ h2: 'What would your Customer 360 need?', p: 'Tell us which fields a
 
 /* ═════════════════ SOLUTIONS ═════════════════ */
 
+const ccFaq = faq([
+  ['What does PolyglotCX do for a contact center today?', 'AI Quality Management scores 100% of calls, chats and emails against your scorecards with evidence, runs the QA workflow of sampling, disputes and calibration, turns evaluations into coaching, and flags compliance risks. The Softphone, Agent Workspace and Realtime Agent Assist are in development.'],
+  ['Do we need to change our telephony?', 'No. PolyglotCX connects to Amazon Connect, Genesys Cloud, Twilio, NICE CXone, Five9, Dynamics 365 Contact Center and SIPREC recording sources, and to helpdesks for chat and email.'],
+  ['What do agents see?', 'Their own evaluations with the evidence behind each score, a 12-week trend and most-missed items. They can acknowledge a score, dispute specific items and appeal once. Evaluations held for review are not shown until a person has checked them.'],
+  ['Can we keep our existing QA scorecards?', 'Yes. Import them from PDF, Word or text, keep one per queue and channel, and keep their version history.'],
+]);
+
 const entFaq = faq([
   ['Does PolyglotCX support single sign-on?', 'Yes. Each organisation can use OpenID Connect single sign-on with Microsoft Entra ID, Okta, Google Workspace or any OIDC provider, and password sign-in can be switched off for its users.'],
   ['Is personal data removed before AI processing?', 'Yes. Card numbers, codes and government IDs are always redacted before any AI model sees a transcript, plus whatever your organisation&rsquo;s policy adds, and redacted words are silenced in the stored recording.'],
@@ -822,8 +829,8 @@ const bpoFaq = faq([
 const SOLUTION_PAGES = {
   'contact-center': {
     audience: 'contact centers',
-    title: 'Contact Center Transformation Software | PolyglotCX',
-    description: 'Modernize your contact center with AI quality management, a softphone and a unified agent workspace that connect to your existing telephony and CCaaS.',
+    title: 'AI QA and Agent Tools for Contact Centers | PolyglotCX',
+    description: 'Score 100% of calls, chats and emails with evidence, coach every agent and catch compliance risks, on the telephony you already run.',
     h1: 'AI-powered <span class="gr">contact center transformation</span>',
     lead: 'Give agents better tools and give quality teams 100% coverage &mdash; without ripping out your telephony. PolyglotCX layers AI quality management, an agent softphone and a unified workspace on top of the CCaaS you already run.',
     values: [
@@ -835,6 +842,38 @@ const SOLUTION_PAGES = {
       '<b>Connects in a day</b> to Amazon Connect, Genesys Cloud, Twilio and SIPREC',
     ],
     products: ['ai-quality-management', 'softphone', 'agent-desktop'],
+    extra: `
+<section class="wrap" style="padding-top:0">
+  <div class="eyebrow reveal">What changes, by role</div>
+  <h2 class="h2 reveal">Every person in the contact center gets something different</h2>
+  ${cardGrid([
+    { icon: 'clipboard', title: 'QA analysts', body: 'Stop listening to calls to fill in forms. Check AI evaluations in about two minutes using the quote and the moment in the recording behind each score, work a review queue with due dates, and calibrate with colleagues.' },
+    { icon: 'users', title: 'Supervisors', body: 'See every call in your queues scored, not a sample. Agents who need attention are flagged automatically, and a coaching session can be created straight from an evaluation or a dispute.' },
+    { icon: 'user', title: 'Agents', body: 'Your own evaluations with the evidence behind each score, a weekly trend for the last 12 weeks and your most-missed items. Acknowledge, dispute specific items, and appeal once to a different QA manager.' },
+    { icon: 'shield', title: 'Compliance', body: 'A severity-ranked compliance audit on every call, a recording-consent record for every voice call, and rules that escalate failures, with optional alerts to Slack or Teams.' },
+    { icon: 'trending-up', title: 'Operations leaders', body: 'Compliance pass rates, language and sentiment, score distributions and leaderboards, with a click through to the calls behind any chart, and average score by business outcome.' },
+    { icon: 'monitor', title: 'Workforce and process teams', body: 'Screen Behaviour QA shows how calls were actually worked: CRM, idle and distraction time, hold overuse and after-call work, from a desktop recording.' },
+  ], 3)}
+</section>
+<section class="wrap" style="padding-top:0">
+  <div class="eyebrow reveal">One programme, every channel</div>
+  <h2 class="h2 reveal">Calls, chats, emails, bots and IVRs on one standard</h2>
+  ${vlist([
+    '<b>Calls</b> &mdash; from Amazon Connect, Genesys Cloud, Twilio, NICE CXone, Five9, Dynamics 365 Contact Center, SIPREC or a file drop',
+    '<b>Chats and emails</b> &mdash; scored on their own scorecards, including resolved cases collected from your helpdesk',
+    '<b>Voice bots and IVRs</b> &mdash; scored on bot and IVR scorecards, with containment and hand-off reasons',
+    '<b>Every language</b> &mdash; 40+ detected automatically, including calls that switch languages mid-sentence',
+    '<b>Your scorecards</b> &mdash; import your existing forms, one per queue and channel, with version history',
+    '<b>Your rules</b> &mdash; auto-approve, flag, escalate or notify, based on score, compliance, risk and sentiment',
+  ])}
+</section>
+<section class="wrap" style="padding-top:0">
+  <div class="eyebrow reveal">Getting started</div>
+  <h2 class="h2 reveal">From first recording to full coverage</h2>
+  <p class="sub reveal">Connect one queue&rsquo;s recordings, import its scorecard and let PolyglotCX score every call for a week while your QA team reviews a random sample alongside it. Once AI and reviewers agree, switch on rules, start coaching from the AI&rsquo;s plans, and add the next queue. Read <a href="/resources/how-automated-call-scoring-works/" style="color:var(--blue)">how automated call scoring works</a> and <a href="/resources/call-center-qa-sampling-vs-100-percent-coverage/" style="color:var(--blue)">sampling vs 100% coverage</a> before you start.</p>
+</section>
+<section class="wrap" style="padding-top:0"><div class="eyebrow reveal">Contact center questions</div><h2 class="h2 reveal">What contact centers ask us</h2>${ccFaq.html}</section>`,
+    faqJsonLd: () => ccFaq.jsonLd,
   },
   'bpo': {
     audience: 'BPOs &amp; outsourcers',
@@ -1125,7 +1164,7 @@ ${phero({ eyebrow: 'Integrations', h1: 'Works with the stack <span class="gr">yo
     { icon: 'headset', title: 'NICE CXone', body: 'Native connector that syncs contacts and their recordings from CXone into the pipeline on a schedule.', tags: ['native connector'] },
     { icon: 'folder', title: 'Five9', body: 'Native connector that collects Five9 recordings and call data over SFTP.', tags: ['native connector', 'SFTP'] },
     { icon: 'building', title: 'Dynamics 365 Contact Center', body: 'Native connector for conversations handled in Microsoft Dynamics 365 Contact Center.', tags: ['native connector'] },
-    { icon: 'plug', title: 'SIPREC (RFC 7866)', body: 'Standards-based session recording from Avaya, Cisco and Oracle SBCs. HMAC-SHA256 secured.', tags: ['Avaya · Cisco · SBC', 'HMAC'] },
+    { icon: 'plug', title: 'SIPREC (RFC 7866)', body: 'Standards-based session recording from Cisco Unified CM, Avaya Communication Manager, Asterisk and FreeSWITCH. HMAC-SHA256 secured.', tags: ['Cisco · Avaya · Asterisk', 'HMAC'] },
     { icon: 'refresh', title: 'Kafka Connect / Kinesis Firehose', body: 'Stream recordings at scale through your existing event backbone. SHA-256 dedup makes retries idempotent.', tags: ['idempotent', 'HMAC'] },
     { icon: 'database', title: 'S3 / Directory watchers', body: 'Point PolyglotCX at a bucket or a folder. New recordings are picked up automatically.', tags: ['auto-poll', 'backfill'] },
   ], 3)}

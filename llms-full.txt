@@ -16,7 +16,7 @@ Explore Platform
 AI Quality Management is live · Softphone, Agent Workspace & Realtime Agent Assist coming soon →
 Connects to Amazon Connect, Genesys Cloud, Twilio and any telephony source in under a day
 
-Amazon Connect Genesys Cloud CX Twilio SIPREC · RFC 7866 NICE CXone Talkdesk Five9 Dynamics 365 Avaya Cisco Kafka · Kinesis Salesforce ServiceNow Zendesk
+Amazon Connect Genesys Cloud CX Twilio SIPREC · RFC 7866 NICE CXone Five9 Dynamics 365 Avaya Cisco Kafka · Kinesis Salesforce ServiceNow Zendesk
 
 AI Quality Management pipeline
 
@@ -152,7 +152,7 @@ With PolyglotCX
 
 &check; Auto language detection with custom vocabulary — multilingual by design
 
-&check; Compliance risks flagged within seconds of the call ending
+&check; Compliance risks flagged within minutes of the call ending
 
 By team & sector
 
@@ -198,7 +198,7 @@ Twilio
 RecordingStatusCallback
 
 SIPREC (RFC 7866)
-Avaya · Cisco · Oracle SBC
+Cisco · Avaya · Asterisk · FreeSWITCH
 
 Kafka / Kinesis
 HMAC-verified streams
@@ -724,7 +724,7 @@ How accurate is it on multilingual and code-switched calls? + Language is auto-d
 
 What is Screen Behaviour QA? + Upload an agent screen recording and vision AI scores how the call was actually worked: CRM vs idle vs distraction time, hold overuse, after-call work duration and eight behaviour flags, with a frame-by-frame coaching timeline.
 
-How does it connect to our telephony? + Nine ingestion paths — Amazon Connect CTR + S3, Genesys AudioHook, Twilio callbacks, SIPREC, Kafka/Kinesis, S3 and directory watchers, REST and WebSocket. Every source is validated, deduplicated by content hash and processed identically.
+How does it connect to our telephony? + Native connectors for Genesys Cloud, Amazon Connect, NICE CXone, Five9 and Dynamics 365 Contact Center, plus Genesys AudioHook, Twilio callbacks, SIPREC, Kafka/Kinesis, S3 and directory watchers, REST and WebSocket. Every source is validated, deduplicated by content hash and processed identically.
 
 How fast can we go live? + A typical 5-minute call processes end-to-end in under 90 seconds. A new organisation is onboarded in under 5 minutes and most telephony integrations connect within a day.
 
@@ -1333,7 +1333,7 @@ Book a Demo →
 
 ---
 URL: https://polyglotcx.com/solutions/contact-center/
-Title: Contact Center Transformation Software | PolyglotCX
+Title: AI QA and Agent Tools for Contact Centers | PolyglotCX
 
 Solutions · Contact Centers
 
@@ -1375,6 +1375,62 @@ Agent Workspace · Coming Soon
 A unified workspace bringing voice, chat, customer context, knowledge and AI assistance together in a single browser tab, on top of your existing telephony.
 
 Learn more →
+
+What changes, by role
+
+### Every person in the contact center gets something different
+
+QA analysts
+
+Stop listening to calls to fill in forms. Check AI evaluations in about two minutes using the quote and the moment in the recording behind each score, work a review queue with due dates, and calibrate with colleagues.
+
+Supervisors
+
+See every call in your queues scored, not a sample. Agents who need attention are flagged automatically, and a coaching session can be created straight from an evaluation or a dispute.
+
+Agents
+
+Your own evaluations with the evidence behind each score, a weekly trend for the last 12 weeks and your most-missed items. Acknowledge, dispute specific items, and appeal once to a different QA manager.
+
+Compliance
+
+A severity-ranked compliance audit on every call, a recording-consent record for every voice call, and rules that escalate failures, with optional alerts to Slack or Teams.
+
+Operations leaders
+
+Compliance pass rates, language and sentiment, score distributions and leaderboards, with a click through to the calls behind any chart, and average score by business outcome.
+
+Workforce and process teams
+
+Screen Behaviour QA shows how calls were actually worked: CRM, idle and distraction time, hold overuse and after-call work, from a desktop recording.
+
+One programme, every channel
+
+### Calls, chats, emails, bots and IVRs on one standard
+
+Calls — from Amazon Connect, Genesys Cloud, Twilio, NICE CXone, Five9, Dynamics 365 Contact Center, SIPREC or a file drop
+Chats and emails — scored on their own scorecards, including resolved cases collected from your helpdesk
+Voice bots and IVRs — scored on bot and IVR scorecards, with containment and hand-off reasons
+Every language — 40+ detected automatically, including calls that switch languages mid-sentence
+Your scorecards — import your existing forms, one per queue and channel, with version history
+Your rules — auto-approve, flag, escalate or notify, based on score, compliance, risk and sentiment
+
+Getting started
+
+### From first recording to full coverage
+
+Connect one queue's recordings, import its scorecard and let PolyglotCX score every call for a week while your QA team reviews a random sample alongside it. Once AI and reviewers agree, switch on rules, start coaching from the AI's plans, and add the next queue. Read how automated call scoring works and sampling vs 100% coverage before you start.
+
+Contact center questions
+
+### What contact centers ask us
+What does PolyglotCX do for a contact center today? + AI Quality Management scores 100% of calls, chats and emails against your scorecards with evidence, runs the QA workflow of sampling, disputes and calibration, turns evaluations into coaching, and flags compliance risks. The Softphone, Agent Workspace and Realtime Agent Assist are in development.
+
+Do we need to change our telephony? + No. PolyglotCX connects to Amazon Connect, Genesys Cloud, Twilio, NICE CXone, Five9, Dynamics 365 Contact Center and SIPREC recording sources, and to helpdesks for chat and email.
+
+What do agents see? + Their own evaluations with the evidence behind each score, a 12-week trend and most-missed items. They can acknowledge a score, dispute specific items and appeal once. Evaluations held for review are not shown until a person has checked them.
+
+Can we keep our existing QA scorecards? + Yes. Import them from PDF, Word or text, keep one per queue and channel, and keep their version history.
 
 ### See PolyglotCX for contact centers
 
@@ -1906,9 +1962,9 @@ native connector
 
 SIPREC (RFC 7866)
 
-Standards-based session recording from Avaya, Cisco and Oracle SBCs. HMAC-SHA256 secured.
+Standards-based session recording from Cisco Unified CM, Avaya Communication Manager, Asterisk and FreeSWITCH. HMAC-SHA256 secured.
 
-Avaya · Cisco · SBC HMAC
+Cisco · Avaya · Asterisk HMAC
 
 Kafka Connect / Kinesis Firehose
 

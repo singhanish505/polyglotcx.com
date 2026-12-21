@@ -13,7 +13,7 @@ Contact: contactus@polyglotcx.com · LinkedIn: https://www.linkedin.com/company/
 - [Contact Center CRM & Customer 360 (Roadmap)](https://polyglotcx.com/products/crm/): A contact center CRM and Customer 360 on the PolyglotCX roadmap: profiles, interaction history and contact-center context in one record.
 
 ## Solutions
-- [Contact Center Transformation Software](https://polyglotcx.com/solutions/contact-center/): Modernize your contact center with AI quality management, a softphone and a unified agent workspace that connect to your existing telephony and CCaaS.
+- [AI QA and Agent Tools for Contact Centers](https://polyglotcx.com/solutions/contact-center/): Score 100% of calls, chats and emails with evidence, coach every agent and catch compliance risks, on the telephony you already run.
 - [QA Software for BPOs: Multi-Client Call QA](https://polyglotcx.com/solutions/bpo/): Multi-client QA for BPOs: each client isolated with its own scorecards, quotas, AI keys and reports, and 100% of calls scored with evidence.
 - [Enterprise Contact Center AI Software](https://polyglotcx.com/solutions/enterprise/): Enterprise contact center AI with SSO, MFA, role-based access, a full access audit, per-organisation retention and PII redaction before any AI model.
 - [Government & Public Sector Contact Center AI](https://polyglotcx.com/solutions/government/): Multilingual, auditable contact center AI for government: transparent scoring, PII redaction, consent records and a full access audit.
