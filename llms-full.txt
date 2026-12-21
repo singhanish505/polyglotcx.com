@@ -2283,6 +2283,10 @@ Read guide Guide
 
 #### Call QA in Indian and APAC languages: a practical guide
 Choosing a speech engine for India’s 22 scheduled languages and APAC markets, and how to test it.
+Read guide Guide
+
+#### QA for Hindi-only calls: what changes and how to test it
+Automated QA on calls in Hindi only: speech engine, numbers, scorecards, redaction and testing.
 Read guide
 
 Guides & explainers
@@ -3271,7 +3275,7 @@ Hinglish is the best-known pattern, but Tanglish, Benglish and Kanglish calls wo
 
 - Custom vocabulary for product names, plan names and acronyms, resolved global → customer → queue and applied both while transcribing and as a correction afterwards.
 
-For a deeper look, see our guide to Hinglish and code-switched speech analytics .
+For a deeper look, see our guide to Hinglish and code-switched speech analytics , and for calls that stay in Hindi, QA for Hindi-only calls .
 
 ### Scripts and personal data
 
@@ -3338,6 +3342,114 @@ Is personal data redacted in Indian scripts? + Yes. Digits in nine Indian script
 Does PolyglotCX support APAC languages outside India? + Whisper-class models cover many APAC languages, including Mandarin, Japanese, Korean, Thai, Vietnamese, Indonesian, Malay and Tagalog, and you can connect a specialised engine through an OpenAI-compatible endpoint. Quality varies by language, so test each one on your own calls.
 
 Do we need a separate scorecard for each language? + No. One scorecard per queue and channel can score calls in any language. Bilingual reviewers are needed to calibrate, because evidence quotes are in the language that was spoken.
+
+### See it on your own calls
+
+Book a working session and we'll run your recordings through automated QA and coaching, live.
+
+Book a Demo →
+
+---
+URL: https://polyglotcx.com/resources/hindi-call-quality-assurance/
+Title: Hindi Call QA: Scoring Hindi-Only Calls | PolyglotCX
+
+Guide · Published 2026-12-21
+
+## QA for Hindi-only calls: what changes and how to test it
+
+Many customers in north and central India speak Hindi from the first word to the last. QA built for English, or even for Hinglish, misses things on these calls. Here is what to set up and how to check it before you trust the scores.
+
+### Hindi-only calls are a different problem from Hinglish
+
+Hinglish calls mix Hindi and English, so plan names, amounts and product terms usually arrive in English and are easy to find. On a Hindi-only call they do not. The amount is "साढ़े तीन हज़ार", the disclosure is read from a Hindi script, and the customer's complaint never contains an English keyword. These calls are common in banking, insurance, collections, telecom, utilities and public helplines across Uttar Pradesh, Bihar, Madhya Pradesh, Rajasthan, Haryana and Delhi, and they are often the calls a QA team that samples mostly English calls never hears.
+
+For mixed-language calls, see our guide to Hinglish and code-switched speech analytics . This guide covers calls that stay in Hindi.
+
+### 1. Choose the speech engine and set the language
+
+Both speech engines PolyglotCX offers transcribe Hindi:
+
+- Whisper-class , which runs on the PolyglotCX server, so audio stays there. Use a larger model for Hindi; the smallest models make noticeably more mistakes.
+
+- Sarvam , built for Indian languages. The audio is sent to Sarvam, so use it only where your contracts and data rules allow.
+
+Then set the expected language for the organisation to Hindi. Spoken Hindi and Urdu are very close, and an engine left to detect the language on its own can label a Hindi call as Urdu and write it in Urdu script, which your reviewers may not read and your scorecard checks will not match. With one expected language set, the engine is told the language instead of guessing. If some queues also take Urdu or Hinglish calls, put them in a separate organisation or list the languages you expect.
+
+### 2. Decide how you want Hindi written
+
+Engines write Hindi in Devanagari, and some write parts of it in Roman letters. Agree with your QA team which they will read every day, and test the engine you choose on that. PolyglotCX handles both scripts where it matters most: redaction matches names, addresses and spoken digits in Devanagari and in Roman-letter Hindi, and lines that try to instruct the AI reviewer are detected in Hindi, Hinglish and English, with that evaluation sent to a person.
+
+### 3. Get the numbers right
+
+Numbers carry much of the compliance risk on Hindi calls: EMI amounts, charges, due dates and settlement offers. Hindi speakers say them in ways English-trained systems do not expect:
+
+- fractions such as डेढ़ (one and a half), ढाई (two and a half), सवा (a quarter more) and साढ़े (a half more), as in "साढ़े तीन हज़ार" for 3,500;
+
+- lakh and crore , not hundred thousand and million;
+
+- whole numbers from 1 to 99, each with its own word, such as पैंतालीस (45) or छप्पन (56).
+
+Check a sample of transcripts against the audio for exactly these. If an agent said the right EMI amount but the transcript has it wrong, the call fails a check it should pass.
+
+Redaction has a matching limit. PolyglotCX catches an account or card number read digit by digit, in Devanagari ("एक दो तीन") or Roman letters ("ek do teen"), along with numbers written as digits. A number read in pairs, such as "चौंतीस छप्पन" for 3456, is not caught by that rule. Cards, security codes, Aadhaar and PAN are always redacted when they appear as digits or digit words, but test how your customers actually read numbers out, and add your own patterns for account formats you use.
+
+### 4. Write scorecard items that work in Hindi
+
+You do not need a Hindi scorecard. Items describe behaviour, so one scorecard can score Hindi, Hinglish and English calls. A few items need more care on Hindi calls:
+
+- Mandatory disclosures. Put the approved Hindi wording in the item's guidance and say what counts as the same meaning. Otherwise the reviewer, human or AI, has to guess whether a paraphrase is acceptable.
+
+- Courtesy. Politeness in Hindi lives in grammar as much as words: आप rather than तुम , जी after a name, and the verb forms that go with them. Say in the item that the agent should use आप and respectful forms throughout, not just say "धन्यवाद" at the end.
+
+- Identity checks. Spell out which details must be confirmed, because customers often give them as words, not digits.
+
+Every score comes with a justification and a quote from the transcript as evidence. The quote is checked against the transcript, so on a Hindi call it is in Hindi. See how automated call scoring works for the full method.
+
+### 5. Staff calibration with Hindi readers
+
+The people who calibrate the AI must read the script your transcripts are in, and know the regional Hindi your customers speak. A reviewer from Delhi may not judge a Bhojpuri- or Marwari-influenced call the way a reviewer from Patna or Jodhpur would. Have at least two Hindi-reading reviewers score the same calls so you know how much they agree with each other before you compare either of them with the AI.
+
+### How to test before you go live
+
+- Build a test set of 30–50 recent Hindi calls. Include the accents your customers have, poor mobile audio, calls with amounts and disclosures, and your most difficult complaints.
+
+- Check transcripts first. A Hindi reader compares a sample with the audio, looking at numbers, product names and disclosures. Fix problems with a larger model, custom vocabulary or the other engine before looking at scores.
+
+- Check redaction for any account, card or phone number, name or address that got through, especially numbers read in pairs.
+
+- Compare scores per item between your reviewers and the AI, and between the reviewers themselves.
+
+- Go live when AI–reviewer agreement is close to reviewer–reviewer agreement, and keep calibrating on a weekly sample.
+
+### Checklist
+
+- Speech engine chosen, with a large enough model and an audio location your contracts allow
+
+- Expected language set to Hindi, so calls are not read as Urdu
+
+- Agreed script for transcripts, and reviewers who read it
+
+- Transcripts checked for amounts, lakh and crore, fractions and disclosures
+
+- Redaction tested on numbers read in pairs and as digits
+
+- Disclosure items carry the approved Hindi wording
+
+- Scores calibrated against two or more Hindi-reading reviewers
+
+PolyglotCX AI Quality Management runs this pipeline on 100% of calls. For other Indian languages and APAC markets, see call QA in Indian and APAC languages .
+
+### Frequently asked questions
+
+Can PolyglotCX score calls that are entirely in Hindi? + Yes. Both the Whisper-class engine, which keeps audio on the PolyglotCX server, and Sarvam transcribe Hindi, and the same scorecards score Hindi, Hinglish and English calls.
+
+Why would a Hindi call be transcribed as Urdu? + Spoken Hindi and Urdu are very close, so an engine detecting the language on its own can choose Urdu and write the call in Urdu script. Set the organisation's expected language to Hindi to stop this.
+
+Do we need a separate scorecard for Hindi calls? + No. Items describe behaviour, so one scorecard works across languages. Add the approved Hindi wording to disclosure items, and describe courtesy in terms of respectful forms such as आप, not only English phrases.
+
+Is personal data redacted on Hindi calls? + Yes. Cards, security codes, Aadhaar and PAN are always redacted, digits read one by one in Devanagari or Roman letters are caught, and names and addresses given after cues such as “मेरा नाम” and “मेरा पता” are removed. Numbers read in pairs, such as “चौंतीस छप्पन”, are not caught by the digit rule, so test how your customers read numbers out.
+
+Are the evidence quotes in Hindi? + Yes. Each score's evidence is a quote from the transcript, checked against it, so it is in the language that was spoken. Calibrate with reviewers who read Hindi.
 
 ### See it on your own calls
 

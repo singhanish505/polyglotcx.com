@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hindi Call QA: Scoring Hindi-Only Calls | PolyglotCX</title>
+<meta name="description" content="How to run automated QA on Hindi-only calls: choosing the speech engine, stopping Hindi being read as Urdu, numbers, scorecards, redaction and testing.">
+<link rel="canonical" href="https://polyglotcx.com/resources/hindi-call-quality-assurance/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#FAFAFC">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="PolyglotCX">
+<meta property="og:title" content="Hindi Call QA: Scoring Hindi-Only Calls | PolyglotCX">
+<meta property="og:description" content="How to run automated QA on Hindi-only calls: choosing the speech engine, stopping Hindi being read as Urdu, numbers, scorecards, redaction and testing.">
+<meta property="og:url" content="https://polyglotcx.com/resources/hindi-call-quality-assurance/">
+<meta property="og:image" content="https://polyglotcx.com/assets/og-default.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PolyglotCX — AI-Powered Contact Center & Customer Experience Platform">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hindi Call QA: Scoring Hindi-Only Calls | PolyglotCX">
+<meta name="twitter:description" content="How to run automated QA on Hindi-only calls: choosing the speech engine, stopping Hindi being read as Urdu, numbers, scorecards, redaction and testing.">
+<meta name="twitter:image" content="https://polyglotcx.com/assets/og-default.jpg">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<script>(function(){var m={platform:"/products/ai-quality-management/",phone:"/products/softphone/",desktop:"/products/agent-desktop/",products:"/products/",integrations:"/integrations/",pricing:"/pricing/",managed:"/services/managed-services/",services:"/services/",why:"/company/",contact:"/contact/",home:"/"};var h=location.hash.replace('#','');if(h&&m[h])location.replace(m[h]);})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+<link rel="stylesheet" href="/assets/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"QA for Hindi-only calls: what changes and how to test it","description":"How to run automated QA on Hindi-only calls: choosing the speech engine, stopping Hindi being read as Urdu, numbers, scorecards, redaction and testing.","url":"https://polyglotcx.com/resources/hindi-call-quality-assurance/","mainEntityOfPage":"https://polyglotcx.com/resources/hindi-call-quality-assurance/","datePublished":"2026-12-21","dateModified":"2026-12-21","inLanguage":"en","image":"https://polyglotcx.com/assets/og-default.jpg","author":{"@type":"Organization","@id":"https://polyglotcx.com/#organization","name":"PolyglotCX","url":"https://polyglotcx.com/"},"publisher":{"@type":"Organization","@id":"https://polyglotcx.com/#organization","name":"PolyglotCX","url":"https://polyglotcx.com/"},"isPartOf":{"@id":"https://polyglotcx.com/#website"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can PolyglotCX score calls that are entirely in Hindi?","acceptedAnswer":{"@type":"Answer","text":"Yes. Both the Whisper-class engine, which keeps audio on the PolyglotCX server, and Sarvam transcribe Hindi, and the same scorecards score Hindi, Hinglish and English calls."}},{"@type":"Question","name":"Why would a Hindi call be transcribed as Urdu?","acceptedAnswer":{"@type":"Answer","text":"Spoken Hindi and Urdu are very close, so an engine detecting the language on its own can choose Urdu and write the call in Urdu script. Set the organisation&rsquo;s expected language to Hindi to stop this."}},{"@type":"Question","name":"Do we need a separate scorecard for Hindi calls?","acceptedAnswer":{"@type":"Answer","text":"No. Items describe behaviour, so one scorecard works across languages. Add the approved Hindi wording to disclosure items, and describe courtesy in terms of respectful forms such as आप, not only English phrases."}},{"@type":"Question","name":"Is personal data redacted on Hindi calls?","acceptedAnswer":{"@type":"Answer","text":"Yes. Cards, security codes, Aadhaar and PAN are always redacted, digits read one by one in Devanagari or Roman letters are caught, and names and addresses given after cues such as “मेरा नाम” and “मेरा पता” are removed. Numbers read in pairs, such as “चौंतीस छप्पन”, are not caught by the digit rule, so test how your customers read numbers out."}},{"@type":"Question","name":"Are the evidence quotes in Hindi?","acceptedAnswer":{"@type":"Answer","text":"Yes. Each score&rsquo;s evidence is a quote from the transcript, checked against it, so it is in the language that was spoken. Calibrate with reviewers who read Hindi."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://polyglotcx.com/"},{"@type":"ListItem","position":2,"name":"Resources","item":"https://polyglotcx.com/resources/"},{"@type":"ListItem","position":3,"name":"QA for Hindi-only calls: what changes and how to test it"}]}</script>
+</head>
+<body>
+<header class="site-nav" id="site-nav">
+  <a class="logo" href="/" aria-label="PolyglotCX home"><svg viewBox="0 0 48 44" fill="none" aria-hidden="true"><rect x="1" y="3" width="31" height="27" rx="8" fill="#3B82F6"/><path d="M8 28v10l11-9z" fill="#3B82F6"/><rect x="7" y="11" width="3.4" height="11" rx="1.7" fill="#DCE9FF"/><rect x="12.6" y="7.5" width="3.4" height="18" rx="1.7" fill="#FFFFFF"/><rect x="18.2" y="12.5" width="3.4" height="9" rx="1.7" fill="#DCE9FF"/><rect x="23.8" y="9" width="3.4" height="15" rx="1.7" fill="#FFFFFF"/><rect x="34" y="6" width="13" height="9" rx="4.5" fill="#14B8A6"/><circle cx="37.6" cy="10.5" r="1.15" fill="#fff"/><circle cx="40.6" cy="10.5" r="1.15" fill="#fff"/><circle cx="43.6" cy="10.5" r="1.15" fill="#fff"/><rect x="33.5" y="21.5" width="12.5" height="9.5" rx="4.75" fill="#F59E0B"/><rect x="36.6" y="24" width="1.9" height="4.5" rx=".95" fill="#fff"/><rect x="39.7" y="23.1" width="1.9" height="6.3" rx=".95" fill="#fff"/><rect x="42.8" y="24.6" width="1.9" height="3.6" rx=".95" fill="#fff"/></svg><span class="logo-t">Polyglot<span>CX</span></span></a>
+  <nav class="nav-links" id="nav-links" aria-label="Primary">
+    <div class="nav-item"><button type="button" aria-haspopup="true" aria-expanded="false">Products <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="nav-panel wide" role="menu">
+        <div class="np-grid"><a class="np-link" href="/products/ai-quality-management/"><span class="npt"><span class="np-dot live"></span>AI Quality Management</span><span class="npd">Automated QA, speech analytics and evidence-backed scoring.</span></a><a class="np-link" href="/products/softphone/"><span class="npt"><span class="np-dot dev"></span>Contact Center Softphone</span><span class="npd">Browser-based agent calling that connects to the telephony you already run.</span></a><a class="np-link" href="/products/agent-desktop/"><span class="npt"><span class="np-dot dev"></span>Agent Workspace</span><span class="npd">Unified workspace: voice, digital, context and AI assistance.</span></a><a class="np-link" href="/products/realtime-agent-assist/"><span class="npt"><span class="np-dot dev"></span>Realtime Agent Assist</span><span class="npd">Live guidance, knowledge and compliance prompts while the customer is on the line.</span></a><a class="np-link" href="/products/case-management/"><span class="npt"><span class="np-dot road"></span>Case Management</span><span class="npd">Customer cases, workflows, SLA tracking and escalation.</span></a><a class="np-link" href="/products/crm/"><span class="npt"><span class="np-dot road"></span>CRM & Customer 360</span><span class="npd">Customer profiles, interaction history and contact-center context.</span></a></div>
+        <div class="np-foot"><span>One platform. Products at different stages.</span><a href="/products/">All products &rarr;</a></div>
+      </div>
+    </div>
+    <div class="nav-item"><button type="button" aria-haspopup="true" aria-expanded="false">Solutions <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="nav-panel" role="menu">
+        <div class="np-grid"><a class="np-link" href="/solutions/contact-center/"><span class="npt">Contact Centers</span><span class="npd">Modernize agent tooling and quality assurance.</span></a><a class="np-link" href="/solutions/bpo/"><span class="npt">BPO & Outsourcers</span><span class="npd">Multi-client QA, coverage and reporting at scale.</span></a><a class="np-link" href="/solutions/enterprise/"><span class="npt">Enterprise</span><span class="npd">Governance, security and multi-region rollout.</span></a><a class="np-link" href="/solutions/government/"><span class="npt">Government & Public Sector</span><span class="npd">Compliance, transparency and multilingual service.</span></a></div>
+        <div class="np-foot"><span>By team and sector.</span><a href="/solutions/">All solutions &rarr;</a></div>
+      </div>
+    </div>
+    <div class="nav-item"><button type="button" aria-haspopup="true" aria-expanded="false">Services <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="nav-panel" role="menu">
+        <div class="np-grid"><a class="np-link" href="/services/professional-services/"><span class="npt">Professional Services</span><span class="npd">Contact center transformation — advisory, migration, implementation and enablement.</span></a><a class="np-link" href="/services/managed-services/"><span class="npt">Managed Services</span><span class="npd">We run your quality operations — calibration, reporting and compliance escalation.</span></a></div>
+        <div class="np-foot"><span>Transform faster, or let us run it.</span><a href="/services/">All services &rarr;</a></div>
+      </div>
+    </div>
+    <div class="nav-item"><button type="button" aria-haspopup="true" aria-expanded="false">Integrations <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="nav-panel" role="menu">
+        <div class="np-grid"><a class="np-link" href="/integrations/amazon-connect/"><span class="npt">Amazon Connect</span><span class="npd">CTR events and S3 recording ingestion.</span></a><a class="np-link" href="/integrations/genesys-cloud/"><span class="npt">Genesys Cloud CX</span><span class="npd">AudioHook streaming and org-scoped auth.</span></a><a class="np-link" href="/integrations/twilio/"><span class="npt">Twilio</span><span class="npd">Signed RecordingStatusCallback ingestion.</span></a></div>
+        <div class="np-foot"><span>Ingest from any telephony source.</span><a href="/integrations/">All integrations &rarr;</a></div>
+      </div>
+    </div>
+    <a href="/resources/">Resources</a>
+    <div class="nav-item"><button type="button" aria-haspopup="true" aria-expanded="false">Company <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="nav-panel" role="menu">
+        <div class="np-grid"><a class="np-link" href="/company/"><span class="npt">About PolyglotCX</span><span class="npd">Who we are and why we built the platform.</span></a><a class="np-link" href="/contact/"><span class="npt">Contact</span><span class="npd">Talk to us or book a platform demo.</span></a><a class="np-link" href="/pricing/"><span class="npt">Pricing</span><span class="npd">Plans for AI Quality Management.</span></a><a class="np-link" href="/resources/"><span class="npt">Resources</span><span class="npd">Guides on contact-center technology.</span></a></div>
+      </div>
+    </div>
+  </nav>
+  <div class="nav-cta">
+    <a class="btn-ghost" href="/contact/">Talk to us</a>
+    <a class="btn-grad" href="/contact/">Book a Demo &rarr;</a>
+  </div>
+  <button class="hamb" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer"><span></span><span></span><span></span></button>
+  <div id="scroll-progress"></div>
+</header>
+<div class="drawer" id="mobile-drawer" hidden>
+  <button class="drawer-close" id="drawer-close" aria-label="Close menu">&times;</button>
+  <div class="m-section"><button class="m-toggle" type="button" aria-expanded="false">Products <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div class="m-sub"><a href="/products/ai-quality-management/"><span class="np-dot live"></span>AI Quality Management</a><a href="/products/softphone/"><span class="np-dot dev"></span>Contact Center Softphone</a><a href="/products/agent-desktop/"><span class="np-dot dev"></span>Agent Workspace</a><a href="/products/realtime-agent-assist/"><span class="np-dot dev"></span>Realtime Agent Assist</a><a href="/products/case-management/"><span class="np-dot road"></span>Case Management</a><a href="/products/crm/"><span class="np-dot road"></span>CRM & Customer 360</a><a href="/products/">All products</a></div></div>
+  <div class="m-section"><button class="m-toggle" type="button" aria-expanded="false">Solutions <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div class="m-sub"><a href="/solutions/contact-center/">Contact Centers</a><a href="/solutions/bpo/">BPO & Outsourcers</a><a href="/solutions/enterprise/">Enterprise</a><a href="/solutions/government/">Government & Public Sector</a><a href="/solutions/">All solutions</a></div></div>
+  <div class="m-section"><button class="m-toggle" type="button" aria-expanded="false">Services <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div class="m-sub"><a href="/services/professional-services/">Professional Services</a><a href="/services/managed-services/">Managed Services</a><a href="/services/">All services</a></div></div>
+  <div class="m-section"><button class="m-toggle" type="button" aria-expanded="false">Integrations <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div class="m-sub"><a href="/integrations/amazon-connect/">Amazon Connect</a><a href="/integrations/genesys-cloud/">Genesys Cloud CX</a><a href="/integrations/twilio/">Twilio</a><a href="/integrations/">All integrations</a></div></div>
+  <a class="m-flat" href="/resources/">Resources</a>
+  <a class="m-flat" href="/pricing/">Pricing</a>
+  <a class="m-flat" href="/company/">Company</a>
+  <div class="m-cta">
+    <a class="btn-ghost" href="/contact/">Talk to us</a>
+    <a class="btn-grad" href="/contact/">Book a Demo</a>
+  </div>
+</div>
+<main id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/resources/">Resources</a><span class="sep">/</span><span aria-current="page">QA for Hindi-only calls: what changes and how to test it</span></nav>
+
+<section class="phero">
+  <div class="hero-grid-bg" aria-hidden="true"></div>
+  <div class="phero-in">
+    <div class="eyebrow">Guide &middot; Published 2026-12-21</div>
+    <h1>QA for Hindi-only calls: <span class="gr">what changes and how to test it</span></h1>
+    <p>Many customers in north and central India speak Hindi from the first word to the last. QA built for English, or even for Hinglish, misses things on these calls. Here is what to set up and how to check it before you trust the scores.</p>
+    
+  </div>
+</section>
+<section class="wrap"><article class="prose">
+
+<h2>Hindi-only calls are a different problem from Hinglish</h2>
+<p>Hinglish calls mix Hindi and English, so plan names, amounts and product terms usually arrive in English and are easy to find. On a Hindi-only call they do not. The amount is &ldquo;साढ़े तीन हज़ार&rdquo;, the disclosure is read from a Hindi script, and the customer&rsquo;s complaint never contains an English keyword. These calls are common in banking, insurance, collections, telecom, utilities and public helplines across Uttar Pradesh, Bihar, Madhya Pradesh, Rajasthan, Haryana and Delhi, and they are often the calls a QA team that samples mostly English calls never hears.</p>
+<p>For mixed-language calls, see our guide to <a href="/resources/hinglish-code-switching-speech-analytics/">Hinglish and code-switched speech analytics</a>. This guide covers calls that stay in Hindi.</p>
+
+<h2>1. Choose the speech engine and set the language</h2>
+<p>Both speech engines PolyglotCX offers transcribe Hindi:</p>
+<ul>
+<li><b>Whisper-class</b>, which runs on the PolyglotCX server, so audio stays there. Use a larger model for Hindi; the smallest models make noticeably more mistakes.</li>
+<li><b>Sarvam</b>, built for Indian languages. The audio is sent to Sarvam, so use it only where your contracts and data rules allow.</li>
+</ul>
+<p>Then set the expected language for the organisation to Hindi. Spoken Hindi and Urdu are very close, and an engine left to detect the language on its own can label a Hindi call as Urdu and write it in Urdu script, which your reviewers may not read and your scorecard checks will not match. With one expected language set, the engine is told the language instead of guessing. If some queues also take Urdu or Hinglish calls, put them in a separate organisation or list the languages you expect.</p>
+
+<h2>2. Decide how you want Hindi written</h2>
+<p>Engines write Hindi in Devanagari, and some write parts of it in Roman letters. Agree with your QA team which they will read every day, and test the engine you choose on that. PolyglotCX handles both scripts where it matters most: redaction matches names, addresses and spoken digits in Devanagari and in Roman-letter Hindi, and lines that try to instruct the AI reviewer are detected in Hindi, Hinglish and English, with that evaluation sent to a person.</p>
+
+<h2>3. Get the numbers right</h2>
+<p>Numbers carry much of the compliance risk on Hindi calls: EMI amounts, charges, due dates and settlement offers. Hindi speakers say them in ways English-trained systems do not expect:</p>
+<ul>
+<li>fractions such as <b>डेढ़</b> (one and a half), <b>ढाई</b> (two and a half), <b>सवा</b> (a quarter more) and <b>साढ़े</b> (a half more), as in &ldquo;साढ़े तीन हज़ार&rdquo; for 3,500;</li>
+<li><b>lakh</b> and <b>crore</b>, not hundred thousand and million;</li>
+<li>whole numbers from 1 to 99, each with its own word, such as <b>पैंतालीस</b> (45) or <b>छप्पन</b> (56).</li>
+</ul>
+<p>Check a sample of transcripts against the audio for exactly these. If an agent said the right EMI amount but the transcript has it wrong, the call fails a check it should pass.</p>
+<p>Redaction has a matching limit. PolyglotCX catches an account or card number read digit by digit, in Devanagari (&ldquo;एक दो तीन&rdquo;) or Roman letters (&ldquo;ek do teen&rdquo;), along with numbers written as digits. A number read in pairs, such as &ldquo;चौंतीस छप्पन&rdquo; for 3456, is not caught by that rule. Cards, security codes, Aadhaar and PAN are always redacted when they appear as digits or digit words, but test how your customers actually read numbers out, and add your own patterns for account formats you use.</p>
+
+<h2>4. Write scorecard items that work in Hindi</h2>
+<p>You do not need a Hindi scorecard. Items describe behaviour, so one scorecard can score Hindi, Hinglish and English calls. A few items need more care on Hindi calls:</p>
+<ul>
+<li><b>Mandatory disclosures.</b> Put the approved Hindi wording in the item&rsquo;s guidance and say what counts as the same meaning. Otherwise the reviewer, human or AI, has to guess whether a paraphrase is acceptable.</li>
+<li><b>Courtesy.</b> Politeness in Hindi lives in grammar as much as words: <b>आप</b> rather than <b>तुम</b>, <b>जी</b> after a name, and the verb forms that go with them. Say in the item that the agent should use आप and respectful forms throughout, not just say &ldquo;धन्यवाद&rdquo; at the end.</li>
+<li><b>Identity checks.</b> Spell out which details must be confirmed, because customers often give them as words, not digits.</li>
+</ul>
+<p>Every score comes with a justification and a quote from the transcript as evidence. The quote is checked against the transcript, so on a Hindi call it is in Hindi. See <a href="/resources/how-automated-call-scoring-works/">how automated call scoring works</a> for the full method.</p>
+
+<h2>5. Staff calibration with Hindi readers</h2>
+<p>The people who calibrate the AI must read the script your transcripts are in, and know the regional Hindi your customers speak. A reviewer from Delhi may not judge a Bhojpuri- or Marwari-influenced call the way a reviewer from Patna or Jodhpur would. Have at least two Hindi-reading reviewers score the same calls so you know how much they agree with each other before you compare either of them with the AI.</p>
+
+<h2>How to test before you go live</h2>
+<ol>
+<li><b>Build a test set</b> of 30&ndash;50 recent Hindi calls. Include the accents your customers have, poor mobile audio, calls with amounts and disclosures, and your most difficult complaints.</li>
+<li><b>Check transcripts first.</b> A Hindi reader compares a sample with the audio, looking at numbers, product names and disclosures. Fix problems with a larger model, custom vocabulary or the other engine before looking at scores.</li>
+<li><b>Check redaction</b> for any account, card or phone number, name or address that got through, especially numbers read in pairs.</li>
+<li><b>Compare scores per item</b> between your reviewers and the AI, and between the reviewers themselves.</li>
+<li><b>Go live</b> when AI&ndash;reviewer agreement is close to reviewer&ndash;reviewer agreement, and keep calibrating on a weekly sample.</li>
+</ol>
+
+<h2>Checklist</h2>
+<ul>
+<li>Speech engine chosen, with a large enough model and an audio location your contracts allow</li>
+<li>Expected language set to Hindi, so calls are not read as Urdu</li>
+<li>Agreed script for transcripts, and reviewers who read it</li>
+<li>Transcripts checked for amounts, lakh and crore, fractions and disclosures</li>
+<li>Redaction tested on numbers read in pairs and as digits</li>
+<li>Disclosure items carry the approved Hindi wording</li>
+<li>Scores calibrated against two or more Hindi-reading reviewers</li>
+</ul>
+<p>PolyglotCX <a href="/products/ai-quality-management/">AI Quality Management</a> runs this pipeline on 100% of calls. For other Indian languages and APAC markets, see <a href="/resources/indian-and-apac-languages-call-qa/">call QA in Indian and APAC languages</a>.</p>
+
+<h2>Frequently asked questions</h2>
+<div class="faq"><div class="faq-i"><button class="faq-q" type="button" aria-expanded="false">Can PolyglotCX score calls that are entirely in Hindi?<span aria-hidden="true">+</span></button><div class="faq-a"><div><p>Yes. Both the Whisper-class engine, which keeps audio on the PolyglotCX server, and Sarvam transcribe Hindi, and the same scorecards score Hindi, Hinglish and English calls.</p></div></div></div><div class="faq-i"><button class="faq-q" type="button" aria-expanded="false">Why would a Hindi call be transcribed as Urdu?<span aria-hidden="true">+</span></button><div class="faq-a"><div><p>Spoken Hindi and Urdu are very close, so an engine detecting the language on its own can choose Urdu and write the call in Urdu script. Set the organisation&rsquo;s expected language to Hindi to stop this.</p></div></div></div><div class="faq-i"><button class="faq-q" type="button" aria-expanded="false">Do we need a separate scorecard for Hindi calls?<span aria-hidden="true">+</span></button><div class="faq-a"><div><p>No. Items describe behaviour, so one scorecard works across languages. Add the approved Hindi wording to disclosure items, and describe courtesy in terms of respectful forms such as आप, not only English phrases.</p></div></div></div><div class="faq-i"><button class="faq-q" type="button" aria-expanded="false">Is personal data redacted on Hindi calls?<span aria-hidden="true">+</span></button><div class="faq-a"><div><p>Yes. Cards, security codes, Aadhaar and PAN are always redacted, digits read one by one in Devanagari or Roman letters are caught, and names and addresses given after cues such as “मेरा नाम” and “मेरा पता” are removed. Numbers read in pairs, such as “चौंतीस छप्पन”, are not caught by the digit rule, so test how your customers read numbers out.</p></div></div></div><div class="faq-i"><button class="faq-q" type="button" aria-expanded="false">Are the evidence quotes in Hindi?<span aria-hidden="true">+</span></button><div class="faq-a"><div><p>Yes. Each score&rsquo;s evidence is a quote from the transcript, checked against it, so it is in the language that was spoken. Calibrate with reviewers who read Hindi.</p></div></div></div></div>
+</article></section>
+<div class="cta-band reveal">
+  <h2>See it on your own calls</h2>
+  <p>Book a working session and we&rsquo;ll run your recordings through automated QA and coaching, live.</p>
+  <a class="btn-xl primary" href="/contact/">Book a Demo &rarr;</a>
+</div>
+
+</main>
+<footer>
+  <div class="foot-g">
+    <div>
+      <a class="logo" href="/" aria-label="PolyglotCX home"><svg viewBox="0 0 48 44" style="width:30px;height:28px" fill="none" aria-hidden="true"><rect x="1" y="3" width="31" height="27" rx="8" fill="#3B82F6"/><path d="M8 28v10l11-9z" fill="#3B82F6"/><rect x="7" y="11" width="3.4" height="11" rx="1.7" fill="#DCE9FF"/><rect x="12.6" y="7.5" width="3.4" height="18" rx="1.7" fill="#FFFFFF"/><rect x="18.2" y="12.5" width="3.4" height="9" rx="1.7" fill="#DCE9FF"/><rect x="23.8" y="9" width="3.4" height="15" rx="1.7" fill="#FFFFFF"/><rect x="34" y="6" width="13" height="9" rx="4.5" fill="#14B8A6"/><circle cx="37.6" cy="10.5" r="1.15" fill="#fff"/><circle cx="40.6" cy="10.5" r="1.15" fill="#fff"/><circle cx="43.6" cy="10.5" r="1.15" fill="#fff"/><rect x="33.5" y="21.5" width="12.5" height="9.5" rx="4.75" fill="#F59E0B"/><rect x="36.6" y="24" width="1.9" height="4.5" rx=".95" fill="#fff"/><rect x="39.7" y="23.1" width="1.9" height="6.3" rx=".95" fill="#fff"/><rect x="42.8" y="24.6" width="1.9" height="3.6" rx=".95" fill="#fff"/></svg><span class="logo-t" style="font-size:18px">Polyglot<span>CX</span></span></a>
+      <p class="foot-d">PolyglotCX is a contact center transformation platform &mdash; AI quality management, a softphone, an agent workspace and realtime agent assist that connect to the telephony and CCaaS you already run. AI Quality Management is available today; Softphone, Agent Workspace and Realtime Agent Assist are in active development, with Case Management and CRM on the roadmap. PolyglotCX is a software provider, not a telecommunications carrier.</p>
+    </div>
+    <div><div class="foot-h">Products</div><ul class="foot-l"><li><a href="/products/ai-quality-management/">AI Quality Management</a></li><li><a href="/products/softphone/">Contact Center Softphone</a></li><li><a href="/products/agent-desktop/">Agent Workspace</a></li><li><a href="/products/realtime-agent-assist/">Realtime Agent Assist</a></li><li><a href="/products/case-management/">Case Management</a></li><li><a href="/products/crm/">CRM &amp; Customer 360</a></li><li><a href="/products/">All products</a></li></ul></div>
+    <div><div class="foot-h">Solutions</div><ul class="foot-l"><li><a href="/solutions/contact-center/">Contact Centers</a></li><li><a href="/solutions/bpo/">BPO &amp; Outsourcers</a></li><li><a href="/solutions/enterprise/">Enterprise</a></li><li><a href="/solutions/government/">Government</a></li><li><a href="/integrations/">Integrations</a></li><li><a href="/pricing/">Pricing</a></li></ul></div>
+    <div><div class="foot-h">Services</div><ul class="foot-l"><li><a href="/services/professional-services/">Professional Services</a></li><li><a href="/services/managed-services/">Managed Services</a></li><li><a href="/services/professional-services/">Contact Center Transformation</a></li><li><a href="/services/">All services</a></li></ul></div>
+    <div><div class="foot-h">Company</div><ul class="foot-l"><li><a href="/company/">About</a></li><li><a href="/resources/">Resources</a></li><li><a href="/contact/">Contact</a></li><li><a href="/contact/">Book a demo</a></li><li><a href="mailto:contactus@polyglotcx.com">contactus@polyglotcx.com</a></li><li><a href="https://www.linkedin.com/company/polyglotcx/">LinkedIn</a></li></ul></div>
+  </div>
+  <div class="foot-b">
+    <span>&copy; 2026 PolyglotCX. All rights reserved.</span>
+    <span>Bengaluru, India &middot; serving APAC and beyond</span>
+  </div>
+  <p class="foot-legal">PolyglotCX provides software for contact center transformation &mdash; AI quality management, a softphone and an agent workspace. PolyglotCX is not a telecommunications carrier and does not provide PSTN, SIP trunking or telephony/carrier services; voice connectivity is provided by your existing telephony provider or CCaaS (e.g. Amazon Connect, Genesys Cloud, Twilio, or your own SIP trunk).</p>
+</footer>
+<a class="sticky-cta" id="sticky-cta" href="/contact/">Book a Demo</a>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>

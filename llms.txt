@@ -36,6 +36,7 @@ Contact: contactus@polyglotcx.com · LinkedIn: https://www.linkedin.com/company/
 - [Twilio Call Recording QA: Automate Scoring](https://polyglotcx.com/resources/twilio-call-recording-qa/): How to send Twilio call recordings to automated, evidence-backed QA using the recording status callback, with signature checks and retried downloads.
 - [How Automated Call Scoring Works](https://polyglotcx.com/resources/how-automated-call-scoring-works/): How AI scores a call against your QA scorecard, how evidence and confidence checks keep scores honest, and how to measure accuracy on your own calls.
 - [Multilingual Call QA for India and APAC](https://polyglotcx.com/resources/indian-and-apac-languages-call-qa/): How to run accurate call QA across India’s 22 scheduled languages and APAC markets: choosing a speech engine, code-mixing, scripts, redaction and testing.
+- [Hindi Call QA: Scoring Hindi-Only Calls](https://polyglotcx.com/resources/hindi-call-quality-assurance/): How to run automated QA on Hindi-only calls: choosing the speech engine, stopping Hindi being read as Urdu, numbers, scorecards, redaction and testing.
 
 ## Company
 - [Professional & Managed Contact Center Services](https://polyglotcx.com/services/): Professional Services for contact center transformation (advisory, CCaaS migration, implementation) and Managed Services to run your QA operations.
