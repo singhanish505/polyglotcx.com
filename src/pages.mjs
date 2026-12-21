@@ -303,7 +303,7 @@ ${phero({
   <div class="eyebrow reveal">One platform underneath</div>
   <h2 class="h2 reveal">Every product, <span class="bl">the same backbone</span></h2>
   ${cardGrid([
-    { icon: 'plug', title: 'Provider-agnostic', body: 'A Contact Center Abstraction Layer over Amazon Connect, Genesys, NICE CXone, Five9, Dynamics 365 and your own SIP trunk, with Talkdesk planned &mdash; products never branch on the vendor. PolyglotCX does not provide telephony itself.' },
+    { icon: 'plug', title: 'Provider-agnostic', body: 'A Contact Center Abstraction Layer over Amazon Connect, Genesys, Dynamics 365 and your own SIP trunk, with NICE CXone, Five9 and Talkdesk planned &mdash; products never branch on the vendor. PolyglotCX does not provide telephony itself.' },
     { icon: 'building', title: 'Multi-tenant core', body: 'Strict per-organisation isolation, token quotas and billing, BYOK keys encrypted at rest, per-tenant model configuration.' },
     { icon: 'lock', title: 'One security model', body: 'MFA, per-tenant OIDC SSO, RBAC, an audit log with an append-only copy, and PII redaction before any AI model &mdash; shared by every product.' },
     { icon: 'bot', title: 'Shared AI services', body: 'The same grounding, copilot and retrieval services feed QA scoring, the in-call copilot and agent-desktop wrap-up.' },
@@ -457,7 +457,7 @@ ${ctaBand({ h2: 'Two minutes. One call. Full intelligence.', p: 'Watch the pipel
 const softphoneFaq = faq([
   ['Is the Contact Center Softphone available today?', 'The softphone is in active development with design partners. AI Quality Management, which the softphone feeds, is generally available now. Join the early-access list to be included as it matures.'],
   ['Do I need my own telephony or SIP trunk?', 'Yes. PolyglotCX Softphone is a call-control and calling interface, not a telephony or carrier service &mdash; it connects to a SIP trunk or CCaaS voice connection you already have (built-in SIP/WebRTC via your own provider, or Amazon Connect, Genesys Cloud, Twilio and others). PolyglotCX does not sell PSTN minutes, SIP trunks or carrier services.'],
-  ['Does it work with our telephony, or only built-in SIP?', 'Both. The softphone sits on the same provider-agnostic abstraction as the rest of the platform — built-in SIP/WebRTC plus Amazon Connect, Genesys Cloud CX, NICE CXone, Five9 and Dynamics 365, with Talkdesk planned — and only shows the controls each provider supports.'],
+  ['Does it work with our telephony, or only built-in SIP?', 'Both. The softphone sits on the same provider-agnostic abstraction as the rest of the platform — built-in SIP/WebRTC plus Amazon Connect, Genesys Cloud CX and Dynamics 365, with NICE CXone, Five9 and Talkdesk planned — and only shows the controls each provider supports.'],
   ['Is it browser-based or a desktop install?', 'Browser-based over WebRTC — nothing to install. A native iOS and Android companion app is also in development for agents and field staff.'],
   ['What does the AI copilot do on a call?', 'As the live transcript grows the copilot surfaces a read of the situation, ranked next-best actions, a suggested reply and compliance alerts, each grounded to a source document.'],
   ['How is it different from the Agent Workspace?', 'Same backend and copilot, different scope. The Softphone is a focused agent calling client; the Agent Workspace is the full omnichannel workspace with digital channels, wrap-up and supervisor tools.'],
@@ -488,9 +488,9 @@ ${phero({
     <div class="plat-c reveal"><div class="pn">Built-in SIP &middot; WebRTC</div><div class="pd">your SIP trunk, HD voice</div></div>
     <div class="plat-c reveal"><div class="pn">Amazon Connect</div><div class="pd">CCP-backed voice</div></div>
     <div class="plat-c reveal"><div class="pn">Genesys Cloud CX</div><div class="pd">WebRTC station</div></div>
-    <div class="plat-c reveal"><div class="pn">NICE CXone</div><div class="pd">agent + presence</div></div>
+    <div class="plat-c reveal"><div class="pn">NICE CXone</div><div class="pd">planned</div></div>
     <div class="plat-c reveal"><div class="pn">Talkdesk</div><div class="pd">planned</div></div>
-    <div class="plat-c reveal"><div class="pn">Five9</div><div class="pd">agent + presence</div></div>
+    <div class="plat-c reveal"><div class="pn">Five9</div><div class="pd">planned</div></div>
     <div class="plat-c reveal"><div class="pn">Dynamics 365</div><div class="pd">Contact Center</div></div>
     <div class="plat-c reveal"><div class="pn">+ your stack</div><div class="pd">one abstraction layer</div></div>
   </div>
@@ -544,7 +544,7 @@ ${ctaBand({ h2: 'Be first on the softphone', p: 'We&rsquo;re onboarding design p
 
 const deskFaq = faq([
   ['When is Agent Workspace available?', 'Agent Workspace is in active build with design partners. Join the early-access list to be included ahead of general availability.'],
-  ['Does it replace our CCaaS agent interface?', 'It runs on top of it. Agent Workspace uses the same provider-agnostic abstraction as the softphone — built-in SIP/WebRTC plus Amazon Connect, Genesys, NICE CXone, Five9 and Dynamics 365, with Talkdesk planned — and only renders the controls each provider supports.'],
+  ['Does it replace our CCaaS agent interface?', 'It runs on top of it. Agent Workspace uses the same provider-agnostic abstraction as the softphone — built-in SIP/WebRTC plus Amazon Connect, Genesys and Dynamics 365, with NICE CXone, Five9 and Talkdesk planned — and only renders the controls each provider supports.'],
   ['Voice only, or digital channels too?', 'Voice plus chat, email and tasks in one interaction queue, with an embedded WebRTC softphone for the voice path.'],
   ['How is it different from the Softphone?', 'Same backend, same context and copilot — different scope. The Softphone is focused agent telephony; Agent Workspace is the full browser workspace for agents, supervisors and admins.'],
   ['Does it feed AI Quality Management?', 'Yes. Every interaction handled in Agent Workspace flows into the same QA pipeline — transcript, scoring, coaching and tickets — automatically.'],
@@ -575,9 +575,9 @@ ${phero({
     <div class="plat-c reveal"><div class="pn">Built-in SIP &middot; WebRTC</div><div class="pd">embedded softphone</div></div>
     <div class="plat-c reveal"><div class="pn">Amazon Connect</div><div class="pd">CCP / Streams</div></div>
     <div class="plat-c reveal"><div class="pn">Genesys Cloud CX</div><div class="pd">embeddable / WebRTC</div></div>
-    <div class="plat-c reveal"><div class="pn">NICE CXone</div><div class="pd">agent + presence</div></div>
+    <div class="plat-c reveal"><div class="pn">NICE CXone</div><div class="pd">planned</div></div>
     <div class="plat-c reveal"><div class="pn">Talkdesk</div><div class="pd">planned</div></div>
-    <div class="plat-c reveal"><div class="pn">Five9</div><div class="pd">agent + presence</div></div>
+    <div class="plat-c reveal"><div class="pn">Five9</div><div class="pd">planned</div></div>
     <div class="plat-c reveal"><div class="pn">Dynamics 365</div><div class="pd">Contact Center</div></div>
     <div class="plat-c reveal"><div class="pn">+ your stack</div><div class="pd">one abstraction layer</div></div>
   </div>

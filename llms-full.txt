@@ -366,7 +366,7 @@ One platform underneath
 
 Provider-agnostic
 
-A Contact Center Abstraction Layer over Amazon Connect, Genesys, NICE CXone, Five9, Dynamics 365 and your own SIP trunk, with Talkdesk planned — products never branch on the vendor. PolyglotCX does not provide telephony itself.
+A Contact Center Abstraction Layer over Amazon Connect, Genesys, Dynamics 365 and your own SIP trunk, with NICE CXone, Five9 and Talkdesk planned — products never branch on the vendor. PolyglotCX does not provide telephony itself.
 
 Multi-tenant core
 
@@ -763,13 +763,13 @@ Genesys Cloud CX
 WebRTC station
 
 NICE CXone
-agent + presence
+planned
 
 Talkdesk
 planned
 
 Five9
-agent + presence
+planned
 
 Dynamics 365
 Contact Center
@@ -878,7 +878,7 @@ Is the Contact Center Softphone available today? + The softphone is in active de
 
 Do I need my own telephony or SIP trunk? + Yes. PolyglotCX Softphone is a call-control and calling interface, not a telephony or carrier service — it connects to a SIP trunk or CCaaS voice connection you already have (built-in SIP/WebRTC via your own provider, or Amazon Connect, Genesys Cloud, Twilio and others). PolyglotCX does not sell PSTN minutes, SIP trunks or carrier services.
 
-Does it work with our telephony, or only built-in SIP? + Both. The softphone sits on the same provider-agnostic abstraction as the rest of the platform — built-in SIP/WebRTC plus Amazon Connect, Genesys Cloud CX, NICE CXone, Five9 and Dynamics 365, with Talkdesk planned — and only shows the controls each provider supports.
+Does it work with our telephony, or only built-in SIP? + Both. The softphone sits on the same provider-agnostic abstraction as the rest of the platform — built-in SIP/WebRTC plus Amazon Connect, Genesys Cloud CX and Dynamics 365, with NICE CXone, Five9 and Talkdesk planned — and only shows the controls each provider supports.
 
 Is it browser-based or a desktop install? + Browser-based over WebRTC — nothing to install. A native iOS and Android companion app is also in development for agents and field staff.
 
@@ -921,13 +921,13 @@ Genesys Cloud CX
 embeddable / WebRTC
 
 NICE CXone
-agent + presence
+planned
 
 Talkdesk
 planned
 
 Five9
-agent + presence
+planned
 
 Dynamics 365
 Contact Center
@@ -1015,7 +1015,7 @@ Common questions
 
 When is Agent Workspace available? + Agent Workspace is in active build with design partners. Join the early-access list to be included ahead of general availability.
 
-Does it replace our CCaaS agent interface? + It runs on top of it. Agent Workspace uses the same provider-agnostic abstraction as the softphone — built-in SIP/WebRTC plus Amazon Connect, Genesys, NICE CXone, Five9 and Dynamics 365, with Talkdesk planned — and only renders the controls each provider supports.
+Does it replace our CCaaS agent interface? + It runs on top of it. Agent Workspace uses the same provider-agnostic abstraction as the softphone — built-in SIP/WebRTC plus Amazon Connect, Genesys and Dynamics 365, with NICE CXone, Five9 and Talkdesk planned — and only renders the controls each provider supports.
 
 Voice only, or digital channels too? + Voice plus chat, email and tasks in one interaction queue, with an embedded WebRTC softphone for the voice path.
 
