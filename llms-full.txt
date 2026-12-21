@@ -2279,6 +2279,10 @@ Read guide Explainer
 
 #### How automated call scoring works, and when to trust it
 What happens between a recording and a score, where AI scoring goes wrong, and the checks that catch it.
+Read guide Guide
+
+#### Call QA in Indian and APAC languages: a practical guide
+Choosing a speech engine for India’s 22 scheduled languages and APAC markets, and how to test it.
 Read guide
 
 Guides & explainers
@@ -3224,6 +3228,116 @@ What happens when the AI is unsure? + In PolyglotCX each criterion carries a con
 Can agents challenge an AI score? + Yes. Agents can dispute specific items with a comment and a time in the call. A reviewer must justify each decision, and an appeal goes to a different QA manager.
 
 Can someone on the call manipulate the AI score? + PolyglotCX treats the conversation as data, never instructions. Lines that look like an attempt to instruct the AI are detected, and that evaluation always goes to a person.
+
+### See it on your own calls
+
+Book a working session and we'll run your recordings through automated QA and coaching, live.
+
+Book a Demo →
+
+---
+URL: https://polyglotcx.com/resources/indian-and-apac-languages-call-qa/
+Title: Multilingual Call QA for India and APAC | PolyglotCX
+
+Guide · Published 2026-12-21
+
+## Call QA in Indian and APAC languages: a practical guide
+
+QA is only as good as the transcript underneath it. Here is how to choose a speech engine for the languages you serve, what changes with Indian scripts and code-mixed calls, and how to test before you trust the scores.
+
+### Why language coverage decides QA quality
+
+Automated QA reads the transcript, not the audio. If the speech engine drops words when a caller switches from Tamil to English, or mangles a plan name, every downstream step inherits the error: the evidence quote is wrong, the compliance check misfires and the agent loses trust in the score. So the first decision in a multilingual QA programme is not the scorecard. It is which speech engine transcribes which calls.
+
+### India: 22 scheduled languages, and rarely just one per call
+
+Indian contact centers serve customers in Hindi, Bengali, Tamil, Telugu, Marathi, Gujarati, Kannada, Malayalam, Punjabi, Odia and more, and most calls mix one of them with English. No single engine is best at all of them, which is why PolyglotCX lets each organisation choose its speech engine.
+
+Engine Indian languages Where the audio goes
+
+Whisper-class (runs on the PolyglotCX server) Hindi, Bengali, Tamil, Telugu, Marathi, Gujarati, Kannada, Malayalam, Punjabi, Assamese, Urdu, Nepali, Sanskrit and Sindhi, plus English. Not Odia, Konkani, Maithili, Manipuri, Kashmiri, Dogri, Santali or Bodo Stays on your PolyglotCX server
+Sarvam All 22 scheduled languages plus English, including code-mixed speech Sent to Sarvam for transcription
+Any OpenAI-compatible endpoint Depends on the model you serve, for example a self-hosted large Whisper model on your own GPU Wherever you host it
+
+A practical rule: if your calls are in the languages Whisper covers and you want audio to stay on your server, start there and use a large model. If you serve Odia, Konkani, Maithili or other languages it does not cover, or your calls are heavily code-mixed, Sarvam is the stronger choice, provided your contract and data rules allow audio to be sent to it. The engine is set per organisation, so a BPO can make a different choice for each client.
+
+You can also tell PolyglotCX which languages to expect. One expected language is forced; several means the engine picks the most likely of them; none means any language is detected. Narrowing the list avoids a Marathi call being mistaken for Hindi.
+
+### Code-mixed calls
+
+Hinglish is the best-known pattern, but Tanglish, Benglish and Kanglish calls work the same way: the caller moves between languages mid-sentence, and product names, numbers and plan names are usually said in English. Two things help most:
+
+- An engine trained on mixed speech , such as Sarvam, rather than one that assumes a single language per call.
+
+- Custom vocabulary for product names, plan names and acronyms, resolved global → customer → queue and applied both while transcribing and as a correction afterwards.
+
+For a deeper look, see our guide to Hinglish and code-switched speech analytics .
+
+### Scripts and personal data
+
+Engines like Sarvam write each language in its own script, so a Tamil caller's account number may arrive as Tamil digits, and a Hindi caller may say a card number as words. Redaction has to cope with that, before any AI model sees the text. PolyglotCX redaction:
+
+- matches digits written in nine Indian scripts — Devanagari, Bengali, Gurmukhi, Gujarati, Odia, Tamil, Telugu, Kannada and Malayalam — the same way as 0–9;
+
+- catches digits said as words, in those scripts and in Latin-letter Hinglish or Tanglish;
+
+- always removes cards, security codes and government IDs such as Aadhaar and PAN, and can also remove UPI IDs, IFSC codes, phone numbers and emails according to your organisation's redaction policy;
+
+- removes names and addresses given after cues such as "मेरा नाम", "माझं नाव", "என் பெயர்", "నా పేరు", "ನನ್ನ ಹೆಸರು", "എന്റെ പേര്" and "আমার নাম".
+
+Rules cannot catch everything: a name said with no cue can still be missed. Review redaction on a sample of your own calls in each language before you go live.
+
+### Beyond India: the rest of APAC
+
+Whisper-class models also cover many widely spoken APAC languages, among them Mandarin, Cantonese, Japanese, Korean, Thai, Vietnamese, Indonesian, Malay and Tagalog, and PolyglotCX detects 40+ languages automatically. Three cautions:
+
+- Quality varies by language and model size. Larger models are noticeably better for most Asian languages and need a GPU at volume. Test each language you serve rather than assuming one result applies to all.
+
+- You can bring a specialised engine. If a regional provider is stronger for your market, an OpenAI-compatible endpoint lets you use it for that organisation.
+
+- Redaction is strongest for India. Card numbers, phone numbers and emails are pattern-based and work in any language, but the spoken name and address cues are English and Indian-language phrases. For other languages, test name and address redaction carefully on your own calls.
+
+### Scoring across languages
+
+You do not need a scorecard per language. One scorecard per queue and channel can score calls in any language, because the criteria describe behaviour, such as "verified identity before discussing the account", not words. The evidence quote behind each score comes from the transcript and is checked against it, so it is in the language that was spoken. That makes bilingual reviewers essential for calibration: someone has to be able to read the quote and confirm it.
+
+### How to test before you trust the scores
+
+- Build a test set per language: 30–50 recent calls each, including code-mixed calls, poor audio and your hardest product conversations.
+
+- Check transcripts first. A bilingual reviewer reads a sample against the audio and notes missed words, wrong numbers and mangled product names. Fix those with vocabulary, a larger model or another engine before looking at scores.
+
+- Check redaction. Look for any personal data that got through, especially names and numbers said in the local language.
+
+- Then compare scores. Have bilingual reviewers score the same calls and compare with the AI per criterion. See how automated call scoring works for the method.
+
+- Go live per language once agreement is close to your reviewers' agreement with each other, and keep calibrating on a sample every week.
+
+### Checklist
+
+- Speech engine chosen per organisation, with its audio location acceptable under your contracts
+
+- Expected languages set for each organisation
+
+- Custom vocabulary loaded for product names, plans and acronyms
+
+- Transcripts and redaction checked by bilingual reviewers in each language
+
+- Scores calibrated against bilingual reviewers before going live
+
+PolyglotCX AI Quality Management runs this whole pipeline, and for BPOs each client can have its own engine, languages and vocabulary: see PolyglotCX for BPOs .
+
+### Frequently asked questions
+
+Which Indian languages can PolyglotCX transcribe? + With Sarvam as the speech engine, all 22 scheduled languages plus English, including code-mixed speech. The Whisper-class engine, which keeps audio on the PolyglotCX server, covers 14 Indian languages plus English, including Hindi, Bengali, Tamil, Telugu, Marathi, Gujarati, Kannada, Malayalam and Punjabi.
+
+Does call audio leave our server? + With the Whisper-class engine, no. With Sarvam or an external OpenAI-compatible service, the recording is sent to that service for transcription, so choose it only where your contracts and data rules allow.
+
+Is personal data redacted in Indian scripts? + Yes. Digits in nine Indian scripts and digits said as words are matched, government IDs such as Aadhaar and PAN are always removed, and names and addresses given after common cues in Hindi, Marathi, Tamil, Telugu, Kannada, Malayalam and Bengali are redacted. Review a sample, because names said with no cue can be missed.
+
+Does PolyglotCX support APAC languages outside India? + Whisper-class models cover many APAC languages, including Mandarin, Japanese, Korean, Thai, Vietnamese, Indonesian, Malay and Tagalog, and you can connect a specialised engine through an OpenAI-compatible endpoint. Quality varies by language, so test each one on your own calls.
+
+Do we need a separate scorecard for each language? + No. One scorecard per queue and channel can score calls in any language. Bilingual reviewers are needed to calibrate, because evidence quotes are in the language that was spoken.
 
 ### See it on your own calls
 
