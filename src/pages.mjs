@@ -758,6 +758,14 @@ ${ctaBand({ h2: 'What would your Customer 360 need?', p: 'Tell us which fields a
 
 /* ═════════════════ SOLUTIONS ═════════════════ */
 
+const bpoFaq = faq([
+  ['Can one PolyglotCX deployment serve many BPO clients?', 'Yes. In BPO mode each client is its own organisation with isolated data, its own scorecards, quotas and settings. Your platform team works across clients, each client&rsquo;s users see only their own organisation, and cross-client requests are blocked at the API.'],
+  ['Can each client use its own QA scorecard?', 'Yes. Import a client&rsquo;s existing form from PDF, Word or text and keep it client-specific with its version history, or share a global scorecard across clients. Each campaign queue can have its own call and chat/email scorecards.'],
+  ['Can a client keep its AI usage on its own key?', 'Yes. A client can bring its own AI key (BYOK), encrypted at rest, and usage is tracked against per-client quotas.'],
+  ['How do clients see results?', 'A client admin sees their own organisation&rsquo;s reports, evaluations and disputes. Evaluations can be searched and exported to CSV, and Managed Services can produce weekly insight reports for you.'],
+  ['Which telephony do your BPO clients need?', 'PolyglotCX connects to Amazon Connect, Genesys Cloud CX, Twilio, NICE CXone, Five9, Dynamics 365 Contact Center and SIPREC recording sources, configured per client organisation.'],
+]);
+
 const SOLUTION_PAGES = {
   'contact-center': {
     title: 'Contact Center Transformation Software | PolyglotCX',
@@ -775,8 +783,8 @@ const SOLUTION_PAGES = {
     products: ['ai-quality-management', 'softphone', 'agent-desktop'],
   },
   'bpo': {
-    title: 'Contact Center QA Software for BPOs & Outsourcers | PolyglotCX',
-    description: 'Multi-client QA for BPOs: per-client isolation, quotas and billing, evidence-backed scoring and reporting across every campaign.',
+    title: 'QA Software for BPOs: Multi-Client Call QA | PolyglotCX',
+    description: 'Multi-client QA for BPOs: each client isolated with its own scorecards, quotas, AI keys and reports, and 100% of calls scored with evidence.',
     h1: 'QA and reporting <span class="gr">across every client</span>',
     lead: 'BPOs live or die on quality scores and client trust. PolyglotCX is multi-tenant at the core &mdash; run every client from one deployment with hard isolation, per-client quotas and billing, and client-ready reporting.',
     values: [
@@ -788,6 +796,39 @@ const SOLUTION_PAGES = {
       '<b>Managed option</b> — our specialists calibrate and report for you',
     ],
     products: ['ai-quality-management', 'agent-desktop'],
+    extra: `
+<section class="wrap" style="padding-top:0">
+  <div class="eyebrow reveal">How it works for a BPO</div>
+  <h2 class="h2 reveal">One deployment. Every client kept apart.</h2>
+  <p class="sub reveal">In BPO mode each client is its own organisation inside PolyglotCX. Your platform team works across all of them; each client&rsquo;s own users see only their organisation, and requests across clients are blocked at the API, not just hidden in the interface.</p>
+  ${cardGrid([
+    { icon: 'building', title: 'An organisation per client', body: 'Each client gets its own queues, agents, people and roles, evaluation settings, retention and agent sign-ins. A client admin manages their own settings and sees their own reports.' },
+    { icon: 'clipboard', title: 'The client&rsquo;s scorecard, not yours', body: 'Import each client&rsquo;s existing form from PDF, Word or text, keep it client-specific with its version history, or share one global scorecard across clients that use the same standard.' },
+    { icon: 'folder', title: 'Campaigns as lines of business', body: 'Each queue gets its own call and chat/email scorecards and analysis modules, so a sales campaign and a service campaign for the same client are scored on different terms.' },
+    { icon: 'lock', title: 'Per-client data governance', body: 'Per-client usage quotas and cost tracking, a client&rsquo;s own AI key (BYOK, encrypted at rest), and AI model and speech engine chosen per client.' },
+    { icon: 'globe', title: 'Every language the client serves', body: '40+ languages auto-detected, code-switching included, with custom vocabulary per client and per queue for product names and plan names.' },
+    { icon: 'plug', title: 'Whatever telephony the client runs', body: 'Amazon Connect, Genesys Cloud CX, Twilio, NICE CXone, Five9, Dynamics 365 Contact Center and SIPREC, set up per organisation, so each client&rsquo;s calls land in the right place.' },
+  ], 3)}
+</section>
+<section class="wrap" style="padding-top:0">
+  <div class="eyebrow reveal">Defending quality SLAs</div>
+  <h2 class="h2 reveal">Numbers a client will accept</h2>
+  ${vlist([
+    '<b>100% coverage</b> &mdash; every call, chat and email scored against the client&rsquo;s scorecard, not a 1&ndash;3% sample',
+    '<b>Evidence in every evaluation</b> &mdash; a justification and transcript quote per criterion, checked against the transcript',
+    '<b>Fair human review</b> &mdash; random samples per agent, disputes and appeals to a QA manager, and calibration with both scores kept',
+    '<b>Recording consent on record</b> &mdash; every voice call carries a consent record; calls where the caller declined go to review',
+    '<b>Reports and exports</b> &mdash; evaluation search and CSV export, outcome reports by queue, and a disputes report with overturn rate and decision time',
+    '<b>Everything logged</b> &mdash; rule triggers, redactions, calibrations, disputes and token usage, kept for at least 180 days',
+  ])}
+</section>
+<section class="wrap" style="padding-top:0">
+  <div class="eyebrow reveal">Rollout</div>
+  <h2 class="h2 reveal">Start with one client campaign</h2>
+  <p class="sub reveal">Connect one campaign&rsquo;s recordings, import its scorecard, score 100% of its calls and calibrate against your QA team for a week. Then show the client full-coverage results before you scale to the next. Our guide to <a href="/resources/ai-quality-assurance-for-bpos-india/" style="color:var(--blue)">AI QA for BPOs</a> has a 30-day plan, and <a href="/services/managed-services/" style="color:var(--blue)">Managed Services</a> can run calibration and reporting for you.</p>
+</section>
+${bpoFaq.html ? `<section class="wrap" style="padding-top:0"><div class="eyebrow reveal">BPO questions</div><h2 class="h2 reveal">What BPOs ask us</h2>${bpoFaq.html}</section>` : ''}`,
+    faqJsonLd: () => bpoFaq.jsonLd,
   },
   'enterprise': {
     title: 'Enterprise Contact Center AI Software | PolyglotCX',
@@ -829,12 +870,12 @@ function solutionPage(slug) {
     title: d.title,
     description: d.description,
     breadcrumbs: bc({ name: 'Home', href: '/' }, { name: 'Solutions', href: '/solutions/' }, { name: s.name }),
-    jsonLd: [webPageJsonLd({ name: d.title, description: d.description, url: `/solutions/${slug}/` })],
+    jsonLd: [webPageJsonLd({ name: d.title, description: d.description, url: `/solutions/${slug}/` }), ...(d.faqJsonLd ? [d.faqJsonLd()] : [])],
     body: `
 ${phero({ eyebrow: `Solutions &middot; ${s.name}`, h1: d.h1, lead: d.lead, extra: `<div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:24px"><a class="btn-xl primary" href="/contact/">Book a Demo &rarr;</a><a class="btn-xl outline" href="/products/">Explore the platform</a></div>` })}
 <section class="wrap">
   <div class="eyebrow reveal">Why PolyglotCX</div>
-  <h2 class="h2 reveal">What ${s.name.toLowerCase()} get from the platform</h2>
+  <h2 class="h2 reveal">What ${s.name.toLowerCase().replace(/^bpo\b/, 'BPOs')} get from the platform</h2>
   ${vlist(d.values)}
 </section>
 <section class="wrap" style="padding-top:0">
@@ -844,8 +885,8 @@ ${phero({ eyebrow: `Solutions &middot; ${s.name}`, h1: d.h1, lead: d.lead, extra
     const p = PRODUCTS.find((x) => x.slug === ps);
     return { icon: PRODUCT_ICON[ps], title: `${p.name} <span style="font-weight:400;color:var(--w45);font-size:12px">&middot; ${statusLabel(p.status)}</span>`, body: PRODUCT_LONG[ps], link: ['Learn more', `/products/${ps}/`] };
   }), 3)}
-</section>
-${ctaBand({ h2: `See PolyglotCX for ${s.name.toLowerCase()}`, p: 'A 30-minute session mapped to your environment, your telephony and your reporting.' })}
+</section>${d.extra ? '\n' + d.extra : ''}
+${ctaBand({ h2: `See PolyglotCX for ${s.name.toLowerCase().replace(/^bpo\b/, 'BPOs')}`, p: 'A 30-minute session mapped to your environment, your telephony and your reporting.' })}
 `,
   };
 }
@@ -894,13 +935,13 @@ const INTEGRATION_PAGES = {
   },
   'genesys-cloud': {
     title: 'Genesys Cloud Integration for AI QA | PolyglotCX',
-    description: 'Integrate Genesys Cloud CX with PolyglotCX: AudioHook v2 streaming into automated quality management and multilingual speech analytics.',
+    description: 'Connect Genesys Cloud CX to PolyglotCX: collect finished calls with agent, queue and bot details over the API, or stream audio with AudioHook.',
     h1: 'PolyglotCX for <span class="gr">Genesys Cloud CX</span>',
-    lead: 'Real-time audio capture over AudioHook v2, authenticated by organisation ID, streaming straight into transcription, PII redaction and evidence-backed QA scoring.',
+    lead: 'Two ways in: a native connector that collects finished calls and recordings with their agent, queue and bot details, or AudioHook v2 streaming. Either way, every call is transcribed, redacted and scored with evidence.',
     supported: [
-      ['AudioHook v2 streaming', 'A WebSocket connection streams call audio to PolyglotCX in real time for near-live processing.'],
-      ['Org-scoped authentication', 'The integration authenticates by Genesys organisation ID, isolated per tenant.'],
-      ['Same pipeline, same output', 'Streamed calls produce the same transcript, summaries, ticket and QA evaluation as any other source.'],
+      ['Genesys Cloud API connector', 'Collects finished voice conversations and their recordings using an OAuth client, with the agent, the queue and, when no person joined, the bot or IVR flow. Filter by queue and choose your Genesys region.'],
+      ['AudioHook v2 streaming', 'Genesys streams call audio to PolyglotCX over a WebSocket; each connection needs the integration&rsquo;s API key, can require a signed request, and can be limited to your organisation ID.'],
+      ['Same pipeline, same output', 'Calls from either route produce the same transcript, summaries, ticket and evidence-backed QA evaluation as any other source.'],
     ],
     roadmap: 'A Genesys embeddable / WebRTC-station agent experience is part of the Softphone and Agent Workspace development track.',
   },
@@ -912,11 +953,13 @@ const INTEGRATION_PAGES = {
     supported: [
       ['RecordingStatusCallback', 'Twilio calls a PolyglotCX webhook when each recording is ready; the file is fetched and queued.'],
       ['Full signature validation', 'Every callback is verified against the Twilio signature before it is trusted.'],
-      ['Metadata mapping', 'Call SID, from/to and custom parameters map onto PolyglotCX call, agent and queue fields.'],
+      ['Retried downloads', 'Twilio is answered at once and the recording is downloaded in the background, retried for about two and a half hours if Twilio is slow, so long calls are never lost.'],
     ],
     roadmap: 'A Twilio-backed browser softphone using Twilio Voice SDK is part of the softphone development track.',
   },
 };
+
+const INTEGRATION_GUIDE = {'amazon-connect': 'amazon-connect-automated-qa', 'genesys-cloud': 'genesys-cloud-automated-qa', 'twilio': 'twilio-call-recording-qa'};
 
 function integrationPage(slug) {
   const it = INTEGRATIONS.find((x) => x.slug === slug);
@@ -933,6 +976,7 @@ ${phero({ eyebrow: `Integrations &middot; ${it.name}`, h1: d.h1, lead: d.lead, e
   <div class="eyebrow reveal">Supported today</div>
   <h2 class="h2 reveal">How the ${it.name} integration works</h2>
   ${cardGrid(d.supported.map(([t, b], i) => ({ icon: ['plug', 'link', 'refresh'][i] || 'plug', title: t, body: b })), 3)}
+  ${INTEGRATION_GUIDE[slug] ? `<p class="sub reveal" style="margin-top:22px">Step by step: <a href="/resources/${INTEGRATION_GUIDE[slug]}/" style="color:var(--blue)">read the ${it.name} QA setup guide &rarr;</a></p>` : ''}
   <div class="roadmap-note reveal"><b>On the roadmap:</b> ${d.roadmap} Follow the <a href="/products/softphone/">softphone</a> and <a href="/products/agent-desktop/">agent workspace</a> for progress.</div>
 </section>
 <section class="wrap" style="padding-top:0">

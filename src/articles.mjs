@@ -468,6 +468,118 @@ export const ARTICLES = [
       ['How was this comparison made?', 'From each vendor&rsquo;s public product pages, read on 20 December 2026. Items marked not stated were not found on those pages and may still exist; confirm with the vendor.'],
     ],
   },
+
+  /* ───────────── 9 · Genesys Cloud ───────────── */
+  {
+    slug: 'genesys-cloud-automated-qa',
+    date: '2026-12-21',
+    kicker: 'Guide',
+    title: 'Genesys Cloud QA: Score 100% of Calls with AI | PolyglotCX',
+    description: 'Two ways to add automated, evidence-backed QA to Genesys Cloud CX: an API connector with agent, queue and bot details, or AudioHook streaming.',
+    h1: 'Genesys Cloud QA: <span class="gr">automated scoring for every call</span>',
+    lead: 'Genesys Cloud CX already records your calls and knows who handled them. Here is how to turn that into automated, evidence-backed QA for 100% of calls, including the ones your bots handle.',
+    card: 'Two ways to connect Genesys Cloud CX, what each gives you, and a setup checklist.',
+    body: `
+<h2>Two ways to connect Genesys Cloud</h2>
+<p>PolyglotCX can take calls from Genesys Cloud CX in two ways. The API connector is usually the simpler place to start, because it brings the agent, queue and bot details with each call.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th></th><th>Genesys Cloud API connector</th><th>AudioHook v2 streaming</th></tr></thead>
+<tbody>
+<tr><td><b>How it works</b></td><td>PolyglotCX collects finished voice conversations and their recordings through the Genesys Cloud API</td><td>Genesys streams call audio to PolyglotCX over a WebSocket while the call happens</td></tr>
+<tr><td><b>Who handled the call</b></td><td>The agent, the queue and, when no person joined, the bot or IVR flow</td><td>The Genesys conversation ID</td></tr>
+<tr><td><b>Needs Genesys recording turned on</b></td><td>Yes</td><td>No, AudioHook carries the audio itself</td></tr>
+<tr><td><b>Best for</b></td><td>QA by agent, queue and bot, with no audio leaving Genesys during the call</td><td>Teams that want audio as it happens, or do not keep recordings in Genesys</td></tr>
+</tbody></table></div>
+
+<h2>The API connector, step by step</h2>
+<ol>
+<li><b>Create an OAuth client</b> in Genesys Cloud (Admin &rarr; Integrations &rarr; OAuth) with the <b>Client Credentials</b> grant type.</li>
+<li><b>Give its role these permissions:</b> analytics conversation detail view, recording view, recording segment view, routing queue view and directory user view. Nothing more is needed; PolyglotCX only reads.</li>
+<li><b>Add the connector</b> for the organisation in PolyglotCX: choose your Genesys region, paste the client ID and secret, and optionally list the queues to collect. Credentials are stored encrypted and never shown again.</li>
+<li><b>Let it sync.</b> By default the connector checks every 15 minutes, waits about 10 minutes after a call ends so Genesys can finish the recording, and starts with the previous 24 hours. A recording Genesys is still preparing is simply picked up on the next sync.</li>
+<li><b>Map logins and queues.</b> Genesys users and queues PolyglotCX does not recognise yet appear under contact-centre mapping, labelled as Genesys, for you to link to agents and lines of business once.</li>
+</ol>
+
+<h2>AudioHook streaming</h2>
+<p>With AudioHook, Genesys connects to PolyglotCX and streams the call audio. PolyglotCX accepts G.711 &mu;-law and A-law and linear PCM at 8 or 16 kHz and converts them internally. Every connection must carry the integration&rsquo;s API key; you can also require Genesys to sign each request with the integration&rsquo;s client secret and accept only your own organisation ID.</p>
+
+<h2>Bot and IVR calls</h2>
+<p>Many Genesys conversations never reach a person. When the API connector sees that no agent joined, it records the bot flow or IVR that handled the call, and PolyglotCX scores it on a scorecard built for bots or IVRs instead of people. The voice bot analytics add-on then reports containment, hand-off reasons and failed intents per bot. See <a href="/resources/voice-bot-ivr-quality-assurance/">voice bot and IVR QA</a>.</p>
+
+<h2>What you get for each call</h2>
+<ul>
+<li>A transcript with automatic language detection (40+ languages, code-switching included) and custom vocabulary for your product names.</li>
+<li>PII redaction &mdash; cards, IDs, phones, emails, birthdates &mdash; before any AI model sees the text.</li>
+<li>A weighted scorecard evaluation with a justification and transcript quote for every criterion.</li>
+<li>Role-specific summaries, a coaching plan and, optionally, a CRM-ready ticket.</li>
+<li>Rules that auto-approve, flag or escalate, and a QA desk for sampling, disputes and calibration.</li>
+</ul>
+
+<h2>Genesys Cloud&rsquo;s own quality tools vs PolyglotCX</h2>
+<p>Genesys Cloud CX includes its own quality management and analytics features. PolyglotCX is designed to sit alongside them when you need evidence quotes behind every AI score, scoring of 100% of calls, bot and IVR scorecards, a choice of speech engines for Indian languages, multi-client isolation for BPOs, or one QA programme across Genesys and other telephony. Evaluate both on your own calls.</p>
+<p>See the <a href="/integrations/genesys-cloud/">Genesys Cloud integration page</a>, or our similar guide for <a href="/resources/amazon-connect-automated-qa/">Amazon Connect</a>.</p>
+`,
+    faq: [
+      ['Does PolyglotCX work with Genesys Cloud CX?', 'Yes. A native connector collects finished calls and recordings through the Genesys Cloud API with agent, queue and bot details, or Genesys can stream audio to PolyglotCX with AudioHook v2.'],
+      ['What Genesys permissions does the connector need?', 'An OAuth client with the Client Credentials grant and a role with analytics conversation detail view, recording view, recording segment view, routing queue view and directory user view. It only reads.'],
+      ['Can it score Genesys bot and IVR calls?', 'Yes. When no person joined a conversation, the connector records the bot flow or IVR that handled it and PolyglotCX scores it on a bot or IVR scorecard, with containment and hand-off analysis.'],
+      ['Which Genesys regions are supported?', 'The connector lets you pick your Genesys Cloud region, including the Americas, EMEA and Asia Pacific regions such as Mumbai, Sydney, Tokyo, Dublin and Frankfurt.'],
+    ],
+  },
+
+  /* ───────────── 10 · Twilio ───────────── */
+  {
+    slug: 'twilio-call-recording-qa',
+    date: '2026-12-21',
+    kicker: 'Guide',
+    title: 'Twilio Call Recording QA: Automate Scoring | PolyglotCX',
+    description: 'How to send Twilio call recordings to automated, evidence-backed QA using the recording status callback, with signature checks and retried downloads.',
+    h1: 'Twilio call recording QA: <span class="gr">score every recorded call</span>',
+    lead: 'If you built your contact center on Twilio, your recordings are already there. Here is how to send each one to automated QA the moment it is ready, securely and without losing long calls.',
+    card: 'Sending Twilio recordings to automated QA with the recording status callback, securely and reliably.',
+    body: `
+<h2>How Twilio recordings reach PolyglotCX</h2>
+<p>When Twilio finishes a recording it can call a URL you choose: the <b>recording status callback</b>. Point that callback at PolyglotCX and each completed recording is collected, transcribed and scored automatically. There is nothing to poll and no batch job to run.</p>
+
+<h2>What happens on each callback</h2>
+<ol>
+<li><b>The signature is checked.</b> Every callback must carry a valid Twilio signature (the <code>X-Twilio-Signature</code> header) for your public PolyglotCX address. Anything else is refused.</li>
+<li><b>Other accounts are refused.</b> Callbacks from a Twilio account other than yours are rejected.</li>
+<li><b>Twilio is answered at once.</b> Twilio waits only about 15 seconds for a reply, so PolyglotCX accepts the callback immediately and downloads the recording afterwards.</li>
+<li><b>The download is retried if needed.</b> If Twilio is slow or a download fails, PolyglotCX retries for about two and a half hours, even across restarts, before giving up and logging an error. Long calls are not lost.</li>
+<li><b>Duplicates are ignored.</b> A recording Twilio sends twice is processed once.</li>
+<li><b>The call enters the pipeline</b>, in the organisation you set for Twilio calls.</li>
+</ol>
+
+<h2>Setup checklist</h2>
+<ul>
+<li>Record the calls you want scored, for example with recording turned on for your <code>&lt;Dial&gt;</code> or through the Twilio API.</li>
+<li>Set the recording status callback (<code>recordingStatusCallback</code>) to your PolyglotCX address, for completed recordings.</li>
+<li>Give PolyglotCX your Twilio Account SID and Auth Token. They are used to check signatures and to download recordings, and are never shown again.</li>
+<li>Import your scorecard and choose the organisation and queue setup for Twilio calls.</li>
+<li>Run a calibration week: QA analysts review a random sample alongside the AI.</li>
+</ul>
+
+<h2>Agents and queues</h2>
+<p>A Twilio recording callback says which call and recording it is, but not which agent handled the call or which queue it came from. If you need per-agent and per-queue scores, PolyglotCX&rsquo;s ingestion API also accepts the agent&rsquo;s login and the queue name with each recording; logins and queues it does not recognise appear in contact-centre mapping to be linked once. We will help you choose the right route during setup.</p>
+
+<h2>What you get for each call</h2>
+<ul>
+<li>A transcript with automatic language detection (40+ languages, code-switching included) and custom vocabulary.</li>
+<li>PII redaction before any AI model sees the text, with an audit trail.</li>
+<li>A weighted scorecard evaluation with a justification and transcript quote for every criterion.</li>
+<li>Role-specific summaries, a coaching plan and, optionally, a CRM-ready ticket.</li>
+<li>Results published onward over Kafka for your CRM, BI and alerting.</li>
+</ul>
+<p>See the <a href="/integrations/twilio/">Twilio integration page</a>, or our guides for <a href="/resources/amazon-connect-automated-qa/">Amazon Connect</a> and <a href="/resources/genesys-cloud-automated-qa/">Genesys Cloud</a>.</p>
+`,
+    faq: [
+      ['How do I send Twilio recordings to PolyglotCX?', 'Set the recording status callback for your recorded calls to your PolyglotCX address. Each completed recording is then collected, transcribed and scored automatically.'],
+      ['Is the Twilio callback secure?', 'Yes. Every callback must carry a valid Twilio signature, callbacks from other Twilio accounts are refused, and recordings are downloaded only from Twilio using your Account SID and Auth Token.'],
+      ['What happens to long recordings?', 'PolyglotCX answers Twilio immediately and downloads the recording in the background, retrying for about two and a half hours if needed, so long calls are not lost to Twilio&rsquo;s callback timeout.'],
+      ['Can scores be broken down by agent?', 'The Twilio callback does not identify the agent. To score by agent and queue, send the agent&rsquo;s login and queue name with each recording through the PolyglotCX ingestion API.'],
+    ],
+  },
 ];
 
 const ENT = { '&rsquo;': '’', '&lsquo;': '‘', '&ldquo;': '“', '&rdquo;': '”', '&mdash;': '—', '&ndash;': '–', '&amp;': '&' };

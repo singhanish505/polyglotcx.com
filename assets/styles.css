@@ -560,3 +560,4 @@ a.res-card.is-live:hover h3{color:var(--blue)}
 .prose tr:last-child td{border-bottom:0}
 .prose .cmp-tbl{min-width:640px}
 .prose .cmp-tbl td:first-child{color:var(--white);font-weight:500;width:150px}
+.prose code{font-family:var(--fm);font-size:.88em;background:rgba(10,14,23,.05);padding:1px 5px;border-radius:5px}

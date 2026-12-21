@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Genesys Cloud Integration for AI QA | PolyglotCX</title>
-<meta name="description" content="Integrate Genesys Cloud CX with PolyglotCX: AudioHook v2 streaming into automated quality management and multilingual speech analytics.">
+<meta name="description" content="Connect Genesys Cloud CX to PolyglotCX: collect finished calls with agent, queue and bot details over the API, or stream audio with AudioHook.">
 <link rel="canonical" href="https://polyglotcx.com/integrations/genesys-cloud/">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#FAFAFC">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PolyglotCX">
 <meta property="og:title" content="Genesys Cloud Integration for AI QA | PolyglotCX">
-<meta property="og:description" content="Integrate Genesys Cloud CX with PolyglotCX: AudioHook v2 streaming into automated quality management and multilingual speech analytics.">
+<meta property="og:description" content="Connect Genesys Cloud CX to PolyglotCX: collect finished calls with agent, queue and bot details over the API, or stream audio with AudioHook.">
 <meta property="og:url" content="https://polyglotcx.com/integrations/genesys-cloud/">
 <meta property="og:image" content="https://polyglotcx.com/assets/og-default.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="PolyglotCX — AI-Powered Contact Center & Customer Experience Platform">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Genesys Cloud Integration for AI QA | PolyglotCX">
-<meta name="twitter:description" content="Integrate Genesys Cloud CX with PolyglotCX: AudioHook v2 streaming into automated quality management and multilingual speech analytics.">
+<meta name="twitter:description" content="Connect Genesys Cloud CX to PolyglotCX: collect finished calls with agent, queue and bot details over the API, or stream audio with AudioHook.">
 <meta name="twitter:image" content="https://polyglotcx.com/assets/og-default.jpg">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon.ico" sizes="any">
@@ -33,7 +33,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="/assets/styles.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Genesys Cloud Integration for AI QA | PolyglotCX","description":"Integrate Genesys Cloud CX with PolyglotCX: AudioHook v2 streaming into automated quality management and multilingual speech analytics.","url":"https://polyglotcx.com/integrations/genesys-cloud/","isPartOf":{"@id":"https://polyglotcx.com/#website"},"publisher":{"@type":"Organization","@id":"https://polyglotcx.com/#organization","name":"PolyglotCX","url":"https://polyglotcx.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Genesys Cloud Integration for AI QA | PolyglotCX","description":"Connect Genesys Cloud CX to PolyglotCX: collect finished calls with agent, queue and bot details over the API, or stream audio with AudioHook.","url":"https://polyglotcx.com/integrations/genesys-cloud/","isPartOf":{"@id":"https://polyglotcx.com/#website"},"publisher":{"@type":"Organization","@id":"https://polyglotcx.com/#organization","name":"PolyglotCX","url":"https://polyglotcx.com/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://polyglotcx.com/"},{"@type":"ListItem","position":2,"name":"Integrations","item":"https://polyglotcx.com/integrations/"},{"@type":"ListItem","position":3,"name":"Genesys Cloud CX"}]}</script>
 </head>
 <body>
@@ -104,7 +104,7 @@
   <div class="phero-in">
     <div class="eyebrow">Integrations &middot; Genesys Cloud CX</div>
     <h1>PolyglotCX for <span class="gr">Genesys Cloud CX</span></h1>
-    <p>Real-time audio capture over AudioHook v2, authenticated by organisation ID, streaming straight into transcription, PII redaction and evidence-backed QA scoring.</p>
+    <p>Two ways in: a native connector that collects finished calls and recordings with their agent, queue and bot details, or AudioHook v2 streaming. Either way, every call is transcribed, redacted and scored with evidence.</p>
     <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:24px"><a class="btn-xl primary" href="/contact/">Talk to an architect &rarr;</a><a class="btn-xl outline" href="/products/ai-quality-management/">See AI Quality Management</a></div>
   </div>
 </section>
@@ -113,23 +113,24 @@
   <h2 class="h2 reveal">How the Genesys Cloud CX integration works</h2>
   <div class="grid3" style="margin-top:40px"><div class="card reveal">
   <div class="card-ico" data-ico="plug"></div>
-  <div class="card-t">AudioHook v2 streaming</div>
-  <div class="card-d">A WebSocket connection streams call audio to PolyglotCX in real time for near-live processing.</div>
+  <div class="card-t">Genesys Cloud API connector</div>
+  <div class="card-d">Collects finished voice conversations and their recordings using an OAuth client, with the agent, the queue and, when no person joined, the bot or IVR flow. Filter by queue and choose your Genesys region.</div>
   
   
 </div><div class="card reveal">
   <div class="card-ico" data-ico="link"></div>
-  <div class="card-t">Org-scoped authentication</div>
-  <div class="card-d">The integration authenticates by Genesys organisation ID, isolated per tenant.</div>
+  <div class="card-t">AudioHook v2 streaming</div>
+  <div class="card-d">Genesys streams call audio to PolyglotCX over a WebSocket; each connection needs the integration&rsquo;s API key, can require a signed request, and can be limited to your organisation ID.</div>
   
   
 </div><div class="card reveal">
   <div class="card-ico" data-ico="refresh"></div>
   <div class="card-t">Same pipeline, same output</div>
-  <div class="card-d">Streamed calls produce the same transcript, summaries, ticket and QA evaluation as any other source.</div>
+  <div class="card-d">Calls from either route produce the same transcript, summaries, ticket and evidence-backed QA evaluation as any other source.</div>
   
   
 </div></div>
+  <p class="sub reveal" style="margin-top:22px">Step by step: <a href="/resources/genesys-cloud-automated-qa/" style="color:var(--blue)">read the Genesys Cloud CX QA setup guide &rarr;</a></p>
   <div class="roadmap-note reveal"><b>On the roadmap:</b> A Genesys embeddable / WebRTC-station agent experience is part of the Softphone and Agent Workspace development track. Follow the <a href="/products/softphone/">softphone</a> and <a href="/products/agent-desktop/">agent workspace</a> for progress.</div>
 </section>
 <section class="wrap" style="padding-top:0">

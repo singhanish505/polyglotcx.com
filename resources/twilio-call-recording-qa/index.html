@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twilio Call Recording QA: Automate Scoring | PolyglotCX</title>
+<meta name="description" content="How to send Twilio call recordings to automated, evidence-backed QA using the recording status callback, with signature checks and retried downloads.">
+<link rel="canonical" href="https://polyglotcx.com/resources/twilio-call-recording-qa/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#FAFAFC">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="PolyglotCX">
+<meta property="og:title" content="Twilio Call Recording QA: Automate Scoring | PolyglotCX">
+<meta property="og:description" content="How to send Twilio call recordings to automated, evidence-backed QA using the recording status callback, with signature checks and retried downloads.">
+<meta property="og:url" content="https://polyglotcx.com/resources/twilio-call-recording-qa/">
+<meta property="og:image" content="https://polyglotcx.com/assets/og-default.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PolyglotCX — AI-Powered Contact Center & Customer Experience Platform">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Twilio Call Recording QA: Automate Scoring | PolyglotCX">
+<meta name="twitter:description" content="How to send Twilio call recordings to automated, evidence-backed QA using the recording status callback, with signature checks and retried downloads.">
+<meta name="twitter:image" content="https://polyglotcx.com/assets/og-default.jpg">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<script>(function(){var m={platform:"/products/ai-quality-management/",phone:"/products/softphone/",desktop:"/products/agent-desktop/",products:"/products/",integrations:"/integrations/",pricing:"/pricing/",managed:"/services/managed-services/",services:"/services/",why:"/company/",contact:"/contact/",home:"/"};var h=location.hash.replace('#','');if(h&&m[h])location.replace(m[h]);})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+<link rel="stylesheet" href="/assets/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Twilio call recording QA: score every recorded call","description":"How to send Twilio call recordings to automated, evidence-backed QA using the recording status callback, with signature checks and retried downloads.","url":"https://polyglotcx.com/resources/twilio-call-recording-qa/","mainEntityOfPage":"https://polyglotcx.com/resources/twilio-call-recording-qa/","datePublished":"2026-12-21","dateModified":"2026-12-21","inLanguage":"en","image":"https://polyglotcx.com/assets/og-default.jpg","author":{"@type":"Organization","@id":"https://polyglotcx.com/#organization","name":"PolyglotCX","url":"https://polyglotcx.com/"},"publisher":{"@type":"Organization","@id":"https://polyglotcx.com/#organization","name":"PolyglotCX","url":"https://polyglotcx.com/"},"isPartOf":{"@id":"https://polyglotcx.com/#website"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I send Twilio recordings to PolyglotCX?","acceptedAnswer":{"@type":"Answer","text":"Set the recording status callback for your recorded calls to your PolyglotCX address. Each completed recording is then collected, transcribed and scored automatically."}},{"@type":"Question","name":"Is the Twilio callback secure?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every callback must carry a valid Twilio signature, callbacks from other Twilio accounts are refused, and recordings are downloaded only from Twilio using your Account SID and Auth Token."}},{"@type":"Question","name":"What happens to long recordings?","acceptedAnswer":{"@type":"Answer","text":"PolyglotCX answers Twilio immediately and downloads the recording in the background, retrying for about two and a half hours if needed, so long calls are not lost to Twilio&rsquo;s callback timeout."}},{"@type":"Question","name":"Can scores be broken down by agent?","acceptedAnswer":{"@type":"Answer","text":"The Twilio callback does not identify the agent. To score by agent and queue, send the agent&rsquo;s login and queue name with each recording through the PolyglotCX ingestion API."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://polyglotcx.com/"},{"@type":"ListItem","position":2,"name":"Resources","item":"https://polyglotcx.com/resources/"},{"@type":"ListItem","position":3,"name":"Twilio call recording QA: score every recorded call"}]}</script>
+</head>
+<body>
+<header class="site-nav" id="site-nav">
+  <a class="logo" href="/" aria-label="PolyglotCX home"><svg viewBox="0 0 48 44" fill="none" aria-hidden="true"><rect x="1" y="3" width="31" height="27" rx="8" fill="#3B82F6"/><path d="M8 28v10l11-9z" fill="#3B82F6"/><rect x="7" y="11" width="3.4" height="11" rx="1.7" fill="#DCE9FF"/><rect x="12.6" y="7.5" width="3.4" height="18" rx="1.7" fill="#FFFFFF"/><rect x="18.2" y="12.5" width="3.4" height="9" rx="1.7" fill="#DCE9FF"/><rect x="23.8" y="9" width="3.4" height="15" rx="1.7" fill="#FFFFFF"/><rect x="34" y="6" width="13" height="9" rx="4.5" fill="#14B8A6"/><circle cx="37.6" cy="10.5" r="1.15" fill="#fff"/><circle cx="40.6" cy="10.5" r="1.15" fill="#fff"/><circle cx="43.6" cy="10.5" r="1.15" fill="#fff"/><rect x="33.5" y="21.5" width="12.5" height="9.5" rx="4.75" fill="#F59E0B"/><rect x="36.6" y="24" width="1.9" height="4.5" rx=".95" fill="#fff"/><rect x="39.7" y="23.1" width="1.9" height="6.3" rx=".95" fill="#fff"/><rect x="42.8" y="24.6" width="1.9" height="3.6" rx=".95" fill="#fff"/></svg><span class="logo-t">Polyglot<span>CX</span></span></a>
+  <nav class="nav-links" id="nav-links" aria-label="Primary">
+    <div class="nav-item"><button type="button" aria-haspopup="true" aria-expanded="false">Products <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="nav-panel wide" role="menu">
+        <div class="np-grid"><a class="np-link" href="/products/ai-quality-management/"><span class="npt"><span class="np-dot live"></span>AI Quality Management</span><span class="npd">Automated QA, speech analytics and evidence-backed scoring.</span></a><a class="np-link" href="/products/softphone/"><span class="npt"><span class="np-dot dev"></span>Contact Center Softphone</span><span class="npd">Browser-based agent calling that connects to the telephony you already run.</span></a><a class="np-link" href="/products/agent-desktop/"><span class="npt"><span class="np-dot dev"></span>Agent Workspace</span><span class="npd">Unified workspace: voice, digital, context and AI assistance.</span></a><a class="np-link" href="/products/realtime-agent-assist/"><span class="npt"><span class="np-dot dev"></span>Realtime Agent Assist</span><span class="npd">Live guidance, knowledge and compliance prompts while the customer is on the line.</span></a><a class="np-link" href="/products/case-management/"><span class="npt"><span class="np-dot road"></span>Case Management</span><span class="npd">Customer cases, workflows, SLA tracking and escalation.</span></a><a class="np-link" href="/products/crm/"><span class="npt"><span class="np-dot road"></span>CRM & Customer 360</span><span class="npd">Customer profiles, interaction history and contact-center context.</span></a></div>
+        <div class="np-foot"><span>One platform. Products at different stages.</span><a href="/products/">All products &rarr;</a></div>
+      </div>
+    </div>
+    <div class="nav-item"><button type="button" aria-haspopup="true" aria-expanded="false">Solutions <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="nav-panel" role="menu">
+        <div class="np-grid"><a class="np-link" href="/solutions/contact-center/"><span class="npt">Contact Centers</span><span class="npd">Modernize agent tooling and quality assurance.</span></a><a class="np-link" href="/solutions/bpo/"><span class="npt">BPO & Outsourcers</span><span class="npd">Multi-client QA, coverage and reporting at scale.</span></a><a class="np-link" href="/solutions/enterprise/"><span class="npt">Enterprise</span><span class="npd">Governance, security and multi-region rollout.</span></a><a class="np-link" href="/solutions/government/"><span class="npt">Government & Public Sector</span><span class="npd">Compliance, transparency and multilingual service.</span></a></div>
+        <div class="np-foot"><span>By team and sector.</span><a href="/solutions/">All solutions &rarr;</a></div>
+      </div>
+    </div>
+    <div class="nav-item"><button type="button" aria-haspopup="true" aria-expanded="false">Services <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="nav-panel" role="menu">
+        <div class="np-grid"><a class="np-link" href="/services/professional-services/"><span class="npt">Professional Services</span><span class="npd">Contact center transformation — advisory, migration, implementation and enablement.</span></a><a class="np-link" href="/services/managed-services/"><span class="npt">Managed Services</span><span class="npd">We run your quality operations — calibration, reporting and compliance escalation.</span></a></div>
+        <div class="np-foot"><span>Transform faster, or let us run it.</span><a href="/services/">All services &rarr;</a></div>
+      </div>
+    </div>
+    <div class="nav-item"><button type="button" aria-haspopup="true" aria-expanded="false">Integrations <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="nav-panel" role="menu">
+        <div class="np-grid"><a class="np-link" href="/integrations/amazon-connect/"><span class="npt">Amazon Connect</span><span class="npd">CTR events and S3 recording ingestion.</span></a><a class="np-link" href="/integrations/genesys-cloud/"><span class="npt">Genesys Cloud CX</span><span class="npd">AudioHook streaming and org-scoped auth.</span></a><a class="np-link" href="/integrations/twilio/"><span class="npt">Twilio</span><span class="npd">Signed RecordingStatusCallback ingestion.</span></a></div>
+        <div class="np-foot"><span>Ingest from any telephony source.</span><a href="/integrations/">All integrations &rarr;</a></div>
+      </div>
+    </div>
+    <a href="/resources/">Resources</a>
+    <div class="nav-item"><button type="button" aria-haspopup="true" aria-expanded="false">Company <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="nav-panel" role="menu">
+        <div class="np-grid"><a class="np-link" href="/company/"><span class="npt">About PolyglotCX</span><span class="npd">Who we are and why we built the platform.</span></a><a class="np-link" href="/contact/"><span class="npt">Contact</span><span class="npd">Talk to us or book a platform demo.</span></a><a class="np-link" href="/pricing/"><span class="npt">Pricing</span><span class="npd">Plans for AI Quality Management.</span></a><a class="np-link" href="/resources/"><span class="npt">Resources</span><span class="npd">Guides on contact-center technology.</span></a></div>
+      </div>
+    </div>
+  </nav>
+  <div class="nav-cta">
+    <a class="btn-ghost" href="/contact/">Talk to us</a>
+    <a class="btn-grad" href="/contact/">Book a Demo &rarr;</a>
+  </div>
+  <button class="hamb" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer"><span></span><span></span><span></span></button>
+  <div id="scroll-progress"></div>
+</header>
+<div class="drawer" id="mobile-drawer" hidden>
+  <button class="drawer-close" id="drawer-close" aria-label="Close menu">&times;</button>
+  <div class="m-section"><button class="m-toggle" type="button" aria-expanded="false">Products <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div class="m-sub"><a href="/products/ai-quality-management/"><span class="np-dot live"></span>AI Quality Management</a><a href="/products/softphone/"><span class="np-dot dev"></span>Contact Center Softphone</a><a href="/products/agent-desktop/"><span class="np-dot dev"></span>Agent Workspace</a><a href="/products/realtime-agent-assist/"><span class="np-dot dev"></span>Realtime Agent Assist</a><a href="/products/case-management/"><span class="np-dot road"></span>Case Management</a><a href="/products/crm/"><span class="np-dot road"></span>CRM & Customer 360</a><a href="/products/">All products</a></div></div>
+  <div class="m-section"><button class="m-toggle" type="button" aria-expanded="false">Solutions <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div class="m-sub"><a href="/solutions/contact-center/">Contact Centers</a><a href="/solutions/bpo/">BPO & Outsourcers</a><a href="/solutions/enterprise/">Enterprise</a><a href="/solutions/government/">Government & Public Sector</a><a href="/solutions/">All solutions</a></div></div>
+  <div class="m-section"><button class="m-toggle" type="button" aria-expanded="false">Services <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div class="m-sub"><a href="/services/professional-services/">Professional Services</a><a href="/services/managed-services/">Managed Services</a><a href="/services/">All services</a></div></div>
+  <div class="m-section"><button class="m-toggle" type="button" aria-expanded="false">Integrations <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div class="m-sub"><a href="/integrations/amazon-connect/">Amazon Connect</a><a href="/integrations/genesys-cloud/">Genesys Cloud CX</a><a href="/integrations/twilio/">Twilio</a><a href="/integrations/">All integrations</a></div></div>
+  <a class="m-flat" href="/resources/">Resources</a>
+  <a class="m-flat" href="/pricing/">Pricing</a>
+  <a class="m-flat" href="/company/">Company</a>
+  <div class="m-cta">
+    <a class="btn-ghost" href="/contact/">Talk to us</a>
+    <a class="btn-grad" href="/contact/">Book a Demo</a>
+  </div>
+</div>
+<main id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/resources/">Resources</a><span class="sep">/</span><span aria-current="page">Twilio call recording QA: score every recorded call</span></nav>
+
+<section class="phero">
+  <div class="hero-grid-bg" aria-hidden="true"></div>
+  <div class="phero-in">
+    <div class="eyebrow">Guide &middot; Published 2026-12-21</div>
+    <h1>Twilio call recording QA: <span class="gr">score every recorded call</span></h1>
+    <p>If you built your contact center on Twilio, your recordings are already there. Here is how to send each one to automated QA the moment it is ready, securely and without losing long calls.</p>
+    
+  </div>
+</section>
+<section class="wrap"><article class="prose">
+
+<h2>How Twilio recordings reach PolyglotCX</h2>
+<p>When Twilio finishes a recording it can call a URL you choose: the <b>recording status callback</b>. Point that callback at PolyglotCX and each completed recording is collected, transcribed and scored automatically. There is nothing to poll and no batch job to run.</p>
+
+<h2>What happens on each callback</h2>
+<ol>
+<li><b>The signature is checked.</b> Every callback must carry a valid Twilio signature (the <code>X-Twilio-Signature</code> header) for your public PolyglotCX address. Anything else is refused.</li>
+<li><b>Other accounts are refused.</b> Callbacks from a Twilio account other than yours are rejected.</li>
+<li><b>Twilio is answered at once.</b> Twilio waits only about 15 seconds for a reply, so PolyglotCX accepts the callback immediately and downloads the recording afterwards.</li>
+<li><b>The download is retried if needed.</b> If Twilio is slow or a download fails, PolyglotCX retries for about two and a half hours, even across restarts, before giving up and logging an error. Long calls are not lost.</li>
+<li><b>Duplicates are ignored.</b> A recording Twilio sends twice is processed once.</li>
+<li><b>The call enters the pipeline</b>, in the organisation you set for Twilio calls.</li>
+</ol>
+
+<h2>Setup checklist</h2>
+<ul>
+<li>Record the calls you want scored, for example with recording turned on for your <code>&lt;Dial&gt;</code> or through the Twilio API.</li>
+<li>Set the recording status callback (<code>recordingStatusCallback</code>) to your PolyglotCX address, for completed recordings.</li>
+<li>Give PolyglotCX your Twilio Account SID and Auth Token. They are used to check signatures and to download recordings, and are never shown again.</li>
+<li>Import your scorecard and choose the organisation and queue setup for Twilio calls.</li>
+<li>Run a calibration week: QA analysts review a random sample alongside the AI.</li>
+</ul>
+
+<h2>Agents and queues</h2>
+<p>A Twilio recording callback says which call and recording it is, but not which agent handled the call or which queue it came from. If you need per-agent and per-queue scores, PolyglotCX&rsquo;s ingestion API also accepts the agent&rsquo;s login and the queue name with each recording; logins and queues it does not recognise appear in contact-centre mapping to be linked once. We will help you choose the right route during setup.</p>
+
+<h2>What you get for each call</h2>
+<ul>
+<li>A transcript with automatic language detection (40+ languages, code-switching included) and custom vocabulary.</li>
+<li>PII redaction before any AI model sees the text, with an audit trail.</li>
+<li>A weighted scorecard evaluation with a justification and transcript quote for every criterion.</li>
+<li>Role-specific summaries, a coaching plan and, optionally, a CRM-ready ticket.</li>
+<li>Results published onward over Kafka for your CRM, BI and alerting.</li>
+</ul>
+<p>See the <a href="/integrations/twilio/">Twilio integration page</a>, or our guides for <a href="/resources/amazon-connect-automated-qa/">Amazon Connect</a> and <a href="/resources/genesys-cloud-automated-qa/">Genesys Cloud</a>.</p>
+
+<h2>Frequently asked questions</h2>
+<div class="faq"><div class="faq-i"><button class="faq-q" type="button" aria-expanded="false">How do I send Twilio recordings to PolyglotCX?<span aria-hidden="true">+</span></button><div class="faq-a"><div><p>Set the recording status callback for your recorded calls to your PolyglotCX address. Each completed recording is then collected, transcribed and scored automatically.</p></div></div></div><div class="faq-i"><button class="faq-q" type="button" aria-expanded="false">Is the Twilio callback secure?<span aria-hidden="true">+</span></button><div class="faq-a"><div><p>Yes. Every callback must carry a valid Twilio signature, callbacks from other Twilio accounts are refused, and recordings are downloaded only from Twilio using your Account SID and Auth Token.</p></div></div></div><div class="faq-i"><button class="faq-q" type="button" aria-expanded="false">What happens to long recordings?<span aria-hidden="true">+</span></button><div class="faq-a"><div><p>PolyglotCX answers Twilio immediately and downloads the recording in the background, retrying for about two and a half hours if needed, so long calls are not lost to Twilio&rsquo;s callback timeout.</p></div></div></div><div class="faq-i"><button class="faq-q" type="button" aria-expanded="false">Can scores be broken down by agent?<span aria-hidden="true">+</span></button><div class="faq-a"><div><p>The Twilio callback does not identify the agent. To score by agent and queue, send the agent&rsquo;s login and queue name with each recording through the PolyglotCX ingestion API.</p></div></div></div></div>
+</article></section>
+<div class="cta-band reveal">
+  <h2>See it on your own calls</h2>
+  <p>Book a working session and we&rsquo;ll run your recordings through automated QA and coaching, live.</p>
+  <a class="btn-xl primary" href="/contact/">Book a Demo &rarr;</a>
+</div>
+
+</main>
+<footer>
+  <div class="foot-g">
+    <div>
+      <a class="logo" href="/" aria-label="PolyglotCX home"><svg viewBox="0 0 48 44" style="width:30px;height:28px" fill="none" aria-hidden="true"><rect x="1" y="3" width="31" height="27" rx="8" fill="#3B82F6"/><path d="M8 28v10l11-9z" fill="#3B82F6"/><rect x="7" y="11" width="3.4" height="11" rx="1.7" fill="#DCE9FF"/><rect x="12.6" y="7.5" width="3.4" height="18" rx="1.7" fill="#FFFFFF"/><rect x="18.2" y="12.5" width="3.4" height="9" rx="1.7" fill="#DCE9FF"/><rect x="23.8" y="9" width="3.4" height="15" rx="1.7" fill="#FFFFFF"/><rect x="34" y="6" width="13" height="9" rx="4.5" fill="#14B8A6"/><circle cx="37.6" cy="10.5" r="1.15" fill="#fff"/><circle cx="40.6" cy="10.5" r="1.15" fill="#fff"/><circle cx="43.6" cy="10.5" r="1.15" fill="#fff"/><rect x="33.5" y="21.5" width="12.5" height="9.5" rx="4.75" fill="#F59E0B"/><rect x="36.6" y="24" width="1.9" height="4.5" rx=".95" fill="#fff"/><rect x="39.7" y="23.1" width="1.9" height="6.3" rx=".95" fill="#fff"/><rect x="42.8" y="24.6" width="1.9" height="3.6" rx=".95" fill="#fff"/></svg><span class="logo-t" style="font-size:18px">Polyglot<span>CX</span></span></a>
+      <p class="foot-d">PolyglotCX is a contact center transformation platform &mdash; AI quality management, a softphone, an agent workspace and realtime agent assist that connect to the telephony and CCaaS you already run. AI Quality Management is available today; Softphone, Agent Workspace and Realtime Agent Assist are in active development, with Case Management and CRM on the roadmap. PolyglotCX is a software provider, not a telecommunications carrier.</p>
+    </div>
+    <div><div class="foot-h">Products</div><ul class="foot-l"><li><a href="/products/ai-quality-management/">AI Quality Management</a></li><li><a href="/products/softphone/">Contact Center Softphone</a></li><li><a href="/products/agent-desktop/">Agent Workspace</a></li><li><a href="/products/realtime-agent-assist/">Realtime Agent Assist</a></li><li><a href="/products/case-management/">Case Management</a></li><li><a href="/products/crm/">CRM &amp; Customer 360</a></li><li><a href="/products/">All products</a></li></ul></div>
+    <div><div class="foot-h">Solutions</div><ul class="foot-l"><li><a href="/solutions/contact-center/">Contact Centers</a></li><li><a href="/solutions/bpo/">BPO &amp; Outsourcers</a></li><li><a href="/solutions/enterprise/">Enterprise</a></li><li><a href="/solutions/government/">Government</a></li><li><a href="/integrations/">Integrations</a></li><li><a href="/pricing/">Pricing</a></li></ul></div>
+    <div><div class="foot-h">Services</div><ul class="foot-l"><li><a href="/services/professional-services/">Professional Services</a></li><li><a href="/services/managed-services/">Managed Services</a></li><li><a href="/services/professional-services/">Contact Center Transformation</a></li><li><a href="/services/">All services</a></li></ul></div>
+    <div><div class="foot-h">Company</div><ul class="foot-l"><li><a href="/company/">About</a></li><li><a href="/resources/">Resources</a></li><li><a href="/contact/">Contact</a></li><li><a href="/contact/">Book a demo</a></li><li><a href="mailto:contactus@polyglotcx.com">contactus@polyglotcx.com</a></li><li><a href="https://www.linkedin.com/company/polyglotcx/">LinkedIn</a></li></ul></div>
+  </div>
+  <div class="foot-b">
+    <span>&copy; 2026 PolyglotCX. All rights reserved.</span>
+    <span>Bengaluru, India &middot; serving APAC and beyond</span>
+  </div>
+  <p class="foot-legal">PolyglotCX provides software for contact center transformation &mdash; AI quality management, a softphone and an agent workspace. PolyglotCX is not a telecommunications carrier and does not provide PSTN, SIP trunking or telephony/carrier services; voice connectivity is provided by your existing telephony provider or CCaaS (e.g. Amazon Connect, Genesys Cloud, Twilio, or your own SIP trunk).</p>
+</footer>
+<a class="sticky-cta" id="sticky-cta" href="/contact/">Book a Demo</a>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>
