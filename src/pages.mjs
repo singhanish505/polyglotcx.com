@@ -63,7 +63,7 @@ const STATS_BAND = `
 <section class="stats-band">
   <div class="stats-in">
     <div class="stat reveal"><div class="sv">100%</div><div class="sl">of calls QA-evaluated<br><b>vs the 1&ndash;3% industry norm</b></div></div>
-    <div class="stat reveal"><div class="sv">&lt;90s</div><div class="sl">to process a 5-minute call<br><b>end-to-end</b></div></div>
+    <div class="stat reveal"><div class="sv">~1 min</div><div class="sl">to process a 5-minute call<br><b>end-to-end</b></div></div>
     <div class="stat reveal"><div class="sv">20&rarr;2</div><div class="sl">minutes per QA review<br><b>a 90% reduction</b></div></div>
     <div class="stat reveal"><div class="sv">40+</div><div class="sl">languages auto-detected<br><b>including code-switching</b></div></div>
   </div>
@@ -322,7 +322,7 @@ const aiqmFaq = faq([
   ['How accurate is it on multilingual and code-switched calls?', 'Language is auto-detected per call and mixed-language speech is transcribed natively. Custom vocabulary — product names, acronyms, competitor terms — is scoped per queue or organisation and applied at transcription time and as post-ASR correction.'],
   ['What is Screen Behaviour QA?', 'Upload an agent screen recording and vision AI scores how the call was actually worked: CRM vs idle vs distraction time, hold overuse, after-call work duration and eight behaviour flags, with a frame-by-frame coaching timeline.'],
   ['How does it connect to our telephony?', 'Native connectors for Genesys Cloud, Amazon Connect, NICE CXone, Five9 and Dynamics 365 Contact Center, plus Genesys AudioHook, Twilio callbacks, SIPREC, Kafka/Kinesis, S3 and directory watchers, REST and WebSocket. Every source is validated, deduplicated by content hash and processed identically.'],
-  ['How fast can we go live?', 'A typical 5-minute call processes end-to-end in under 90 seconds. A new organisation is onboarded in under 5 minutes and most telephony integrations connect within a day.'],
+  ['How fast can we go live?', 'A typical 5-minute call processes end-to-end, including QA scoring, in about a minute. A new organisation is onboarded in under 5 minutes and most telephony integrations connect within a day.'],
 ]);
 
 const aiqm = {
@@ -1348,7 +1348,7 @@ ${ctaBand({ h2: 'QA coverage without the headcount', p: 'Tell us your volumes an
 // Capabilities that ship today — described here, and linked to the live product.
 const CAPABILITIES = [
   ['Quality management', 'Contact center quality management', 'What contact center QA is &mdash; coverage, scorecards, calibration and coaching &mdash; and how PolyglotCX runs all of it automatically, on 100% of calls.'],
-  ['AI Quality Management', 'Automated AI quality assurance', 'Every call scored against your weighted scorecard automatically &mdash; 100% coverage, in any language, in under 90 seconds per call.'],
+  ['AI Quality Management', 'Automated AI quality assurance', 'Every call scored against your weighted scorecard automatically &mdash; 100% coverage, in any language, in about a minute per call.'],
   ['AI call scoring', 'Evidence-backed scoring', 'A per-criterion score with a direct transcript quote behind it, plus supervisor calibration kept side by side with the AI score.'],
   ['Agent coaching', 'AI agent coaching &amp; Coaching Hub', 'Every evaluation generates a coaching plan; the Coaching Hub turns those into programs, scheduled sessions and tracked, due-dated action items.'],
   ['Speech analytics', 'Speech &amp; conversation analytics', 'Transcription, diarization, sentiment, topics and compliance analysis across every voice conversation &mdash; the input to scoring and coaching.'],

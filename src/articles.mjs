@@ -40,7 +40,7 @@ export const ARTICLES = [
 <p>On mixed-language calls, a score without proof is hard to defend. Each criterion should carry a justification and a direct quote from the transcript, checked against the transcript, with unverified quotes routed to human review.</p>
 
 <h2>How PolyglotCX handles a Hinglish call</h2>
-<p>Every call flows through the same <a href="/products/ai-quality-management/">AI Quality Management</a> pipeline: transcription with automatic language detection, optional speaker diarization, pre-LLM PII redaction, call analysis, grounding of every claim to a timestamp, a CRM-ready ticket, and a weighted scorecard evaluation with evidence quotes. A five-minute call is processed end to end in under 90 seconds, and 100% of calls are evaluated &mdash; not a sample.</p>
+<p>Every call flows through the same <a href="/products/ai-quality-management/">AI Quality Management</a> pipeline: transcription with automatic language detection, optional speaker diarization, pre-LLM PII redaction, call analysis, grounding of every claim to a timestamp, a CRM-ready ticket, and a weighted scorecard evaluation with evidence quotes. A five-minute call is processed end to end in about a minute, and 100% of calls are evaluated &mdash; not a sample.</p>
 
 <h2>Where to start</h2>
 <p>Pick one queue with a high share of mixed-language calls. Run a few hundred recent calls through automated QA, compare the AI scores with your QA team&rsquo;s on the same calls, and calibrate. That comparison tells you more than any vendor demo.</p>
@@ -70,7 +70,7 @@ export const ARTICLES = [
 <h2>What changes with AI-scored QA</h2>
 <ul>
 <li><b>Coverage:</b> every call is evaluated against the client&rsquo;s weighted scorecard, not a sample.</li>
-<li><b>Speed:</b> a five-minute call is processed end to end in under 90 seconds; manual review time falls from about 20 minutes per call to about 2.</li>
+<li><b>Speed:</b> a five-minute call is processed end to end in about a minute; manual review time falls from about 20 minutes per call to about 2.</li>
 <li><b>Evidence:</b> each criterion carries a justification and a transcript quote, which makes scores defensible in client reviews and agent disputes.</li>
 <li><b>Coaching:</b> every evaluation produces a coaching plan, so QA analysts spend time improving agents rather than listening.</li>
 </ul>

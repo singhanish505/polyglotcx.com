@@ -57,7 +57,7 @@ end-to-end 0.0s
 100%
 of calls QA-evaluated vs the 1–3% industry norm
 
-<90s
+~1 min
 to process a 5-minute call end-to-end
 
 20→2
@@ -401,7 +401,7 @@ Book a Demo → See pricing
 100%
 of calls QA-evaluated vs the 1–3% industry norm
 
-<90s
+~1 min
 to process a 5-minute call end-to-end
 
 20→2
@@ -726,7 +726,7 @@ What is Screen Behaviour QA? + Upload an agent screen recording and vision AI sc
 
 How does it connect to our telephony? + Native connectors for Genesys Cloud, Amazon Connect, NICE CXone, Five9 and Dynamics 365 Contact Center, plus Genesys AudioHook, Twilio callbacks, SIPREC, Kafka/Kinesis, S3 and directory watchers, REST and WebSocket. Every source is validated, deduplicated by content hash and processed identically.
 
-How fast can we go live? + A typical 5-minute call processes end-to-end in under 90 seconds. A new organisation is onboarded in under 5 minutes and most telephony integrations connect within a day.
+How fast can we go live? + A typical 5-minute call processes end-to-end, including QA scoring, in about a minute. A new organisation is onboarded in under 5 minutes and most telephony integrations connect within a day.
 
 ### Two minutes. One call. Full intelligence.
 
@@ -2196,7 +2196,7 @@ What contact center QA is — coverage, scorecards, calibration and coaching —
 Available now AI Quality Management
 
 #### Automated AI quality assurance
-Every call scored against your weighted scorecard automatically — 100% coverage, in any language, in under 90 seconds per call.
+Every call scored against your weighted scorecard automatically — 100% coverage, in any language, in about a minute per call.
 Available now AI call scoring
 
 #### Evidence-backed scoring
@@ -2380,7 +2380,7 @@ On mixed-language calls, a score without proof is hard to defend. Each criterion
 
 ### How PolyglotCX handles a Hinglish call
 
-Every call flows through the same AI Quality Management pipeline: transcription with automatic language detection, optional speaker diarization, pre-LLM PII redaction, call analysis, grounding of every claim to a timestamp, a CRM-ready ticket, and a weighted scorecard evaluation with evidence quotes. A five-minute call is processed end to end in under 90 seconds, and 100% of calls are evaluated — not a sample.
+Every call flows through the same AI Quality Management pipeline: transcription with automatic language detection, optional speaker diarization, pre-LLM PII redaction, call analysis, grounding of every claim to a timestamp, a CRM-ready ticket, and a weighted scorecard evaluation with evidence quotes. A five-minute call is processed end to end in about a minute, and 100% of calls are evaluated — not a sample.
 
 ### Where to start
 
@@ -2422,7 +2422,7 @@ Indian BPOs add two more pressures: many clients, each with its own scorecard an
 
 - Coverage: every call is evaluated against the client's weighted scorecard, not a sample.
 
-- Speed: a five-minute call is processed end to end in under 90 seconds; manual review time falls from about 20 minutes per call to about 2.
+- Speed: a five-minute call is processed end to end in about a minute; manual review time falls from about 20 minutes per call to about 2.
 
 - Evidence: each criterion carries a justification and a transcript quote, which makes scores defensible in client reviews and agent disputes.
 
