@@ -1176,8 +1176,8 @@ ${phero({ eyebrow: 'Integrations', h1: 'Works with the stack <span class="gr">yo
     <div class="plat-c reveal"><div class="pn">ServiceNow</div><div class="pd">CSM</div></div>
     <div class="plat-c reveal"><div class="pn">Zendesk</div><div class="pd">Support</div></div>
     <div class="plat-c reveal"><div class="pn">Freshdesk</div><div class="pd">tickets</div></div>
-    <div class="plat-c reveal"><div class="pn">Zoho Desk</div><div class="pd">tickets</div></div>
-    <div class="plat-c reveal"><div class="pn">HubSpot</div><div class="pd">Service Hub</div></div>
+    <div class="plat-c reveal"><div class="pn">Zoho Desk</div><div class="pd">in testing</div></div>
+    <div class="plat-c reveal"><div class="pn">HubSpot</div><div class="pd">Service Hub &middot; in testing</div></div>
     <div class="plat-c reveal"><div class="pn">+ Kafka events</div><div class="pd">your BI &amp; alerting</div></div>
   </div>
   <div class="eyebrow reveal" style="margin-top:60px">Developer-first</div>

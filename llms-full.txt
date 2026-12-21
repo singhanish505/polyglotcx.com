@@ -1998,10 +1998,10 @@ Freshdesk
 tickets
 
 Zoho Desk
-tickets
+in testing
 
 HubSpot
-Service Hub
+Service Hub · in testing
 
 + Kafka events
 your BI & alerting
