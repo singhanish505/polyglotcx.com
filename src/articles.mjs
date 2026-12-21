@@ -793,6 +793,14 @@ export const ARTICLES = [
 <h2>5. Staff calibration with Hindi readers</h2>
 <p>The people who calibrate the AI must read the script your transcripts are in, and know the regional Hindi your customers speak. A reviewer from Delhi may not judge a Bhojpuri- or Marwari-influenced call the way a reviewer from Patna or Jodhpur would. Have at least two Hindi-reading reviewers score the same calls so you know how much they agree with each other before you compare either of them with the AI.</p>
 
+<h2>6. Summaries, practice and training in Hindi</h2>
+<p>QA does not end with the score. Three things help Hindi-speaking teams act on it:</p>
+<ul>
+<li><b>Summaries in the language your team reads.</b> Each of the four summaries for a call &mdash; CRM summary, customer recap, supervisor note and compliance check &mdash; can be written in Hindi, in English or in the language of the conversation. Set it for the organisation and change it for one queue. The fact check still compares every claim with the transcript by meaning, even when the summary and the call are in different languages.</li>
+<li><b>Practice with an AI customer.</b> Agents practise a typed conversation in Hindi, Hinglish or English with a made-up customer, built around the scorecard items they missed: a blocked debit card, a failed UPI payment, an EMI bounce charge and other common situations. At the end they get feedback on those items &mdash; met, partly met or missed &mdash; with their own words as evidence. Practice is never counted in scores.</li>
+<li><b>Knowledge checks from your SOPs.</b> Upload a procedure as PDF, Word or text, and AI writes multiple-choice questions from it in Hindi, Hinglish or English, each with the SOP&rsquo;s own words as its source. A QA manager reviews and publishes the check; supervisors give it to agents with a due date and see which questions most agents get wrong.</li>
+</ul>
+
 <h2>How to test before you go live</h2>
 <ol>
 <li><b>Build a test set</b> of 30&ndash;50 recent Hindi calls. Include the accents your customers have, poor mobile audio, calls with amounts and disclosures, and your most difficult complaints.</li>
@@ -811,6 +819,7 @@ export const ARTICLES = [
 <li>Redaction tested on numbers read in pairs and as digits</li>
 <li>Disclosure items carry the approved Hindi wording</li>
 <li>Scores calibrated against two or more Hindi-reading reviewers</li>
+<li>Summary language, practice and knowledge checks set to what your team reads</li>
 </ul>
 <p>PolyglotCX <a href="/products/ai-quality-management/">AI Quality Management</a> runs this pipeline on 100% of calls. For other Indian languages and APAC markets, see <a href="/resources/indian-and-apac-languages-call-qa/">call QA in Indian and APAC languages</a>.</p>
 `,
@@ -819,6 +828,7 @@ export const ARTICLES = [
       ['Why would a Hindi call be transcribed as Urdu?', 'Spoken Hindi and Urdu are very close, so an engine detecting the language on its own can choose Urdu and write the call in Urdu script. Set the organisation&rsquo;s expected language to Hindi to stop this.'],
       ['Do we need a separate scorecard for Hindi calls?', 'No. Items describe behaviour, so one scorecard works across languages. Add the approved Hindi wording to disclosure items, and describe courtesy in terms of respectful forms such as आप, not only English phrases.'],
       ['Is personal data redacted on Hindi calls?', 'Yes. Cards, security codes, Aadhaar and PAN are always redacted, digits read one by one in Devanagari or Roman letters are caught, and names and addresses given after cues such as “मेरा नाम” and “मेरा पता” are removed. Numbers read in pairs, such as “चौंतीस छप्पन”, are not caught by the digit rule, so test how your customers read numbers out.'],
+      ['Can summaries, practice and training be in Hindi?', 'Yes. Call summaries can be written in Hindi, English or the language of the conversation, per organisation or queue. Agents can practise with an AI customer in Hindi, Hinglish or English, and knowledge checks written from your SOPs can be in the same three languages.'],
       ['Are the evidence quotes in Hindi?', 'Yes. Each score&rsquo;s evidence is a quote from the transcript, checked against it, so it is in the language that was spoken. Calibrate with reviewers who read Hindi.'],
     ],
   },

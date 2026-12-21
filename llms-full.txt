@@ -646,6 +646,14 @@ Coaching Hub
 
 Turn AI coaching plans into structured programs, enrollments, sessions and due-dated action items. The needs-coaching radar flags low scorers automatically.
 
+Practice with an AI Customer
+
+Agents practise a typed conversation with an AI customer built around the scorecard items they missed, in English, Hindi or Hinglish, then get feedback on each item with their own words as evidence. Never counted in scores.
+
+Knowledge Checks from SOPs
+
+Upload an SOP and AI writes multiple-choice questions from it, each with its source quote. QA managers review and publish them; supervisors assign them with due dates and see which questions agents get wrong.
+
 Chat & Email QA
 
 Chat and email conversations are evaluated like calls — on their own scorecards, with the same evidence, coaching and review workflow.
@@ -721,6 +729,8 @@ How do we pick calls for human review? + Reviews → Pick calls to evaluate draw
 Will supervisors trust AI scores? + Every score carries evidence: a justification plus a direct transcript quote per criterion. Supervisors can calibrate any score, and both the AI score and the calibrated score are kept side by side.
 
 How accurate is it on multilingual and code-switched calls? + Language is auto-detected per call and mixed-language speech is transcribed natively. Custom vocabulary — product names, acronyms, competitor terms — is scoped per queue or organisation and applied at transcription time and as post-ASR correction.
+
+Can summaries and coaching be in Hindi or other languages? + Yes. Each call summary can be written in English, Hindi, another Indian language such as Tamil, Bengali or Marathi, or the language of the conversation, set per organisation or queue. Practice with an AI customer and knowledge checks from SOPs work in English, Hindi and Hinglish.
 
 What is Screen Behaviour QA? + Upload an agent screen recording and vision AI scores how the call was actually worked: CRM vs idle vs distraction time, hold overuse, after-call work duration and eight behaviour flags, with a frame-by-frame coaching timeline.
 
@@ -3409,6 +3419,16 @@ Every score comes with a justification and a quote from the transcript as eviden
 
 The people who calibrate the AI must read the script your transcripts are in, and know the regional Hindi your customers speak. A reviewer from Delhi may not judge a Bhojpuri- or Marwari-influenced call the way a reviewer from Patna or Jodhpur would. Have at least two Hindi-reading reviewers score the same calls so you know how much they agree with each other before you compare either of them with the AI.
 
+### 6. Summaries, practice and training in Hindi
+
+QA does not end with the score. Three things help Hindi-speaking teams act on it:
+
+- Summaries in the language your team reads. Each of the four summaries for a call — CRM summary, customer recap, supervisor note and compliance check — can be written in Hindi, in English or in the language of the conversation. Set it for the organisation and change it for one queue. The fact check still compares every claim with the transcript by meaning, even when the summary and the call are in different languages.
+
+- Practice with an AI customer. Agents practise a typed conversation in Hindi, Hinglish or English with a made-up customer, built around the scorecard items they missed: a blocked debit card, a failed UPI payment, an EMI bounce charge and other common situations. At the end they get feedback on those items — met, partly met or missed — with their own words as evidence. Practice is never counted in scores.
+
+- Knowledge checks from your SOPs. Upload a procedure as PDF, Word or text, and AI writes multiple-choice questions from it in Hindi, Hinglish or English, each with the SOP's own words as its source. A QA manager reviews and publishes the check; supervisors give it to agents with a due date and see which questions most agents get wrong.
+
 ### How to test before you go live
 
 - Build a test set of 30–50 recent Hindi calls. Include the accents your customers have, poor mobile audio, calls with amounts and disclosures, and your most difficult complaints.
@@ -3437,6 +3457,8 @@ The people who calibrate the AI must read the script your transcripts are in, an
 
 - Scores calibrated against two or more Hindi-reading reviewers
 
+- Summary language, practice and knowledge checks set to what your team reads
+
 PolyglotCX AI Quality Management runs this pipeline on 100% of calls. For other Indian languages and APAC markets, see call QA in Indian and APAC languages .
 
 ### Frequently asked questions
@@ -3448,6 +3470,8 @@ Why would a Hindi call be transcribed as Urdu? + Spoken Hindi and Urdu are very 
 Do we need a separate scorecard for Hindi calls? + No. Items describe behaviour, so one scorecard works across languages. Add the approved Hindi wording to disclosure items, and describe courtesy in terms of respectful forms such as आप, not only English phrases.
 
 Is personal data redacted on Hindi calls? + Yes. Cards, security codes, Aadhaar and PAN are always redacted, digits read one by one in Devanagari or Roman letters are caught, and names and addresses given after cues such as “मेरा नाम” and “मेरा पता” are removed. Numbers read in pairs, such as “चौंतीस छप्पन”, are not caught by the digit rule, so test how your customers read numbers out.
+
+Can summaries, practice and training be in Hindi? + Yes. Call summaries can be written in Hindi, English or the language of the conversation, per organisation or queue. Agents can practise with an AI customer in Hindi, Hinglish or English, and knowledge checks written from your SOPs can be in the same three languages.
 
 Are the evidence quotes in Hindi? + Yes. Each score's evidence is a quote from the transcript, checked against it, so it is in the language that was spoken. Calibrate with reviewers who read Hindi.
 
