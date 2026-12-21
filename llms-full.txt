@@ -1996,6 +1996,22 @@ Read guide Guide
 
 #### AI contact center QA: a buyer's guide
 What to evaluate in automated call QA, and the questions that expose weak vendors.
+Read guide Template
+
+#### Call center QA scorecard: a free template and how to use it
+A copy-ready QA scorecard with sections, weights and pass rules, and how to write criteria that score consistently.
+Read guide Guide
+
+#### How many calls should QA review? Sampling vs 100% coverage
+What a few calls per agent can and cannot tell you, the real cost of manual QA, and the case for 100% coverage.
+Read guide Guide
+
+#### Voice bot and IVR QA: score your bots like your agents
+The metrics that matter for voice bots and IVRs in production, and what a bot scorecard looks like.
+Read guide Comparison
+
+#### Observe.AI vs Convin vs PolyglotCX: AI QA compared
+What each vendor says publicly about automated QA, where PolyglotCX differs, and the questions to ask in a pilot.
 Read guide
 
 Guides & explainers
@@ -2336,6 +2352,346 @@ What is AI contact center QA? + Software that transcribes and evaluates customer
 What should I look for in AI QA software? + Evidence behind every score, transparent cost per call, support for your languages, PII redaction before any AI model, a full QA workflow, coaching, and support for your telephony and bots.
 
 How do I test an AI QA vendor? + Run a pilot on your own recordings, including your hardest calls, and compare the AI scores with your QA team's scores on the same calls.
+
+### See it on your own calls
+
+Book a working session and we'll run your recordings through automated QA and coaching, live.
+
+Book a Demo →
+
+---
+URL: https://polyglotcx.com/resources/call-center-qa-scorecard-template/
+Title: Call Center QA Scorecard Template (Free) | PolyglotCX
+
+Template · Published 2026-12-21
+
+## Call center QA scorecard: a free template and how to use it
+
+A good scorecard is short, weighted towards what matters, and written so two reviewers score the same call the same way. Here is a template you can copy, and the rules behind it.
+
+### What a QA scorecard is for
+
+A quality assurance scorecard (also called a QA form or evaluation form) turns "was this a good call?" into a list of specific questions with weights. It does three jobs: it tells agents what good looks like, it gives reviewers a consistent way to score, and it produces numbers you can trend by agent, team and queue.
+
+Most scorecards fail at the second job. If two experienced reviewers give the same call 72 and 88, the form is the problem, not the reviewers.
+
+### The template
+
+Copy this as a starting point and adapt the criteria and weights to your queue. Weights add up to 100.
+
+Section Criterion Scoring Weight
+
+Opening Greeted the customer and gave their name and the company name Yes / No 3
+Verified the customer's identity using the required steps before discussing the account Yes / No · critical 10
+Understanding Let the customer explain without interrupting Yes / Partly / No 5
+Asked questions that confirmed the real reason for the call Yes / Partly / No 10
+Summarised the issue back to the customer before solving it Yes / No 5
+Resolution Gave accurate information, in line with current policy Yes / Partly / No 15
+Resolved the issue, or set a clear next step with a time frame Yes / Partly / No 15
+Used the correct process and systems (for example, logged the case) Yes / No 5
+Compliance Read the mandatory disclosures for this call type, in full Yes / No / N/A · critical 10
+Did not ask for or repeat sensitive data that is not needed (full card number, passwords) Yes / No · critical 5
+Communication Clear, polite and free of jargon; matched the customer's language Yes / Partly / No 7
+Showed empathy where the customer was upset or the issue was serious Yes / Partly / No / N/A 5
+Closing Confirmed the customer had nothing else and closed politely Yes / No 5
+
+Scoring rules: Yes = full weight, Partly = half, No = zero. An N/A criterion is removed and the score is calculated out of the remaining weight. A No on any critical item fails the call regardless of the total, and the call goes to a QA lead.
+
+### How to write criteria that score consistently
+
+#### 1. One behaviour per line
+
+"Was polite and resolved the issue" is two questions. When an agent does one and not the other, reviewers split. Separate them.
+
+#### 2. Describe what you would hear
+
+"Showed ownership" means different things to different people. "Said what they would do next and by when" can be checked against the recording, by a person or by AI.
+
+#### 3. Use the smallest scale that works
+
+Yes / No for rules, Yes / Partly / No for judgement. Five-point and ten-point scales feel precise but produce more disagreement, not more information.
+
+#### 4. Mark critical items instead of inflating their weight
+
+Identity checks and mandatory disclosures are pass or fail. Giving them 40% of the score still lets a call that skipped them pass on charm. A critical flag does not.
+
+#### 5. Allow N/A honestly
+
+Empathy criteria on a two-minute balance enquiry, or a disclosure that only applies to sales calls, should be N/A, not a free pass or an unfair fail.
+
+#### 6. Keep it short
+
+Ten to fifteen criteria is enough for most queues. Every extra line adds review time and dilutes the ones that matter.
+
+### One scorecard per kind of conversation
+
+Calls, chats and emails need different criteria: there is no tone of voice in an email, and a chat agent may handle three customers at once. Bots and IVRs need different criteria again, focused on containment and hand-off rather than empathy (see voice bot and IVR QA ). Sales and service queues differ too. Keep one form per kind of conversation rather than one form with dozens of N/A lines.
+
+### Calibrate before you trust the numbers
+
+Pick ten recent calls. Have every reviewer score them independently, then compare. Where scores differ, the criterion wording is usually the cause: rewrite it and repeat. Do this when you launch a form and then on a regular cadence, because policies and reviewers both drift.
+
+### Using this template with AI scoring
+
+The rules above are exactly what makes a scorecard work for automated QA: one observable behaviour per line, clear scales and explicit critical items. In PolyglotCX AI Quality Management you import your existing form, keep its version history, and every call, chat and email is scored against it with a justification and a transcript quote for each criterion. Rules can auto-approve strong evaluations, flag borderline ones and escalate compliance failures, and reviewers calibrate the AI on a random sample, with both scores kept side by side.
+
+### Frequently asked questions
+
+What should a call center QA scorecard include? + Opening and identity verification, understanding the customer's need, accurate resolution, compliance items such as mandatory disclosures, communication quality and closing, each with a weight and a clear scoring scale.
+
+How many criteria should a QA scorecard have? + Ten to fifteen is enough for most queues. More criteria add review time and dilute the items that matter most.
+
+How should compliance items be scored? + As critical pass or fail items. A failed critical item fails the call regardless of the total score, instead of being outweighed by other criteria.
+
+Can AI score calls against our own scorecard? + Yes. PolyglotCX imports your existing scorecard and scores 100% of calls, chats and emails against it, with a justification and transcript quote for every criterion.
+
+### See it on your own calls
+
+Book a working session and we'll run your recordings through automated QA and coaching, live.
+
+Book a Demo →
+
+---
+URL: https://polyglotcx.com/resources/call-center-qa-sampling-vs-100-percent-coverage/
+Title: How Many Calls Should QA Review per Agent? | PolyglotCX
+
+Guide · Published 2026-12-21
+
+## How many calls should QA review? Sampling vs 100% coverage
+
+Most QA teams review a handful of calls per agent each month. Here is what that sample can tell you, what it misses, and the arithmetic behind moving to 100% coverage.
+
+### The usual answer: a few calls per agent per month
+
+Manual QA programmes commonly review somewhere between two and ten calls per agent per month. Across a contact center that usually works out at 1–3% of calls, and often less. The limit is time: a reviewer listens to the call, re-listens to the important parts and fills in the form, which takes around 20 minutes for a typical call.
+
+### A worked example
+
+Take a team of 50 agents , each handling 40 calls a day over 22 working days . That is 880 calls per agent and 44,000 calls a month .
+
+QA approach Calls reviewed Share of calls Reviewer time per month
+
+4 calls per agent, manual 200 0.45% ~67 hours
+2% of calls, manual 880 2% ~293 hours (about 1.8 full-time reviewers)
+100% of calls, manual 44,000 100% ~14,700 hours (about 92 full-time reviewers)
+100% scored by AI, people review 5 per agent 44,000 scored, 250 reviewed 100% ~8 hours of review at 2 minutes each, plus calibration time
+
+Assumes 20 minutes per manual review, 2 minutes to check an AI evaluation and 160 working hours per reviewer per month. Change the numbers to match your own team; the shape of the result does not change.
+
+### What a small sample can tell you
+
+A handful of calls is enough to coach on habits : an agent who never summarises the issue, or who rushes the close, will show it in almost any call. Samples are also how you calibrate reviewers and check that the scorecard itself makes sense.
+
+### What a small sample misses
+
+A sample is poor at finding rare but serious events , which is where most compliance and customer risk sits. The arithmetic is simple:
+
+- Suppose an agent skips a mandatory disclosure on 5% of calls . Out of 880 calls a month, that is 44 non-compliant calls.
+
+- The chance that a random sample of 4 calls contains none of them is 0.95 4 , about 81% .
+
+- So in roughly four months out of five, that agent's QA score shows full compliance while 44 calls a month go out without the disclosure.
+
+The same applies to individual scores. An agent's monthly score from four calls can swing by ten or more points from one month to the next simply because of which calls were picked, which makes rankings and incentives tied to those scores hard to defend.
+
+Samples also tend not to be random. Reviewers skip very long calls, calls in languages they do not speak and calls with poor audio, and those are often the calls that matter most.
+
+### What 100% coverage changes
+
+- Every compliance failure is visible , not just the ones that happened to be sampled.
+
+- Scores are stable because they are based on all of an agent's calls.
+
+- Trends appear in days , for example a new policy that agents are explaining wrongly.
+
+- Reviewers change jobs : from listening and scoring to checking, calibrating and coaching.
+
+### What 100% coverage does not replace
+
+People still need to review a fair random sample to keep the AI honest, handle disputes from agents, and coach. That is why PolyglotCX includes a QA desk alongside automated scoring: draw N random calls per agent filtered by queue, channel, call length or sentiment, route evaluations through review, let agents dispute and appeal to a QA manager, and calibrate reviewers against each other and the AI. Every score carries a justification and a transcript quote, so a reviewer can check it in about two minutes instead of re-listening to the whole call.
+
+### Where to start
+
+Take one queue and one month of calls. Score them all with AI, have your QA team review the same random sample they would have reviewed anyway, and compare. You will see how closely the AI agrees with your reviewers, and how many issues the sample would have missed.
+
+### Frequently asked questions
+
+How many calls should QA review per agent? + Manual programmes commonly review between two and ten calls per agent per month, around 1–3% of calls. That is enough to coach on habits but too few to reliably catch rare compliance failures.
+
+How long does it take to manually QA a call? + Around 20 minutes for a typical call, including listening, re-listening to key moments and completing the scorecard. Checking an AI evaluation with evidence quotes takes about 2 minutes.
+
+Is a random sample of calls statistically reliable? + For habits that appear on most calls, yes. For rare events it is not: if an agent fails a compliance step on 5% of calls, a 4-call sample misses it about 81% of the time.
+
+Does 100% AI QA remove the need for human reviewers? + No. Reviewers move from scoring to checking a random sample, handling disputes, calibrating the AI and coaching agents.
+
+### See it on your own calls
+
+Book a working session and we'll run your recordings through automated QA and coaching, live.
+
+Book a Demo →
+
+---
+URL: https://polyglotcx.com/resources/voice-bot-ivr-quality-assurance/
+Title: Voice Bot and IVR QA: How to Score Your Bots | PolyglotCX
+
+Guide · Published 2026-12-21
+
+## Voice bot and IVR QA: score your bots like your agents
+
+AI voice bots and IVRs now handle a large share of calls, yet most QA programmes only score people. Here is how to measure bot conversations in production and what a bot scorecard looks like.
+
+### Why bots need QA too
+
+When a voice bot or IVR handles a call badly, the customer has the same bad experience as with a poor agent, often worse because they cannot ask for a person. Yet bot conversations are usually judged only by dashboards: containment rate, call volume, maybe a post-call survey. Nobody listens to them the way QA listens to agents.
+
+### Testing is not the same as QA
+
+Testing happens before launch: scripted test calls check that each intent, prompt and integration works. Quality assurance happens in production, on real customers who mumble, change their mind, mix languages and ask things nobody designed for. You need both. Testing tells you the bot works as designed; production QA tells you whether the design works for your customers.
+
+### The metrics that matter
+
+#### Containment, and why it is not enough
+
+Containment is the share of calls the bot finishes without handing off to a person. High containment looks good, but a caller who gives up and hangs up also counts as contained. Always read containment together with outcome: was the customer's need actually met?
+
+#### Hand-off reasons
+
+When the bot does transfer, why? Unsupported request, repeated misunderstanding, the customer asking for a person, or a policy that requires a human. The top hand-off reasons are your bot roadmap.
+
+#### Failed and top intents
+
+Which intents does the bot recognise most often, and which does it fail on? A failed intent that appears hundreds of times a week is a gap worth fixing before any new feature.
+
+#### Misunderstandings and caller effort
+
+Count how often the bot asks the caller to repeat, mis-hears an account number or loops back to the main menu. Caller effort, how hard the customer had to work to get anywhere, predicts frustration better than call length alone.
+
+#### Hand-off quality
+
+When the call reaches a person, did the context come with it, or did the customer have to start again? Score the hand-off on both sides.
+
+### A starting bot scorecard
+
+Criterion Scoring
+
+Identified the caller's intent correctly within the first two turns Yes / No
+Completed the task, or handed off for a valid reason Yes / No
+Gave accurate information in line with current policy Yes / No · critical
+Delivered required disclosures and followed identity checks Yes / No / N/A · critical
+Did not make the caller repeat information more than once Yes / No
+Offered a route to a person when the caller asked for one Yes / No / N/A
+Passed context to the agent on hand-off Yes / No / N/A
+
+Empathy and rapport criteria from an agent scorecard usually do not apply; accuracy, task completion and effort do. Keep separate scorecards for bots, IVRs and people rather than one form with many N/A lines (see our QA scorecard template ).
+
+### How PolyglotCX scores bots and IVRs
+
+In PolyglotCX AI Quality Management , any "agent" can be marked as a person, an AI voice bot or an IVR, and its calls are scored on a scorecard built for that kind. Calls no person took, from Amazon Connect, Genesys or a stream, are matched to the right bot automatically. The voice bot analytics add-on reads every bot call for its outcome, hand-off reason, failed intents and caller effort, checked against the transcript, and reports containment with hand-off reasons and a weekly trend, per bot.
+
+Because bot calls run through the same pipeline as agent calls, they get the same automatic language detection, PII redaction before any AI model, and evidence quotes behind every score.
+
+### Where to start
+
+Take one week of calls from your busiest bot. Score them all, then read the twenty calls with the highest caller effort. They will tell you more about what to fix than the containment dashboard.
+
+### Frequently asked questions
+
+What is voice bot QA? + Quality assurance for conversations handled by an AI voice bot or IVR in production: scoring real customer calls for intent recognition, task completion, accuracy, compliance, caller effort and hand-off quality.
+
+How is voice bot QA different from voice bot testing? + Testing uses scripted calls before launch to check the bot works as designed. QA scores real customer calls in production to check whether the design works for customers.
+
+Is containment rate a good measure of bot quality? + Not on its own. Callers who give up and hang up count as contained, so containment should be read alongside outcomes, hand-off reasons and caller effort.
+
+Can PolyglotCX score Amazon Lex or Genesys bot calls? + Yes. Calls no person took are matched to the right bot automatically and scored on a bot or IVR scorecard, with containment, hand-off reasons and failed intents reported per bot.
+
+### See it on your own calls
+
+Book a working session and we'll run your recordings through automated QA and coaching, live.
+
+Book a Demo →
+
+---
+URL: https://polyglotcx.com/resources/observe-ai-vs-convin-vs-polyglotcx/
+Title: Observe.AI vs Convin vs PolyglotCX | AI QA Compared
+
+Comparison · Published 2026-12-21
+
+## Observe.AI vs Convin vs PolyglotCX: AI QA compared
+
+If you are looking at alternatives to Observe.AI or Convin, this compares what each vendor says publicly about automated QA, where PolyglotCX differs, and where it does not.
+
+### How this comparison was made
+
+We read each vendor's own public product pages on 20 December 2026 : Observe.AI's Auto QA page , and Convin's call center QA page and comparison page . "Not stated" means we could not find it on those pages, not that the product lacks it. Vendors change quickly, so confirm anything important with them directly.
+
+We are PolyglotCX, so read this as a vendor's view. If anything here is wrong or out of date, email contactus@polyglotcx.com and we will correct it.
+
+### Side by side
+
+Area Observe.AI Convin PolyglotCX
+
+QA coverage "Score 100% of interactions"; Auto QA evaluates every call and chat 100% of interactions across voice, chat and email 100% of calls, chats and emails
+Evidence behind scores Scores linked to the transcript moments behind them Not stated A justification and a direct transcript quote per criterion, checked against the transcript; unverified quotes go to human review
+Human review workflow Calibration of AI and human scores; disputes and appeals Not stated Random sampling (N calls per agent, with filters), review queue, disputes and appeals to a QA manager, calibration
+Voice bot and IVR QA Not stated on the QA page Not stated on the QA pages Bot and IVR scorecards; containment, hand-off reasons and failed intents per bot
+Languages Not stated on the QA page "30+ languages" on one page, "Speech to Text: 20+ languages" on another 40+ languages auto-detected, including code-switching such as Hinglish
+Choice of speech engine Not stated In-house transcription engine Per organisation: Whisper-class, Sarvam (India's 22 scheduled languages) or any OpenAI-compatible endpoint
+Bring your own AI key Not stated Not stated Yes, keys encrypted at rest
+PII redaction PII, PCI and PHI masked before the model Not stated Cards, IDs, phones, emails and birthdates redacted before any AI model, with an audit trail
+Named telephony integrations Not named on the QA page (CRM, CCaaS and API integrations described generally) Not named on the QA pages Amazon Connect, Genesys Cloud CX, Twilio and SIP recording sources
+Real-time agent assist Offered as a separate product Offered (live agent assist, in-call compliance) Coming soon , in development with design partners
+Security certifications listed Not listed on the QA page (links to a trust center) SOC 2 Type II, ISO 27001, HIPAA, GDPR-ready and CCPA badges on the comparison page None listed publicly yet
+Trial Not stated Free trial available 14-day free trial, no card
+
+### Where PolyglotCX is different
+
+- Proof you can check. Every criterion carries a transcript quote that is verified against the transcript, so a reviewer can confirm a score in about two minutes. See AI Quality Management .
+
+- A full QA desk. Random sampling, disputes, appeals, calibration and scorecard versions are built in, not left to spreadsheets.
+
+- Bots and IVRs are scored too. See voice bot and IVR QA .
+
+- Your choice of speech engine and AI key. Useful for Indian languages and for organisations with their own AI agreements. See QA for code-switched calls .
+
+- Multi-tenant for BPOs. Isolated data, scorecards, quotas and billing per client. See AI QA for BPOs .
+
+### Where another vendor may suit you better
+
+- You need real-time agent assist today. Both Observe.AI and Convin describe live assist products. PolyglotCX's Realtime Agent Assist is still in development.
+
+- You need specific certifications on paper now. Convin lists several on its site. Ask each vendor for current reports before you decide.
+
+- You want one vendor for AI voice agents as well as QA. Both other vendors describe AI voice agent products.
+
+### Questions to ask in any pilot
+
+- Show me the evidence behind each score on my calls. Is it checked against the transcript?
+
+- How do reviewers sample, dispute and calibrate inside the product?
+
+- How does it handle my hardest calls: mixed languages, poor audio, long calls?
+
+- When is personal data removed, and before which models?
+
+- Can it score my bot and IVR calls?
+
+- What does each evaluation cost, and can I see usage before I hit a limit?
+
+- What is generally available today, and what is roadmap?
+
+For a longer checklist see our AI contact center QA buyer's guide . The best test is your own recordings: run the same set of calls through each shortlisted tool and compare the scores with your QA team's.
+
+Observe.AI and Convin are trademarks of their respective owners. PolyglotCX is not affiliated with either company.
+
+### Frequently asked questions
+
+What are the alternatives to Observe.AI for automated QA? + Vendors offering automated contact center QA include Convin and PolyglotCX, among others. Compare them on evidence behind scores, human review workflow, languages, data privacy and the integrations you need, using your own recordings.
+
+How is PolyglotCX different from Observe.AI and Convin? + PolyglotCX backs every criterion with a transcript quote checked against the transcript, includes a full QA desk with sampling, disputes and calibration, scores voice bots and IVRs, and lets each organisation choose its speech engine and bring its own AI key.
+
+Does PolyglotCX offer real-time agent assist? + Not yet. Realtime Agent Assist is in development with design partners. AI Quality Management is available now.
+
+How was this comparison made? + From each vendor's public product pages, read on 20 December 2026. Items marked not stated were not found on those pages and may still exist; confirm with the vendor.
 
 ### See it on your own calls
 

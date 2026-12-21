@@ -550,3 +550,13 @@ a.res-card.is-live:hover h3{color:var(--blue)}
 /* ── "Sample data" tag on illustrative product mockups ── */
 .fh-visual.is-sample{padding-bottom:44px}
 .fh-visual.is-sample::after{content:'Sample data';position:absolute;right:16px;bottom:14px;font-family:var(--fm);font-size:10px;letter-spacing:.06em;color:var(--w45);background:var(--w04);border:1px solid var(--w08);border-radius:999px;padding:3px 10px}
+
+.prose ol{margin:0 0 16px 20px;color:var(--w70);font-size:15px;line-height:1.7}
+.prose sup{font-size:.7em}
+.tbl-wrap{overflow-x:auto;margin:0 0 18px;border:1px solid rgba(10,14,23,.1);border-radius:12px}
+.prose table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.55;color:var(--w70)}
+.prose th{text-align:left;font-weight:600;color:var(--white);background:rgba(10,14,23,.035);padding:10px 12px;border-bottom:1px solid rgba(10,14,23,.1)}
+.prose td{padding:10px 12px;border-bottom:1px solid rgba(10,14,23,.07);vertical-align:top}
+.prose tr:last-child td{border-bottom:0}
+.prose .cmp-tbl{min-width:640px}
+.prose .cmp-tbl td:first-child{color:var(--white);font-weight:500;width:150px}

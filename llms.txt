@@ -28,6 +28,10 @@ Contact: contactus@polyglotcx.com · LinkedIn: https://www.linkedin.com/company/
 - [AI QA for BPOs in India: A Practical Guide](https://polyglotcx.com/resources/ai-quality-assurance-for-bpos-india/): How Indian BPOs can move from 2% manual call sampling to 100% AI-scored QA across clients, campaigns and languages, without losing client trust.
 - [Amazon Connect QA: Score 100% of Calls](https://polyglotcx.com/resources/amazon-connect-automated-qa/): How to add automated, evidence-backed quality management to Amazon Connect using CTR events and S3 call recordings, in any language.
 - [AI Contact Center QA: A Buyer’s Guide (2026)](https://polyglotcx.com/resources/ai-contact-center-qa-buyers-guide/): What to evaluate in automated call QA software, and the questions that expose weak vendors: coverage, evidence, languages, privacy, workflow and cost.
+- [Call Center QA Scorecard Template (Free)](https://polyglotcx.com/resources/call-center-qa-scorecard-template/): A free call center QA scorecard template with sections, weights and pass rules, plus how to write criteria that people and AI can score the same way.
+- [How Many Calls Should QA Review per Agent?](https://polyglotcx.com/resources/call-center-qa-sampling-vs-100-percent-coverage/): How many calls per agent QA teams review, what that sample misses, the real cost of manual QA, and when 100% AI coverage makes sense.
+- [Voice Bot and IVR QA: How to Score Your Bots](https://polyglotcx.com/resources/voice-bot-ivr-quality-assurance/): How to run QA on AI voice bots and IVRs in production: the metrics that matter, a bot scorecard, and how bot QA differs from testing.
+- [Observe.AI vs Convin vs PolyglotCX | AI QA Compared](https://polyglotcx.com/resources/observe-ai-vs-convin-vs-polyglotcx/): A side-by-side look at AI QA from Observe.AI, Convin and PolyglotCX, based only on each vendor’s public pages, with the questions to ask in a pilot.
 
 ## Company
 - [Professional & Managed Contact Center Services](https://polyglotcx.com/services/): Professional Services for contact center transformation (advisory, CCaaS migration, implementation) and Managed Services to run your QA operations.

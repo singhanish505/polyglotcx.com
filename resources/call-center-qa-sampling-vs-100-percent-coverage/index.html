@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Many Calls Should QA Review per Agent? | PolyglotCX</title>
+<meta name="description" content="How many calls per agent QA teams review, what that sample misses, the real cost of manual QA, and when 100% AI coverage makes sense.">
+<link rel="canonical" href="https://polyglotcx.com/resources/call-center-qa-sampling-vs-100-percent-coverage/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#FAFAFC">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="PolyglotCX">
+<meta property="og:title" content="How Many Calls Should QA Review per Agent? | PolyglotCX">
+<meta property="og:description" content="How many calls per agent QA teams review, what that sample misses, the real cost of manual QA, and when 100% AI coverage makes sense.">
+<meta property="og:url" content="https://polyglotcx.com/resources/call-center-qa-sampling-vs-100-percent-coverage/">
+<meta property="og:image" content="https://polyglotcx.com/assets/og-default.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PolyglotCX — AI-Powered Contact Center & Customer Experience Platform">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How Many Calls Should QA Review per Agent? | PolyglotCX">
+<meta name="twitter:description" content="How many calls per agent QA teams review, what that sample misses, the real cost of manual QA, and when 100% AI coverage makes sense.">
+<meta name="twitter:image" content="https://polyglotcx.com/assets/og-default.jpg">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<script>(function(){var m={platform:"/products/ai-quality-management/",phone:"/products/softphone/",desktop:"/products/agent-desktop/",products:"/products/",integrations:"/integrations/",pricing:"/pricing/",managed:"/services/managed-services/",services:"/services/",why:"/company/",contact:"/contact/",home:"/"};var h=location.hash.replace('#','');if(h&&m[h])location.replace(m[h]);})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+<link rel="stylesheet" href="/assets/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How many calls should QA review? Sampling vs 100% coverage","description":"How many calls per agent QA teams review, what that sample misses, the real cost of manual QA, and when 100% AI coverage makes sense.","url":"https://polyglotcx.com/resources/call-center-qa-sampling-vs-100-percent-coverage/","mainEntityOfPage":"https://polyglotcx.com/resources/call-center-qa-sampling-vs-100-percent-coverage/","datePublished":"2026-12-21","dateModified":"2026-12-21","inLanguage":"en","image":"https://polyglotcx.com/assets/og-default.jpg","author":{"@type":"Organization","@id":"https://polyglotcx.com/#organization","name":"PolyglotCX","url":"https://polyglotcx.com/"},"publisher":{"@type":"Organization","@id":"https://polyglotcx.com/#organization","name":"PolyglotCX","url":"https://polyglotcx.com/"},"isPartOf":{"@id":"https://polyglotcx.com/#website"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many calls should QA review per agent?","acceptedAnswer":{"@type":"Answer","text":"Manual programmes commonly review between two and ten calls per agent per month, around 1&ndash;3% of calls. That is enough to coach on habits but too few to reliably catch rare compliance failures."}},{"@type":"Question","name":"How long does it take to manually QA a call?","acceptedAnswer":{"@type":"Answer","text":"Around 20 minutes for a typical call, including listening, re-listening to key moments and completing the scorecard. Checking an AI evaluation with evidence quotes takes about 2 minutes."}},{"@type":"Question","name":"Is a random sample of calls statistically reliable?","acceptedAnswer":{"@type":"Answer","text":"For habits that appear on most calls, yes. For rare events it is not: if an agent fails a compliance step on 5% of calls, a 4-call sample misses it about 81% of the time."}},{"@type":"Question","name":"Does 100% AI QA remove the need for human reviewers?","acceptedAnswer":{"@type":"Answer","text":"No. Reviewers move from scoring to checking a random sample, handling disputes, calibrating the AI and coaching agents."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://polyglotcx.com/"},{"@type":"ListItem","position":2,"name":"Resources","item":"https://polyglotcx.com/resources/"},{"@type":"ListItem","position":3,"name":"How many calls should QA review? Sampling vs 100% coverage"}]}</script>
+</head>
+<body>
+<header class="site-nav" id="site-nav">
+  <a class="logo" href="/" aria-label="PolyglotCX home"><svg viewBox="0 0 48 44" fill="none" aria-hidden="true"><rect x="1" y="3" width="31" height="27" rx="8" fill="#3B82F6"/><path d="M8 28v10l11-9z" fill="#3B82F6"/><rect x="7" y="11" width="3.4" height="11" rx="1.7" fill="#DCE9FF"/><rect x="12.6" y="7.5" width="3.4" height="18" rx="1.7" fill="#FFFFFF"/><rect x="18.2" y="12.5" width="3.4" height="9" rx="1.7" fill="#DCE9FF"/><rect x="23.8" y="9" width="3.4" height="15" rx="1.7" fill="#FFFFFF"/><rect x="34" y="6" width="13" height="9" rx="4.5" fill="#14B8A6"/><circle cx="37.6" cy="10.5" r="1.15" fill="#fff"/><circle cx="40.6" cy="10.5" r="1.15" fill="#fff"/><circle cx="43.6" cy="10.5" r="1.15" fill="#fff"/><rect x="33.5" y="21.5" width="12.5" height="9.5" rx="4.75" fill="#F59E0B"/><rect x="36.6" y="24" width="1.9" height="4.5" rx=".95" fill="#fff"/><rect x="39.7" y="23.1" width="1.9" height="6.3" rx=".95" fill="#fff"/><rect x="42.8" y="24.6" width="1.9" height="3.6" rx=".95" fill="#fff"/></svg><span class="logo-t">Polyglot<span>CX</span></span></a>
+  <nav class="nav-links" id="nav-links" aria-label="Primary">
+    <div class="nav-item"><button type="button" aria-haspopup="true" aria-expanded="false">Products <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="nav-panel wide" role="menu">
+        <div class="np-grid"><a class="np-link" href="/products/ai-quality-management/"><span class="npt"><span class="np-dot live"></span>AI Quality Management</span><span class="npd">Automated QA, speech analytics and evidence-backed scoring.</span></a><a class="np-link" href="/products/softphone/"><span class="npt"><span class="np-dot dev"></span>Contact Center Softphone</span><span class="npd">Browser-based agent calling that connects to the telephony you already run.</span></a><a class="np-link" href="/products/agent-desktop/"><span class="npt"><span class="np-dot dev"></span>Agent Workspace</span><span class="npd">Unified workspace: voice, digital, context and AI assistance.</span></a><a class="np-link" href="/products/realtime-agent-assist/"><span class="npt"><span class="np-dot dev"></span>Realtime Agent Assist</span><span class="npd">Live guidance, knowledge and compliance prompts while the customer is on the line.</span></a><a class="np-link" href="/products/case-management/"><span class="npt"><span class="np-dot road"></span>Case Management</span><span class="npd">Customer cases, workflows, SLA tracking and escalation.</span></a><a class="np-link" href="/products/crm/"><span class="npt"><span class="np-dot road"></span>CRM & Customer 360</span><span class="npd">Customer profiles, interaction history and contact-center context.</span></a></div>
+        <div class="np-foot"><span>One platform. Products at different stages.</span><a href="/products/">All products &rarr;</a></div>
+      </div>
+    </div>
+    <div class="nav-item"><button type="button" aria-haspopup="true" aria-expanded="false">Solutions <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="nav-panel" role="menu">
+        <div class="np-grid"><a class="np-link" href="/solutions/contact-center/"><span class="npt">Contact Centers</span><span class="npd">Modernize agent tooling and quality assurance.</span></a><a class="np-link" href="/solutions/bpo/"><span class="npt">BPO & Outsourcers</span><span class="npd">Multi-client QA, coverage and reporting at scale.</span></a><a class="np-link" href="/solutions/enterprise/"><span class="npt">Enterprise</span><span class="npd">Governance, security and multi-region rollout.</span></a><a class="np-link" href="/solutions/government/"><span class="npt">Government & Public Sector</span><span class="npd">Compliance, transparency and multilingual service.</span></a></div>
+        <div class="np-foot"><span>By team and sector.</span><a href="/solutions/">All solutions &rarr;</a></div>
+      </div>
+    </div>
+    <div class="nav-item"><button type="button" aria-haspopup="true" aria-expanded="false">Services <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="nav-panel" role="menu">
+        <div class="np-grid"><a class="np-link" href="/services/professional-services/"><span class="npt">Professional Services</span><span class="npd">Contact center transformation — advisory, migration, implementation and enablement.</span></a><a class="np-link" href="/services/managed-services/"><span class="npt">Managed Services</span><span class="npd">We run your quality operations — calibration, reporting and compliance escalation.</span></a></div>
+        <div class="np-foot"><span>Transform faster, or let us run it.</span><a href="/services/">All services &rarr;</a></div>
+      </div>
+    </div>
+    <div class="nav-item"><button type="button" aria-haspopup="true" aria-expanded="false">Integrations <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="nav-panel" role="menu">
+        <div class="np-grid"><a class="np-link" href="/integrations/amazon-connect/"><span class="npt">Amazon Connect</span><span class="npd">CTR events and S3 recording ingestion.</span></a><a class="np-link" href="/integrations/genesys-cloud/"><span class="npt">Genesys Cloud CX</span><span class="npd">AudioHook streaming and org-scoped auth.</span></a><a class="np-link" href="/integrations/twilio/"><span class="npt">Twilio</span><span class="npd">Signed RecordingStatusCallback ingestion.</span></a></div>
+        <div class="np-foot"><span>Ingest from any telephony source.</span><a href="/integrations/">All integrations &rarr;</a></div>
+      </div>
+    </div>
+    <a href="/resources/">Resources</a>
+    <div class="nav-item"><button type="button" aria-haspopup="true" aria-expanded="false">Company <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="nav-panel" role="menu">
+        <div class="np-grid"><a class="np-link" href="/company/"><span class="npt">About PolyglotCX</span><span class="npd">Who we are and why we built the platform.</span></a><a class="np-link" href="/contact/"><span class="npt">Contact</span><span class="npd">Talk to us or book a platform demo.</span></a><a class="np-link" href="/pricing/"><span class="npt">Pricing</span><span class="npd">Plans for AI Quality Management.</span></a><a class="np-link" href="/resources/"><span class="npt">Resources</span><span class="npd">Guides on contact-center technology.</span></a></div>
+      </div>
+    </div>
+  </nav>
+  <div class="nav-cta">
+    <a class="btn-ghost" href="/contact/">Talk to us</a>
+    <a class="btn-grad" href="/contact/">Book a Demo &rarr;</a>
+  </div>
+  <button class="hamb" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer"><span></span><span></span><span></span></button>
+  <div id="scroll-progress"></div>
+</header>
+<div class="drawer" id="mobile-drawer" hidden>
+  <button class="drawer-close" id="drawer-close" aria-label="Close menu">&times;</button>
+  <div class="m-section"><button class="m-toggle" type="button" aria-expanded="false">Products <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div class="m-sub"><a href="/products/ai-quality-management/"><span class="np-dot live"></span>AI Quality Management</a><a href="/products/softphone/"><span class="np-dot dev"></span>Contact Center Softphone</a><a href="/products/agent-desktop/"><span class="np-dot dev"></span>Agent Workspace</a><a href="/products/realtime-agent-assist/"><span class="np-dot dev"></span>Realtime Agent Assist</a><a href="/products/case-management/"><span class="np-dot road"></span>Case Management</a><a href="/products/crm/"><span class="np-dot road"></span>CRM & Customer 360</a><a href="/products/">All products</a></div></div>
+  <div class="m-section"><button class="m-toggle" type="button" aria-expanded="false">Solutions <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div class="m-sub"><a href="/solutions/contact-center/">Contact Centers</a><a href="/solutions/bpo/">BPO & Outsourcers</a><a href="/solutions/enterprise/">Enterprise</a><a href="/solutions/government/">Government & Public Sector</a><a href="/solutions/">All solutions</a></div></div>
+  <div class="m-section"><button class="m-toggle" type="button" aria-expanded="false">Services <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div class="m-sub"><a href="/services/professional-services/">Professional Services</a><a href="/services/managed-services/">Managed Services</a><a href="/services/">All services</a></div></div>
+  <div class="m-section"><button class="m-toggle" type="button" aria-expanded="false">Integrations <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div class="m-sub"><a href="/integrations/amazon-connect/">Amazon Connect</a><a href="/integrations/genesys-cloud/">Genesys Cloud CX</a><a href="/integrations/twilio/">Twilio</a><a href="/integrations/">All integrations</a></div></div>
+  <a class="m-flat" href="/resources/">Resources</a>
+  <a class="m-flat" href="/pricing/">Pricing</a>
+  <a class="m-flat" href="/company/">Company</a>
+  <div class="m-cta">
+    <a class="btn-ghost" href="/contact/">Talk to us</a>
+    <a class="btn-grad" href="/contact/">Book a Demo</a>
+  </div>
+</div>
+<main id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/resources/">Resources</a><span class="sep">/</span><span aria-current="page">How many calls should QA review? Sampling vs 100% coverage</span></nav>
+
+<section class="phero">
+  <div class="hero-grid-bg" aria-hidden="true"></div>
+  <div class="phero-in">
+    <div class="eyebrow">Guide &middot; Published 2026-12-21</div>
+    <h1>How many calls should QA review? <span class="gr">Sampling vs 100% coverage</span></h1>
+    <p>Most QA teams review a handful of calls per agent each month. Here is what that sample can tell you, what it misses, and the arithmetic behind moving to 100% coverage.</p>
+    
+  </div>
+</section>
+<section class="wrap"><article class="prose">
+
+<h2>The usual answer: a few calls per agent per month</h2>
+<p>Manual QA programmes commonly review somewhere between two and ten calls per agent per month. Across a contact center that usually works out at 1&ndash;3% of calls, and often less. The limit is time: a reviewer listens to the call, re-listens to the important parts and fills in the form, which takes around 20 minutes for a typical call.</p>
+
+<h2>A worked example</h2>
+<p>Take a team of <b>50 agents</b>, each handling <b>40 calls a day</b> over <b>22 working days</b>. That is 880 calls per agent and <b>44,000 calls a month</b>.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>QA approach</th><th>Calls reviewed</th><th>Share of calls</th><th>Reviewer time per month</th></tr></thead>
+<tbody>
+<tr><td>4 calls per agent, manual</td><td>200</td><td>0.45%</td><td>~67 hours</td></tr>
+<tr><td>2% of calls, manual</td><td>880</td><td>2%</td><td>~293 hours (about 1.8 full-time reviewers)</td></tr>
+<tr><td>100% of calls, manual</td><td>44,000</td><td>100%</td><td>~14,700 hours (about 92 full-time reviewers)</td></tr>
+<tr><td>100% scored by AI, people review 5 per agent</td><td>44,000 scored, 250 reviewed</td><td>100%</td><td>~8 hours of review at 2 minutes each, plus calibration time</td></tr>
+</tbody></table></div>
+<p>Assumes 20 minutes per manual review, 2 minutes to check an AI evaluation and 160 working hours per reviewer per month. Change the numbers to match your own team; the shape of the result does not change.</p>
+
+<h2>What a small sample can tell you</h2>
+<p>A handful of calls is enough to coach on <b>habits</b>: an agent who never summarises the issue, or who rushes the close, will show it in almost any call. Samples are also how you calibrate reviewers and check that the scorecard itself makes sense.</p>
+
+<h2>What a small sample misses</h2>
+<p>A sample is poor at finding <b>rare but serious events</b>, which is where most compliance and customer risk sits. The arithmetic is simple:</p>
+<ul>
+<li>Suppose an agent skips a mandatory disclosure on <b>5% of calls</b>. Out of 880 calls a month, that is 44 non-compliant calls.</li>
+<li>The chance that a random sample of 4 calls contains none of them is 0.95<sup>4</sup>, about <b>81%</b>.</li>
+<li>So in roughly four months out of five, that agent&rsquo;s QA score shows full compliance while 44 calls a month go out without the disclosure.</li>
+</ul>
+<p>The same applies to individual scores. An agent&rsquo;s monthly score from four calls can swing by ten or more points from one month to the next simply because of which calls were picked, which makes rankings and incentives tied to those scores hard to defend.</p>
+<p>Samples also tend not to be random. Reviewers skip very long calls, calls in languages they do not speak and calls with poor audio, and those are often the calls that matter most.</p>
+
+<h2>What 100% coverage changes</h2>
+<ul>
+<li><b>Every compliance failure is visible</b>, not just the ones that happened to be sampled.</li>
+<li><b>Scores are stable</b> because they are based on all of an agent&rsquo;s calls.</li>
+<li><b>Trends appear in days</b>, for example a new policy that agents are explaining wrongly.</li>
+<li><b>Reviewers change jobs</b>: from listening and scoring to checking, calibrating and coaching.</li>
+</ul>
+
+<h2>What 100% coverage does not replace</h2>
+<p>People still need to review a fair random sample to keep the AI honest, handle disputes from agents, and coach. That is why <a href="/products/ai-quality-management/">PolyglotCX</a> includes a QA desk alongside automated scoring: draw N random calls per agent filtered by queue, channel, call length or sentiment, route evaluations through review, let agents dispute and appeal to a QA manager, and calibrate reviewers against each other and the AI. Every score carries a justification and a transcript quote, so a reviewer can check it in about two minutes instead of re-listening to the whole call.</p>
+
+<h2>Where to start</h2>
+<p>Take one queue and one month of calls. Score them all with AI, have your QA team review the same random sample they would have reviewed anyway, and compare. You will see how closely the AI agrees with your reviewers, and how many issues the sample would have missed.</p>
+
+<h2>Frequently asked questions</h2>
+<div class="faq"><div class="faq-i"><button class="faq-q" type="button" aria-expanded="false">How many calls should QA review per agent?<span aria-hidden="true">+</span></button><div class="faq-a"><div><p>Manual programmes commonly review between two and ten calls per agent per month, around 1&ndash;3% of calls. That is enough to coach on habits but too few to reliably catch rare compliance failures.</p></div></div></div><div class="faq-i"><button class="faq-q" type="button" aria-expanded="false">How long does it take to manually QA a call?<span aria-hidden="true">+</span></button><div class="faq-a"><div><p>Around 20 minutes for a typical call, including listening, re-listening to key moments and completing the scorecard. Checking an AI evaluation with evidence quotes takes about 2 minutes.</p></div></div></div><div class="faq-i"><button class="faq-q" type="button" aria-expanded="false">Is a random sample of calls statistically reliable?<span aria-hidden="true">+</span></button><div class="faq-a"><div><p>For habits that appear on most calls, yes. For rare events it is not: if an agent fails a compliance step on 5% of calls, a 4-call sample misses it about 81% of the time.</p></div></div></div><div class="faq-i"><button class="faq-q" type="button" aria-expanded="false">Does 100% AI QA remove the need for human reviewers?<span aria-hidden="true">+</span></button><div class="faq-a"><div><p>No. Reviewers move from scoring to checking a random sample, handling disputes, calibrating the AI and coaching agents.</p></div></div></div></div>
+</article></section>
+<div class="cta-band reveal">
+  <h2>See it on your own calls</h2>
+  <p>Book a working session and we&rsquo;ll run your recordings through automated QA and coaching, live.</p>
+  <a class="btn-xl primary" href="/contact/">Book a Demo &rarr;</a>
+</div>
+
+</main>
+<footer>
+  <div class="foot-g">
+    <div>
+      <a class="logo" href="/" aria-label="PolyglotCX home"><svg viewBox="0 0 48 44" style="width:30px;height:28px" fill="none" aria-hidden="true"><rect x="1" y="3" width="31" height="27" rx="8" fill="#3B82F6"/><path d="M8 28v10l11-9z" fill="#3B82F6"/><rect x="7" y="11" width="3.4" height="11" rx="1.7" fill="#DCE9FF"/><rect x="12.6" y="7.5" width="3.4" height="18" rx="1.7" fill="#FFFFFF"/><rect x="18.2" y="12.5" width="3.4" height="9" rx="1.7" fill="#DCE9FF"/><rect x="23.8" y="9" width="3.4" height="15" rx="1.7" fill="#FFFFFF"/><rect x="34" y="6" width="13" height="9" rx="4.5" fill="#14B8A6"/><circle cx="37.6" cy="10.5" r="1.15" fill="#fff"/><circle cx="40.6" cy="10.5" r="1.15" fill="#fff"/><circle cx="43.6" cy="10.5" r="1.15" fill="#fff"/><rect x="33.5" y="21.5" width="12.5" height="9.5" rx="4.75" fill="#F59E0B"/><rect x="36.6" y="24" width="1.9" height="4.5" rx=".95" fill="#fff"/><rect x="39.7" y="23.1" width="1.9" height="6.3" rx=".95" fill="#fff"/><rect x="42.8" y="24.6" width="1.9" height="3.6" rx=".95" fill="#fff"/></svg><span class="logo-t" style="font-size:18px">Polyglot<span>CX</span></span></a>
+      <p class="foot-d">PolyglotCX is a contact center transformation platform &mdash; AI quality management, a softphone, an agent workspace and realtime agent assist that connect to the telephony and CCaaS you already run. AI Quality Management is available today; Softphone, Agent Workspace and Realtime Agent Assist are in active development, with Case Management and CRM on the roadmap. PolyglotCX is a software provider, not a telecommunications carrier.</p>
+    </div>
+    <div><div class="foot-h">Products</div><ul class="foot-l"><li><a href="/products/ai-quality-management/">AI Quality Management</a></li><li><a href="/products/softphone/">Contact Center Softphone</a></li><li><a href="/products/agent-desktop/">Agent Workspace</a></li><li><a href="/products/realtime-agent-assist/">Realtime Agent Assist</a></li><li><a href="/products/case-management/">Case Management</a></li><li><a href="/products/crm/">CRM &amp; Customer 360</a></li><li><a href="/products/">All products</a></li></ul></div>
+    <div><div class="foot-h">Solutions</div><ul class="foot-l"><li><a href="/solutions/contact-center/">Contact Centers</a></li><li><a href="/solutions/bpo/">BPO &amp; Outsourcers</a></li><li><a href="/solutions/enterprise/">Enterprise</a></li><li><a href="/solutions/government/">Government</a></li><li><a href="/integrations/">Integrations</a></li><li><a href="/pricing/">Pricing</a></li></ul></div>
+    <div><div class="foot-h">Services</div><ul class="foot-l"><li><a href="/services/professional-services/">Professional Services</a></li><li><a href="/services/managed-services/">Managed Services</a></li><li><a href="/services/professional-services/">Contact Center Transformation</a></li><li><a href="/services/">All services</a></li></ul></div>
+    <div><div class="foot-h">Company</div><ul class="foot-l"><li><a href="/company/">About</a></li><li><a href="/resources/">Resources</a></li><li><a href="/contact/">Contact</a></li><li><a href="/contact/">Book a demo</a></li><li><a href="mailto:contactus@polyglotcx.com">contactus@polyglotcx.com</a></li><li><a href="https://www.linkedin.com/company/polyglotcx/">LinkedIn</a></li></ul></div>
+  </div>
+  <div class="foot-b">
+    <span>&copy; 2026 PolyglotCX. All rights reserved.</span>
+    <span>Bengaluru, India &middot; serving APAC and beyond</span>
+  </div>
+  <p class="foot-legal">PolyglotCX provides software for contact center transformation &mdash; AI quality management, a softphone and an agent workspace. PolyglotCX is not a telecommunications carrier and does not provide PSTN, SIP trunking or telephony/carrier services; voice connectivity is provided by your existing telephony provider or CCaaS (e.g. Amazon Connect, Genesys Cloud, Twilio, or your own SIP trunk).</p>
+</footer>
+<a class="sticky-cta" id="sticky-cta" href="/contact/">Book a Demo</a>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>
