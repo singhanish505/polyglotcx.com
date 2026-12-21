@@ -15,8 +15,8 @@ Contact: contactus@polyglotcx.com · LinkedIn: https://www.linkedin.com/company/
 ## Solutions
 - [Contact Center Transformation Software](https://polyglotcx.com/solutions/contact-center/): Modernize your contact center with AI quality management, a softphone and a unified agent workspace that connect to your existing telephony and CCaaS.
 - [QA Software for BPOs: Multi-Client Call QA](https://polyglotcx.com/solutions/bpo/): Multi-client QA for BPOs: each client isolated with its own scorecards, quotas, AI keys and reports, and 100% of calls scored with evidence.
-- [Enterprise Contact Center AI Software](https://polyglotcx.com/solutions/enterprise/): An enterprise contact center AI platform with SSO, RBAC, tamper-evident audit, data-residency routing and pre-LLM PII redaction across every product.
-- [Government & Public Sector Contact Center AI](https://polyglotcx.com/solutions/government/): Multilingual, auditable contact center AI for government: transparent scoring, PII redaction, data residency and code-switching speech analytics.
+- [Enterprise Contact Center AI Software](https://polyglotcx.com/solutions/enterprise/): Enterprise contact center AI with SSO, MFA, role-based access, a full access audit, per-organisation retention and PII redaction before any AI model.
+- [Government & Public Sector Contact Center AI](https://polyglotcx.com/solutions/government/): Multilingual, auditable contact center AI for government: transparent scoring, PII redaction, consent records and a full access audit.
 
 ## Integrations
 - [Amazon Connect Integration for AI QA](https://polyglotcx.com/integrations/amazon-connect/): Integrate Amazon Connect with PolyglotCX: CTR event ingestion and S3 recording pickup for automated quality management, speech analytics and AI call scoring.
@@ -34,6 +34,7 @@ Contact: contactus@polyglotcx.com · LinkedIn: https://www.linkedin.com/company/
 - [Observe.AI vs Convin vs PolyglotCX | AI QA Compared](https://polyglotcx.com/resources/observe-ai-vs-convin-vs-polyglotcx/): A side-by-side look at AI QA from Observe.AI, Convin and PolyglotCX, based only on each vendor’s public pages, with the questions to ask in a pilot.
 - [Genesys Cloud QA: Score 100% of Calls with AI](https://polyglotcx.com/resources/genesys-cloud-automated-qa/): Two ways to add automated, evidence-backed QA to Genesys Cloud CX: an API connector with agent, queue and bot details, or AudioHook streaming.
 - [Twilio Call Recording QA: Automate Scoring](https://polyglotcx.com/resources/twilio-call-recording-qa/): How to send Twilio call recordings to automated, evidence-backed QA using the recording status callback, with signature checks and retried downloads.
+- [How Automated Call Scoring Works](https://polyglotcx.com/resources/how-automated-call-scoring-works/): How AI scores a call against your QA scorecard, how evidence and confidence checks keep scores honest, and how to measure accuracy on your own calls.
 
 ## Company
 - [Professional & Managed Contact Center Services](https://polyglotcx.com/services/): Professional Services for contact center transformation (advisory, CCaaS migration, implementation) and Managed Services to run your QA operations.

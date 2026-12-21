@@ -305,7 +305,7 @@ ${phero({
   ${cardGrid([
     { icon: 'plug', title: 'Provider-agnostic', body: 'A Contact Center Abstraction Layer over Amazon Connect, Genesys, NICE CXone, Talkdesk, Five9, Dynamics 365 and your own SIP trunk &mdash; products never branch on the vendor. PolyglotCX does not provide telephony itself.' },
     { icon: 'building', title: 'Multi-tenant core', body: 'Strict per-organisation isolation, token quotas and billing, BYOK keys encrypted at rest, per-tenant model configuration.' },
-    { icon: 'lock', title: 'One security model', body: 'MFA, per-tenant OIDC SSO, RBAC, tamper-evident audit, data-residency routing and pre-LLM PII redaction &mdash; shared by every product.' },
+    { icon: 'lock', title: 'One security model', body: 'MFA, per-tenant OIDC SSO, RBAC, an audit log with an append-only copy, and PII redaction before any AI model &mdash; shared by every product.' },
     { icon: 'bot', title: 'Shared AI services', body: 'The same grounding, copilot and retrieval services feed QA scoring, the in-call copilot and agent-desktop wrap-up.' },
   ], 4)}
 </section>
@@ -525,7 +525,7 @@ ${phero({
   ${cardGrid([
     { icon: 'lock', title: 'MFA &amp; per-tenant SSO', body: 'TOTP multi-factor at sign-in and OIDC single sign-on per organisation. Short-lived tokens with silent refresh.' },
     { icon: 'shield', title: 'Credentials never leave the server', body: 'Trunk credentials are encrypted at rest and vended after auth — the app never keeps a reusable secret in the clear.' },
-    { icon: 'globe', title: 'Data-residency aware', body: 'Inference and media route to the tenant region; an out-of-region write is refused, not silently allowed.' },
+    { icon: 'globe', title: 'Your region', body: 'Designed to run in the cloud region you choose, alongside the rest of your PolyglotCX deployment.' },
     { icon: 'user', title: 'Role-based access', body: 'Agent, supervisor and admin scopes — the supervisor and field tools only appear for the roles that own them.' },
     { icon: 'phone-device', title: 'On-device secure storage', body: 'On mobile, session tokens live in the iOS Keychain / Android Keystore, not plain app storage.' },
     { icon: 'bell', title: 'Push that respects the lock screen', body: 'High-priority call pushes wake a locked device and bypass Do-Not-Disturb on Android; everything else is a normal notification.' },
@@ -698,12 +698,18 @@ ${ctaBand({ h2: 'Shape real-time assist with us', p: 'We&rsquo;re onboarding des
 
 /* ═════════════════ CASE MANAGEMENT (roadmap) ═════════════════ */
 
+const caseFaq = faq([
+  ['Does PolyglotCX have case management today?', 'Not as a product. Native case management is on the roadmap. Today, voice-to-ticket drafts a structured ticket from every call, and connectors work with the helpdesk you already run.'],
+  ['Which helpdesks does PolyglotCX work with?', 'Salesforce Service Cloud, Dynamics 365 Customer Service, ServiceNow, Zendesk and Freshdesk today, with Zoho Desk and HubSpot connectors in testing.'],
+  ['Can QA results be written back to a case?', 'Yes, optionally. A private note with the score, scorecard and reason is added once the score is final, labelled as AI-generated or reviewed by a person.'],
+]);
+
 const caseMgmt = {
   path: '/products/case-management/',
   title: 'Contact Center Case Management (Roadmap) | PolyglotCX',
   description: 'Contact center case management on the PolyglotCX roadmap: cases, workflows, SLA tracking and escalation, linked to the conversations that created them.',
   breadcrumbs: bc({ name: 'Home', href: '/' }, { name: 'Products', href: '/products/' }, { name: 'Case Management' }),
-  jsonLd: [webPageJsonLd({ name: 'PolyglotCX Case Management', description: 'Contact center case management on the PolyglotCX roadmap.', url: '/products/case-management/' })],
+  jsonLd: [webPageJsonLd({ name: 'PolyglotCX Case Management', description: 'Contact center case management on the PolyglotCX roadmap.', url: '/products/case-management/' }), caseFaq.jsonLd],
   body: `
 ${phero({
   eyebrow: `${statusPill('road')} &middot; Case Management`,
@@ -720,20 +726,39 @@ ${phero({
     { icon: 'refresh', title: 'Workflows &amp; SLAs', body: 'Configurable states, assignment rules and SLA timers, with escalation when a target is at risk. Planned.' },
     { icon: 'signal', title: 'Escalation with evidence', body: 'Escalate a case with the transcript, the grounded summary and the QA evaluation attached — the back office has the full picture. Planned.' },
   ], 3)}
+</section>
+<section class="wrap" style="padding-top:0">
+  <div class="eyebrow reveal">Available today</div>
+  <h2 class="h2 reveal">Works with the helpdesk you already run</h2>
+  <p class="sub reveal">Until native case management ships, PolyglotCX connects to the case and helpdesk systems you use now.</p>
+  ${cardGrid([
+    { icon: 'clipboard', title: 'Voice-to-ticket', body: 'Every call produces a structured ticket: priority P1&ndash;P4, category, a one-line subject, a full description, action items and sentiment.' },
+    { icon: 'message', title: 'QA for resolved cases', body: 'Connectors collect resolved email and chat cases from Salesforce Service Cloud, Dynamics 365 Customer Service, ServiceNow, Zendesk and Freshdesk, match the case owner to an agent, and score them. Zoho Desk and HubSpot connectors are in testing.' },
+    { icon: 'file-text', title: 'A QA note on the case', body: 'Optionally, a private note is added to the case with the score, scorecard and reason, written only once the score is final and labelled as AI-generated or reviewed by a person.' },
+  ], 3)}
+</section>
+<section class="wrap" style="padding-top:0">
   <div class="roadmap-note reveal"><b>Status: roadmap.</b> We are not selling a case-management product today. If customer-service case management is on your evaluation list, talk to us &mdash; design-partner input shapes what we build first, and voice-to-ticket is available now.</div>
 </section>
+<section class="wrap" style="padding-top:0"><div class="eyebrow reveal">Questions</div><h2 class="h2 reveal">Case management FAQ</h2>${caseFaq.html}</section>
 ${ctaBand({ h2: 'Tell us how you run cases today', p: 'A short call on your current case workflow and escalation paths &mdash; it directly informs the roadmap.', cta: ['Talk to us', '/contact/'] })}
 `,
 };
 
 /* ═════════════════ CRM (roadmap) ═════════════════ */
 
+const crmFaq = faq([
+  ['Does PolyglotCX include a CRM?', 'Not today. A contact-center CRM and Customer 360 is on the roadmap. PolyglotCX works with the CRM you already run.'],
+  ['How does PolyglotCX get data into my CRM?', 'Each call produces a structured ticket and a CRM-ready summary. Results are published over Kafka, and QA notes can be written to Salesforce, Dynamics 365, ServiceNow, Zendesk and Freshdesk cases.'],
+  ['Can we influence what the Customer 360 includes?', 'Yes. Design-partner input shapes the roadmap; tell us which fields and signals your agents need.'],
+]);
+
 const crm = {
   path: '/products/crm/',
   title: 'Contact Center CRM & Customer 360 (Roadmap) | PolyglotCX',
   description: 'A contact center CRM and Customer 360 on the PolyglotCX roadmap: profiles, interaction history and contact-center context in one record.',
   breadcrumbs: bc({ name: 'Home', href: '/' }, { name: 'Products', href: '/products/' }, { name: 'CRM & Customer 360' }),
-  jsonLd: [webPageJsonLd({ name: 'PolyglotCX CRM & Customer 360', description: 'A contact center CRM and Customer 360 on the PolyglotCX roadmap.', url: '/products/crm/' })],
+  jsonLd: [webPageJsonLd({ name: 'PolyglotCX CRM & Customer 360', description: 'A contact center CRM and Customer 360 on the PolyglotCX roadmap.', url: '/products/crm/' }), crmFaq.jsonLd],
   body: `
 ${phero({
   eyebrow: `${statusPill('road')} &middot; CRM &amp; Customer 360`,
@@ -750,13 +775,41 @@ ${phero({
     { icon: 'trending-up', title: 'Interaction analytics', body: 'Sentiment trend, contact frequency, unresolved cases and QA outcomes per customer. Planned.' },
     { icon: 'link', title: 'CRM integrations today', body: 'Voice-to-ticket already publishes structured results to your CRM and BI warehouse over Kafka. Available now.' },
   ], 3)}
+</section>
+<section class="wrap" style="padding-top:0">
+  <div class="eyebrow reveal">Available today</div>
+  <h2 class="h2 reveal">Contact-center context in the CRM you run now</h2>
+  ${vlist([
+    '<b>Structured ticket from every call</b> &mdash; priority, category, subject, description, action items and sentiment',
+    '<b>CRM-ready summary</b> &mdash; one of four summaries written for each call, alongside a customer recap and a supervisor note',
+    '<b>QA notes on cases</b> &mdash; a private note with the score and reason on Salesforce, Dynamics 365, ServiceNow, Zendesk and Freshdesk cases',
+    '<b>Every result as an event</b> &mdash; call, language, ticket, summaries and evaluation published over Kafka for your CRM, warehouse and alerting',
+  ])}
+</section>
+<section class="wrap" style="padding-top:0">
   <div class="roadmap-note reveal"><b>Status: roadmap.</b> PolyglotCX does not ship a CRM today. If a contact-center Customer 360 matters to your evaluation, talk to us &mdash; and use the <a href="/integrations/">integrations</a> to push PolyglotCX context into your current CRM now.</div>
 </section>
+<section class="wrap" style="padding-top:0"><div class="eyebrow reveal">Questions</div><h2 class="h2 reveal">CRM FAQ</h2>${crmFaq.html}</section>
 ${ctaBand({ h2: 'What would your Customer 360 need?', p: 'Tell us which fields and signals your agents actually need at a glance &mdash; it shapes the roadmap.', cta: ['Talk to us', '/contact/'] })}
 `,
 };
 
 /* ═════════════════ SOLUTIONS ═════════════════ */
+
+const entFaq = faq([
+  ['Does PolyglotCX support single sign-on?', 'Yes. Each organisation can use OpenID Connect single sign-on with Microsoft Entra ID, Okta, Google Workspace or any OIDC provider, and password sign-in can be switched off for its users.'],
+  ['Is personal data removed before AI processing?', 'Yes. Card numbers, codes and government IDs are always redacted before any AI model sees a transcript, plus whatever your organisation&rsquo;s policy adds, and redacted words are silenced in the stored recording.'],
+  ['What does the audit log record?', 'Every change, every sign-in and every read of sensitive data, such as viewing a transcript or playing a recording, with user, role, organisation, action and time. It is kept for at least 180 days, with an append-only copy.'],
+  ['Can PolyglotCX run in our own cloud account?', 'Yes. PolyglotCX can be deployed into your own AWS account and region as a dedicated deployment, with encrypted storage and off-server backups. AI scoring uses a cloud AI service on redacted transcripts; ask us about AI processing location.'],
+  ['Who can change an evaluation score?', 'Only supervisors for their own queues and QA managers for the organisation. Admins configure the platform and can read everything, but cannot change a score.'],
+]);
+
+const govFaq = faq([
+  ['Can PolyglotCX handle Indian languages and mixed-language calls?', 'Yes. 40+ languages are detected automatically, including calls that switch languages, and Sarvam can be chosen as the speech engine for India&rsquo;s 22 scheduled languages.'],
+  ['How are citizens&rsquo; personal details protected?', 'Government IDs, card numbers and other personal data are redacted before any AI model sees the transcript, including digits in Indian scripts, and redacted words are silenced in the stored recording.'],
+  ['Can we show how a score was reached?', 'Yes. Every criterion has a justification and a transcript quote checked against the transcript, linked to the moment in the recording.'],
+  ['How long is data kept?', 'Each organisation sets its own retention periods for recordings, transcripts, summaries and whole calls, which can be locked. The audit log is always kept for at least 180 days.'],
+]);
 
 const bpoFaq = faq([
   ['Can one PolyglotCX deployment serve many BPO clients?', 'Yes. In BPO mode each client is its own organisation with isolated data, its own scorecards, quotas and settings. Your platform team works across clients, each client&rsquo;s users see only their own organisation, and cross-client requests are blocked at the API.'],
@@ -768,6 +821,7 @@ const bpoFaq = faq([
 
 const SOLUTION_PAGES = {
   'contact-center': {
+    audience: 'contact centers',
     title: 'Contact Center Transformation Software | PolyglotCX',
     description: 'Modernize your contact center with AI quality management, a softphone and a unified agent workspace that connect to your existing telephony and CCaaS.',
     h1: 'AI-powered <span class="gr">contact center transformation</span>',
@@ -783,6 +837,7 @@ const SOLUTION_PAGES = {
     products: ['ai-quality-management', 'softphone', 'agent-desktop'],
   },
   'bpo': {
+    audience: 'BPOs &amp; outsourcers',
     title: 'QA Software for BPOs: Multi-Client Call QA | PolyglotCX',
     description: 'Multi-client QA for BPOs: each client isolated with its own scorecards, quotas, AI keys and reports, and 100% of calls scored with evidence.',
     h1: 'QA and reporting <span class="gr">across every client</span>',
@@ -831,34 +886,91 @@ ${bpoFaq.html ? `<section class="wrap" style="padding-top:0"><div class="eyebrow
     faqJsonLd: () => bpoFaq.jsonLd,
   },
   'enterprise': {
+    audience: 'enterprises',
     title: 'Enterprise Contact Center AI Software | PolyglotCX',
-    description: 'An enterprise contact center AI platform with SSO, RBAC, tamper-evident audit, data-residency routing and pre-LLM PII redaction across every product.',
+    description: 'Enterprise contact center AI with SSO, MFA, role-based access, a full access audit, per-organisation retention and PII redaction before any AI model.',
     h1: 'Enterprise contact center AI, <span class="gr">governed properly</span>',
     lead: 'One security and governance model across quality management, the softphone and the agent workspace. Built for regulated industries and multi-region rollouts.',
     values: [
       '<b>MFA + per-tenant OIDC SSO</b> and role-based access with queue scoping',
       '<b>PII redacted before any AI call</b> — cards, IDs, phones, emails, DOBs',
-      '<b>Data-residency routing</b> — inference and media stay in-region',
-      '<b>Tamper-evident audit</b> — every rule trigger, calibration and redaction',
+      '<b>Dedicated deployment</b> — your own AWS account and region on request',
+      '<b>Full access audit</b> — every change and every transcript view or recording play',
       '<b>Multi-tenant</b> for business units, with per-unit model configuration',
       '<b>BYOK</b> keys encrypted at rest, never returned by the API',
     ],
     products: ['ai-quality-management', 'softphone', 'agent-desktop'],
+    extra: `
+<section class="wrap" style="padding-top:0">
+  <div class="eyebrow reveal">Identity and access</div>
+  <h2 class="h2 reveal">The right people, and only them</h2>
+  ${cardGrid([
+    { icon: 'lock', title: 'Single sign-on per organisation', body: 'OpenID Connect with Microsoft Entra ID, Okta, Google Workspace or any OIDC provider, set up per organisation. Password sign-in can be switched off for that organisation&rsquo;s users.' },
+    { icon: 'shield', title: 'Two-step sign-in', body: 'An authenticator app is required for admins by default and available to everyone else, with one-time recovery codes. Repeated wrong passwords lock the account.' },
+    { icon: 'users', title: 'Roles that separate duties', body: 'Agents see only their own evaluations. Supervisors work their own queues, QA managers the whole organisation. Admins configure and read everything but cannot change a score.' },
+  ], 3)}
+</section>
+<section class="wrap" style="padding-top:0">
+  <div class="eyebrow reveal">Data protection</div>
+  <h2 class="h2 reveal">Personal data handled with care at every step</h2>
+  ${vlist([
+    '<b>Redaction before AI</b> &mdash; cards, codes and government IDs always, plus your organisation&rsquo;s policy, including digits and names in Indian scripts',
+    '<b>Recordings muted too</b> &mdash; every redacted word is silenced in the stored recording, and raw audio is encrypted until it has been muted',
+    '<b>Speech engine choice</b> &mdash; with the default engine, recordings never leave your PolyglotCX server; external engines are chosen per organisation',
+    '<b>Retention per organisation</b> &mdash; separate periods for recordings, transcripts, summaries and whole calls, which a platform administrator can lock',
+    '<b>Encrypted secrets</b> &mdash; connector credentials, SSO secrets and BYOK keys encrypted at rest and never returned by the API',
+    '<b>AI guardrails</b> &mdash; conversations are treated as data, not instructions; attempts to instruct the AI send the evaluation to a person',
+  ])}
+</section>
+<section class="wrap" style="padding-top:0">
+  <div class="eyebrow reveal">Audit and deployment</div>
+  <h2 class="h2 reveal">Evidence for your auditors</h2>
+  <p class="sub reveal">Every change, every sign-in and every read of sensitive data &mdash; viewing a transcript, playing a recording &mdash; is written to the audit log with user, role, organisation, action and time. The audit log is kept for at least 180 days, and every entry is also written to an append-only copy the application cannot change.</p>
+  <p class="sub reveal" style="margin-top:14px">For regulated organisations, PolyglotCX can run as a dedicated deployment in your own AWS account and region, with encrypted storage, off-server backups and alarms. AI scoring uses a cloud AI service, and transcripts are redacted before they are sent; talk to us about where AI processing runs for your deployment.</p>
+</section>
+<section class="wrap" style="padding-top:0"><div class="eyebrow reveal">Enterprise questions</div><h2 class="h2 reveal">What security teams ask us</h2>${entFaq.html}</section>`,
+    faqJsonLd: () => entFaq.jsonLd,
   },
   'government': {
+    audience: 'government &amp; public sector teams',
     title: 'Government & Public Sector Contact Center AI | PolyglotCX',
-    description: 'Multilingual, auditable contact center AI for government: transparent scoring, PII redaction, data residency and code-switching speech analytics.',
+    description: 'Multilingual, auditable contact center AI for government: transparent scoring, PII redaction, consent records and a full access audit.',
     h1: 'Public service that <span class="gr">speaks every language</span>',
-    lead: 'Citizen contact centers handle many languages and high scrutiny. PolyglotCX brings multilingual analytics, transparent evidence-backed scoring and a full audit trail &mdash; with data residency and PII protection built in.',
+    lead: 'Citizen contact centers handle many languages and high scrutiny. PolyglotCX brings multilingual analytics, transparent evidence-backed scoring and a full audit trail &mdash; with PII protection built in and deployment in the region you need.',
     values: [
       '<b>Auto language detection</b> and code-switching for real citizen calls',
       '<b>Transparent scoring</b> — every result cites the transcript line',
       '<b>Full audit trail</b> for FOI, oversight and complaints handling',
       '<b>PII redaction</b> before any AI processing, with a redaction log',
-      '<b>Data-residency routing</b> to keep records in the required region',
+      '<b>Dedicated deployment</b> in your own cloud account and region',
       '<b>Accessibility</b> — QA covers IVR and AI-bot "agents" too',
     ],
     products: ['ai-quality-management', 'agent-desktop'],
+    extra: `
+<section class="wrap" style="padding-top:0">
+  <div class="eyebrow reveal">Serving every citizen</div>
+  <h2 class="h2 reveal">Quality you can show, in every language</h2>
+  ${cardGrid([
+    { icon: 'globe', title: 'Citizens&rsquo; languages, not just English', body: '40+ languages detected automatically, including calls that mix languages. For India, Sarvam can be chosen as the speech engine for the 22 scheduled languages.' },
+    { icon: 'lock', title: 'Redaction that understands Indian scripts', body: 'Government IDs and card numbers are always removed before AI, including digits written in Indian scripts or spoken as words, and names given after cues such as &ldquo;मेरा नाम&rdquo;.' },
+    { icon: 'monitor', title: 'Bots and IVRs held to a standard', body: 'Self-service lines are scored on their own scorecards, with containment, hand-off reasons and failed intents, so citizens who cannot use them are visible.' },
+  ], 3)}
+</section>
+<section class="wrap" style="padding-top:0">
+  <div class="eyebrow reveal">Accountability</div>
+  <h2 class="h2 reveal">Every decision can be explained</h2>
+  ${vlist([
+    '<b>Scores with evidence</b> &mdash; every criterion carries a justification and a transcript quote, checked against the transcript',
+    '<b>Consent on record</b> &mdash; each voice call records how the caller was told about recording; calls where they declined go to a person',
+    '<b>Fair to staff</b> &mdash; agents can dispute a score and appeal to a different QA manager, with every decision justified and logged',
+    '<b>Who saw what</b> &mdash; every transcript view and recording play is audited, and the audit log is kept for at least 180 days',
+    '<b>Retention you control</b> &mdash; set how long recordings, transcripts and records are kept, and lock it so local admins cannot change it',
+    '<b>Plain reporting</b> &mdash; search and export evaluations, outcome reports by queue, and a disputes report with decision times',
+  ])}
+  <p class="sub reveal" style="margin-top:24px">PolyglotCX can run as a dedicated deployment in your own cloud account and region. AI scoring uses a cloud AI service, and transcripts are redacted before they are sent; talk to us about AI processing location requirements for your programme.</p>
+</section>
+<section class="wrap" style="padding-top:0"><div class="eyebrow reveal">Public sector questions</div><h2 class="h2 reveal">What public bodies ask us</h2>${govFaq.html}</section>`,
+    faqJsonLd: () => govFaq.jsonLd,
   },
 };
 
@@ -875,7 +987,7 @@ function solutionPage(slug) {
 ${phero({ eyebrow: `Solutions &middot; ${s.name}`, h1: d.h1, lead: d.lead, extra: `<div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:24px"><a class="btn-xl primary" href="/contact/">Book a Demo &rarr;</a><a class="btn-xl outline" href="/products/">Explore the platform</a></div>` })}
 <section class="wrap">
   <div class="eyebrow reveal">Why PolyglotCX</div>
-  <h2 class="h2 reveal">What ${s.name.toLowerCase().replace(/^bpo\b/, 'BPOs')} get from the platform</h2>
+  <h2 class="h2 reveal">What ${d.audience} get from the platform</h2>
   ${vlist(d.values)}
 </section>
 <section class="wrap" style="padding-top:0">
@@ -886,7 +998,7 @@ ${phero({ eyebrow: `Solutions &middot; ${s.name}`, h1: d.h1, lead: d.lead, extra
     return { icon: PRODUCT_ICON[ps], title: `${p.name} <span style="font-weight:400;color:var(--w45);font-size:12px">&middot; ${statusLabel(p.status)}</span>`, body: PRODUCT_LONG[ps], link: ['Learn more', `/products/${ps}/`] };
   }), 3)}
 </section>${d.extra ? '\n' + d.extra : ''}
-${ctaBand({ h2: `See PolyglotCX for ${s.name.toLowerCase().replace(/^bpo\b/, 'BPOs')}`, p: 'A 30-minute session mapped to your environment, your telephony and your reporting.' })}
+${ctaBand({ h2: `See PolyglotCX for ${d.audience}`, p: 'A 30-minute session mapped to your environment, your telephony and your reporting.' })}
 `,
   };
 }
