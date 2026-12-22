@@ -254,10 +254,29 @@
       });
       if (email.value && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.value)) { email.style.borderColor = 'var(--rose)'; ok = false; }
       if (!ok) return;
-      form.style.display = 'none';
-      var note = document.querySelector('.form-note'); if (note) note.style.display = 'none';
-      document.getElementById('form-success').style.display = 'block';
-      window.scrollTo({ top: document.getElementById('form-success').offsetTop - 140, behavior: 'smooth' });
+      var val = function (id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; };
+      var msg = val('f-msg');
+      var lines = function (m) {
+        return ['Demo request from polyglotcx.com', '',
+          'Name: ' + val('f-name'), 'Work email: ' + val('f-email'), 'Company: ' + val('f-company'),
+          'Role: ' + (val('f-role') || '-'), 'Monthly call volume: ' + val('f-vol'),
+          'Telephony platform: ' + val('f-tel'), '', 'What we are trying to solve:', m || '-'].join('\n');
+      };
+      var full = lines(msg);
+      // Keep the mailto link short enough for every email app; the copy button has the full text.
+      var body = lines(msg.length > 1200 ? msg.slice(0, 1200) + ' [...]' : msg);
+      var subject = 'Demo request: ' + val('f-company');
+      window.location.href = 'mailto:contactus@polyglotcx.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      var done = document.getElementById('form-success');
+      done.style.display = 'block';
+      var copy = document.getElementById('lead-copy');
+      if (copy) copy.onclick = function () {
+        var text = 'To: contactus@polyglotcx.com\nSubject: ' + subject + '\n\n' + full;
+        var ok2 = function () { copy.textContent = 'Copied'; };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok2, function () { window.prompt('Copy your request:', text); });
+        else window.prompt('Copy your request:', text);
+      };
+      window.scrollTo({ top: done.offsetTop - 140, behavior: 'smooth' });
     });
   }
 

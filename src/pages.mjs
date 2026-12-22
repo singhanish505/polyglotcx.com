@@ -1515,10 +1515,14 @@ ${phero({ eyebrow: 'Contact', h1: 'See PolyglotCX on <span class="gr">your own c
     <div class="fg"><label for="f-vol">Monthly call volume</label><select id="f-vol" name="volume"><option>Under 1,000</option><option selected>1,000 – 10,000</option><option>10,000 – 50,000</option><option>50,000+</option></select></div>
     <div class="fg"><label for="f-tel">Telephony platform</label><select id="f-tel" name="telephony"><option>Amazon Connect</option><option>Genesys Cloud CX</option><option>Twilio</option><option>Avaya / Cisco (SIPREC)</option><option>Other / multiple</option></select></div>
     <div class="fg full"><label for="f-msg">What are you trying to solve?</label><textarea id="f-msg" name="message" rows="4" placeholder="e.g. We review under 2% of calls and our Tamil + English mix breaks our current transcription tool…"></textarea></div>
-    <div class="fg full"><button class="btn-xl primary" style="width:100%" id="lead-submit" type="submit">Request my demo &rarr;</button></div>
+    <div class="fg full"><button class="btn-xl primary" style="width:100%" id="lead-submit" type="submit">Email my demo request &rarr;</button></div>
   </form>
-  <p class="form-note">We reply within one business day. Your details are used only to arrange the demo &mdash; no mailing lists, no spam.</p>
-  <div class="form-success" id="form-success">&check; Thanks &mdash; your demo request is in. We&rsquo;ll be in touch within one business day. (Tip: have a sample recording ready for the session.)</div>
+  <p class="form-note">The button opens your email app with your request written out, addressed to contactus@polyglotcx.com. Press Send there to finish. We reply within one business day. Your details are used only to arrange the demo &mdash; no mailing lists, no spam.</p>
+  <div class="form-success" id="form-success" role="status" aria-live="polite">
+    <p style="margin:0 0 10px"><b>Your email app should now be open with your request.</b> Press Send there to finish &mdash; we reply within one business day.</p>
+    <p style="margin:0 0 14px;color:var(--w70)">Nothing opened, or you use webmail? Copy your request and send it to <a href="mailto:contactus@polyglotcx.com" style="color:var(--blue)">contactus@polyglotcx.com</a>.</p>
+    <button type="button" class="btn-xl" id="lead-copy">Copy my request</button>
+  </div>
   <div class="grid3" style="margin-top:56px">
     <div class="card reveal" style="text-align:center;align-items:center"><div class="card-ico" data-ico="mail" style="margin:0 auto 14px"></div><div class="card-t">Email</div><div class="card-d"><a href="mailto:contactus@polyglotcx.com" style="color:var(--w70)">contactus@polyglotcx.com</a></div></div>
     <div class="card reveal" style="text-align:center;align-items:center"><div class="card-ico" data-ico="map-pin" style="margin:0 auto 14px"></div><div class="card-t">Based in</div><div class="card-d">Bengaluru, India &mdash; serving APAC and beyond</div></div>

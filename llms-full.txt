@@ -3635,11 +3635,15 @@ Telephony platform Amazon Connect Genesys Cloud CX Twilio Avaya / Cisco (SIPREC)
 
 What are you trying to solve?
 
-Request my demo →
+Email my demo request →
 
-We reply within one business day. Your details are used only to arrange the demo — no mailing lists, no spam.
+The button opens your email app with your request written out, addressed to contactus@polyglotcx.com. Press Send there to finish. We reply within one business day. Your details are used only to arrange the demo — no mailing lists, no spam.
 
-&check; Thanks — your demo request is in. We'll be in touch within one business day. (Tip: have a sample recording ready for the session.)
+Your email app should now be open with your request. Press Send there to finish — we reply within one business day.
+
+Nothing opened, or you use webmail? Copy your request and send it to contactus@polyglotcx.com .
+
+Copy my request
 
 Email
 contactus@polyglotcx.com
