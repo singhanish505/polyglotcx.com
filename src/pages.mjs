@@ -1470,7 +1470,7 @@ const company = {
   breadcrumbs: bc({ name: 'Home', href: '/' }, { name: 'Company' }),
   jsonLd: [webPageJsonLd({ name: 'About PolyglotCX', description: 'About the PolyglotCX platform and team.', url: '/company/' })],
   body: `
-${phero({ eyebrow: 'Company', h1: 'Built by people who&rsquo;ve <span class="gr">run contact centers</span>', lead: 'PolyglotCX is a contact center transformation platform. We started with the problem we knew best &mdash; quality management that never covers enough calls &mdash; and we are building outward from there, on top of the telephony you already run.' })}
+${phero({ eyebrow: 'Company', h1: 'Built by people who&rsquo;ve<br> <span class="gr">run contact centers</span>', lead: 'PolyglotCX is a contact center transformation platform. We started with the problem we knew best &mdash; quality management that never covers enough calls &mdash; and we are building outward from there, on top of the telephony you already run.' })}
 <section class="wrap">
   <div class="prose reveal">
     <h2>What we are &mdash; and aren&rsquo;t</h2>

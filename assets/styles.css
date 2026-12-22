@@ -1,8 +1,12 @@
 /* Metric-matched local fallbacks: until the Google web fonts arrive, text renders in Arial scaled to the
    web font's width, so lines wrap the same way and the font swap causes no layout shift (CLS).
-   size-adjust measured in Chrome against the site's own hero copy (DM Sans 400 / Plus Jakarta Sans 600 vs Arial). */
-@font-face{font-family:'DM Sans Fallback';src:local('Arial'),local('ArialMT'),local('Liberation Sans'),local('Arimo');size-adjust:103.6%}
-@font-face{font-family:'Plus Jakarta Sans Fallback';src:local('Arial'),local('ArialMT'),local('Liberation Sans'),local('Arimo');size-adjust:99.8%}
+   size-adjust = median width ratio web font / Arial, measured in Chrome over the site's own headings (Plus Jakarta Sans 600)
+   and body text (DM Sans 400) on six pages, 2026-12-22.
+   ascent/descent/line-gap overrides = the web font's own vertical metrics (hhea, read from the font files) / size-adjust,
+   so lines are the same height before and after the swap. JetBrains Mono and Menlo/Courier New are both ~0.6em wide. */
+@font-face{font-family:'DM Sans Fallback';src:local('Arial'),local('ArialMT'),local('Liberation Sans'),local('Arimo');size-adjust:104.1%;ascent-override:95.29%;descent-override:29.78%;line-gap-override:0%}
+@font-face{font-family:'Plus Jakarta Sans Fallback';src:local('Arial'),local('ArialMT'),local('Liberation Sans'),local('Arimo');size-adjust:108.2%;ascent-override:95.93%;descent-override:20.52%;line-gap-override:0%}
+@font-face{font-family:'JetBrains Mono Fallback';src:local('Menlo'),local('Courier New'),local('CourierNewPSMT'),local('DejaVu Sans Mono'),local('Liberation Mono');size-adjust:99.8%;ascent-override:102.2%;descent-override:30.06%;line-gap-override:0%}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
   --navy:#FAFAFC;--navy2:#FFFFFF;--navy3:#F3F4F8;--navy4:#E9EBF2;
@@ -16,7 +20,7 @@
   --shadow-md:0 8px 24px -8px rgba(16,24,54,.14),0 3px 10px -4px rgba(16,24,54,.08);
   --shadow-lg:0 32px 72px -22px rgba(24,33,86,.24),0 14px 34px -14px rgba(24,33,86,.14);
   --ease:cubic-bezier(.16,.84,.44,1);
-  --fd:'Plus Jakarta Sans','Plus Jakarta Sans Fallback',ui-sans-serif,system-ui,sans-serif;--fb:'DM Sans','DM Sans Fallback',ui-sans-serif,system-ui,sans-serif;--fm:'JetBrains Mono',ui-monospace,monospace;
+  --fd:'Plus Jakarta Sans','Plus Jakarta Sans Fallback',ui-sans-serif,system-ui,sans-serif;--fb:'DM Sans','DM Sans Fallback',ui-sans-serif,system-ui,sans-serif;--fm:'JetBrains Mono','JetBrains Mono Fallback',ui-monospace,monospace;
   --px:clamp(20px,5vw,72px);
 }
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -357,6 +361,7 @@ footer{border-top:1px solid var(--w08);padding:64px var(--px) 40px;margin-top:10
 .phero::after{content:'';position:absolute;top:-160px;left:-80px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(79,107,255,.14),transparent 62%);pointer-events:none;filter:blur(20px)}
 .phero-in{position:relative;max-width:840px;z-index:1}
 .phero h1{font-family:var(--fd);font-size:clamp(28px,3.8vw,48px);font-weight:600;line-height:1.08;letter-spacing:-.03em;margin-bottom:18px}
+.phero h1 br{display:none}@media(min-width:760px){.phero h1 br{display:inline}} /* a fixed break: the heading wraps the same way in the fallback and the web font (no CLS) */
 .phero p{font-size:16.5px;color:var(--w70);line-height:1.7;max-width:640px}
 
 /* ── PHONE / LAUNCH ── */
