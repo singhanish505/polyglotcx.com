@@ -5,8 +5,9 @@ import { createHash } from 'node:crypto';
 const FONTS =
   'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap';
 
-// Legacy hash-route redirect (old SPA links like /#platform) — runs before paint.
-const HASH_REDIRECT = `<script>(function(){var m={platform:"/products/ai-quality-management/",phone:"/products/softphone/",desktop:"/products/agent-desktop/",products:"/products/",integrations:"/integrations/",pricing:"/pricing/",managed:"/services/managed-services/",services:"/services/",why:"/company/",contact:"/contact/",home:"/"};var h=location.hash.replace('#','');if(h&&m[h])location.replace(m[h]);})();</script>`;
+// Runs before paint: marks <html class="js"> (so reveal animations hide content only when scripts run),
+// then the legacy hash-route redirect (old SPA links like /#platform).
+const HASH_REDIRECT = `<script>document.documentElement.classList.add('js');(function(){var m={platform:"/products/ai-quality-management/",phone:"/products/softphone/",desktop:"/products/agent-desktop/",products:"/products/",integrations:"/integrations/",pricing:"/pricing/",managed:"/services/managed-services/",services:"/services/",why:"/company/",contact:"/contact/",home:"/"};var h=location.hash.replace('#','');if(h&&m[h])location.replace(m[h]);})();</script>`;
 
 // Content-Security-Policy, as a <meta> tag because GitHub Pages can't send headers. Scripts: our own files,
 // plus the two inline snippets above, allowed by hash (recomputed on every build, so editing them is safe).

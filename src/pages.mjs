@@ -165,14 +165,14 @@ ${videoBlock({
   <h2 class="h2 reveal">97% of contact-center calls are never reviewed.<br><span class="bl">That&rsquo;s where risk and opportunity hide.</span></h2>
   <div class="cmp">
     <div class="cmp-col bad reveal">
-      <div class="cmp-h"><span class="ico" data-ico="x-circle" style="width:20px;height:20px;color:var(--rose)"></span> Contact centers today</div>
+      <div class="cmp-h"><span class="ico" data-ico="x-circle" style="width:20px;height:20px;color:var(--rose-ink)"></span> Contact centers today</div>
       <div class="cmp-li"><span class="x">&times;</span><span>Quality teams audit <b>1&ndash;3% of calls</b> &mdash; the rest go unseen</span></div>
       <div class="cmp-li"><span class="x">&times;</span><span>Agents juggle a softphone, a CRM and a knowledge base in <b>separate windows</b></span></div>
       <div class="cmp-li"><span class="x">&times;</span><span>Non-English and code-switched calls transcribe poorly &mdash; <b>or not at all</b></span></div>
       <div class="cmp-li"><span class="x">&times;</span><span>Compliance breaches surface <b>weeks later</b> in complaints and audits</span></div>
     </div>
     <div class="cmp-col good reveal">
-      <div class="cmp-h"><span class="ico" data-ico="bolt" style="width:20px;height:20px;color:var(--green)"></span> With PolyglotCX</div>
+      <div class="cmp-h"><span class="ico" data-ico="bolt" style="width:20px;height:20px;color:var(--green-ink)"></span> With PolyglotCX</div>
       <div class="cmp-li"><span class="y">&check;</span><span><b>Every call</b> scored automatically &mdash; <a href="/products/ai-quality-management/" style="color:var(--blue)">AI Quality Management</a></span></div>
       <div class="cmp-li"><span class="y">&check;</span><span>Voice, context and AI assistance in <b>one workspace</b> &mdash; <a href="/products/agent-desktop/" style="color:var(--blue)">Agent Workspace</a></span></div>
       <div class="cmp-li"><span class="y">&check;</span><span>Auto language detection with custom vocabulary &mdash; <b>multilingual by design</b></span></div>
@@ -242,10 +242,10 @@ const PRODUCT_VISUAL = {
     <div class="mini-row"><span class="mn">Knowledge Accuracy</span><span class="score-pill sp-b">7/10</span></div>
     <div class="mini-row"><span class="mn">Compliance Adherence</span><span class="score-pill sp-g">10/10</span></div>
     <div class="mini-row" style="background:rgba(16,185,129,.06);border-color:rgba(16,185,129,.3)"><span class="mn" style="font-weight:600">Total &middot; weighted</span><span class="score-pill sp-g">87/100 &rarr; auto-approved</span></div>
-    <div style="font-size:10.5px;color:var(--w45);margin-top:10px;font-family:var(--fm)">every score cites a transcript line</div>
+    <div style="font-size:11px;color:var(--w45);margin-top:10px;font-family:var(--fm)">every score cites a transcript line</div>
   </div>`,
   'softphone': `<div class="fh-visual">
-    <div style="text-align:center;padding:4px 0 12px"><div style="font-size:10.5px;color:var(--w45);font-family:var(--fm);letter-spacing:1px">INCOMING CALL</div><div style="font-size:18px;font-weight:700;margin-top:6px;font-family:var(--fd)">Meera Krishnan</div><div style="font-size:12px;color:var(--w45)">Acme Insurance &middot; renewal dispute</div></div>
+    <div style="text-align:center;padding:4px 0 12px"><div style="font-size:11px;color:var(--w45);font-family:var(--fm);letter-spacing:1px">INCOMING CALL</div><div style="font-size:18px;font-weight:700;margin-top:6px;font-family:var(--fd)">Meera Krishnan</div><div style="font-size:12px;color:var(--w45)">Acme Insurance &middot; renewal dispute</div></div>
     <div class="mini-row"><span class="mn">AI risk score</span><span class="score-pill sp-y">0.62 &middot; watch</span></div>
     <div class="mini-row"><span class="mn">Open case</span><span class="score-pill sp-b">Renewal dispute</span></div>
     <div class="mini-row"><span class="mn">Copilot &middot; next best action</span><span class="score-pill sp-g">Offer pro-rata refund</span></div>
@@ -261,19 +261,19 @@ const PRODUCT_VISUAL = {
     <div class="mini-row"><span class="mn">Customer intent</span><span class="score-pill sp-b">EMI date change</span></div>
     <div class="mini-row"><span class="mn">Next best action</span><span class="score-pill sp-g">Offer one-time shift</span></div>
     <div class="mini-row"><span class="mn">Compliance</span><span class="score-pill sp-y">Read late-fee disclosure</span></div>
-    <div style="font-size:10.5px;color:var(--w45);margin-top:10px;font-family:var(--fm)">coming soon &mdash; every suggestion cites its source</div>
+    <div style="font-size:11px;color:var(--w45);margin-top:10px;font-family:var(--fm)">coming soon &mdash; every suggestion cites its source</div>
   </div>`,
   'case-management': `<div class="fh-visual">
     <div class="mini-row"><span class="mn">Case #4821 &middot; Billing</span><span class="score-pill sp-y">P2 &middot; SLA 6h</span></div>
     <div class="mini-row"><span class="mn">Source</span><span class="score-pill sp-b">Voice &mdash; call 09:14</span></div>
     <div class="mini-row"><span class="mn">Action items</span><span class="score-pill sp-g">3 &middot; assigned</span></div>
-    <div style="font-size:10.5px;color:var(--w45);margin-top:10px;font-family:var(--fm)">roadmap &mdash; drafted from the call today via voice-to-ticket</div>
+    <div style="font-size:11px;color:var(--w45);margin-top:10px;font-family:var(--fm)">roadmap &mdash; drafted from the call today via voice-to-ticket</div>
   </div>`,
   'crm': `<div class="fh-visual">
     <div class="mini-row"><span class="mn">Meera Krishnan</span><span class="score-pill sp-b">Acme Insurance</span></div>
     <div class="mini-row"><span class="mn">Lifetime interactions</span><span class="score-pill sp-b">37 &middot; last 30d: 4</span></div>
     <div class="mini-row"><span class="mn">Sentiment trend</span><span class="score-pill sp-y">declining</span></div>
-    <div style="font-size:10.5px;color:var(--w45);margin-top:10px;font-family:var(--fm)">roadmap &mdash; integrates with your CRM today</div>
+    <div style="font-size:11px;color:var(--w45);margin-top:10px;font-family:var(--fm)">roadmap &mdash; integrates with your CRM today</div>
   </div>`,
 };
 
@@ -400,7 +400,7 @@ ${videoBlock({
     <div class="transcript-line agent"><span class="tl-who">AGT</span><span class="tl-txt">Thank you for calling. How may I help you today?</span></div>
     <div class="transcript-line cust"><span class="tl-who">CUS</span><span class="tl-txt">Haan, mera <span class="hl">broadband plan</span> upgrade karna hai — the <span class="hl">FibreMax 500</span> one.</span></div>
     <div class="transcript-line agent"><span class="tl-who">AGT</span><span class="tl-txt">Sure. Can I confirm the card ending <span class="pii">[CARD ****]</span> and your number <span class="pii">[PHONE ****]</span>?</span></div>
-    <div style="font-size:10.5px;color:var(--w45);margin-top:10px;font-family:var(--fm)">lang: en+hi &middot; custom vocab matched &middot; 2 PII events redacted</div>
+    <div style="font-size:11px;color:var(--w45);margin-top:10px;font-family:var(--fm)">lang: en+hi &middot; custom vocab matched &middot; 2 PII events redacted</div>
   </div>` })}
   ${featHero({ rev: true, kicker: '06 · Coaching Hub', title: 'From AI insight to a closed coaching loop', body: 'Every evaluation generates a coaching plan. The Coaching Hub turns those plans into structured programs, scheduled sessions and trackable action items — and flags agents who need attention before performance becomes a problem.', points: ['<b>One-click sessions</b> seeded from any evaluation&rsquo;s coaching plan', '<b>Action items with due dates</b> — open, in progress, done', '<b>Needs-coaching radar</b> — low scores and open items surface automatically'], visual: `<div class="fh-visual is-sample">
     <div class="mini-row"><span class="mn">Program &middot; Empathy Excellence Q3</span><span class="score-pill sp-b">active</span></div>
@@ -503,10 +503,10 @@ ${phero({
   <div class="eyebrow reveal">What it does</div>
   <h2 class="h2 reveal">Call control, context and a copilot &mdash; <span class="gr">in one place</span></h2>
   ${featHero({ kicker: '01 · Native call experience', title: 'Full agent call control over WebRTC', body: 'The softphone registers over WebRTC with the full set of controls agents expect. A native iOS and Android companion app registers with CallKit and ConnectionService, so inbound calls ring on a locked device.', points: ['<b>Hold, mute, speaker, DTMF keypad, blind &amp; consult transfer, conference</b>', '<b>Lock-screen answer</b> on mobile via a VoIP push', '<b>Capability-aware UI</b> — a control only shows when the provider supports it'], visual: `<div class="fh-visual">
-    <div style="text-align:center;padding:4px 0 14px"><div style="font-size:10.5px;color:var(--w45);font-family:var(--fm);letter-spacing:1px">INCOMING CALL</div><div style="font-size:18px;font-weight:700;margin-top:6px;font-family:var(--fd)">Meera Krishnan</div><div style="font-size:12px;color:var(--w45)">Acme Insurance</div></div>
+    <div style="text-align:center;padding:4px 0 14px"><div style="font-size:11px;color:var(--w45);font-family:var(--fm);letter-spacing:1px">INCOMING CALL</div><div style="font-size:18px;font-weight:700;margin-top:6px;font-family:var(--fd)">Meera Krishnan</div><div style="font-size:12px;color:var(--w45)">Acme Insurance</div></div>
     <div class="mini-row"><span class="mn">AI risk score</span><span class="score-pill sp-y">0.62 &middot; watch</span></div>
     <div class="mini-row"><span class="mn">Open case</span><span class="score-pill sp-b">Renewal dispute</span></div>
-    <div style="display:flex;gap:10px;margin-top:12px"><div style="flex:1;text-align:center;background:rgba(244,63,94,.1);color:var(--rose);border-radius:10px;padding:10px;font-weight:600;font-size:13px">Decline</div><div style="flex:1;text-align:center;background:rgba(16,185,129,.12);color:var(--green);border-radius:10px;padding:10px;font-weight:600;font-size:13px">Answer</div></div>
+    <div style="display:flex;gap:10px;margin-top:12px"><div style="flex:1;text-align:center;background:rgba(244,63,94,.1);color:var(--rose-ink);border-radius:10px;padding:10px;font-weight:600;font-size:13px">Decline</div><div style="flex:1;text-align:center;background:rgba(16,185,129,.12);color:var(--green-ink);border-radius:10px;padding:10px;font-weight:600;font-size:13px">Answer</div></div>
   </div>` })}
   ${featHero({ rev: true, kicker: '02 · Live AI copilot', title: 'Guidance that keeps up with the conversation', body: 'As the live transcript grows the copilot re-runs: a plain-language read of the situation, ranked next-best actions with rationale, a suggested reply, compliance alerts, and citations back to the knowledge base.', points: ['<b>Streamed in-call</b> — the panel fills in as the call unfolds', '<b>Grounded</b> — every suggestion names the source document', '<b>Compliance watch</b> — missed disclosures and risky commitments flagged live'], visual: `<div class="fh-visual">
     <div class="mini-row" style="background:rgba(79,107,255,.06);border-color:rgba(79,107,255,.3)"><span class="mn" style="font-weight:600">Copilot &middot; updates as they talk</span><span class="score-pill sp-b">live</span></div>
@@ -648,13 +648,13 @@ ${phero({
   <h2 class="h2 reveal">QA tells you what went wrong. <span class="gr">Assist stops it happening.</span></h2>
   <div class="cmp">
     <div class="cmp-col bad reveal">
-      <div class="cmp-h"><span class="ico" data-ico="x-circle" style="width:20px;height:20px;color:var(--rose)"></span> After the call</div>
+      <div class="cmp-h"><span class="ico" data-ico="x-circle" style="width:20px;height:20px;color:var(--rose-ink)"></span> After the call</div>
       <div class="cmp-li"><span class="x">&times;</span><span>A missed disclosure is found in QA &mdash; <b>after</b> the customer has hung up</span></div>
       <div class="cmp-li"><span class="x">&times;</span><span>Agents search the knowledge base while the customer <b>waits on hold</b></span></div>
       <div class="cmp-li"><span class="x">&times;</span><span>New hires learn the policy from a coaching session <b>a week later</b></span></div>
     </div>
     <div class="cmp-col good reveal">
-      <div class="cmp-h"><span class="ico" data-ico="bolt" style="width:20px;height:20px;color:var(--green)"></span> With Agent Assist</div>
+      <div class="cmp-h"><span class="ico" data-ico="bolt" style="width:20px;height:20px;color:var(--green-ink)"></span> With Agent Assist</div>
       <div class="cmp-li"><span class="y">&check;</span><span>A compliance prompt appears <b>before the call ends</b></span></div>
       <div class="cmp-li"><span class="y">&check;</span><span>The right answer surfaces as the customer asks &mdash; <b>with its source</b></span></div>
       <div class="cmp-li"><span class="y">&check;</span><span>Your QA scorecard becomes <b>live guidance</b>, not just a grade</span></div>
@@ -667,7 +667,7 @@ ${phero({
   ${featHero({ kicker: '01 · Live transcript', title: 'Every word, in every language, as it is spoken', body: 'Audio streams in from your contact-center platform and is transcribed live, with the language detected per utterance &mdash; including code-switched speech &mdash; and sensitive data redacted before any AI sees it.', points: ['<b>Per-utterance language detection</b> and code-switching', '<b>PII redacted</b> before any AI call', '<b>Custom vocabulary</b> for your products and acronyms'], visual: `<div class="fh-visual">
     <div class="transcript-line cust"><span class="tl-who">CUS</span><span class="tl-txt">Meri EMI ki date <span class="hl">change</span> ho sakti hai? Salary is coming late this month.</span></div>
     <div class="transcript-line agent"><span class="tl-who">AGT</span><span class="tl-txt">Let me check that for you. Can I confirm the card ending <span class="pii">[CARD ****]</span>?</span></div>
-    <div style="font-size:10.5px;color:var(--w45);margin-top:10px;font-family:var(--fm)">live &middot; lang: hi+en &middot; 1 PII event redacted</div>
+    <div style="font-size:11px;color:var(--w45);margin-top:10px;font-family:var(--fm)">live &middot; lang: hi+en &middot; 1 PII event redacted</div>
   </div>` })}
   ${featHero({ rev: true, kicker: '02 · Next-best actions &amp; knowledge', title: 'The right answer, with its source', body: 'As the conversation grows, Agent Assist re-reads it: a plain-language read of the situation, ranked next-best actions with rationale, a suggested reply and answers drawn from your knowledge sources &mdash; each one citing where it came from.', points: ['<b>Ranked next-best actions</b> with a one-line reason', '<b>Knowledge answers</b> that cite the source document', '<b>Suggested replies</b> the agent can use or ignore'], visual: `<div class="fh-visual">
     <div class="mini-row" style="background:rgba(79,107,255,.06);border-color:rgba(79,107,255,.3)"><span class="mn" style="font-weight:600">Assist &middot; updates as they talk</span><span class="score-pill sp-b">live</span></div>
@@ -1064,7 +1064,7 @@ ${phero({ eyebrow: 'Solutions', h1: 'Contact center solutions, <span class="gr">
     <div style="display:flex;flex-direction:column;gap:12px">
       <div class="roi-card"><span class="rl">Time to first scored call</span><span class="rv" style="font-size:20px;color:var(--blue)">&lt; 1 week</span></div>
       <div class="roi-card"><span class="rl">Calibration cadence</span><span class="rv" style="font-size:20px">Weekly</span></div>
-      <div class="roi-card"><span class="rl">Compliance escalation SLA</span><span class="rv" style="font-size:20px;color:var(--green)">Same day</span></div>
+      <div class="roi-card"><span class="rl">Compliance escalation SLA</span><span class="rv" style="font-size:20px;color:var(--green-ink)">Same day</span></div>
     </div>
   </div>
 </section>
@@ -1224,7 +1224,7 @@ ${phero({
     <div style="display:flex;flex-direction:column;gap:12px">
       <div class="roi-card"><span class="rl">Time to first scored call</span><span class="rv" style="font-size:20px;color:var(--blue)">&lt; 1 week</span></div>
       <div class="roi-card"><span class="rl">Calibration cadence</span><span class="rv" style="font-size:20px">Weekly</span></div>
-      <div class="roi-card"><span class="rl">Compliance escalation SLA</span><span class="rv" style="font-size:20px;color:var(--green)">Same day</span></div>
+      <div class="roi-card"><span class="rl">Compliance escalation SLA</span><span class="rv" style="font-size:20px;color:var(--green-ink)">Same day</span></div>
     </div>
   </div>
 </section>
@@ -1333,7 +1333,7 @@ ${phero({
     <div style="display:flex;flex-direction:column;gap:12px">
       <div class="roi-card"><span class="rl">Time to first scored call</span><span class="rv" style="font-size:20px;color:var(--blue)">&lt; 1 week</span></div>
       <div class="roi-card"><span class="rl">Calibration cadence</span><span class="rv" style="font-size:20px">Weekly</span></div>
-      <div class="roi-card"><span class="rl">Compliance escalation SLA</span><span class="rv" style="font-size:20px;color:var(--green)">Same day</span></div>
+      <div class="roi-card"><span class="rl">Compliance escalation SLA</span><span class="rv" style="font-size:20px;color:var(--green-ink)">Same day</span></div>
     </div>
   </div>
 </section>
