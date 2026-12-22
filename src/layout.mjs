@@ -1,11 +1,31 @@
 import { SITE, navHtml, footerHtml, breadcrumbHtml, breadcrumbJsonLd } from './nav.mjs';
 import { esc } from './ui.mjs';
+import { createHash } from 'node:crypto';
 
 const FONTS =
   'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap';
 
 // Legacy hash-route redirect (old SPA links like /#platform) — runs before paint.
 const HASH_REDIRECT = `<script>(function(){var m={platform:"/products/ai-quality-management/",phone:"/products/softphone/",desktop:"/products/agent-desktop/",products:"/products/",integrations:"/integrations/",pricing:"/pricing/",managed:"/services/managed-services/",services:"/services/",why:"/company/",contact:"/contact/",home:"/"};var h=location.hash.replace('#','');if(h&&m[h])location.replace(m[h]);})();</script>`;
+
+// Content-Security-Policy, as a <meta> tag because GitHub Pages can't send headers. Scripts: our own files,
+// plus the two inline snippets above, allowed by hash (recomputed on every build, so editing them is safe).
+// frame-ancestors, HSTS and X-Frame-Options can't be set from a <meta>: they need real headers.
+const FONT_ONLOAD = "this.media='all'";
+const sha = (s) => `'sha256-${createHash('sha256').update(s).digest('base64')}'`;
+const CSP = [
+  "default-src 'self'",
+  `script-src 'self' ${sha(HASH_REDIRECT.replace(/^<script>|<\/script>$/g, ''))} 'unsafe-hashes' ${sha(FONT_ONLOAD)}`,
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "font-src https://fonts.gstatic.com",
+  "img-src 'self' data:",
+  "media-src 'self'",
+  "connect-src 'self'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  'upgrade-insecure-requests',
+].join('; ');
 
 /**
  * @param {object} p
@@ -33,6 +53,8 @@ export function renderPage(p) {
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="${CSP}">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(p.title)}</title>
 <meta name="description" content="${esc(p.description)}">
@@ -61,7 +83,7 @@ ${HASH_REDIRECT}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="${FONTS}">
-<link rel="stylesheet" href="${FONTS}" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="${FONTS}" media="print" onload="${FONT_ONLOAD}">
 <noscript><link rel="stylesheet" href="${FONTS}"></noscript>
 <link rel="stylesheet" href="/assets/styles.css">
 ${jsonLdTags}

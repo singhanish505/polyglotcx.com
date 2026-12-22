@@ -1375,7 +1375,7 @@ const GUIDES = [
 const resourcesHub = {
   path: '/resources/',
   title: 'Contact Center Resources & Guides | PolyglotCX',
-  description: 'Guides on AI contact center QA, Hinglish and code-switched speech analytics, QA for BPOs in India and Amazon Connect, plus PolyglotCX capabilities available today.',
+  description: 'Guides on AI contact center QA: Hinglish and Indian-language calls, QA for BPOs, Amazon Connect, Genesys and Twilio, plus what PolyglotCX offers today.',
   breadcrumbs: bc({ name: 'Home', href: '/' }, { name: 'Resources' }),
   jsonLd: [webPageJsonLd({ name: 'PolyglotCX Resources', description: 'Available AI quality management and coaching capabilities, plus guides on contact center technology.', url: '/resources/' })],
   body: `
@@ -1500,7 +1500,7 @@ ${ctaBand({ h2: 'The proof is your own audio', p: 'Bring your hardest call &mdas
 
 const contact = {
   path: '/contact/',
-  title: 'Contact PolyglotCX | Book a Contact Center Transformation Demo',
+  title: 'Contact PolyglotCX | Book a Contact Center QA Demo',
   description: 'Book a 30-minute PolyglotCX demo: we run your recording through live AI Quality Management, size your ROI and map the integration to your telephony.',
   breadcrumbs: bc({ name: 'Home', href: '/' }, { name: 'Contact' }),
   jsonLd: [webPageJsonLd({ name: 'Contact PolyglotCX', description: 'Contact the PolyglotCX team.', url: '/contact/' })],
