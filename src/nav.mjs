@@ -161,7 +161,7 @@ export function footerHtml() {
     ])}
   </div>
   <div class="foot-b">
-    <span>&copy; 2026 PolyglotCX. All rights reserved.</span>
+    <span>&copy; 2026 PolyglotCX. All rights reserved. &middot; <a href="/privacy/" style="color:inherit">Privacy &amp; cookies</a> &middot; <button type="button" class="foot-cookie" data-cookie-settings>Cookie settings</button></span>
     <span>Bengaluru, India &middot; serving APAC and beyond</span>
   </div>
   <p class="foot-legal">PolyglotCX provides software for contact center transformation &mdash; AI quality management, a softphone and an agent workspace. PolyglotCX is not a telecommunications carrier and does not provide PSTN, SIP trunking or telephony/carrier services; voice connectivity is provided by your existing telephony provider or CCaaS (e.g. Amazon Connect, Genesys Cloud, Twilio, or your own SIP trunk).</p>

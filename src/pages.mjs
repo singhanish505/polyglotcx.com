@@ -1555,6 +1555,47 @@ const notFound = {
 </section>`,
 };
 
+/* ═════════════════ PRIVACY & COOKIES ═════════════════ */
+
+const privacy = {
+  path: '/privacy/',
+  title: 'Privacy & Cookies | PolyglotCX',
+  description: 'How polyglotcx.com handles your data: Google Analytics only if you accept cookies, demo requests by email, and how to change your choice.',
+  breadcrumbs: bc({ name: 'Home', href: '/' }, { name: 'Privacy &amp; cookies' }),
+  jsonLd: [webPageJsonLd({ name: 'Privacy and cookies', description: 'How the polyglotcx.com website handles visitor data.', url: '/privacy/' })],
+  body: `
+${phero({ eyebrow: 'Privacy', h1: 'Privacy &amp; cookies', lead: 'What this website collects, why, and how to change your choice. This page covers polyglotcx.com only, not the PolyglotCX product, which is covered by each customer&rsquo;s agreement.' })}
+<section class="wrap"><article class="prose">
+<h2>Who we are</h2>
+<p>PolyglotCX, based in Bengaluru, India. Questions about this page or your data: <a href="mailto:contactus@polyglotcx.com">contactus@polyglotcx.com</a>.</p>
+
+<h2>Analytics, only if you accept</h2>
+<p>When you first visit, we ask whether you accept analytics cookies. If you accept, we use <b>Google Analytics 4</b> (provided by Google) to understand how the site is used. It sets cookies named <code>_ga</code> and <code>_ga_&lt;id&gt;</code> and records:</p>
+<ul>
+<li>the pages you view and how long you stay;</li>
+<li>approximate location (country and city), device type and browser;</li>
+<li>how you arrived, for example from a search engine or a link;</li>
+<li>whether you started a demo request from the contact form.</li>
+</ul>
+<p>We have turned off Google&rsquo;s advertising features for this site: no ad personalisation and no Google signals. Google Analytics 4 does not log or store IP addresses. We see only totals and trends, not who you are.</p>
+<p><b>If you decline,</b> Google Analytics is not loaded and no analytics cookies are set. We remember your choice in your browser&rsquo;s local storage, not in a cookie.</p>
+
+<h2>Demo requests</h2>
+<p>The contact form does not send anything to us by itself. It opens your own email app with your request written out, and we receive only what you choose to send. We use it to reply and arrange a demo &mdash; no mailing lists.</p>
+
+<h2>Hosting and fonts</h2>
+<p>The site is hosted on GitHub Pages, and its fonts come from Google Fonts. As with any website, your browser&rsquo;s requests to these services include your IP address so they can deliver the pages and fonts.</p>
+
+<h2>Your choices</h2>
+<ul>
+<li>Change your analytics choice at any time with <b>Cookie settings</b> at the bottom of every page. Choosing Decline removes our analytics cookies.</li>
+<li>Email us to ask what we hold about you, or to have it corrected or deleted.</li>
+</ul>
+<p><small>Last updated 22 December 2026.</small></p>
+</article></section>
+`,
+};
+
 /* ═════════════════ EXPORT ═════════════════ */
 
 export const PAGES = [
@@ -1570,5 +1611,6 @@ export const PAGES = [
   pricing,
   company,
   contact,
+  privacy,
   notFound,
 ];

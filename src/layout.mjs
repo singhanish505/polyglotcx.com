@@ -10,17 +10,18 @@ const HASH_REDIRECT = `<script>(function(){var m={platform:"/products/ai-quality
 
 // Content-Security-Policy, as a <meta> tag because GitHub Pages can't send headers. Scripts: our own files,
 // plus the two inline snippets above, allowed by hash (recomputed on every build, so editing them is safe).
+// Google Analytics hosts are allowed, but app.js loads Analytics only after the visitor accepts cookies.
 // frame-ancestors, HSTS and X-Frame-Options can't be set from a <meta>: they need real headers.
 const FONT_ONLOAD = "this.media='all'";
 const sha = (s) => `'sha256-${createHash('sha256').update(s).digest('base64')}'`;
 const CSP = [
   "default-src 'self'",
-  `script-src 'self' ${sha(HASH_REDIRECT.replace(/^<script>|<\/script>$/g, ''))} 'unsafe-hashes' ${sha(FONT_ONLOAD)}`,
+  `script-src 'self' https://www.googletagmanager.com ${sha(HASH_REDIRECT.replace(/^<script>|<\/script>$/g, ''))} 'unsafe-hashes' ${sha(FONT_ONLOAD)}`,
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src https://fonts.gstatic.com",
-  "img-src 'self' data:",
+  "img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://www.google.com",
   "media-src 'self'",
-  "connect-src 'self'",
+  "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

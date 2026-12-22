@@ -566,3 +566,13 @@ a.res-card.is-live:hover h3{color:var(--blue)}
 .prose .cmp-tbl{min-width:640px}
 .prose .cmp-tbl td:first-child{color:var(--white);font-weight:500;width:150px}
 .prose code{font-family:var(--fm);font-size:.88em;background:rgba(10,14,23,.05);padding:1px 5px;border-radius:5px}
+
+/* Cookie consent banner (built by app.js; fixed, so it never shifts the layout) */
+.consent{position:fixed;left:22px;bottom:22px;z-index:300;max-width:420px;background:var(--navy2);border:1px solid var(--w15);border-radius:16px;padding:18px 20px;box-shadow:0 20px 50px -12px rgba(10,14,23,.25);font-size:13.5px;line-height:1.55;color:var(--w70)}
+.consent p{margin:0 0 14px}
+.consent a{color:var(--blue)}
+.consent-b{display:flex;gap:10px}
+.consent-b button{flex:1;font:600 13.5px var(--fb);padding:10px 14px;border-radius:10px;cursor:pointer;border:1px solid var(--w15);background:var(--navy2);color:var(--white)}
+.consent-b button.ok{background:var(--grad);border-color:transparent;color:#fff}
+.foot-cookie{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
+@media(max-width:600px){.consent{left:12px;right:12px;bottom:12px;max-width:none}}

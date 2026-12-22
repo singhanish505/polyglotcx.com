@@ -3653,3 +3653,49 @@ Bengaluru, India — serving APAC and beyond
 
 Response time
 Within one business day
+
+---
+URL: https://polyglotcx.com/privacy/
+Title: Privacy & Cookies | PolyglotCX
+
+Privacy
+
+## Privacy & cookies
+
+What this website collects, why, and how to change your choice. This page covers polyglotcx.com only, not the PolyglotCX product, which is covered by each customer's agreement.
+
+### Who we are
+
+PolyglotCX, based in Bengaluru, India. Questions about this page or your data: contactus@polyglotcx.com .
+
+### Analytics, only if you accept
+
+When you first visit, we ask whether you accept analytics cookies. If you accept, we use Google Analytics 4 (provided by Google) to understand how the site is used. It sets cookies named _ga and _ga_<id> and records:
+
+- the pages you view and how long you stay;
+
+- approximate location (country and city), device type and browser;
+
+- how you arrived, for example from a search engine or a link;
+
+- whether you started a demo request from the contact form.
+
+We have turned off Google's advertising features for this site: no ad personalisation and no Google signals. Google Analytics 4 does not log or store IP addresses. We see only totals and trends, not who you are.
+
+If you decline, Google Analytics is not loaded and no analytics cookies are set. We remember your choice in your browser's local storage, not in a cookie.
+
+### Demo requests
+
+The contact form does not send anything to us by itself. It opens your own email app with your request written out, and we receive only what you choose to send. We use it to reply and arrange a demo — no mailing lists.
+
+### Hosting and fonts
+
+The site is hosted on GitHub Pages, and its fonts come from Google Fonts. As with any website, your browser's requests to these services include your IP address so they can deliver the pages and fonts.
+
+### Your choices
+
+- Change your analytics choice at any time with Cookie settings at the bottom of every page. Choosing Decline removes our analytics cookies.
+
+- Email us to ask what we hold about you, or to have it corrected or deleted.
+
+Last updated 22 December 2026.

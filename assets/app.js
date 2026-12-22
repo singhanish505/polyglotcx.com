@@ -240,6 +240,64 @@
     upd();
   }
 
+  /* ─────────── COOKIE CONSENT + GOOGLE ANALYTICS ───────────
+     Analytics loads only after the visitor clicks Accept. The choice is kept in localStorage ('pcx-consent':
+     'granted' | 'denied'); "Cookie settings" in the footer reopens the banner. */
+  var GA_ID = 'G-KMZPPK4K5F', CONSENT_KEY = 'pcx-consent';
+  function getConsent() { try { return localStorage.getItem(CONSENT_KEY); } catch (e) { return null; } }
+  function setConsent(v) { try { localStorage.setItem(CONSENT_KEY, v); } catch (e) {} }
+  function loadAnalytics() {
+    if (window.__pcxGa) return;
+    window.__pcxGa = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+    window.gtag('js', new Date());
+    window.gtag('config', GA_ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(s);
+  }
+  function clearAnalyticsCookies() {
+    document.cookie.split(';').forEach(function (c) {
+      var name = c.split('=')[0].trim();
+      if (name === '_ga' || name.indexOf('_ga_') === 0) {
+        ['', '; domain=' + location.hostname, '; domain=.' + location.hostname.replace(/^www\./, '')].forEach(function (d) {
+          document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d;
+        });
+      }
+    });
+  }
+  function showConsent() {
+    if (document.getElementById('consent')) return;
+    var box = document.createElement('div');
+    box.className = 'consent'; box.id = 'consent';
+    box.setAttribute('role', 'region'); box.setAttribute('aria-label', 'Cookie choice');
+    box.innerHTML = '<p>We&rsquo;d like to use Google Analytics cookies to see how the site is used. Nothing is loaded unless you accept. <a href="/privacy/">Privacy &amp; cookies</a></p>' +
+      '<div class="consent-b"><button type="button" data-c="denied">Decline</button><button type="button" class="ok" data-c="granted">Accept</button></div>';
+    box.addEventListener('click', function (e) {
+      var v = e.target.getAttribute && e.target.getAttribute('data-c');
+      if (!v) return;
+      setConsent(v);
+      if (v === 'granted') loadAnalytics();
+      else {
+        if (window.gtag) window.gtag('consent', 'update', { analytics_storage: 'denied' });
+        clearAnalyticsCookies();
+      }
+      box.remove();
+    });
+    document.body.appendChild(box);
+  }
+  function initConsent() {
+    var c = getConsent();
+    if (c === 'granted') loadAnalytics();
+    else if (c !== 'denied') showConsent();
+    [].forEach.call(document.querySelectorAll('[data-cookie-settings]'), function (b) {
+      b.addEventListener('click', showConsent);
+    });
+  }
+
   /* ─────────── CONTACT FORM ─────────── */
   function initForm() {
     var form = document.getElementById('lead-form');
@@ -266,6 +324,7 @@
       // Keep the mailto link short enough for every email app; the copy button has the full text.
       var body = lines(msg.length > 1200 ? msg.slice(0, 1200) + ' [...]' : msg);
       var subject = 'Demo request: ' + val('f-company');
+      if (window.__pcxGa && window.gtag) window.gtag('event', 'generate_lead', { method: 'email_form' });
       window.location.href = 'mailto:contactus@polyglotcx.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
       var done = document.getElementById('form-success');
       done.style.display = 'block';
@@ -386,6 +445,7 @@
     initPipeline();
     initRoi();
     initForm();
+    initConsent();
     // mark current top-level nav link
     var path = location.pathname;
     d.querySelectorAll('.nav-links a[href]').forEach(function (a) {
