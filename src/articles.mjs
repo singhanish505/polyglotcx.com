@@ -109,6 +109,7 @@ export const ARTICLES = [
   /* ───────────── 3 · Amazon Connect ───────────── */
   {
     slug: 'amazon-connect-automated-qa',
+    modified: '2026-12-25',
     kicker: 'Guide',
     title: 'Amazon Connect QA: Score 100% of Calls | PolyglotCX',
     description: 'How to add automated, evidence-backed quality management to Amazon Connect using CTR events and S3 call recordings, in any language.',
@@ -140,7 +141,7 @@ export const ARTICLES = [
 
 <h2>Setup checklist</h2>
 <ul>
-<li>Enable call recording on the relevant Connect queues and confirm recordings land in S3.</li>
+<li>Turn on call recording: add a <a href="https://docs.aws.amazon.com/connect/latest/adminguide/set-up-recordings.html" rel="noopener">Set recording and analytics behavior block</a> to each flow that handles calls you want to record, then confirm recordings land in S3.</li>
 <li>Configure CTR event delivery to the PolyglotCX ingestion endpoint with your tenant API key.</li>
 <li>Grant read access to the recording bucket.</li>
 <li>Import your scorecard and map Connect queues to lines of business.</li>
@@ -153,7 +154,7 @@ export const ARTICLES = [
 `,
     faq: [
       ['Does PolyglotCX work with Amazon Connect?', 'Yes. Amazon Connect posts Contact Trace Record events to PolyglotCX and PolyglotCX picks up the call recording from your S3 bucket, then scores the call automatically.'],
-      ['Do I need to change my Amazon Connect contact flows?', 'No changes to how calls are handled are required. You enable recording, deliver CTR events to the ingestion endpoint and grant read access to the recording bucket.'],
+      ['Do I need to change my Amazon Connect contact flows?', 'Only if recording is not already on. Amazon Connect records a call when its flow includes a Set recording and analytics behavior block, so add that block to the flows you want scored. Nothing else about how calls are handled needs to change. Then deliver CTR events to the ingestion endpoint and grant read access to the recording bucket.'],
       ['Can it score Amazon Lex bot and IVR calls?', 'Yes. Calls no person took can be matched to the right bot and scored on a bot-specific scorecard, with containment and hand-off analysis.'],
       ['How long does setup take?', 'Most teams connect a source in under a day, then spend a week calibrating scores with their QA team.'],
     ],
@@ -287,6 +288,7 @@ export const ARTICLES = [
   {
     slug: 'call-center-qa-sampling-vs-100-percent-coverage',
     date: '2026-12-21',
+    modified: '2026-12-25',
     kicker: 'Guide',
     title: 'How Many Calls Should QA Review per Agent? | PolyglotCX',
     description: 'How many calls per agent QA teams review, what that sample misses, the real cost of manual QA, and when 100% AI coverage makes sense.',
@@ -295,7 +297,7 @@ export const ARTICLES = [
     card: 'What a few calls per agent can and cannot tell you, the real cost of manual QA, and the case for 100% coverage.',
     body: `
 <h2>The usual answer: a few calls per agent per month</h2>
-<p>Manual QA programmes commonly review somewhere between two and ten calls per agent per month. Across a contact center that usually works out at 1&ndash;3% of calls, and often less. The limit is time: a reviewer listens to the call, re-listens to the important parts and fills in the form, which takes around 20 minutes for a typical call.</p>
+<p>Manual QA programmes commonly review somewhere between two and ten calls per agent per month. What share that is depends on call volume: for an agent who takes 880 calls a month, it is only about 0.2&ndash;1.1%. The limit is time: a reviewer listens to the call, re-listens to the important parts and fills in the form, which takes around 20 minutes for a typical call.</p>
 
 <h2>A worked example</h2>
 <p>Take a team of <b>50 agents</b>, each handling <b>40 calls a day</b> over <b>22 working days</b>. That is 880 calls per agent and <b>44,000 calls a month</b>.</p>
@@ -337,7 +339,7 @@ export const ARTICLES = [
 <p>Take one queue and one month of calls. Score them all with AI, have your QA team review the same random sample they would have reviewed anyway, and compare. You will see how closely the AI agrees with your reviewers, and how many issues the sample would have missed.</p>
 `,
     faq: [
-      ['How many calls should QA review per agent?', 'Manual programmes commonly review between two and ten calls per agent per month, around 1&ndash;3% of calls. That is enough to coach on habits but too few to reliably catch rare compliance failures.'],
+      ['How many calls should QA review per agent?', 'Manual programmes commonly review between two and ten calls per agent per month. For an agent who takes 880 calls a month, that is about 0.2&ndash;1.1% of them. That is enough to coach on habits but too few to reliably catch rare compliance failures.'],
       ['How long does it take to manually QA a call?', 'Around 20 minutes for a typical call, including listening, re-listening to key moments and completing the scorecard. Checking an AI evaluation with evidence quotes takes about 2 minutes.'],
       ['Is a random sample of calls statistically reliable?', 'For habits that appear on most calls, yes. For rare events it is not: if an agent fails a compliance step on 5% of calls, a 4-call sample misses it about 81% of the time.'],
       ['Does 100% AI QA remove the need for human reviewers?', 'No. Reviewers move from scoring to checking a random sample, handling disputes, calibrating the AI and coaching agents.'],

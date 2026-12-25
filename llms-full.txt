@@ -366,7 +366,7 @@ One platform underneath
 
 Provider-agnostic
 
-A Contact Center Abstraction Layer over Amazon Connect, Genesys, Dynamics 365 and your own SIP trunk, with NICE CXone, Five9 and Talkdesk planned — products never branch on the vendor. PolyglotCX does not provide telephony itself.
+A Contact Center Abstraction Layer over Amazon Connect, Genesys, Dynamics 365 and your own SIP trunk — products never branch on the vendor. AI Quality Management also collects recordings from NICE CXone and Five9 today; call control for NICE CXone, Five9 and Talkdesk in the Softphone and Agent Workspace is planned. PolyglotCX does not provide telephony itself.
 
 Multi-tenant core
 
@@ -438,7 +438,7 @@ pyannote 3.1 flag-gated
 
 Stage 3 · PII Redaction
 
-Cards (Luhn-validated), national IDs, phones, emails and birthdates are blanked before any AI model sees the transcript. Full audit trail of every redaction.
+Detected cards (Luhn-validated), national IDs, phones, emails and birthdates are blanked before the transcript goes to the AI model that analyses it. Full audit trail of every redaction.
 
 pre-LLM audit log
 
@@ -618,19 +618,19 @@ Drag the sliders — savings update live.
 
 Calls per month 10,000
 
-QA analysts on staff 4
+Calls reviewed by hand per month 300
 
 Avg analyst cost / month (USD) $3,500
 
-Calls reviewed today (3%) 300
+Reviewer hours freed per month 90
 
 Calls reviewed with PolyglotCX 10,000
 
-Est. annual QA cost saved $134,000
+Est. annual review time saved $23,600
 
 Coverage increase 33&times;
 
-Assumes analysts shift from scoring calls (~20 min each) to calibrating AI evaluations (~2 min), freeing ~80% of QA capacity. Indicative only — get a tailored model in your demo.
+Assumes ~20 min to score a call by hand, ~2 min to check an AI evaluation, 160 working hours per analyst per month, and that your team keeps reviewing the same number of calls. Does not include the cost of PolyglotCX. Indicative only — get a tailored model in your demo.
 
 Get my tailored ROI report →
 
@@ -682,9 +682,9 @@ Trust & security
 
 ### Engineered for regulated environments
 
-PII never reaches the LLM
+PII redacted before AI analysis
 
-Cards, IDs, phones, emails and birthdates are blanked before any AI call and silenced in the stored recording. Raw audio stays encrypted until it is muted, and unredacted originals are deleted.
+Detected cards, IDs, phones, emails and birthdates are blanked before the transcript goes to the AI model that scores it, and silenced in the stored recording. Raw audio stays encrypted until it is muted, and unredacted originals are deleted. No automatic redaction catches everything, so see the limits and test it on your own calls.
 
 Keys encrypted at rest
 
@@ -2536,7 +2536,7 @@ Calls handled by an Amazon Lex bot or IVR rather than a person can be scored on 
 
 ### Setup checklist
 
-- Enable call recording on the relevant Connect queues and confirm recordings land in S3.
+- Turn on call recording: add a Set recording and analytics behavior block to each flow that handles calls you want to record, then confirm recordings land in S3.
 
 - Configure CTR event delivery to the PolyglotCX ingestion endpoint with your tenant API key.
 
@@ -2556,7 +2556,7 @@ Amazon Connect includes native analytics features. PolyglotCX is designed to sit
 
 Does PolyglotCX work with Amazon Connect? + Yes. Amazon Connect posts Contact Trace Record events to PolyglotCX and PolyglotCX picks up the call recording from your S3 bucket, then scores the call automatically.
 
-Do I need to change my Amazon Connect contact flows? + No changes to how calls are handled are required. You enable recording, deliver CTR events to the ingestion endpoint and grant read access to the recording bucket.
+Do I need to change my Amazon Connect contact flows? + Only if recording is not already on. Amazon Connect records a call when its flow includes a Set recording and analytics behavior block, so add that block to the flows you want scored. Nothing else about how calls are handled needs to change. Then deliver CTR events to the ingestion endpoint and grant read access to the recording bucket.
 
 Can it score Amazon Lex bot and IVR calls? + Yes. Calls no person took can be matched to the right bot and scored on a bot-specific scorecard, with containment and hand-off analysis.
 
@@ -2752,7 +2752,7 @@ Most QA teams review a handful of calls per agent each month. Here is what that 
 
 ### The usual answer: a few calls per agent per month
 
-Manual QA programmes commonly review somewhere between two and ten calls per agent per month. Across a contact center that usually works out at 1–3% of calls, and often less. The limit is time: a reviewer listens to the call, re-listens to the important parts and fills in the form, which takes around 20 minutes for a typical call.
+Manual QA programmes commonly review somewhere between two and ten calls per agent per month. What share that is depends on call volume: for an agent who takes 880 calls a month, it is only about 0.2–1.1%. The limit is time: a reviewer listens to the call, re-listens to the important parts and fills in the form, which takes around 20 minutes for a typical call.
 
 ### A worked example
 
@@ -2805,7 +2805,7 @@ Take one queue and one month of calls. Score them all with AI, have your QA team
 
 ### Frequently asked questions
 
-How many calls should QA review per agent? + Manual programmes commonly review between two and ten calls per agent per month, around 1–3% of calls. That is enough to coach on habits but too few to reliably catch rare compliance failures.
+How many calls should QA review per agent? + Manual programmes commonly review between two and ten calls per agent per month. For an agent who takes 880 calls a month, that is about 0.2–1.1% of them. That is enough to coach on habits but too few to reliably catch rare compliance failures.
 
 How long does it take to manually QA a call? + Around 20 minutes for a typical call, including listening, re-listening to key moments and completing the scorecard. Checking an AI evaluation with evidence quotes takes about 2 minutes.
 
@@ -3493,7 +3493,7 @@ Pricing
 
 ## Start free. Scale when it proves itself.
 
-Simple monthly plans for AI Quality Management , sized by call volume. Every plan includes the full pipeline — transcription, QA, coaching and analytics. Bring your own AI key on any tier. Softphone and Agent Workspace are priced with design partners while they are in development.
+Simple monthly plans for AI Quality Management , sized by call volume. Every plan includes the full pipeline — transcription, QA, coaching and analytics. Bring your own AI key on Professional and Enterprise. Softphone and Agent Workspace are priced with design partners while they are in development.
 
 Trial
 Free · 14 days
@@ -3547,7 +3547,7 @@ SLA + dedicated architect
 
 Contact sales
 
-Volumes are indicative, based on typical 5-minute calls. Quotas are token-based with transparent per-customer usage tracking — and you can bring your own key to pay AI costs at source.
+Volumes are indicative, based on typical 5-minute calls. Quotas are token-based with transparent per-customer usage tracking — and on Professional and Enterprise you can bring your own key to pay AI costs at source.
 
 Pricing questions
 
@@ -3557,7 +3557,7 @@ What does the pricing cover? + These plans are for AI Quality Management, which 
 
 How does token-based quota work? + Each plan includes a monthly AI token allowance, roughly proportional to call volume. Usage is tracked per customer per month with a transparent table — you always see consumption and estimated cost before you hit a limit.
 
-What is BYOK and why would I use it? + Bring Your Own Key: store your own AI provider key, encrypted at rest, and AI costs are billed directly to your account at provider rates. Ideal for enterprises with existing AI agreements or data-governance requirements.
+What is BYOK and why would I use it? + Bring Your Own Key: store your own AI provider key, encrypted at rest, and AI costs are billed directly to your account at provider rates. Available on Professional and Enterprise. Ideal for enterprises with existing AI agreements or data-governance requirements.
 
 Can we run multiple business units or clients on one deployment? + Yes — PolyglotCX is multi-tenant by design. Each organisation gets isolated data, its own quota and license, optional model overrides and its own scorecards. BPOs serve many clients from a single deployment.
 

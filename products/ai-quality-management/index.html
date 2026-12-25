@@ -151,7 +151,7 @@
 </div><div class="card reveal">
   <div class="card-ico" data-ico="shield"></div>
   <div class="card-t">Stage 3 · PII Redaction</div>
-  <div class="card-d">Cards (Luhn-validated), national IDs, phones, emails and birthdates are blanked before any AI model sees the transcript. Full audit trail of every redaction.</div>
+  <div class="card-d">Detected cards (Luhn-validated), national IDs, phones, emails and birthdates are blanked before the transcript goes to the AI model that analyses it. Full audit trail of every redaction.</div>
   <div class="tagrow"><span class="tag">pre-LLM</span><span class="tag">audit log</span></div>
   
 </div><div class="card reveal">
@@ -312,15 +312,15 @@
       <h3>Your contact center</h3>
       <p>Drag the sliders &mdash; savings update live.</p>
       <div class="slider-g"><label for="r-calls">Calls per month <b id="rv-calls">10,000</b></label><input type="range" id="r-calls" min="1000" max="100000" step="1000" value="10000"></div>
-      <div class="slider-g"><label for="r-analysts">QA analysts on staff <b id="rv-analysts">4</b></label><input type="range" id="r-analysts" min="1" max="30" step="1" value="4"></div>
+      <div class="slider-g"><label for="r-reviewed">Calls reviewed by hand per month <b id="rv-reviewed">300</b></label><input type="range" id="r-reviewed" min="50" max="5000" step="50" value="300"></div>
       <div class="slider-g"><label for="r-cost">Avg analyst cost / month (USD) <b id="rv-cost">$3,500</b></label><input type="range" id="r-cost" min="1500" max="9000" step="250" value="3500"></div>
     </div>
     <div class="roi-r">
-      <div class="roi-card"><span class="rl">Calls reviewed today (3%)</span><span class="rv" id="ro-now">300</span></div>
+      <div class="roi-card"><span class="rl">Reviewer hours freed per month</span><span class="rv" id="ro-hours">90</span></div>
       <div class="roi-card"><span class="rl">Calls reviewed with PolyglotCX</span><span class="rv" style="color:var(--blue)" id="ro-after">10,000</span></div>
-      <div class="roi-card hl"><span class="rl">Est. annual QA cost saved</span><span class="rv" id="ro-save">$134,000</span></div>
+      <div class="roi-card hl"><span class="rl">Est. annual review time saved</span><span class="rv" id="ro-save">$23,600</span></div>
       <div class="roi-card"><span class="rl">Coverage increase</span><span class="rv" style="color:var(--purple)" id="ro-x">33&times;</span></div>
-      <p class="roi-note">Assumes analysts shift from scoring calls (~20 min each) to calibrating AI evaluations (~2 min), freeing ~80% of QA capacity. Indicative only &mdash; get a tailored model in your demo.</p>
+      <p class="roi-note">Assumes ~20 min to score a call by hand, ~2 min to check an AI evaluation, 160 working hours per analyst per month, and that your team keeps reviewing the same number of calls. Does not include the cost of PolyglotCX. Indicative only &mdash; get a tailored model in your demo.</p>
       <a class="btn-grad" style="padding:13px" href="/contact/">Get my tailored ROI report &rarr;</a>
     </div>
   </div>
@@ -395,8 +395,8 @@
   <h2 class="h2 reveal">Engineered for regulated environments</h2>
   <div class="grid3" style="margin-top:40px"><div class="card reveal">
   <div class="card-ico" data-ico="shield"></div>
-  <div class="card-t">PII never reaches the LLM</div>
-  <div class="card-d">Cards, IDs, phones, emails and birthdates are blanked before any AI call and silenced in the stored recording. Raw audio stays encrypted until it is muted, and unredacted originals are deleted.</div>
+  <div class="card-t">PII redacted before AI analysis</div>
+  <div class="card-d">Detected cards, IDs, phones, emails and birthdates are blanked before the transcript goes to the AI model that scores it, and silenced in the stored recording. Raw audio stays encrypted until it is muted, and unredacted originals are deleted. No automatic redaction catches everything, so <a href="/resources/indian-and-apac-languages-call-qa/" style="color:var(--blue)">see the limits</a> and test it on your own calls.</div>
   
   
 </div><div class="card reveal">

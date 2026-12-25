@@ -223,20 +223,21 @@
   function initRoi() {
     var rc = document.getElementById('r-calls');
     if (!rc) return;
-    var ra = document.getElementById('r-analysts'), rco = document.getElementById('r-cost');
+    var rr = document.getElementById('r-reviewed'), rco = document.getElementById('r-cost');
     var fmt = function (n) { return n.toLocaleString('en-US'); };
     function upd() {
-      var calls = +rc.value, an = +ra.value, cost = +rco.value;
+      var calls = +rc.value, reviewed = Math.min(+rr.value, calls), cost = +rco.value;
       document.getElementById('rv-calls').textContent = fmt(calls);
-      document.getElementById('rv-analysts').textContent = an;
+      document.getElementById('rv-reviewed').textContent = fmt(reviewed);
       document.getElementById('rv-cost').textContent = '$' + fmt(cost);
-      var now = Math.round(calls * 0.03);
-      document.getElementById('ro-now').textContent = fmt(now);
+      // 20 min to score by hand vs 2 min to check an AI evaluation; 160 working hours a month
+      var hours = reviewed * 18 / 60;
+      document.getElementById('ro-hours').textContent = fmt(Math.round(hours));
       document.getElementById('ro-after').textContent = fmt(calls);
-      document.getElementById('ro-save').textContent = '$' + fmt(Math.round(an * cost * 0.8 * 12));
-      document.getElementById('ro-x').textContent = (now > 0 ? Math.round(calls / now) : '∞') + '×';
+      document.getElementById('ro-save').textContent = '$' + fmt(Math.round(hours * cost / 160 * 12 / 100) * 100);
+      document.getElementById('ro-x').textContent = Math.round(calls / reviewed) + '×';
     }
-    [rc, ra, rco].forEach(function (s) { s.addEventListener('input', upd); });
+    [rc, rr, rco].forEach(function (s) { s.addEventListener('input', upd); });
     upd();
   }
 

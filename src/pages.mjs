@@ -78,15 +78,15 @@ const ROI = `
       <h3>Your contact center</h3>
       <p>Drag the sliders &mdash; savings update live.</p>
       <div class="slider-g"><label for="r-calls">Calls per month <b id="rv-calls">10,000</b></label><input type="range" id="r-calls" min="1000" max="100000" step="1000" value="10000"></div>
-      <div class="slider-g"><label for="r-analysts">QA analysts on staff <b id="rv-analysts">4</b></label><input type="range" id="r-analysts" min="1" max="30" step="1" value="4"></div>
+      <div class="slider-g"><label for="r-reviewed">Calls reviewed by hand per month <b id="rv-reviewed">300</b></label><input type="range" id="r-reviewed" min="50" max="5000" step="50" value="300"></div>
       <div class="slider-g"><label for="r-cost">Avg analyst cost / month (USD) <b id="rv-cost">$3,500</b></label><input type="range" id="r-cost" min="1500" max="9000" step="250" value="3500"></div>
     </div>
     <div class="roi-r">
-      <div class="roi-card"><span class="rl">Calls reviewed today (3%)</span><span class="rv" id="ro-now">300</span></div>
+      <div class="roi-card"><span class="rl">Reviewer hours freed per month</span><span class="rv" id="ro-hours">90</span></div>
       <div class="roi-card"><span class="rl">Calls reviewed with PolyglotCX</span><span class="rv" style="color:var(--blue)" id="ro-after">10,000</span></div>
-      <div class="roi-card hl"><span class="rl">Est. annual QA cost saved</span><span class="rv" id="ro-save">$134,000</span></div>
+      <div class="roi-card hl"><span class="rl">Est. annual review time saved</span><span class="rv" id="ro-save">$23,600</span></div>
       <div class="roi-card"><span class="rl">Coverage increase</span><span class="rv" style="color:var(--purple)" id="ro-x">33&times;</span></div>
-      <p class="roi-note">Assumes analysts shift from scoring calls (~20 min each) to calibrating AI evaluations (~2 min), freeing ~80% of QA capacity. Indicative only &mdash; get a tailored model in your demo.</p>
+      <p class="roi-note">Assumes ~20 min to score a call by hand, ~2 min to check an AI evaluation, 160 working hours per analyst per month, and that your team keeps reviewing the same number of calls. Does not include the cost of PolyglotCX. Indicative only &mdash; get a tailored model in your demo.</p>
       <a class="btn-grad" style="padding:13px" href="/contact/">Get my tailored ROI report &rarr;</a>
     </div>
   </div>
@@ -303,7 +303,7 @@ ${phero({
   <div class="eyebrow reveal">One platform underneath</div>
   <h2 class="h2 reveal">Every product, <span class="bl">the same backbone</span></h2>
   ${cardGrid([
-    { icon: 'plug', title: 'Provider-agnostic', body: 'A Contact Center Abstraction Layer over Amazon Connect, Genesys, Dynamics 365 and your own SIP trunk, with NICE CXone, Five9 and Talkdesk planned &mdash; products never branch on the vendor. PolyglotCX does not provide telephony itself.' },
+    { icon: 'plug', title: 'Provider-agnostic', body: 'A Contact Center Abstraction Layer over Amazon Connect, Genesys, Dynamics 365 and your own SIP trunk &mdash; products never branch on the vendor. AI Quality Management also collects recordings from NICE CXone and Five9 today; call control for NICE CXone, Five9 and Talkdesk in the Softphone and Agent Workspace is planned. PolyglotCX does not provide telephony itself.' },
     { icon: 'building', title: 'Multi-tenant core', body: 'Strict per-organisation isolation, token quotas and billing, BYOK keys encrypted at rest, per-tenant model configuration.' },
     { icon: 'lock', title: 'One security model', body: 'MFA, per-tenant OIDC SSO, RBAC, an audit log with an append-only copy, and PII redaction before any AI model &mdash; shared by every product.' },
     { icon: 'bot', title: 'Shared AI services', body: 'The same grounding, copilot and retrieval services feed QA scoring, the in-call copilot and agent-desktop wrap-up.' },
@@ -357,7 +357,7 @@ ${videoBlock({
   ${cardGrid([
     { icon: 'mic', title: 'Stage 1 · Transcription', body: 'Word-level timestamps, confidence scores and voice-activity detection. Auto-detects 40+ languages and handles code-switching natively. Choose the speech-to-text engine per organisation: Whisper-class, Sarvam for India&rsquo;s 22 scheduled languages, or any OpenAI-compatible endpoint.', tags: ['Whisper · Sarvam · OpenAI-compatible', 'VAD', 'hotwords'] },
     { icon: 'users', title: 'Stage 2 · Diarization', body: 'Optional speaker separation assigns every segment to the right voice — agent, customer or third party — for clean attribution downstream.', tags: ['pyannote 3.1', 'flag-gated'] },
-    { icon: 'shield', title: 'Stage 3 · PII Redaction', body: 'Cards (Luhn-validated), national IDs, phones, emails and birthdates are blanked before any AI model sees the transcript. Full audit trail of every redaction.', tags: ['pre-LLM', 'audit log'] },
+    { icon: 'shield', title: 'Stage 3 · PII Redaction', body: 'Detected cards (Luhn-validated), national IDs, phones, emails and birthdates are blanked before the transcript goes to the AI model that analyses it. Full audit trail of every redaction.', tags: ['pre-LLM', 'audit log'] },
     { icon: 'edit', title: 'Stage 4 · Call analysis', body: 'Four outputs, each written for its reader: structured CRM fields, a customer recap, supervisor coaching cues and a severity-ranked compliance audit &mdash; produced in one combined analysis that sends the transcript once, so AI cost per call stays low.', tags: ['4 role-specific outputs', 'one combined pass'] },
     { icon: 'search', title: 'Stage 5 · Grounding', body: 'Every factual claim in every summary is mapped back to the exact transcript segment and timestamp that supports it. Verifiable summaries, not hallucinated ones.', tags: ['claim→quote', 'timestamps'] },
     { icon: 'ticket', title: 'Stage 6 · Voice-to-Ticket', body: 'A complete CRM ticket from the conversation itself: priority, category, subject, narrative, action items and customer sentiment — ready to publish to your CRM.', tags: ['P1–P4', 'sentiment', 'action items'] },
@@ -435,7 +435,7 @@ ${ROI}
   <div class="eyebrow reveal">Trust &amp; security</div>
   <h2 class="h2 reveal">Engineered for regulated environments</h2>
   ${cardGrid([
-    { icon: 'shield', title: 'PII never reaches the LLM', body: 'Cards, IDs, phones, emails and birthdates are blanked before any AI call and silenced in the stored recording. Raw audio stays encrypted until it is muted, and unredacted originals are deleted.' },
+    { icon: 'shield', title: 'PII redacted before AI analysis', body: 'Detected cards, IDs, phones, emails and birthdates are blanked before the transcript goes to the AI model that scores it, and silenced in the stored recording. Raw audio stays encrypted until it is muted, and unredacted originals are deleted. No automatic redaction catches everything, so <a href="/resources/indian-and-apac-languages-call-qa/" style="color:var(--blue)">see the limits</a> and test it on your own calls.' },
     { icon: 'lock', title: 'Keys encrypted at rest', body: 'BYOK API keys are stored with symmetric encryption and never returned by the API — only a configured flag and prefix.' },
     { icon: 'file-text', title: 'Verified ingestion', body: 'HMAC-SHA256 signature verification on streaming sources; content-hash dedup makes every retry safe.' },
     { icon: 'user', title: 'Role-based access', body: 'Sysadmin, admin, QA manager and supervisor roles with queue-level scoping. Cross-tenant requests return 403 &mdash; enforced at the API.' },
@@ -1413,7 +1413,7 @@ ${ctaBand({ h2: 'Rather see it than read it?', p: 'Book a working session and we
 const pricingFaq = faq([
   ['What does the pricing cover?', 'These plans are for AI Quality Management, which is generally available. The Contact Center Softphone and Agent Workspace are in development — pricing for those is set with design partners; contact us.'],
   ['How does token-based quota work?', 'Each plan includes a monthly AI token allowance, roughly proportional to call volume. Usage is tracked per customer per month with a transparent table — you always see consumption and estimated cost before you hit a limit.'],
-  ['What is BYOK and why would I use it?', 'Bring Your Own Key: store your own AI provider key, encrypted at rest, and AI costs are billed directly to your account at provider rates. Ideal for enterprises with existing AI agreements or data-governance requirements.'],
+  ['What is BYOK and why would I use it?', 'Bring Your Own Key: store your own AI provider key, encrypted at rest, and AI costs are billed directly to your account at provider rates. Available on Professional and Enterprise. Ideal for enterprises with existing AI agreements or data-governance requirements.'],
   ['Can we run multiple business units or clients on one deployment?', 'Yes — PolyglotCX is multi-tenant by design. Each organisation gets isolated data, its own quota and license, optional model overrides and its own scorecards. BPOs serve many clients from a single deployment.'],
   ['Is there a commitment?', 'The trial is free for 14 days with no card. Paid plans are monthly; enterprise terms are annual with SLAs. You keep your data either way.'],
 ]);
@@ -1421,11 +1421,11 @@ const pricingFaq = faq([
 const pricing = {
   path: '/pricing/',
   title: 'Pricing | AI Contact Center Quality Management | PolyglotCX',
-  description: 'PolyglotCX pricing for AI Quality Management: simple monthly plans sized by call volume, with the full pipeline, custom scorecards and BYOK on every tier.',
+  description: 'PolyglotCX pricing for AI Quality Management: simple monthly plans sized by call volume, with the full pipeline on every plan and BYOK from Professional.',
   breadcrumbs: bc({ name: 'Home', href: '/' }, { name: 'Pricing' }),
   jsonLd: [webPageJsonLd({ name: 'PolyglotCX Pricing', description: 'Pricing for PolyglotCX AI Quality Management.', url: '/pricing/' }), pricingFaq.jsonLd],
   body: `
-${phero({ eyebrow: 'Pricing', h1: 'Start free. <span class="gr">Scale when it proves itself.</span>', lead: 'Simple monthly plans for <b>AI Quality Management</b>, sized by call volume. Every plan includes the full pipeline — transcription, QA, coaching and analytics. Bring your own AI key on any tier. Softphone and Agent Workspace are priced with design partners while they are in development.' })}
+${phero({ eyebrow: 'Pricing', h1: 'Start free. <span class="gr">Scale when it proves itself.</span>', lead: 'Simple monthly plans for <b>AI Quality Management</b>, sized by call volume. Every plan includes the full pipeline — transcription, QA, coaching and analytics. Bring your own AI key on Professional and Enterprise. Softphone and Agent Workspace are priced with design partners while they are in development.' })}
 <section class="wrap">
   <div class="price-grid">
     <div class="price-c reveal">
@@ -1450,7 +1450,7 @@ ${phero({ eyebrow: 'Pricing', h1: 'Start free. <span class="gr">Scale when it pr
       <a class="btn-ghost" href="/contact/">Contact sales</a>
     </div>
   </div>
-  <p class="center reveal" style="font-size:12.5px;color:var(--w45);margin-top:28px">Volumes are indicative, based on typical 5-minute calls. Quotas are token-based with transparent per-customer usage tracking &mdash; and you can bring your own key to pay AI costs at source.</p>
+  <p class="center reveal" style="font-size:12.5px;color:var(--w45);margin-top:28px">Volumes are indicative, based on typical 5-minute calls. Quotas are token-based with transparent per-customer usage tracking &mdash; and on Professional and Enterprise you can bring your own key to pay AI costs at source.</p>
 </section>
 <section class="wrap" style="padding-top:10px">
   <div class="eyebrow reveal">Pricing questions</div>
