@@ -6,7 +6,7 @@ Title: AI Contact Center QA & Transformation Platform | PolyglotCX
 
 AI-powered contact center transformation
 
-## AI-Powered Contact Center Transformation Platform
+## AI Quality Management for Every Call, in Any Language
 
 Modernize your contact center with AI quality management , a softphone and a unified agent workspace that connect to the telephony and CCaaS you already run — Amazon Connect, Genesys, Twilio or your own SIP trunk. PolyglotCX is a software provider, not a telephony or carrier service.
 

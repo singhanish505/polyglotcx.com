@@ -132,7 +132,7 @@ const home = {
   <div class="hero-grid-bg" aria-hidden="true"></div>
   <div class="glow g1" aria-hidden="true"></div><div class="glow g2" aria-hidden="true"></div><div class="glow g3" aria-hidden="true"></div>
   <div class="hero-badge">AI-powered contact center transformation</div>
-  <h1>AI-Powered Contact Center <br>Transformation Platform</h1>
+  <h1>AI Quality Management for <br>Every Call, in Any Language</h1>
   <p class="hero-sub">Modernize your contact center with <b>AI quality management</b>, a <b>softphone</b> and a unified <b>agent workspace</b> that connect to the telephony and CCaaS you already run &mdash; Amazon Connect, Genesys, Twilio or your own SIP trunk. PolyglotCX is a software provider, not a telephony or carrier service.</p>
   <div class="hero-ctas">
     <a class="btn-xl primary" href="/contact/">Book a Demo &rarr;</a>

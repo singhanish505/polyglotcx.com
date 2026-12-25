@@ -29,6 +29,16 @@ const CSP = [
   'upgrade-insecure-requests',
 ].join('; ');
 
+// JSON-LD is read as plain text, not HTML, so entities such as &rsquo; must become real characters.
+// "<" is then written as \u003c so no text can close the <script> tag.
+const ENTITIES = {
+  nbsp: ' ', quot: '"', lt: '<', gt: '>', lsquo: '‘', rsquo: '’', ldquo: '“', rdquo: '”', mdash: '—', ndash: '–',
+  middot: '·', rarr: '→', times: '×', hellip: '…', copy: '©', sect: '§', mu: 'μ', check: '✓', amp: '&',
+};
+const plain = (s) => s
+  .replace(/&(#\d+|[a-z]+);/gi, (m, e) => (e[0] === '#' ? String.fromCodePoint(Number(e.slice(1))) : ENTITIES[e] ?? m));
+const jsonLdString = (j) => JSON.stringify(j, (k, v) => (typeof v === 'string' ? plain(v) : v)).replace(/</g, '\\u003c');
+
 /**
  * @param {object} p
  * @param {string} p.path        route path, e.g. "/products/softphone/" ("/" for home, "/404.html" for 404)
@@ -46,7 +56,7 @@ export function renderPage(p) {
   if (p.breadcrumbs && p.breadcrumbs.length > 1) jsonLd.push(breadcrumbJsonLd(p.breadcrumbs));
 
   const jsonLdTags = jsonLd
-    .map((j) => `<script type="application/ld+json">${JSON.stringify(j)}</script>`)
+    .map((j) => `<script type="application/ld+json">${jsonLdString(j)}</script>`)
     .join('\n');
 
   const crumbs = p.breadcrumbs ? breadcrumbHtml(p.breadcrumbs) : '';
