@@ -540,6 +540,8 @@ a.res-card.is-live:hover h3{color:var(--blue)}
 
 .prose a{text-decoration:none}
 .prose a:hover{text-decoration:underline}
+.prose a.btn-xl{display:inline-block;margin:6px 0 10px;font-weight:600}
+.prose a.btn-xl:hover{text-decoration:none}
 @media(max-width:960px){
   .nav-panel{min-width:min(92vw,520px)}
   .prod-grid,.res-grid{grid-template-columns:repeat(2,1fr)}

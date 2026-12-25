@@ -217,11 +217,12 @@ export const ARTICLES = [
   {
     slug: 'call-center-qa-scorecard-template',
     date: '2026-12-21',
+    modified: '2026-12-25',
     kicker: 'Template',
-    title: 'Call Center QA Scorecard Template (Free) | PolyglotCX',
-    description: 'A free call center QA scorecard template with sections, weights and pass rules, plus how to write criteria that people and AI can score the same way.',
+    title: 'Free Call Center QA Scorecard Template (Excel) | PolyglotCX',
+    description: 'Download a free call center QA scorecard template for Excel, with weights, critical items and automatic scoring, plus how to write consistent criteria.',
     h1: 'Call center QA scorecard: <span class="gr">a free template and how to use it</span>',
-    lead: 'A good scorecard is short, weighted towards what matters, and written so two reviewers score the same call the same way. Here is a template you can copy, and the rules behind it.',
+    lead: 'A good scorecard is short, weighted towards what matters, and written so two reviewers score the same call the same way. Here is a template you can download or copy, and the rules behind it.',
     card: 'A copy-ready QA scorecard with sections, weights and pass rules, and how to write criteria that score consistently.',
     body: `
 <h2>What a QA scorecard is for</h2>
@@ -229,7 +230,9 @@ export const ARTICLES = [
 <p>Most scorecards fail at the second job. If two experienced reviewers give the same call 72 and 88, the form is the problem, not the reviewers.</p>
 
 <h2>The template</h2>
-<p>Copy this as a starting point and adapt the criteria and weights to your queue. Weights add up to 100.</p>
+<p>Download the spreadsheet or copy the table below, then adapt the criteria and weights to your queue. Weights add up to 100.</p>
+<p><a class="btn-xl primary" href="/assets/downloads/call-center-qa-scorecard-template.xlsx" download>Download the Excel template</a></p>
+<p>It is free, with no sign-up. It works out the score and the pass or fail result for you, and includes a log for up to 100 calls and a summary by agent.</p>
 <div class="tbl-wrap"><table>
 <thead><tr><th>Section</th><th>Criterion</th><th>Scoring</th><th>Weight</th></tr></thead>
 <tbody>
@@ -848,7 +851,7 @@ export function articlePage(a) {
     ogType: 'article',
     breadcrumbs: [{ name: 'Home', href: '/' }, { name: 'Resources', href: '/resources/' }, { name: headline }],
     jsonLd: [
-      articleJsonLd({ headline, description: a.description, url: path, datePublished: a.date || PUBLISHED }),
+      articleJsonLd({ headline, description: a.description, url: path, datePublished: a.date || PUBLISHED, dateModified: a.modified }),
       f.jsonLd,
     ],
     body: `
