@@ -13,7 +13,7 @@ Modernize your contact center with AI quality management , a softphone and a uni
 Book a Demo →
 Explore Platform
 
-AI Quality Management is live · Softphone, Agent Workspace & Realtime Agent Assist coming soon →
+AI Quality Management is open for pilots · Softphone, Agent Workspace & Realtime Agent Assist coming soon →
 Connects to Amazon Connect, Genesys Cloud, Twilio and any telephony source in under a day
 
 Amazon Connect Genesys Cloud CX Twilio SIPREC · RFC 7866 NICE CXone Five9 Dynamics 365 Avaya Cisco Kafka · Kinesis Salesforce ServiceNow Zendesk
@@ -80,7 +80,7 @@ The platform
 
 PolyglotCX started with automated quality management and is expanding into a broader transformation suite that layers onto the telephony and CCaaS you already run — we don't provide telephony or carrier services ourselves. Every product shares the same provider-agnostic backend, security model and AI services, and each is labelled by stage so you always know what is available.
 
-Available Now
+Open for Pilots
 
 #### AI Quality Management
 
@@ -212,13 +212,13 @@ Common questions
 
 ### Before you ask&hellip;
 
-What is PolyglotCX? + PolyglotCX is a contact center transformation platform. It layers AI quality management, a softphone and a unified agent workspace on top of the telephony and CCaaS you already run. AI Quality Management is available today; the Softphone and Agent Workspace are in active development.
+What is PolyglotCX? + PolyglotCX is a contact center transformation platform. It layers AI quality management, a softphone and a unified agent workspace on top of the telephony and CCaaS you already run. AI Quality Management is built and open for pilots; the Softphone and Agent Workspace are in active development.
 
 Do we have to replace our telephony platform? + No. PolyglotCX sits beside your existing stack — Amazon Connect, Genesys Cloud, Twilio, or Avaya and Cisco via SIPREC. Recordings and events are ingested through nine paths with no rip-and-replace, typically connected in under a day.
 
 Do you provide our telephony, PSTN lines or a SIP trunk? + No. PolyglotCX is a software provider, not a telecommunications carrier — we don't sell PSTN lines, SIP trunks or carrier minutes. AI Quality Management ingests recordings and events from the telephony you already run (Amazon Connect, Genesys Cloud, Twilio, SIPREC and more), and the Softphone and Agent Workspace are call-control clients that connect to your existing SIP trunk or CCaaS voice connection. You keep your existing telephony relationship.
 
-Which products are available now? + AI Quality Management is generally available, including speech analytics, evidence-backed scoring, screen-behaviour QA and agent coaching. The Contact Center Softphone and Agent Workspace are in development with design partners. Case Management and CRM / Customer 360 are on the platform roadmap.
+Which products are available now? + AI Quality Management is built and open for pilots, including speech analytics, evidence-backed scoring, screen-behaviour QA and agent coaching. The Contact Center Softphone and Agent Workspace are in development and open to design partners. Case Management and CRM / Customer 360 are on the platform roadmap.
 
 How does PolyglotCX handle non-English and multilingual calls? + Language is auto-detected per call and code-switched speech such as Hinglish is transcribed natively. Queue-scoped custom vocabulary teaches the ASR your product names and acronyms, applied at transcription time and as post-ASR correction.
 
@@ -226,7 +226,7 @@ What about customer data and PII? + Card numbers, national IDs, phone numbers, e
 
 ### See the platform on your own calls
 
-Bring a recording. We run it through the live AI Quality Management pipeline in front of you — transcript, QA score, coaching plan and ticket — and walk the softphone and agent-desktop roadmap.
+Bring a recording you have permission to share. We run it through AI Quality Management in front of you — transcript, QA score, coaching plan and ticket — and walk the softphone and agent-desktop roadmap.
 
 Book a Demo →
 
@@ -238,9 +238,9 @@ Products
 
 ## One transformation platform. A product line for your contact center.
 
-PolyglotCX layers onto the telephony and CCaaS you already run — we don't provide telephony or carrier services ourselves. It started with automated quality management — still the flagship — and the same backend now carries a growing set of products for agents, supervisors and the QA desk. Each is labelled by stage so you always know what is available today.
+PolyglotCX layers onto the telephony and CCaaS you already run — we don't provide telephony or carrier services ourselves. It started with automated quality management — still the flagship — and the same backend now carries a growing set of products for agents, supervisors and the QA desk. Each is labelled by stage so you always know what is ready and what is planned.
 
-Available Now
+Open for Pilots
 
 AI Quality Management
 
@@ -275,7 +275,7 @@ Coming Soon
 
 Contact Center Softphone
 
-A browser-based softphone for agent calling, connected to the telephony or CCaaS you already run — not a telephony or carrier service itself. Registered over WebRTC with full call control, customer context on screen-pop and an inline AI copilot. Provider-agnostic and enterprise-secured. In active development with design partners.
+A browser-based softphone for agent calling, connected to the telephony or CCaaS you already run — not a telephony or carrier service itself. Registered over WebRTC with full call control, customer context on screen-pop and an inline AI copilot. Provider-agnostic and enterprise-secured. In active development and open to design partners.
 
 Browser-based agent telephony over WebRTC — nothing to install
 Screen-pop context and an inline AI copilot on every call
@@ -315,7 +315,7 @@ Coming Soon
 
 Realtime Agent Assist
 
-Guidance while the customer is still on the line. As the live transcript grows, Agent Assist surfaces a plain-language read of the situation, ranked next-best actions, answers grounded in your knowledge sources and compliance prompts — on top of the CCaaS agent desktop you already run, or inside the PolyglotCX Softphone and Agent Workspace. In development with design partners.
+Guidance while the customer is still on the line. As the live transcript grows, Agent Assist surfaces a plain-language read of the situation, ranked next-best actions, answers grounded in your knowledge sources and compliance prompts — on top of the CCaaS agent desktop you already run, or inside the PolyglotCX Softphone and Agent Workspace. In development and open to design partners.
 
 Live transcript with per-utterance language detection
 Next-best actions and knowledge answers, each grounded to a source
@@ -357,7 +357,7 @@ A Customer 360 for service teams: customer profiles, interaction history and ful
 
 Customer profiles and interaction history in one record
 Contact-center context — queues, dispositions, sentiment
-CRM integrations available now while the native module is built
+CRM integrations already built while the native module is built
 See the roadmap →
 
 One platform underneath
@@ -390,7 +390,7 @@ Book a Demo →
 URL: https://polyglotcx.com/products/ai-quality-management/
 Title: AI Contact Center QA & Quality Management | PolyglotCX
 
-Available Now · Flagship product
+Open for Pilots · Flagship product
 
 ## AI contact center QA & quality management
 
@@ -766,7 +766,7 @@ Coming Soon · Contact Center Softphone
 
 ## A softphone for your existing telephony , with AI built in
 
-A browser-based softphone that connects to the telephony or CCaaS you already run — full call control, customer context on screen-pop and an inline AI copilot. PolyglotCX does not provide telephony or carrier services; you keep your existing SIP trunk or CCaaS voice connection. In active development with design partners.
+A browser-based softphone that connects to the telephony or CCaaS you already run — full call control, customer context on screen-pop and an inline AI copilot. PolyglotCX does not provide telephony or carrier services; you keep your existing SIP trunk or CCaaS voice connection. In active development and open to design partners.
 
 Coming soon · browser + mobile
 Join the early-access list → See all products
@@ -898,7 +898,7 @@ Common questions
 
 ### Contact Center Softphone, in short
 
-Is the Contact Center Softphone available today? + The softphone is in active development with design partners. AI Quality Management, which the softphone feeds, is generally available now. Join the early-access list to be included as it matures.
+Is the Contact Center Softphone available today? + The softphone is in active development and open to design partners. AI Quality Management, which the softphone feeds, is built and open for pilots. Join the early-access list to be included as it matures.
 
 Do I need my own telephony or SIP trunk? + Yes. PolyglotCX Softphone is a call-control and calling interface, not a telephony or carrier service — it connects to a SIP trunk or CCaaS voice connection you already have (built-in SIP/WebRTC via your own provider, or Amazon Connect, Genesys Cloud, Twilio and others). PolyglotCX does not sell PSTN minutes, SIP trunks or carrier services.
 
@@ -912,7 +912,7 @@ How is it different from the Agent Workspace? + Same backend and copilot, differ
 
 ### Be first on the softphone
 
-We're onboarding design partners now. Tell us your telephony platform and team size and we'll bring you into early access.
+We're looking for design partners. Tell us your telephony platform and team size and we'll bring you into early access.
 
 Join the early-access list →
 
@@ -1037,7 +1037,7 @@ Common questions
 
 ### Agent Workspace, in short
 
-When is Agent Workspace available? + Agent Workspace is in active build with design partners. Join the early-access list to be included ahead of general availability.
+When is Agent Workspace available? + Agent Workspace is in active build and open to design partners. Join the early-access list to be included ahead of general availability.
 
 Does it replace our CCaaS agent interface? + It runs on top of it. Agent Workspace uses the same provider-agnostic abstraction as the softphone — built-in SIP/WebRTC plus Amazon Connect, Genesys and Dynamics 365, with NICE CXone, Five9 and Talkdesk planned — and only renders the controls each provider supports.
 
@@ -1063,8 +1063,8 @@ Coming Soon · Realtime Agent Assist
 
 Live transcription, next-best actions, knowledge answers and compliance prompts that update as the conversation unfolds — on top of the telephony and CCaaS you already run. Built on the same multilingual speech, grounding and guardrails as AI Quality Management.
 
-Coming soon · design partners onboarding
-Join the early-access list → See what's live today
+Coming soon · open to design partners
+Join the early-access list → See what's ready for pilots
 
 Why real time
 
@@ -1144,7 +1144,7 @@ Where it's going
 
 In development now
 
-Live transcript, next-best actions with grounded knowledge answers, and scorecard-driven compliance prompts — with design partners.
+Live transcript, next-best actions with grounded knowledge answers, and scorecard-driven compliance prompts. Open to design partners.
 
 Coming Soon
 
@@ -1160,13 +1160,13 @@ Summary, disposition and CRM case drafted the moment the call ends, using the vo
 
 Roadmap
 
-Status: in development. Realtime Agent Assist is not generally available yet. The pieces it is built on — multilingual transcription, PII redaction, evidence grounding and AI guardrails — are live today in AI Quality Management . Roadmap items are plans, not commitments.
+Status: in development. Realtime Agent Assist is not generally available yet. The pieces it is built on — multilingual transcription, PII redaction, evidence grounding and AI guardrails — are already built into AI Quality Management . Roadmap items are plans, not commitments.
 
 Common questions
 
 ### Realtime Agent Assist, in short
 
-Is Realtime Agent Assist available today? + Not yet — it is in development with design partners. The foundations it runs on are live today in AI Quality Management: multilingual transcription, PII redaction before any AI call, evidence grounding and the AI guardrails. Join the early-access list to be included as it matures.
+Is Realtime Agent Assist available today? + Not yet — it is in development and open to design partners. The foundations it runs on are already built into AI Quality Management: multilingual transcription, PII redaction before any AI call, evidence grounding and the AI guardrails. Join the early-access list to be included as it matures.
 
 Do we need the PolyglotCX Softphone or Agent Workspace to use it? + No. Agent Assist is designed to run as a panel beside the CCaaS agent desktop you already use, fed by a live audio stream from your contact-center platform. Inside the PolyglotCX Softphone and Agent Workspace it powers the built-in copilot.
 
@@ -1178,7 +1178,7 @@ How is it different from AI Quality Management? + AI Quality Management evaluate
 
 ### Shape real-time assist with us
 
-We're onboarding design partners now. Tell us your CCaaS platform, languages and the compliance steps your agents miss most.
+We're looking for design partners. Tell us your CCaaS platform, languages and the compliance steps your agents miss most.
 
 Join the early-access list →
 
@@ -1202,7 +1202,7 @@ PolyglotCX already turns a conversation into a structured ticket with priority, 
 
 Cases from conversations
 
-Every call and message drafts a case automatically via voice-to-ticket — no manual re-keying. Available today; the case workspace is planned.
+Every call and message drafts a case automatically via voice-to-ticket — no manual re-keying. Built into AI Quality Management; the case workspace is planned.
 
 Workflows & SLAs
 
@@ -1212,7 +1212,7 @@ Escalation with evidence
 
 Escalate a case with the transcript, the grounded summary and the QA evaluation attached — the back office has the full picture. Planned.
 
-Available today
+Already built
 
 ### Works with the helpdesk you already run
 
@@ -1230,7 +1230,7 @@ A QA note on the case
 
 Optionally, a private note is added to the case with the score, scorecard and reason, written only once the score is final and labelled as AI-generated or reviewed by a person.
 
-Status: roadmap. We are not selling a case-management product today. If customer-service case management is on your evaluation list, talk to us — design-partner input shapes what we build first, and voice-to-ticket is available now.
+Status: roadmap. We are not selling a case-management product today. If customer-service case management is on your evaluation list, talk to us — design-partner input shapes what we build first, and voice-to-ticket is already built.
 
 Questions
 
@@ -1275,9 +1275,9 @@ Sentiment trend, contact frequency, unresolved cases and QA outcomes per custome
 
 CRM integrations today
 
-Voice-to-ticket already publishes structured results to your CRM and BI warehouse over Kafka. Available now.
+Voice-to-ticket already publishes structured results to your CRM and BI warehouse over Kafka. Already built.
 
-Available today
+Already built
 
 ### Contact-center context in the CRM you run now
 
@@ -1382,7 +1382,7 @@ Products in this solution
 
 ### Where to start
 
-AI Quality Management · Available Now
+AI Quality Management · Open for Pilots
 
 Automated quality assurance, speech analytics, evidence-backed scoring and agent coaching — for 100% of calls, chats and emails, in any language.
 
@@ -1489,7 +1489,7 @@ Products in this solution
 
 ### Where to start
 
-AI Quality Management · Available Now
+AI Quality Management · Open for Pilots
 
 Automated quality assurance, speech analytics, evidence-backed scoring and agent coaching — for 100% of calls, chats and emails, in any language.
 
@@ -1594,7 +1594,7 @@ Products in this solution
 
 ### Where to start
 
-AI Quality Management · Available Now
+AI Quality Management · Open for Pilots
 
 Automated quality assurance, speech analytics, evidence-backed scoring and agent coaching — for 100% of calls, chats and emails, in any language.
 
@@ -1693,7 +1693,7 @@ Products in this solution
 
 ### Where to start
 
-AI Quality Management · Available Now
+AI Quality Management · Open for Pilots
 
 Automated quality assurance, speech analytics, evidence-backed scoring and agent coaching — for 100% of calls, chats and emails, in any language.
 
@@ -2217,43 +2217,43 @@ Quality management
 
 #### Contact center quality management
 What contact center QA is — coverage, scorecards, calibration and coaching — and how PolyglotCX runs all of it automatically, on 100% of calls.
-Available now AI Quality Management
+Open for pilots AI Quality Management
 
 #### Automated AI quality assurance
 Every call scored against your weighted scorecard automatically — 100% coverage, in any language, in about a minute per call.
-Available now AI call scoring
+Open for pilots AI call scoring
 
 #### Evidence-backed scoring
 A per-criterion score with a direct transcript quote behind it, plus supervisor calibration kept side by side with the AI score.
-Available now Agent coaching
+Open for pilots Agent coaching
 
 #### AI agent coaching & Coaching Hub
 Every evaluation generates a coaching plan; the Coaching Hub turns those into programs, scheduled sessions and tracked, due-dated action items.
-Available now Speech analytics
+Open for pilots Speech analytics
 
 #### Speech & conversation analytics
 Transcription, diarization, sentiment, topics and compliance analysis across every voice conversation — the input to scoring and coaching.
-Available now Screen Behaviour QA
+Open for pilots Screen Behaviour QA
 
 #### Screen Behaviour QA
 Vision AI scores how the agent actually worked the call — CRM vs idle vs distraction time, hold overuse, after-call work and 8 behaviour flags.
-Available now QA workflow
+Open for pilots QA workflow
 
 #### Random sampling, disputes & appeals
 Fair random samples per agent for human review, a review queue, and disputes that agents can appeal to a QA manager — all audited.
-Available now Voice bots
+Open for pilots Voice bots
 
 #### Voice bot & IVR quality analytics
 Score AI voice bots and IVRs on their own scorecards and track containment rate, hand-off reasons and failed intents.
-Available now Digital channels
+Open for pilots Digital channels
 
 #### Chat & email QA
 Chat and email conversations evaluated like calls, with the same evidence, coaching and review workflow.
-Available now Multilingual
+Open for pilots Multilingual
 
 #### Multilingual & code-switching analytics
 Auto language detection, native transcription of mixed-language speech such as Hinglish, and queue-scoped custom vocabulary.
-Available now
+Open for pilots
 
 Guides
 
@@ -2315,7 +2315,7 @@ Read guide
 
 Guides & explainers
 
-### More in production
+### More guides on the way
 
 Deep-dive articles on the topics below. The capability exists today where it maps to a shipping feature — these are the written guides that are still on the way.
 
@@ -2560,7 +2560,7 @@ Calls handled by an Amazon Lex bot or IVR rather than a person can be scored on 
 
 - Run a calibration week: QA analysts review a random sample alongside the AI.
 
-Most teams connect a source in under a day. See the Amazon Connect integration page for details.
+Expect to connect a source in under a day. See the Amazon Connect integration page for details.
 
 ### Amazon Connect's own QA tools vs PolyglotCX
 
@@ -2580,7 +2580,7 @@ Choice of speech engine Not stated for evaluations Per organisation: Whisper-cla
 PII redaction Transcripts, audio files and emails, in supported languages; Indian English is marked as supported, Hindi and the other Indian languages above are not Cards, IDs, phones, emails and birthdates redacted before any AI model, with an audit trail
 Calls from other phone systems Through a connector that receives a live copy of the audio over SIPREC Genesys Cloud CX, Twilio, SIP recording sources and file upload, alongside Connect
 Separate BPO clients Not stated on these pages Isolated data, scorecards, quotas and billing per client
-What you need Part of Amazon Connect; evaluating self-service contacts needs Connect Customer with unlimited AI A separate subscription; 14-day free trial, no card
+What you need Part of Amazon Connect; evaluating self-service contacts needs Connect Customer with unlimited AI A separate subscription; 14-day free trial on request, no card
 
 The Region row is about which features AWS offers where, not about where data is processed. If data location matters to you, ask every vendor, including us, where audio and transcripts go.
 
@@ -2614,7 +2614,7 @@ Do I need to change my Amazon Connect contact flows? + Only if recording is not 
 
 Can it score Amazon Lex bot and IVR calls? + Yes. Calls no person took can be matched to the right bot and scored on a bot-specific scorecard, with containment and hand-off analysis.
 
-How long does setup take? + Most teams connect a source in under a day, then spend a week calibrating scores with their QA team.
+How long does setup take? + Expect to connect a source in under a day, then to spend a week calibrating scores with their QA team.
 
 ### See it on your own calls
 
@@ -2982,9 +2982,9 @@ Choice of speech engine Not stated In-house transcription engine Per organisatio
 Bring your own AI key Not stated Not stated Yes, keys encrypted at rest
 PII redaction PII, PCI and PHI masked before the model Not stated Cards, IDs, phones, emails and birthdates redacted before any AI model, with an audit trail
 Named telephony integrations Not named on the QA page (CRM, CCaaS and API integrations described generally) Not named on the QA pages Amazon Connect, Genesys Cloud CX, Twilio and SIP recording sources
-Real-time agent assist Offered as a separate product Offered (live agent assist, in-call compliance) Coming soon , in development with design partners
+Real-time agent assist Offered as a separate product Offered (live agent assist, in-call compliance) Coming soon , in development and open to design partners
 Security certifications listed Not listed on the QA page (links to a trust center) SOC 2 Type II, ISO 27001, HIPAA, GDPR-ready and CCPA badges on the comparison page None listed publicly yet
-Trial Not stated Free trial available 14-day free trial, no card
+Trial Not stated Free trial available 14-day free trial on request, no card
 
 ### Where PolyglotCX is different
 
@@ -3032,7 +3032,7 @@ What are the alternatives to Observe.AI for automated QA? + Vendors offering aut
 
 How is PolyglotCX different from Observe.AI and Convin? + PolyglotCX backs every criterion with a transcript quote checked against the transcript, includes a full QA desk with sampling, disputes and calibration, scores voice bots and IVRs, and lets each organisation choose its speech engine and bring its own AI key.
 
-Does PolyglotCX offer real-time agent assist? + Not yet. Realtime Agent Assist is in development with design partners. AI Quality Management is available now.
+Does PolyglotCX offer real-time agent assist? + Not yet. Realtime Agent Assist is in development and open to design partners. AI Quality Management is open for pilots.
 
 How was this comparison made? + From each vendor's public product pages, read on 20 December 2026. Items marked not stated were not found on those pages and may still exist; confirm with the vendor.
 
@@ -3112,7 +3112,7 @@ Choice of speech engine Not stated for AI Scoring Per organisation: Whisper-clas
 PII redaction Payment card and personal data in recordings and transcripts, on a best-effort basis; national ID numbers for Australia, Canada, the UK and the US Cards, IDs, phones, emails and birthdates redacted before any AI model, with an audit trail
 Calls from other phone systems Not stated on these pages Amazon Connect, Twilio, SIP recording sources and file upload, alongside Genesys
 Separate BPO clients Not stated on these pages Isolated data, scorecards, quotas and billing per client
-What you need CX 2, 3 or 4, or a WEM add-on on CX 1 or CX 2, plus metered AI Experience usage; automatic scoring rules need CX 3 or the WEM add-on A separate subscription; 14-day free trial, no card
+What you need CX 2, 3 or 4, or a WEM add-on on CX 1 or CX 2, plus metered AI Experience usage; automatic scoring rules need CX 3 or the WEM add-on A separate subscription; 14-day free trial on request, no card
 
 #### When Genesys Cloud's own tools may be enough
 
@@ -3582,7 +3582,7 @@ Pricing
 
 ## Start free. Scale when it proves itself.
 
-Simple monthly plans for AI Quality Management , sized by call volume. Every plan includes the full pipeline — transcription, QA, coaching and analytics. Bring your own AI key on Professional and Enterprise. Softphone and Agent Workspace are priced with design partners while they are in development.
+Simple monthly plans for AI Quality Management , sized by call volume. Every plan includes the full pipeline — transcription, QA, coaching and analytics. Bring your own AI key on Professional and Enterprise. Softphone and Agent Workspace will be priced with design partners.
 
 Trial
 Free · 14 days
@@ -3594,7 +3594,7 @@ Automated QA scoring
 1 organisation
 Community support
 
-Start free trial
+Request a trial
 
 Starter
 Talk to us
@@ -3608,7 +3608,7 @@ Email support
 
 Get a quote
 
-Most popular
+Recommended
 
 Professional
 Talk to us
@@ -3642,7 +3642,7 @@ Pricing questions
 
 ### Fair questions, straight answers
 
-What does the pricing cover? + These plans are for AI Quality Management, which is generally available. The Contact Center Softphone and Agent Workspace are in development — pricing for those is set with design partners; contact us.
+What does the pricing cover? + These plans are for AI Quality Management, which is open for pilots. The Contact Center Softphone and Agent Workspace are in development — pricing for those will be set with design partners; contact us.
 
 How does token-based quota work? + Each plan includes a monthly AI token allowance, roughly proportional to call volume. Usage is tracked per customer per month with a transparent table — you always see consumption and estimated cost before you hit a limit.
 
@@ -3650,7 +3650,7 @@ What is BYOK and why would I use it? + Bring Your Own Key: store your own AI pro
 
 Can we run multiple business units or clients on one deployment? + Yes — PolyglotCX is multi-tenant by design. Each organisation gets isolated data, its own quota and license, optional model overrides and its own scorecards. BPOs serve many clients from a single deployment.
 
-Is there a commitment? + The trial is free for 14 days with no card. Paid plans are monthly; enterprise terms are annual with SLAs. You keep your data either way.
+Is there a commitment? + Trials are set up with you on request: free for 14 days, with no card. Paid plans are monthly; enterprise terms are annual with SLAs. You keep your data either way.
 
 ### Not sure which plan fits?
 
@@ -3688,7 +3688,7 @@ PolyglotCX is designed around four gaps:
 
 ### Where we are
 
-AI Quality Management is generally available today. The Contact Center Softphone and Agent Workspace are in active development with design partners. Case Management and CRM / Customer 360 are on the roadmap. We label every product by stage on purpose — a platform you can trust is one that tells you what is real.
+AI Quality Management is built and open for pilots. The Contact Center Softphone and Agent Workspace are in active development and open to design partners. Case Management and CRM / Customer 360 are on the roadmap. We label every product by stage on purpose — a platform you can trust is one that tells you what is real.
 
 ### How we work
 
@@ -3696,11 +3696,11 @@ Our founding architects have delivered CCaaS and AI programmes for banks, insure
 
 ### Get in touch
 
-PolyglotCX is based in Bengaluru, India, and serves customers across APAC and beyond. Reach us at contactus@polyglotcx.com or book a platform demo .
+PolyglotCX is based in Bengaluru, India, and is built for contact centers across APAC and beyond. Reach us at contactus@polyglotcx.com or book a platform demo .
 
 ### The proof is your own audio
 
-Bring your hardest call — heavy accent, mixed language, compliance-sensitive. We'll score it live.
+Bring your hardest call — heavy accent, mixed language, compliance-sensitive — as long as you have permission to share it. We'll score it in front of you.
 
 Put us to the test →
 
@@ -3712,7 +3712,7 @@ Contact
 
 ## See PolyglotCX on your own calls
 
-30 minutes. We run your recording through the live pipeline, size your ROI, and map the integration to your telephony. No slideware.
+30 minutes. We score a recording you have permission to share, size your ROI, and map the integration to your telephony. No slideware.
 
 Full name *
 
@@ -3742,7 +3742,7 @@ Email
 contactus@polyglotcx.com
 
 Based in
-Bengaluru, India — serving APAC and beyond
+Bengaluru, India — built for APAC and beyond
 
 Response time
 Within one business day

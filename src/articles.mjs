@@ -149,7 +149,7 @@ export const ARTICLES = [
 <li>Import your scorecard and map Connect queues to lines of business.</li>
 <li>Run a calibration week: QA analysts review a random sample alongside the AI.</li>
 </ul>
-<p>Most teams connect a source in under a day. See the <a href="/integrations/amazon-connect/">Amazon Connect integration page</a> for details.</p>
+<p>Expect to connect a source in under a day. See the <a href="/integrations/amazon-connect/">Amazon Connect integration page</a> for details.</p>
 
 <h2>Amazon Connect&rsquo;s own QA tools vs PolyglotCX</h2>
 <p>Amazon Connect, which AWS now calls Amazon Connect Customer, has its own AI-scored evaluations, and they cover a lot of the same ground. We read the AWS documentation on <b>26 December 2026</b>: <a href="https://docs.aws.amazon.com/connect/latest/adminguide/generative-ai-performance-evaluations.html" rel="nofollow noopener" target="_blank">generative AI evaluations</a>, <a href="https://docs.aws.amazon.com/connect/latest/adminguide/performance-evaluations-automated-interactions.html" rel="nofollow noopener" target="_blank">self-service evaluations</a>, <a href="https://docs.aws.amazon.com/connect/latest/adminguide/random-sampling-of-contacts-for-evaluation.html" rel="nofollow noopener" target="_blank">random sampling</a>, <a href="https://docs.aws.amazon.com/connect/latest/adminguide/evaluation-review-requests.html" rel="nofollow noopener" target="_blank">review requests</a>, <a href="https://docs.aws.amazon.com/connect/latest/adminguide/calibrations-performance-evaluations.html" rel="nofollow noopener" target="_blank">calibration</a>, <a href="https://docs.aws.amazon.com/connect/latest/adminguide/supported-languages.html" rel="nofollow noopener" target="_blank">supported languages</a>, <a href="https://docs.aws.amazon.com/connect/latest/adminguide/sensitive-data-redaction.html" rel="nofollow noopener" target="_blank">redaction</a> and <a href="https://docs.aws.amazon.com/connect/latest/adminguide/contact-lens-integration.html" rel="nofollow noopener" target="_blank">external voice systems</a>. &ldquo;Not stated&rdquo; means we could not find it on those pages, <b>not</b> that the product lacks it. We are PolyglotCX, so read this as a vendor&rsquo;s view. If anything is wrong or out of date, <a href="/contact/">tell us</a> and we will correct it.</p>
@@ -168,7 +168,7 @@ export const ARTICLES = [
 <tr><td>PII redaction</td><td>Transcripts, audio files and emails, in supported languages; Indian English is marked as supported, Hindi and the other Indian languages above are not</td><td>Cards, IDs, phones, emails and birthdates redacted before any AI model, with an audit trail</td></tr>
 <tr><td>Calls from other phone systems</td><td>Through a connector that receives a live copy of the audio over SIPREC</td><td>Genesys Cloud CX, Twilio, SIP recording sources and file upload, alongside Connect</td></tr>
 <tr><td>Separate BPO clients</td><td>Not stated on these pages</td><td>Isolated data, scorecards, quotas and billing per client</td></tr>
-<tr><td>What you need</td><td>Part of Amazon Connect; evaluating self-service contacts needs Connect Customer with unlimited AI</td><td>A separate subscription; 14-day free trial, no card</td></tr>
+<tr><td>What you need</td><td>Part of Amazon Connect; evaluating self-service contacts needs Connect Customer with unlimited AI</td><td>A separate subscription; 14-day free trial on request, no card</td></tr>
 </tbody></table></div>
 <p>The Region row is about which features AWS offers where, not about where data is processed. If data location matters to you, ask every vendor, including us, where audio and transcripts go.</p>
 
@@ -192,7 +192,7 @@ export const ARTICLES = [
       ['Does PolyglotCX work with Amazon Connect?', 'Yes. Amazon Connect posts Contact Trace Record events to PolyglotCX and PolyglotCX picks up the call recording from your S3 bucket, then scores the call automatically.'],
       ['Do I need to change my Amazon Connect contact flows?', 'Only if recording is not already on. Amazon Connect records a call when its flow includes a Set recording and analytics behavior block, so add that block to the flows you want scored. Nothing else about how calls are handled needs to change. Then deliver CTR events to the ingestion endpoint and grant read access to the recording bucket.'],
       ['Can it score Amazon Lex bot and IVR calls?', 'Yes. Calls no person took can be matched to the right bot and scored on a bot-specific scorecard, with containment and hand-off analysis.'],
-      ['How long does setup take?', 'Most teams connect a source in under a day, then spend a week calibrating scores with their QA team.'],
+      ['How long does setup take?', 'Expect to connect a source in under a day, then to spend a week calibrating scores with their QA team.'],
     ],
   },
 
@@ -468,9 +468,9 @@ export const ARTICLES = [
 <tr><td>Bring your own AI key</td><td>Not stated</td><td>Not stated</td><td>Yes, keys encrypted at rest</td></tr>
 <tr><td>PII redaction</td><td>PII, PCI and PHI masked before the model</td><td>Not stated</td><td>Cards, IDs, phones, emails and birthdates redacted before any AI model, with an audit trail</td></tr>
 <tr><td>Named telephony integrations</td><td>Not named on the QA page (CRM, CCaaS and API integrations described generally)</td><td>Not named on the QA pages</td><td>Amazon Connect, Genesys Cloud CX, Twilio and SIP recording sources</td></tr>
-<tr><td>Real-time agent assist</td><td>Offered as a separate product</td><td>Offered (live agent assist, in-call compliance)</td><td><b>Coming soon</b>, in development with design partners</td></tr>
+<tr><td>Real-time agent assist</td><td>Offered as a separate product</td><td>Offered (live agent assist, in-call compliance)</td><td><b>Coming soon</b>, in development and open to design partners</td></tr>
 <tr><td>Security certifications listed</td><td>Not listed on the QA page (links to a trust center)</td><td>SOC 2 Type II, ISO 27001, HIPAA, GDPR-ready and CCPA badges on the comparison page</td><td>None listed publicly yet</td></tr>
-<tr><td>Trial</td><td>Not stated</td><td>Free trial available</td><td>14-day free trial, no card</td></tr>
+<tr><td>Trial</td><td>Not stated</td><td>Free trial available</td><td>14-day free trial on request, no card</td></tr>
 </tbody></table></div>
 
 <h2>Where PolyglotCX is different</h2>
@@ -505,7 +505,7 @@ export const ARTICLES = [
     faq: [
       ['What are the alternatives to Observe.AI for automated QA?', 'Vendors offering automated contact center QA include Convin and PolyglotCX, among others. Compare them on evidence behind scores, human review workflow, languages, data privacy and the integrations you need, using your own recordings.'],
       ['How is PolyglotCX different from Observe.AI and Convin?', 'PolyglotCX backs every criterion with a transcript quote checked against the transcript, includes a full QA desk with sampling, disputes and calibration, scores voice bots and IVRs, and lets each organisation choose its speech engine and bring its own AI key.'],
-      ['Does PolyglotCX offer real-time agent assist?', 'Not yet. Realtime Agent Assist is in development with design partners. AI Quality Management is available now.'],
+      ['Does PolyglotCX offer real-time agent assist?', 'Not yet. Realtime Agent Assist is in development and open to design partners. AI Quality Management is open for pilots.'],
       ['How was this comparison made?', 'From each vendor&rsquo;s public product pages, read on 20 December 2026. Items marked not stated were not found on those pages and may still exist; confirm with the vendor.'],
     ],
   },
@@ -573,7 +573,7 @@ export const ARTICLES = [
 <tr><td>PII redaction</td><td>Payment card and personal data in recordings and transcripts, on a best-effort basis; national ID numbers for Australia, Canada, the UK and the US</td><td>Cards, IDs, phones, emails and birthdates redacted before any AI model, with an audit trail</td></tr>
 <tr><td>Calls from other phone systems</td><td>Not stated on these pages</td><td>Amazon Connect, Twilio, SIP recording sources and file upload, alongside Genesys</td></tr>
 <tr><td>Separate BPO clients</td><td>Not stated on these pages</td><td>Isolated data, scorecards, quotas and billing per client</td></tr>
-<tr><td>What you need</td><td>CX 2, 3 or 4, or a WEM add-on on CX 1 or CX 2, plus metered AI Experience usage; automatic scoring rules need CX 3 or the WEM add-on</td><td>A separate subscription; 14-day free trial, no card</td></tr>
+<tr><td>What you need</td><td>CX 2, 3 or 4, or a WEM add-on on CX 1 or CX 2, plus metered AI Experience usage; automatic scoring rules need CX 3 or the WEM add-on</td><td>A separate subscription; 14-day free trial on request, no card</td></tr>
 </tbody></table></div>
 
 <h3>When Genesys Cloud&rsquo;s own tools may be enough</h3>

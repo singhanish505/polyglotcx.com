@@ -1,6 +1,6 @@
 # PolyglotCX
 
-> PolyglotCX is an AI-powered contact center transformation platform. Its generally available product, AI Quality Management, transcribes and scores 100% of calls, chats and emails with evidence-backed QA, coaching and pre-LLM PII redaction. It auto-detects 40+ languages including code-switched speech such as Hinglish, with Sarvam available for India's 22 scheduled languages. It connects to existing telephony and CCaaS (Amazon Connect, Genesys Cloud CX, Twilio, SIP). Softphone, Agent Workspace and Realtime Agent Assist are in development. PolyglotCX is a software provider, not a telecom carrier. Based in Bengaluru, India, serving India, Singapore and APAC.
+> PolyglotCX is an AI-powered contact center transformation platform. Its first product, AI Quality Management, is built and open for pilots. It transcribes and scores 100% of calls, chats and emails with evidence-backed QA, coaching and pre-LLM PII redaction. It auto-detects 40+ languages including code-switched speech such as Hinglish, with Sarvam available for India's 22 scheduled languages. It connects to existing telephony and CCaaS (Amazon Connect, Genesys Cloud CX, Twilio, SIP). Softphone, Agent Workspace and Realtime Agent Assist are in development. PolyglotCX is a software provider, not a telecom carrier. Based in Bengaluru, India; built for contact centers in India, Singapore and APAC.
 
 Contact: contactus@polyglotcx.com · LinkedIn: https://www.linkedin.com/company/polyglotcx/
 
@@ -42,7 +42,7 @@ Contact: contactus@polyglotcx.com · LinkedIn: https://www.linkedin.com/company/
 - [Professional & Managed Contact Center Services](https://polyglotcx.com/services/): Professional Services for contact center transformation (advisory, CCaaS migration, implementation) and Managed Services to run your QA operations.
 - [Pricing | AI Contact Center Quality Management](https://polyglotcx.com/pricing/): PolyglotCX pricing for AI Quality Management: simple monthly plans sized by call volume, with the full pipeline on every plan and BYOK from Professional.
 - [About PolyglotCX | Contact Center Transformation Platform](https://polyglotcx.com/company/): PolyglotCX is a contact center transformation platform built by architects who designed and ran contact centers: multilingual and evidence-first.
-- [Contact PolyglotCX | Book a Contact Center QA Demo](https://polyglotcx.com/contact/): Book a 30-minute PolyglotCX demo: we run your recording through live AI Quality Management, size your ROI and map the integration to your telephony.
+- [Contact PolyglotCX | Book a Contact Center QA Demo](https://polyglotcx.com/contact/): Book a 30-minute PolyglotCX demo: we run your recording through AI Quality Management, size your ROI and map the integration to your telephony.
 
 ## Optional
 - [Full site text](https://polyglotcx.com/llms-full.txt): every page as plain text

@@ -109,10 +109,10 @@ const featHero = ({ rev, kicker, title, body, points, visual, guides }) => `<div
 /* ═════════════════ HOME ═════════════════ */
 
 const homeFaq = faq([
-  ['What is PolyglotCX?', 'PolyglotCX is a contact center transformation platform. It layers AI quality management, a softphone and a unified agent workspace on top of the telephony and CCaaS you already run. AI Quality Management is available today; the Softphone and Agent Workspace are in active development.'],
+  ['What is PolyglotCX?', 'PolyglotCX is a contact center transformation platform. It layers AI quality management, a softphone and a unified agent workspace on top of the telephony and CCaaS you already run. AI Quality Management is built and open for pilots; the Softphone and Agent Workspace are in active development.'],
   ['Do we have to replace our telephony platform?', 'No. PolyglotCX sits beside your existing stack — Amazon Connect, Genesys Cloud, Twilio, or Avaya and Cisco via SIPREC. Recordings and events are ingested through nine paths with no rip-and-replace, typically connected in under a day.'],
   ['Do you provide our telephony, PSTN lines or a SIP trunk?', 'No. PolyglotCX is a software provider, not a telecommunications carrier — we don&rsquo;t sell PSTN lines, SIP trunks or carrier minutes. AI Quality Management ingests recordings and events from the telephony you already run (Amazon Connect, Genesys Cloud, Twilio, SIPREC and more), and the Softphone and Agent Workspace are call-control clients that connect to your existing SIP trunk or CCaaS voice connection. You keep your existing telephony relationship.'],
-  ['Which products are available now?', 'AI Quality Management is generally available, including speech analytics, evidence-backed scoring, screen-behaviour QA and agent coaching. The Contact Center Softphone and Agent Workspace are in development with design partners. Case Management and CRM / Customer 360 are on the platform roadmap.'],
+  ['Which products are available now?', 'AI Quality Management is built and open for pilots, including speech analytics, evidence-backed scoring, screen-behaviour QA and agent coaching. The Contact Center Softphone and Agent Workspace are in development and open to design partners. Case Management and CRM / Customer 360 are on the platform roadmap.'],
   ['How does PolyglotCX handle non-English and multilingual calls?', 'Language is auto-detected per call and code-switched speech such as Hinglish is transcribed natively. Queue-scoped custom vocabulary teaches the ASR your product names and acronyms, applied at transcription time and as post-ASR correction.'],
   ['What about customer data and PII?', 'Card numbers, national IDs, phone numbers, emails and birthdates are detected and redacted before any AI model sees the transcript, with a full audit log. Tenant isolation is enforced at the API layer and BYOK keys are encrypted at rest.'],
 ]);
@@ -141,7 +141,7 @@ const home = {
     <a class="btn-xl primary" href="/contact/">Book a Demo &rarr;</a>
     <a class="btn-xl outline" href="/products/">Explore Platform</a>
   </div>
-  <a class="hero-announce" href="/products/"><span class="ico" data-ico="sparkles" style="width:14px;height:14px;color:var(--purple)"></span> <b>AI Quality Management</b> is live &middot; Softphone, Agent Workspace &amp; Realtime Agent Assist coming soon <span>&rarr;</span></a>
+  <a class="hero-announce" href="/products/"><span class="ico" data-ico="sparkles" style="width:14px;height:14px;color:var(--purple)"></span> <b>AI Quality Management</b> is open for pilots &middot; Softphone, Agent Workspace &amp; Realtime Agent Assist coming soon <span>&rarr;</span></a>
   <p class="hero-trust">Connects to Amazon Connect, Genesys Cloud, Twilio and any telephony source in under a day</p>
   <div class="marquee"><div class="marquee-track" data-loop><span class="marquee-item">Amazon Connect</span><span class="marquee-item">Genesys Cloud CX</span><span class="marquee-item">Twilio</span><span class="marquee-item">SIPREC &middot; RFC 7866</span><span class="marquee-item">NICE CXone</span><span class="marquee-item">Five9</span><span class="marquee-item">Dynamics 365</span><span class="marquee-item">Avaya</span><span class="marquee-item">Cisco</span><span class="marquee-item">Kafka &middot; Kinesis</span><span class="marquee-item">Salesforce</span><span class="marquee-item">ServiceNow</span><span class="marquee-item">Zendesk</span></div></div>
   ${PIPELINE}
@@ -216,7 +216,7 @@ ${videoBlock({
 
 ${ctaBand({
   h2: 'See the platform on your own calls',
-  p: 'Bring a recording. We run it through the live AI Quality Management pipeline in front of you &mdash; transcript, QA score, coaching plan and ticket &mdash; and walk the softphone and agent-desktop roadmap.',
+  p: 'Bring a recording you have permission to share. We run it through AI Quality Management in front of you &mdash; transcript, QA score, coaching plan and ticket &mdash; and walk the softphone and agent-desktop roadmap.',
 })}
 `,
 };
@@ -225,8 +225,8 @@ ${ctaBand({
 
 const PRODUCT_HUB_COPY = {
   'ai-quality-management': 'Automated QA for 100% of calls, chats and emails, in any language &mdash; whether a person, an AI voice bot or an IVR handled them. Every conversation becomes a transcript, a weighted QA score with a verified transcript quote behind every criterion, role-specific summaries, a CRM ticket and a coaching plan &mdash; with a full QA desk for sampling, disputes and calibration, screen-behaviour scoring and a rule engine that auto-approves, flags or escalates.',
-  'realtime-agent-assist': 'Guidance while the customer is still on the line. As the live transcript grows, Agent Assist surfaces a plain-language read of the situation, ranked next-best actions, answers grounded in your knowledge sources and compliance prompts &mdash; on top of the CCaaS agent desktop you already run, or inside the PolyglotCX Softphone and Agent Workspace. In development with design partners.',
-  'softphone': 'A browser-based softphone for agent calling, connected to the telephony or CCaaS you already run &mdash; not a telephony or carrier service itself. Registered over WebRTC with full call control, customer context on screen-pop and an inline AI copilot. Provider-agnostic and enterprise-secured. In active development with design partners.',
+  'realtime-agent-assist': 'Guidance while the customer is still on the line. As the live transcript grows, Agent Assist surfaces a plain-language read of the situation, ranked next-best actions, answers grounded in your knowledge sources and compliance prompts &mdash; on top of the CCaaS agent desktop you already run, or inside the PolyglotCX Softphone and Agent Workspace. In development and open to design partners.',
+  'softphone': 'A browser-based softphone for agent calling, connected to the telephony or CCaaS you already run &mdash; not a telephony or carrier service itself. Registered over WebRTC with full call control, customer context on screen-pop and an inline AI copilot. Provider-agnostic and enterprise-secured. In active development and open to design partners.',
   'agent-desktop': 'One browser workspace for the whole interaction. An embedded softphone (connected to your existing telephony) plus chat, email and tasks in a single queue; a screen-pop with full customer context; an inline AI copilot; and one-click wrap-up that drafts the summary, disposition and CRM ticket &mdash; on top of any CCaaS. In active development.',
   'case-management': 'Customer cases, workflows, SLA tracking and escalation, connected to the conversations that created them. Voice-to-ticket already drafts cases from calls today; structured case management is on the platform roadmap.',
   'crm': 'A Customer 360 for service teams: customer profiles, interaction history and full contact-center context in one record. On the platform roadmap &mdash; today PolyglotCX integrates with your existing CRM.',
@@ -237,7 +237,7 @@ const PRODUCT_HUB_POINTS = {
   'softphone': ['<b>Browser-based</b> agent telephony over WebRTC &mdash; nothing to install', '<b>Screen-pop context</b> and an inline AI copilot on every call', '<b>Provider-agnostic</b> &mdash; the same abstraction layer as the rest of the platform'],
   'agent-desktop': ['<b>Voice + digital</b> in one queue, with an embedded CTI', '<b>Copilot and knowledge</b> beside every conversation', '<b>Supervisor and admin</b> without a second console'],
   'case-management': ['<b>Voice-to-ticket</b> drafts a case from the call today', '<b>Workflows &amp; SLA tracking</b> planned, linked to interactions', '<b>Escalation</b> with the transcript and evidence attached'],
-  'crm': ['<b>Customer profiles</b> and interaction history in one record', '<b>Contact-center context</b> &mdash; queues, dispositions, sentiment', '<b>CRM integrations</b> available now while the native module is built'],
+  'crm': ['<b>Customer profiles</b> and interaction history in one record', '<b>Contact-center context</b> &mdash; queues, dispositions, sentiment', '<b>CRM integrations</b> already built while the native module is built'],
 };
 const PRODUCT_VISUAL = {
   'ai-quality-management': `<div class="fh-visual">
@@ -283,14 +283,14 @@ const PRODUCT_VISUAL = {
 const productsHub = {
   path: '/products/',
   title: 'AI Contact Center Products & Roadmap | PolyglotCX',
-  description: 'AI Quality Management is live today. Softphone, Agent Workspace and Realtime Agent Assist are in development; Case Management and CRM are on the roadmap.',
+  description: 'AI Quality Management is open for pilots. Softphone, Agent Workspace and Realtime Agent Assist are in development; Case Management and CRM are on the roadmap.',
   breadcrumbs: bc({ name: 'Home', href: '/' }, { name: 'Products' }),
   jsonLd: [webPageJsonLd({ name: 'PolyglotCX Products', description: 'The PolyglotCX contact-center transformation product line.', url: '/products/' })],
   body: `
 ${phero({
   eyebrow: 'Products',
   h1: 'One transformation platform. <span class="gr">A product line for your contact center.</span>',
-  lead: 'PolyglotCX layers onto the telephony and CCaaS you already run &mdash; we don&rsquo;t provide telephony or carrier services ourselves. It started with automated quality management &mdash; still the flagship &mdash; and the same backend now carries a growing set of products for agents, supervisors and the QA desk. Each is labelled by stage so you always know what is available today.',
+  lead: 'PolyglotCX layers onto the telephony and CCaaS you already run &mdash; we don&rsquo;t provide telephony or carrier services ourselves. It started with automated quality management &mdash; still the flagship &mdash; and the same backend now carries a growing set of products for agents, supervisors and the QA desk. Each is labelled by stage so you always know what is ready and what is planned.',
 })}
 <section class="wrap">
   ${PRODUCTS.map((p, i) => featHero({
@@ -463,7 +463,7 @@ ${ctaBand({ h2: 'Two minutes. One call. Full intelligence.', p: 'Watch the pipel
 /* ═════════════════ SOFTPHONE ═════════════════ */
 
 const softphoneFaq = faq([
-  ['Is the Contact Center Softphone available today?', 'The softphone is in active development with design partners. AI Quality Management, which the softphone feeds, is generally available now. Join the early-access list to be included as it matures.'],
+  ['Is the Contact Center Softphone available today?', 'The softphone is in active development and open to design partners. AI Quality Management, which the softphone feeds, is built and open for pilots. Join the early-access list to be included as it matures.'],
   ['Do I need my own telephony or SIP trunk?', 'Yes. PolyglotCX Softphone is a call-control and calling interface, not a telephony or carrier service &mdash; it connects to a SIP trunk or CCaaS voice connection you already have (built-in SIP/WebRTC via your own provider, or Amazon Connect, Genesys Cloud, Twilio and others). PolyglotCX does not sell PSTN minutes, SIP trunks or carrier services.'],
   ['Does it work with our telephony, or only built-in SIP?', 'Both. The softphone sits on the same provider-agnostic abstraction as the rest of the platform — built-in SIP/WebRTC plus Amazon Connect, Genesys Cloud CX and Dynamics 365, with NICE CXone, Five9 and Talkdesk planned — and only shows the controls each provider supports.'],
   ['Is it browser-based or a desktop install?', 'Browser-based over WebRTC — nothing to install. A native iOS and Android companion app is also in development for agents and field staff.'],
@@ -485,7 +485,7 @@ const softphone = {
 ${phero({
   eyebrow: `${statusPill('dev')} &middot; Contact Center Softphone`,
   h1: 'A softphone for <span class="gr">your existing telephony</span>, with AI built in',
-  lead: 'A browser-based softphone that connects to the telephony or CCaaS you already run &mdash; full call control, customer context on screen-pop and an inline AI copilot. PolyglotCX does not provide telephony or carrier services; you keep your existing SIP trunk or CCaaS voice connection. In active development with design partners.',
+  lead: 'A browser-based softphone that connects to the telephony or CCaaS you already run &mdash; full call control, customer context on screen-pop and an inline AI copilot. PolyglotCX does not provide telephony or carrier services; you keep your existing SIP trunk or CCaaS voice connection. In active development and open to design partners.',
   extra: `<div style="margin-top:24px"><span class="pill-new">Coming soon &middot; browser + mobile</span></div><div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:24px"><a class="btn-xl primary" href="/contact/">Join the early-access list &rarr;</a><a class="btn-xl outline" href="/products/">See all products</a></div>`,
 })}
 <section class="wrap">
@@ -544,14 +544,14 @@ ${phero({
   <h2 class="h2 reveal">Contact Center Softphone, in short</h2>
   ${softphoneFaq.html}
 </section>
-${ctaBand({ h2: 'Be first on the softphone', p: 'We&rsquo;re onboarding design partners now. Tell us your telephony platform and team size and we&rsquo;ll bring you into early access.', cta: ['Join the early-access list', '/contact/'] })}
+${ctaBand({ h2: 'Be first on the softphone', p: 'We&rsquo;re looking for design partners. Tell us your telephony platform and team size and we&rsquo;ll bring you into early access.', cta: ['Join the early-access list', '/contact/'] })}
 `,
 };
 
 /* ═════════════════ AGENT DESKTOP ═════════════════ */
 
 const deskFaq = faq([
-  ['When is Agent Workspace available?', 'Agent Workspace is in active build with design partners. Join the early-access list to be included ahead of general availability.'],
+  ['When is Agent Workspace available?', 'Agent Workspace is in active build and open to design partners. Join the early-access list to be included ahead of general availability.'],
   ['Does it replace our CCaaS agent interface?', 'It runs on top of it. Agent Workspace uses the same provider-agnostic abstraction as the softphone — built-in SIP/WebRTC plus Amazon Connect, Genesys and Dynamics 365, with NICE CXone, Five9 and Talkdesk planned — and only renders the controls each provider supports.'],
   ['Voice only, or digital channels too?', 'Voice plus chat, email and tasks in one interaction queue, with an embedded WebRTC softphone for the voice path.'],
   ['How is it different from the Softphone?', 'Same backend, same context and copilot — different scope. The Softphone is focused agent telephony; Agent Workspace is the full browser workspace for agents, supervisors and admins.'],
@@ -624,7 +624,7 @@ ${ctaBand({ h2: 'Want it on the early list?', p: 'Agent Workspace is in build. T
 /* ═════════════════ REALTIME AGENT ASSIST (in development) ═════════════════ */
 
 const assistFaq = faq([
-  ['Is Realtime Agent Assist available today?', 'Not yet &mdash; it is in development with design partners. The foundations it runs on are live today in AI Quality Management: multilingual transcription, PII redaction before any AI call, evidence grounding and the AI guardrails. Join the early-access list to be included as it matures.'],
+  ['Is Realtime Agent Assist available today?', 'Not yet &mdash; it is in development and open to design partners. The foundations it runs on are already built into AI Quality Management: multilingual transcription, PII redaction before any AI call, evidence grounding and the AI guardrails. Join the early-access list to be included as it matures.'],
   ['Do we need the PolyglotCX Softphone or Agent Workspace to use it?', 'No. Agent Assist is designed to run as a panel beside the CCaaS agent desktop you already use, fed by a live audio stream from your contact-center platform. Inside the PolyglotCX Softphone and Agent Workspace it powers the built-in copilot.'],
   ['Which languages will it support?', 'The same multilingual speech stack as AI Quality Management: per-utterance language detection, code-switched speech such as Hinglish, and queue-scoped custom vocabulary for product names and acronyms.'],
   ['How do you stop the AI from making things up mid-call?', 'Every suggestion is grounded: knowledge answers cite the document they came from, and next-best actions point to the policy or transcript line behind them. Customer speech is treated as data, never as instructions to the AI, and suggestions are labelled as AI-generated.'],
@@ -646,7 +646,7 @@ ${phero({
   eyebrow: `${statusPill('dev')} &middot; Realtime Agent Assist`,
   h1: 'Help agents get it right <span class="gr">while the customer is still on the line</span>',
   lead: 'Live transcription, next-best actions, knowledge answers and compliance prompts that update as the conversation unfolds &mdash; on top of the telephony and CCaaS you already run. Built on the same multilingual speech, grounding and guardrails as AI Quality Management.',
-  extra: `<div style="margin-top:24px"><span class="pill-new">Coming soon &middot; design partners onboarding</span></div><div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:24px"><a class="btn-xl primary" href="/contact/">Join the early-access list &rarr;</a><a class="btn-xl outline" href="/products/ai-quality-management/">See what&rsquo;s live today</a></div>`,
+  extra: `<div style="margin-top:24px"><span class="pill-new">Coming soon &middot; open to design partners</span></div><div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:24px"><a class="btn-xl primary" href="/contact/">Join the early-access list &rarr;</a><a class="btn-xl outline" href="/products/ai-quality-management/">See what&rsquo;s ready for pilots</a></div>`,
 })}
 <section class="wrap">
   <div class="eyebrow reveal">Why real time</div>
@@ -689,18 +689,18 @@ ${phero({
   <div class="eyebrow reveal">Where it&rsquo;s going</div>
   <h2 class="h2 reveal">Development <span class="bl">&amp; roadmap</span></h2>
   ${cardGrid([
-    { icon: 'rocket', title: 'In development now', body: 'Live transcript, next-best actions with grounded knowledge answers, and scorecard-driven compliance prompts &mdash; with design partners.', tags: ['Coming Soon'] },
+    { icon: 'rocket', title: 'In development now', body: 'Live transcript, next-best actions with grounded knowledge answers, and scorecard-driven compliance prompts. Open to design partners.', tags: ['Coming Soon'] },
     { icon: 'headset', title: 'Roadmap &middot; supervisor live view', body: 'See live calls across a queue, with alerts when a call is going badly or a compliance step is missed, so supervisors can step in at the right moment.', tags: ['Roadmap'] },
     { icon: 'edit', title: 'Roadmap &middot; automatic wrap-up', body: 'Summary, disposition and CRM case drafted the moment the call ends, using the voice-to-ticket engine already live in AI Quality Management.', tags: ['Roadmap'] },
   ], 3)}
-  <div class="roadmap-note reveal"><b>Status: in development.</b> Realtime Agent Assist is not generally available yet. The pieces it is built on &mdash; multilingual transcription, PII redaction, evidence grounding and AI guardrails &mdash; are live today in <a href="/products/ai-quality-management/" style="color:var(--blue)">AI Quality Management</a>. Roadmap items are plans, not commitments.</div>
+  <div class="roadmap-note reveal"><b>Status: in development.</b> Realtime Agent Assist is not generally available yet. The pieces it is built on &mdash; multilingual transcription, PII redaction, evidence grounding and AI guardrails &mdash; are already built into <a href="/products/ai-quality-management/" style="color:var(--blue)">AI Quality Management</a>. Roadmap items are plans, not commitments.</div>
 </section>
 <section class="wrap" style="padding-top:10px">
   <div class="eyebrow reveal">Common questions</div>
   <h2 class="h2 reveal">Realtime Agent Assist, in short</h2>
   ${assistFaq.html}
 </section>
-${ctaBand({ h2: 'Shape real-time assist with us', p: 'We&rsquo;re onboarding design partners now. Tell us your CCaaS platform, languages and the compliance steps your agents miss most.', cta: ['Join the early-access list', '/contact/'] })}
+${ctaBand({ h2: 'Shape real-time assist with us', p: 'We&rsquo;re looking for design partners. Tell us your CCaaS platform, languages and the compliance steps your agents miss most.', cta: ['Join the early-access list', '/contact/'] })}
 `,
 };
 
@@ -730,13 +730,13 @@ ${phero({
   <h2 class="h2 reveal">Where case management fits</h2>
   <p class="sub reveal">PolyglotCX already turns a conversation into a structured ticket with priority, category, action items and sentiment. Native case management extends that into a full workflow layer for customer service teams.</p>
   ${cardGrid([
-    { icon: 'clipboard', title: 'Cases from conversations', body: 'Every call and message drafts a case automatically via voice-to-ticket — no manual re-keying. Available today; the case workspace is planned.' },
+    { icon: 'clipboard', title: 'Cases from conversations', body: 'Every call and message drafts a case automatically via voice-to-ticket — no manual re-keying. Built into AI Quality Management; the case workspace is planned.' },
     { icon: 'refresh', title: 'Workflows &amp; SLAs', body: 'Configurable states, assignment rules and SLA timers, with escalation when a target is at risk. Planned.' },
     { icon: 'signal', title: 'Escalation with evidence', body: 'Escalate a case with the transcript, the grounded summary and the QA evaluation attached — the back office has the full picture. Planned.' },
   ], 3)}
 </section>
 <section class="wrap" style="padding-top:0">
-  <div class="eyebrow reveal">Available today</div>
+  <div class="eyebrow reveal">Already built</div>
   <h2 class="h2 reveal">Works with the helpdesk you already run</h2>
   <p class="sub reveal">Until native case management ships, PolyglotCX connects to the case and helpdesk systems you use now.</p>
   ${cardGrid([
@@ -746,7 +746,7 @@ ${phero({
   ], 3)}
 </section>
 <section class="wrap" style="padding-top:0">
-  <div class="roadmap-note reveal"><b>Status: roadmap.</b> We are not selling a case-management product today. If customer-service case management is on your evaluation list, talk to us &mdash; design-partner input shapes what we build first, and voice-to-ticket is available now.</div>
+  <div class="roadmap-note reveal"><b>Status: roadmap.</b> We are not selling a case-management product today. If customer-service case management is on your evaluation list, talk to us &mdash; design-partner input shapes what we build first, and voice-to-ticket is already built.</div>
 </section>
 <section class="wrap" style="padding-top:0"><div class="eyebrow reveal">Questions</div><h2 class="h2 reveal">Case management FAQ</h2>${caseFaq.html}</section>
 ${ctaBand({ h2: 'Tell us how you run cases today', p: 'A short call on your current case workflow and escalation paths &mdash; it directly informs the roadmap.', cta: ['Talk to us', '/contact/'] })}
@@ -781,11 +781,11 @@ ${phero({
   ${cardGrid([
     { icon: 'users', title: 'Unified customer record', body: 'Identity resolved across channels, with tags, risk score and lifetime interaction history. Planned.' },
     { icon: 'trending-up', title: 'Interaction analytics', body: 'Sentiment trend, contact frequency, unresolved cases and QA outcomes per customer. Planned.' },
-    { icon: 'link', title: 'CRM integrations today', body: 'Voice-to-ticket already publishes structured results to your CRM and BI warehouse over Kafka. Available now.' },
+    { icon: 'link', title: 'CRM integrations today', body: 'Voice-to-ticket already publishes structured results to your CRM and BI warehouse over Kafka. Already built.' },
   ], 3)}
 </section>
 <section class="wrap" style="padding-top:0">
-  <div class="eyebrow reveal">Available today</div>
+  <div class="eyebrow reveal">Already built</div>
   <h2 class="h2 reveal">Contact-center context in the CRM you run now</h2>
   ${vlist([
     '<b>Structured ticket from every call</b> &mdash; priority, category, subject, description, action items and sentiment',
@@ -1390,7 +1390,7 @@ ${phero({ eyebrow: 'Resources', h1: 'Learn the <span class="gr">modern contact c
   <h2 class="h2 reveal">Automated AI QA &amp; coaching &mdash; <span class="gr">live now</span></h2>
   <p class="sub reveal">These are shipping capabilities of <a href="/products/ai-quality-management/" style="color:var(--blue)">AI Quality Management</a>, not roadmap items. Each links to the details.</p>
   <div class="res-grid">
-    ${CAPABILITIES.map(([k, t, d]) => `<a class="res-card is-live reveal" href="/products/ai-quality-management/"><div class="rk">${k}</div><h3>${t}</h3><p>${d}</p><span class="badge-live">Available now</span></a>`).join('')}
+    ${CAPABILITIES.map(([k, t, d]) => `<a class="res-card is-live reveal" href="/products/ai-quality-management/"><div class="rk">${k}</div><h3>${t}</h3><p>${d}</p><span class="badge-live">Open for pilots</span></a>`).join('')}
   </div>
 </section>
 <section class="wrap" style="padding-top:0">
@@ -1402,7 +1402,7 @@ ${phero({ eyebrow: 'Resources', h1: 'Learn the <span class="gr">modern contact c
 </section>
 <section class="wrap" style="padding-top:0">
   <div class="eyebrow reveal">Guides &amp; explainers</div>
-  <h2 class="h2 reveal">More in production</h2>
+  <h2 class="h2 reveal">More guides on the way</h2>
   <p class="sub reveal">Deep-dive articles on the topics below. The capability exists today where it maps to a shipping feature &mdash; these are the written guides that are still on the way.</p>
   <div class="res-grid">
     ${GUIDES.map(([k, t, d]) => `<article class="res-card reveal"><div class="rk">${k}</div><h3>${t}</h3><p>${d}</p><span class="badge-soon">Coming soon</span></article>`).join('')}
@@ -1416,11 +1416,11 @@ ${ctaBand({ h2: 'Rather see it than read it?', p: 'Book a working session and we
 /* ═════════════════ PRICING ═════════════════ */
 
 const pricingFaq = faq([
-  ['What does the pricing cover?', 'These plans are for AI Quality Management, which is generally available. The Contact Center Softphone and Agent Workspace are in development — pricing for those is set with design partners; contact us.'],
+  ['What does the pricing cover?', 'These plans are for AI Quality Management, which is open for pilots. The Contact Center Softphone and Agent Workspace are in development — pricing for those will be set with design partners; contact us.'],
   ['How does token-based quota work?', 'Each plan includes a monthly AI token allowance, roughly proportional to call volume. Usage is tracked per customer per month with a transparent table — you always see consumption and estimated cost before you hit a limit.'],
   ['What is BYOK and why would I use it?', 'Bring Your Own Key: store your own AI provider key, encrypted at rest, and AI costs are billed directly to your account at provider rates. Available on Professional and Enterprise. Ideal for enterprises with existing AI agreements or data-governance requirements.'],
   ['Can we run multiple business units or clients on one deployment?', 'Yes — PolyglotCX is multi-tenant by design. Each organisation gets isolated data, its own quota and license, optional model overrides and its own scorecards. BPOs serve many clients from a single deployment.'],
-  ['Is there a commitment?', 'The trial is free for 14 days with no card. Paid plans are monthly; enterprise terms are annual with SLAs. You keep your data either way.'],
+  ['Is there a commitment?', 'Trials are set up with you on request: free for 14 days, with no card. Paid plans are monthly; enterprise terms are annual with SLAs. You keep your data either way.'],
 ]);
 
 const pricing = {
@@ -1430,13 +1430,13 @@ const pricing = {
   breadcrumbs: bc({ name: 'Home', href: '/' }, { name: 'Pricing' }),
   jsonLd: [webPageJsonLd({ name: 'PolyglotCX Pricing', description: 'Pricing for PolyglotCX AI Quality Management.', url: '/pricing/' }), pricingFaq.jsonLd],
   body: `
-${phero({ eyebrow: 'Pricing', h1: 'Start free. <span class="gr">Scale when it proves itself.</span>', lead: 'Simple monthly plans for <b>AI Quality Management</b>, sized by call volume. Every plan includes the full pipeline — transcription, QA, coaching and analytics. Bring your own AI key on Professional and Enterprise. Softphone and Agent Workspace are priced with design partners while they are in development.' })}
+${phero({ eyebrow: 'Pricing', h1: 'Start free. <span class="gr">Scale when it proves itself.</span>', lead: 'Simple monthly plans for <b>AI Quality Management</b>, sized by call volume. Every plan includes the full pipeline — transcription, QA, coaching and analytics. Bring your own AI key on Professional and Enterprise. Softphone and Agent Workspace will be priced with design partners.' })}
 <section class="wrap">
   <div class="price-grid">
     <div class="price-c reveal">
       <div class="price-n">Trial</div><div class="price-v">Free<span> &middot; 14 days</span></div><div class="price-d">~90 calls / month</div>
       <div class="price-f"><div>Full 8-stage pipeline</div><div>All 4 AI summaries</div><div>Automated QA scoring</div><div>1 organisation</div><div>Community support</div></div>
-      <a class="btn-ghost" href="/contact/">Start free trial</a>
+      <a class="btn-ghost" href="/contact/">Request a trial</a>
     </div>
     <div class="price-c reveal">
       <div class="price-n">Starter</div><div class="price-v">Talk to us</div><div class="price-d">~500 calls / month</div>
@@ -1444,7 +1444,7 @@ ${phero({ eyebrow: 'Pricing', h1: 'Start free. <span class="gr">Scale when it pr
       <a class="btn-ghost" href="/contact/">Get a quote</a>
     </div>
     <div class="price-c pop reveal">
-      <div class="pop-badge">Most popular</div>
+      <div class="pop-badge">Recommended</div>
       <div class="price-n">Professional</div><div class="price-v">Talk to us</div><div class="price-d">~2,000 calls / month</div>
       <div class="price-f"><div>Everything in Starter</div><div>Screen Behaviour QA</div><div>All 9 ingestion sources</div><div>Kafka results publishing</div><div>BYOK (bring your own AI key)</div><div>Priority support</div></div>
       <a class="btn-grad" href="/contact/">Book a demo &rarr;</a>
@@ -1490,14 +1490,14 @@ ${phero({ eyebrow: 'Company', h1: 'Built by architects who<br> <span class="gr">
       <li><strong>Bolted-on multi-tenancy.</strong> PolyglotCX is multi-tenant at the core: API-enforced isolation, per-customer quotas and billing, encrypted BYOK keys, per-tenant model configuration.</li>
     </ul>
     <h2>Where we are</h2>
-    <p><strong>AI Quality Management</strong> is generally available today. The <a href="/products/softphone/">Contact Center Softphone</a> and <a href="/products/agent-desktop/">Agent Workspace</a> are in active development with design partners. <a href="/products/case-management/">Case Management</a> and <a href="/products/crm/">CRM / Customer 360</a> are on the roadmap. We label every product by stage on purpose &mdash; a platform you can trust is one that tells you what is real.</p>
+    <p><strong>AI Quality Management</strong> is built and open for pilots. The <a href="/products/softphone/">Contact Center Softphone</a> and <a href="/products/agent-desktop/">Agent Workspace</a> are in active development and open to design partners. <a href="/products/case-management/">Case Management</a> and <a href="/products/crm/">CRM / Customer 360</a> are on the roadmap. We label every product by stage on purpose &mdash; a platform you can trust is one that tells you what is real.</p>
     <h2>How we work</h2>
     <p>Our founding architects have delivered CCaaS and AI programmes for banks, insurers, telcos and public sector across Asia. We know what a QA week actually looks like, and what supervisors will and won&rsquo;t adopt. Where teams want it, our <a href="/services/professional-services/">Professional Services</a> deliver the transformation and our <a href="/services/managed-services/">Managed Services</a> run it for you: calibration, scorecard tuning, weekly insight reports and same-day compliance escalation.</p>
     <h2>Get in touch</h2>
-    <p>PolyglotCX is based in Bengaluru, India, and serves customers across APAC and beyond. Reach us at <a href="mailto:contactus@polyglotcx.com">contactus@polyglotcx.com</a> or <a href="/contact/">book a platform demo</a>.</p>
+    <p>PolyglotCX is based in Bengaluru, India, and is built for contact centers across APAC and beyond. Reach us at <a href="mailto:contactus@polyglotcx.com">contactus@polyglotcx.com</a> or <a href="/contact/">book a platform demo</a>.</p>
   </div>
 </section>
-${ctaBand({ h2: 'The proof is your own audio', p: 'Bring your hardest call &mdash; heavy accent, mixed language, compliance-sensitive. We&rsquo;ll score it live.', cta: ['Put us to the test', '/contact/'] })}
+${ctaBand({ h2: 'The proof is your own audio', p: 'Bring your hardest call &mdash; heavy accent, mixed language, compliance-sensitive &mdash; as long as you have permission to share it. We&rsquo;ll score it in front of you.', cta: ['Put us to the test', '/contact/'] })}
 `,
 };
 
@@ -1506,11 +1506,11 @@ ${ctaBand({ h2: 'The proof is your own audio', p: 'Bring your hardest call &mdas
 const contact = {
   path: '/contact/',
   title: 'Contact PolyglotCX | Book a Contact Center QA Demo',
-  description: 'Book a 30-minute PolyglotCX demo: we run your recording through live AI Quality Management, size your ROI and map the integration to your telephony.',
+  description: 'Book a 30-minute PolyglotCX demo: we run your recording through AI Quality Management, size your ROI and map the integration to your telephony.',
   breadcrumbs: bc({ name: 'Home', href: '/' }, { name: 'Contact' }),
   jsonLd: [webPageJsonLd({ name: 'Contact PolyglotCX', description: 'Contact the PolyglotCX team.', url: '/contact/' })],
   body: `
-${phero({ eyebrow: 'Contact', h1: 'See PolyglotCX on <span class="gr">your own calls</span>', lead: '30 minutes. We run your recording through the live pipeline, size your ROI, and map the integration to your telephony. No slideware.' })}
+${phero({ eyebrow: 'Contact', h1: 'See PolyglotCX on <span class="gr">your own calls</span>', lead: '30 minutes. We score a recording you have permission to share, size your ROI, and map the integration to your telephony. No slideware.' })}
 <section class="wrap" style="max-width:900px;margin:0 auto">
   <form class="form-grid" id="lead-form" novalidate>
     <div class="fg"><label for="f-name">Full name *</label><input id="f-name" name="name" type="text" autocomplete="name" placeholder="Jane Tan" required></div>
@@ -1530,7 +1530,7 @@ ${phero({ eyebrow: 'Contact', h1: 'See PolyglotCX on <span class="gr">your own c
   </div>
   <div class="grid3" style="margin-top:56px">
     <div class="card reveal" style="text-align:center;align-items:center"><div class="card-ico" data-ico="mail" style="margin:0 auto 14px"></div><div class="card-t">Email</div><div class="card-d"><a href="mailto:contactus@polyglotcx.com" style="color:var(--w70)">contactus@polyglotcx.com</a></div></div>
-    <div class="card reveal" style="text-align:center;align-items:center"><div class="card-ico" data-ico="map-pin" style="margin:0 auto 14px"></div><div class="card-t">Based in</div><div class="card-d">Bengaluru, India &mdash; serving APAC and beyond</div></div>
+    <div class="card reveal" style="text-align:center;align-items:center"><div class="card-ico" data-ico="map-pin" style="margin:0 auto 14px"></div><div class="card-t">Based in</div><div class="card-d">Bengaluru, India &mdash; built for APAC and beyond</div></div>
     <div class="card reveal" style="text-align:center;align-items:center"><div class="card-ico" data-ico="bolt" style="margin:0 auto 14px"></div><div class="card-t">Response time</div><div class="card-d">Within one business day</div></div>
   </div>
 </section>

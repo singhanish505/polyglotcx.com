@@ -42,7 +42,7 @@ export const INTEGRATIONS = [
   { slug: 'twilio', name: 'Twilio', desc: 'Signed RecordingStatusCallback ingestion.' },
 ];
 
-const STATUS_LABEL = { live: 'Available Now', dev: 'Coming Soon', road: 'Roadmap' };
+const STATUS_LABEL = { live: 'Open for Pilots', dev: 'Coming Soon', road: 'Roadmap' };
 export const statusLabel = (s) => STATUS_LABEL[s] || '';
 
 const npLink = (href, title, desc, dot) =>
@@ -126,7 +126,7 @@ export function footerHtml() {
   <div class="foot-g">
     <div>
       <a class="logo" href="/" aria-label="PolyglotCX home">${LOGO_SVG.replace('viewBox="0 0 48 44"', 'viewBox="0 0 48 44" style="width:30px;height:28px"')}<span class="logo-t" style="font-size:18px">Polyglot<span>CX</span></span></a>
-      <p class="foot-d">PolyglotCX is a contact center transformation platform &mdash; AI quality management, a softphone, an agent workspace and realtime agent assist that connect to the telephony and CCaaS you already run. AI Quality Management is available today; Softphone, Agent Workspace and Realtime Agent Assist are in active development, with Case Management and CRM on the roadmap. PolyglotCX is a software provider, not a telecommunications carrier.</p>
+      <p class="foot-d">PolyglotCX is a contact center transformation platform &mdash; AI quality management, a softphone, an agent workspace and realtime agent assist that connect to the telephony and CCaaS you already run. AI Quality Management is built and open for pilots; Softphone, Agent Workspace and Realtime Agent Assist are in active development, with Case Management and CRM on the roadmap. PolyglotCX is a software provider, not a telecommunications carrier.</p>
     </div>
     ${col('Products', [
       ['AI Quality Management', '/products/ai-quality-management/'],
@@ -162,7 +162,7 @@ export function footerHtml() {
   </div>
   <div class="foot-b">
     <span>&copy; 2026 PolyglotCX. All rights reserved. &middot; <a href="/privacy/" style="color:inherit">Privacy &amp; cookies</a> &middot; <button type="button" class="foot-cookie" data-cookie-settings>Cookie settings</button></span>
-    <span>Bengaluru, India &middot; serving APAC and beyond</span>
+    <span>Bengaluru, India &middot; built for APAC and beyond</span>
   </div>
   <p class="foot-legal">PolyglotCX provides software for contact center transformation &mdash; AI quality management, a softphone and an agent workspace. PolyglotCX is not a telecommunications carrier and does not provide PSTN, SIP trunking or telephony/carrier services; voice connectivity is provided by your existing telephony provider or CCaaS (e.g. Amazon Connect, Genesys Cloud, Twilio, or your own SIP trunk).</p>
 </footer>`;

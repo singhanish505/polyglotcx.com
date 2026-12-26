@@ -109,7 +109,7 @@ const line = (p) => `- [${p.title.replace(/ \| PolyglotCX$/, '')}](${SITE}${p.pa
 const llms = [
   '# PolyglotCX',
   '',
-  '> PolyglotCX is an AI-powered contact center transformation platform. Its generally available product, AI Quality Management, transcribes and scores 100% of calls, chats and emails with evidence-backed QA, coaching and pre-LLM PII redaction. It auto-detects 40+ languages including code-switched speech such as Hinglish, with Sarvam available for India\'s 22 scheduled languages. It connects to existing telephony and CCaaS (Amazon Connect, Genesys Cloud CX, Twilio, SIP). Softphone, Agent Workspace and Realtime Agent Assist are in development. PolyglotCX is a software provider, not a telecom carrier. Based in Bengaluru, India, serving India, Singapore and APAC.',
+  '> PolyglotCX is an AI-powered contact center transformation platform. Its first product, AI Quality Management, is built and open for pilots. It transcribes and scores 100% of calls, chats and emails with evidence-backed QA, coaching and pre-LLM PII redaction. It auto-detects 40+ languages including code-switched speech such as Hinglish, with Sarvam available for India\'s 22 scheduled languages. It connects to existing telephony and CCaaS (Amazon Connect, Genesys Cloud CX, Twilio, SIP). Softphone, Agent Workspace and Realtime Agent Assist are in development. PolyglotCX is a software provider, not a telecom carrier. Based in Bengaluru, India; built for contact centers in India, Singapore and APAC.',
   '',
   `Contact: contactus@polyglotcx.com · LinkedIn: https://www.linkedin.com/company/polyglotcx/`,
   '',
