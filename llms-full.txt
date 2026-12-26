@@ -1761,7 +1761,7 @@ Learn more →
 
 ### Built by CCaaS practitioners, not just software engineers
 
-Our team has delivered CCaaS and AI programmes for banks, insurers, telcos and public sector across Asia. We know what a QA week actually looks like — and what supervisors will and won't adopt.
+Our founding architects have delivered CCaaS and AI programmes for banks, insurers, telcos and public sector across Asia. We know what a QA week actually looks like — and what supervisors will and won't adopt.
 
 Scope an engagement →
 
@@ -1886,9 +1886,9 @@ Onboarding & migration
 
 From telephony connection to first scored call in days. We handle source integration, scorecard build and team training.
 
-### Built by an architect who designed and ran contact centers — not just software
+### Built by architects who designed and ran contact centers — not just software
 
-Our team has delivered CCaaS and AI programmes for banks, insurers, telcos and public sector across Asia. We know what a QA week actually looks like — and what supervisors will and won't adopt.
+Our founding architects have delivered CCaaS and AI programmes for banks, insurers, telcos and public sector across Asia. We know what a QA week actually looks like — and what supervisors will and won't adopt.
 
 Time to first scored call < 1 week
 
@@ -3575,7 +3575,7 @@ Title: About PolyglotCX | Contact Center Transformation Platform
 
 Company
 
-## Built by an architect who designed and ran contact centers
+## Built by architects who designed and ran contact centers
 
 PolyglotCX is a contact center transformation platform. We started with the problem we knew best — quality management that never covers enough calls — and we are building outward from there, on top of the telephony you already run.
 
@@ -3603,7 +3603,7 @@ AI Quality Management is generally available today. The Contact Center Softphone
 
 ### How we work
 
-Our team has delivered CCaaS and AI programmes for banks, insurers, telcos and public sector across Asia. We know what a QA week actually looks like, and what supervisors will and won't adopt. Where teams want it, our Professional Services deliver the transformation and our Managed Services run it for you: calibration, scorecard tuning, weekly insight reports and same-day compliance escalation.
+Our founding architects have delivered CCaaS and AI programmes for banks, insurers, telcos and public sector across Asia. We know what a QA week actually looks like, and what supervisors will and won't adopt. Where teams want it, our Professional Services deliver the transformation and our Managed Services run it for you: calibration, scorecard tuning, weekly insight reports and same-day compliance escalation.
 
 ### Get in touch
 

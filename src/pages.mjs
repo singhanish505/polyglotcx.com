@@ -1218,7 +1218,7 @@ ${phero({
   <div class="mg-band reveal" style="margin-top:44px">
     <div>
       <h2 class="h2" style="font-size:clamp(20px,2.4vw,30px)">Built by CCaaS practitioners, <span class="bl">not just software engineers</span></h2>
-      <p class="sub" style="margin-top:14px">Our team has delivered CCaaS and AI programmes for banks, insurers, telcos and public sector across Asia. We know what a QA week actually looks like &mdash; and what supervisors will and won&rsquo;t adopt.</p>
+      <p class="sub" style="margin-top:14px">Our founding architects have delivered CCaaS and AI programmes for banks, insurers, telcos and public sector across Asia. We know what a QA week actually looks like &mdash; and what supervisors will and won&rsquo;t adopt.</p>
       <div style="margin-top:22px"><a class="btn-xl primary" href="/contact/" style="padding:13px 26px;font-size:15px">Scope an engagement &rarr;</a></div>
     </div>
     <div style="display:flex;flex-direction:column;gap:12px">
@@ -1327,8 +1327,8 @@ ${phero({
   ], 3)}
   <div class="mg-band reveal">
     <div>
-      <h2 class="h2" style="font-size:clamp(20px,2.4vw,30px)">Built by an architect who designed and ran contact centers &mdash; <span class="bl">not just software</span></h2>
-      <p class="sub" style="margin-top:14px">Our team has delivered CCaaS and AI programmes for banks, insurers, telcos and public sector across Asia. We know what a QA week actually looks like &mdash; and what supervisors will and won&rsquo;t adopt.</p>
+      <h2 class="h2" style="font-size:clamp(20px,2.4vw,30px)">Built by architects who designed and ran contact centers &mdash; <span class="bl">not just software</span></h2>
+      <p class="sub" style="margin-top:14px">Our founding architects have delivered CCaaS and AI programmes for banks, insurers, telcos and public sector across Asia. We know what a QA week actually looks like &mdash; and what supervisors will and won&rsquo;t adopt.</p>
     </div>
     <div style="display:flex;flex-direction:column;gap:12px">
       <div class="roi-card"><span class="rl">Time to first scored call</span><span class="rv" style="font-size:20px;color:var(--blue)">&lt; 1 week</span></div>
@@ -1466,11 +1466,11 @@ ${ctaBand({ h2: 'Not sure which plan fits?', p: 'Tell us your monthly call volum
 const company = {
   path: '/company/',
   title: 'About PolyglotCX | Contact Center Transformation Platform',
-  description: 'PolyglotCX is a contact center transformation platform built by an architect who designed and ran contact centers: multilingual and evidence-first.',
+  description: 'PolyglotCX is a contact center transformation platform built by architects who designed and ran contact centers: multilingual and evidence-first.',
   breadcrumbs: bc({ name: 'Home', href: '/' }, { name: 'Company' }),
   jsonLd: [webPageJsonLd({ name: 'About PolyglotCX', description: 'About the PolyglotCX platform and team.', url: '/company/' })],
   body: `
-${phero({ eyebrow: 'Company', h1: 'Built by an architect who<br> <span class="gr">designed and ran contact centers</span>', lead: 'PolyglotCX is a contact center transformation platform. We started with the problem we knew best &mdash; quality management that never covers enough calls &mdash; and we are building outward from there, on top of the telephony you already run.' })}
+${phero({ eyebrow: 'Company', h1: 'Built by architects who<br> <span class="gr">designed and ran contact centers</span>', lead: 'PolyglotCX is a contact center transformation platform. We started with the problem we knew best &mdash; quality management that never covers enough calls &mdash; and we are building outward from there, on top of the telephony you already run.' })}
 <section class="wrap">
   <div class="prose reveal">
     <h2>What we are &mdash; and aren&rsquo;t</h2>
@@ -1487,7 +1487,7 @@ ${phero({ eyebrow: 'Company', h1: 'Built by an architect who<br> <span class="gr
     <h2>Where we are</h2>
     <p><strong>AI Quality Management</strong> is generally available today. The <a href="/products/softphone/">Contact Center Softphone</a> and <a href="/products/agent-desktop/">Agent Workspace</a> are in active development with design partners. <a href="/products/case-management/">Case Management</a> and <a href="/products/crm/">CRM / Customer 360</a> are on the roadmap. We label every product by stage on purpose &mdash; a platform you can trust is one that tells you what is real.</p>
     <h2>How we work</h2>
-    <p>Our team has delivered CCaaS and AI programmes for banks, insurers, telcos and public sector across Asia. We know what a QA week actually looks like, and what supervisors will and won&rsquo;t adopt. Where teams want it, our <a href="/services/professional-services/">Professional Services</a> deliver the transformation and our <a href="/services/managed-services/">Managed Services</a> run it for you: calibration, scorecard tuning, weekly insight reports and same-day compliance escalation.</p>
+    <p>Our founding architects have delivered CCaaS and AI programmes for banks, insurers, telcos and public sector across Asia. We know what a QA week actually looks like, and what supervisors will and won&rsquo;t adopt. Where teams want it, our <a href="/services/professional-services/">Professional Services</a> deliver the transformation and our <a href="/services/managed-services/">Managed Services</a> run it for you: calibration, scorecard tuning, weekly insight reports and same-day compliance escalation.</p>
     <h2>Get in touch</h2>
     <p>PolyglotCX is based in Bengaluru, India, and serves customers across APAC and beyond. Reach us at <a href="mailto:contactus@polyglotcx.com">contactus@polyglotcx.com</a> or <a href="/contact/">book a platform demo</a>.</p>
   </div>
