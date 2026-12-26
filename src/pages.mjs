@@ -174,7 +174,7 @@ ${videoBlock({
     <div class="cmp-col good reveal">
       <div class="cmp-h"><span class="ico" data-ico="bolt" style="width:20px;height:20px;color:var(--green-ink)"></span> With PolyglotCX</div>
       <div class="cmp-li"><span class="y">&check;</span><span><b>Every call</b> scored automatically &mdash; <a href="/products/ai-quality-management/" style="color:var(--blue)">AI Quality Management</a></span></div>
-      <div class="cmp-li"><span class="y">&check;</span><span>Voice, context and AI assistance in <b>one workspace</b> &mdash; <a href="/products/agent-desktop/" style="color:var(--blue)">Agent Workspace</a></span></div>
+      <div class="cmp-li"><span class="y">&check;</span><span>Voice, context and AI assistance in <b>one workspace</b> &mdash; <a href="/products/agent-desktop/" style="color:var(--blue)">Agent Workspace</a> (coming soon)</span></div>
       <div class="cmp-li"><span class="y">&check;</span><span>Auto language detection with custom vocabulary &mdash; <b>multilingual by design</b></span></div>
       <div class="cmp-li"><span class="y">&check;</span><span>Compliance risks flagged <b>within minutes</b> of the call ending</span></div>
     </div>
@@ -196,7 +196,7 @@ ${videoBlock({
   <p class="sub reveal">PolyglotCX ingests recordings and events from cloud CCaaS, session border controllers and event streams &mdash; every source lands in the same pipeline.</p>
   <div class="int-grid">
     <div class="int-c reveal"><div class="int-ic" data-ico="cloud"></div><div><div class="int-n">Amazon Connect</div><div class="int-d">CTR events + S3 recordings</div></div></div>
-    <div class="int-c reveal"><div class="int-ic" data-ico="globe"></div><div><div class="int-n">Genesys Cloud CX</div><div class="int-d">AudioHook WebSocket v2</div></div></div>
+    <div class="int-c reveal"><div class="int-ic" data-ico="globe"></div><div><div class="int-n">Genesys Cloud CX</div><div class="int-d">API connector or AudioHook v2</div></div></div>
     <div class="int-c reveal"><div class="int-ic" data-ico="phone"></div><div><div class="int-n">Twilio</div><div class="int-d">RecordingStatusCallback</div></div></div>
     <div class="int-c reveal"><div class="int-ic" data-ico="plug"></div><div><div class="int-n">SIPREC (RFC 7866)</div><div class="int-d">Cisco &middot; Avaya &middot; Asterisk &middot; FreeSWITCH</div></div></div>
     <div class="int-c reveal"><div class="int-ic" data-ico="refresh"></div><div><div class="int-n">Kafka / Kinesis</div><div class="int-d">HMAC-verified streams</div></div></div>
@@ -1103,11 +1103,11 @@ const INTEGRATION_PAGES = {
     title: 'Twilio Recording Integration for AI QA | PolyglotCX',
     description: 'Integrate Twilio with PolyglotCX: signature-validated recording callbacks feeding automated quality management, AI call scoring and speech analytics.',
     h1: 'PolyglotCX for <span class="gr">Twilio</span>',
-    lead: 'Recordings flow into PolyglotCX as they complete, via a signature-validated RecordingStatusCallback &mdash; no polling, no missed calls.',
+    lead: 'Recordings flow into PolyglotCX as they complete, via a signature-validated RecordingStatusCallback &mdash; no polling, and failed downloads are retried.',
     supported: [
       ['RecordingStatusCallback', 'Twilio calls a PolyglotCX webhook when each recording is ready; the file is fetched and queued.'],
       ['Full signature validation', 'Every callback is verified against the Twilio signature before it is trusted.'],
-      ['Retried downloads', 'Twilio is answered at once and the recording is downloaded in the background, retried for about two and a half hours if Twilio is slow, so long calls are never lost.'],
+      ['Retried downloads', 'Twilio is answered at once and the recording is downloaded in the background, so long recordings do not time out. If a download fails, it is retried for about two and a half hours, then logged as an error.'],
     ],
     roadmap: 'A Twilio-backed browser softphone using Twilio Voice SDK is part of the softphone development track.',
   },
@@ -1162,8 +1162,8 @@ ${phero({ eyebrow: 'Integrations', h1: 'Works with the stack <span class="gr">yo
   <div class="eyebrow reveal">CCaaS &amp; telephony</div>
   ${cardGrid([
     { icon: 'cloud', title: 'Amazon Connect', body: 'CTR event integration plus S3 recording pickup. Calls land the moment Connect writes them.', tags: ['CTR + S3 events', 'API key auth'], link: ['Amazon Connect integration', '/integrations/amazon-connect/'] },
-    { icon: 'globe', title: 'Genesys Cloud CX', body: 'AudioHook v2 WebSocket streaming for real-time audio capture, authenticated by organisation ID.', tags: ['AudioHook v2', 'WebSocket'], link: ['Genesys Cloud integration', '/integrations/genesys-cloud/'] },
-    { icon: 'phone', title: 'Twilio', body: 'RecordingStatusCallback with full signature validation. Callbacks are answered at once and recordings downloaded in the background with retries, so long calls are never lost.', tags: ['signature verified', 'retried downloads'], link: ['Twilio integration', '/integrations/twilio/'] },
+    { icon: 'globe', title: 'Genesys Cloud CX', body: 'Two ways in: a native connector that collects finished calls with agent, queue and bot details, or AudioHook v2 streaming, secured by an API key and optionally limited to your organisation ID.', tags: ['native connector', 'AudioHook v2'], link: ['Genesys Cloud integration', '/integrations/genesys-cloud/'] },
+    { icon: 'phone', title: 'Twilio', body: 'RecordingStatusCallback with full signature validation. Callbacks are answered at once and recordings downloaded in the background, with failed downloads retried for about two and a half hours.', tags: ['signature verified', 'retried downloads'], link: ['Twilio integration', '/integrations/twilio/'] },
     { icon: 'headset', title: 'NICE CXone', body: 'Native connector that syncs contacts and their recordings from CXone into the pipeline on a schedule.', tags: ['native connector'] },
     { icon: 'folder', title: 'Five9', body: 'Native connector that collects Five9 recordings and call data over SFTP.', tags: ['native connector', 'SFTP'] },
     { icon: 'building', title: 'Dynamics 365 Contact Center', body: 'Native connector for conversations handled in Microsoft Dynamics 365 Contact Center.', tags: ['native connector'] },
@@ -1327,7 +1327,7 @@ ${phero({
   ], 3)}
   <div class="mg-band reveal">
     <div>
-      <h2 class="h2" style="font-size:clamp(20px,2.4vw,30px)">Built by people who&rsquo;ve run contact centers &mdash; <span class="bl">not just built software</span></h2>
+      <h2 class="h2" style="font-size:clamp(20px,2.4vw,30px)">Built by an architect who designed and ran contact centers &mdash; <span class="bl">not just software</span></h2>
       <p class="sub" style="margin-top:14px">Our team has delivered CCaaS and AI programmes for banks, insurers, telcos and public sector across Asia. We know what a QA week actually looks like &mdash; and what supervisors will and won&rsquo;t adopt.</p>
     </div>
     <div style="display:flex;flex-direction:column;gap:12px">
@@ -1466,11 +1466,11 @@ ${ctaBand({ h2: 'Not sure which plan fits?', p: 'Tell us your monthly call volum
 const company = {
   path: '/company/',
   title: 'About PolyglotCX | Contact Center Transformation Platform',
-  description: 'PolyglotCX is a contact center transformation platform built by people who have run contact centers: multilingual, evidence-first and provider-agnostic.',
+  description: 'PolyglotCX is a contact center transformation platform built by an architect who designed and ran contact centers: multilingual and evidence-first.',
   breadcrumbs: bc({ name: 'Home', href: '/' }, { name: 'Company' }),
   jsonLd: [webPageJsonLd({ name: 'About PolyglotCX', description: 'About the PolyglotCX platform and team.', url: '/company/' })],
   body: `
-${phero({ eyebrow: 'Company', h1: 'Built by people who&rsquo;ve<br> <span class="gr">run contact centers</span>', lead: 'PolyglotCX is a contact center transformation platform. We started with the problem we knew best &mdash; quality management that never covers enough calls &mdash; and we are building outward from there, on top of the telephony you already run.' })}
+${phero({ eyebrow: 'Company', h1: 'Built by an architect who<br> <span class="gr">designed and ran contact centers</span>', lead: 'PolyglotCX is a contact center transformation platform. We started with the problem we knew best &mdash; quality management that never covers enough calls &mdash; and we are building outward from there, on top of the telephony you already run.' })}
 <section class="wrap">
   <div class="prose reveal">
     <h2>What we are &mdash; and aren&rsquo;t</h2>

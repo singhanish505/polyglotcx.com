@@ -148,7 +148,7 @@ With PolyglotCX
 
 &check; Every call scored automatically — AI Quality Management
 
-&check; Voice, context and AI assistance in one workspace — Agent Workspace
+&check; Voice, context and AI assistance in one workspace — Agent Workspace (coming soon)
 
 &check; Auto language detection with custom vocabulary — multilingual by design
 
@@ -192,7 +192,7 @@ Amazon Connect
 CTR events + S3 recordings
 
 Genesys Cloud CX
-AudioHook WebSocket v2
+API connector or AudioHook v2
 
 Twilio
 RecordingStatusCallback
@@ -1886,7 +1886,7 @@ Onboarding & migration
 
 From telephony connection to first scored call in days. We handle source integration, scorecard build and team training.
 
-### Built by people who've run contact centers — not just built software
+### Built by an architect who designed and ran contact centers — not just software
 
 Our team has delivered CCaaS and AI programmes for banks, insurers, telcos and public sector across Asia. We know what a QA week actually looks like — and what supervisors will and won't adopt.
 
@@ -1938,15 +1938,15 @@ Amazon Connect integration →
 
 Genesys Cloud CX
 
-AudioHook v2 WebSocket streaming for real-time audio capture, authenticated by organisation ID.
+Two ways in: a native connector that collects finished calls with agent, queue and bot details, or AudioHook v2 streaming, secured by an API key and optionally limited to your organisation ID.
 
-AudioHook v2 WebSocket
+native connector AudioHook v2
 
 Genesys Cloud integration →
 
 Twilio
 
-RecordingStatusCallback with full signature validation. Callbacks are answered at once and recordings downloaded in the background with retries, so long calls are never lost.
+RecordingStatusCallback with full signature validation. Callbacks are answered at once and recordings downloaded in the background, with failed downloads retried for about two and a half hours.
 
 signature verified retried downloads
 
@@ -2142,7 +2142,7 @@ Integrations · Twilio
 
 ## PolyglotCX for Twilio
 
-Recordings flow into PolyglotCX as they complete, via a signature-validated RecordingStatusCallback — no polling, no missed calls.
+Recordings flow into PolyglotCX as they complete, via a signature-validated RecordingStatusCallback — no polling, and failed downloads are retried.
 
 Talk to an architect → See AI Quality Management
 
@@ -2160,7 +2160,7 @@ Every callback is verified against the Twilio signature before it is trusted.
 
 Retried downloads
 
-Twilio is answered at once and the recording is downloaded in the background, retried for about two and a half hours if Twilio is slow, so long calls are never lost.
+Twilio is answered at once and the recording is downloaded in the background, so long recordings do not time out. If a download fails, it is retried for about two and a half hours, then logged as an error.
 
 Step by step: read the Twilio QA setup guide →
 
@@ -3085,7 +3085,7 @@ When Twilio finishes a recording it can call a URL you choose: the recording sta
 
 - Twilio is answered at once. Twilio waits only about 15 seconds for a reply, so PolyglotCX accepts the callback immediately and downloads the recording afterwards.
 
-- The download is retried if needed. If Twilio is slow or a download fails, PolyglotCX retries for about two and a half hours, even across restarts, before giving up and logging an error. Long calls are not lost.
+- The download is retried if needed. If Twilio is slow or a download fails, PolyglotCX retries for about two and a half hours, even across restarts, before giving up and logging an error.
 
 - Duplicates are ignored. A recording Twilio sends twice is processed once.
 
@@ -3575,7 +3575,7 @@ Title: About PolyglotCX | Contact Center Transformation Platform
 
 Company
 
-## Built by people who've run contact centers
+## Built by an architect who designed and ran contact centers
 
 PolyglotCX is a contact center transformation platform. We started with the problem we knew best — quality management that never covers enough calls — and we are building outward from there, on top of the telephony you already run.
 

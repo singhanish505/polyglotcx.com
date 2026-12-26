@@ -537,6 +537,7 @@ export const ARTICLES = [
   /* ───────────── 10 · Twilio ───────────── */
   {
     slug: 'twilio-call-recording-qa',
+    modified: '2026-12-26',
     date: '2026-12-21',
     kicker: 'Guide',
     title: 'Twilio Call Recording QA: Automate Scoring | PolyglotCX',
@@ -553,7 +554,7 @@ export const ARTICLES = [
 <li><b>The signature is checked.</b> Every callback must carry a valid Twilio signature (the <code>X-Twilio-Signature</code> header) for your public PolyglotCX address. Anything else is refused.</li>
 <li><b>Other accounts are refused.</b> Callbacks from a Twilio account other than yours are rejected.</li>
 <li><b>Twilio is answered at once.</b> Twilio waits only about 15 seconds for a reply, so PolyglotCX accepts the callback immediately and downloads the recording afterwards.</li>
-<li><b>The download is retried if needed.</b> If Twilio is slow or a download fails, PolyglotCX retries for about two and a half hours, even across restarts, before giving up and logging an error. Long calls are not lost.</li>
+<li><b>The download is retried if needed.</b> If Twilio is slow or a download fails, PolyglotCX retries for about two and a half hours, even across restarts, before giving up and logging an error.</li>
 <li><b>Duplicates are ignored.</b> A recording Twilio sends twice is processed once.</li>
 <li><b>The call enters the pipeline</b>, in the organisation you set for Twilio calls.</li>
 </ol>
