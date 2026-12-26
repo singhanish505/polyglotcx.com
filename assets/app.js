@@ -110,21 +110,21 @@
       var m = raw.match(/^([^0-9]*)([0-9][0-9,]*)(.*)$/);
       if (!m || /[0-9]/.test(m[3])) return;
       var pre = m[1], target = parseInt(m[2].replace(/,/g, ''), 10), post = m[3];
-      el.textContent = pre + '0' + post;
+      // The real figure stays in the page until its card starts to fade in, so anything that never scrolls reads it correctly.
       var io = new IntersectionObserver(function (es) {
         es.forEach(function (e) {
           if (!e.isIntersecting) return;
           io.disconnect();
           var dur = 1200, t0 = performance.now();
           (function tick(t) {
-            var k = Math.min(1, (t - t0) / dur);
+            var k = Math.max(0, Math.min(1, (t - t0) / dur));
             var v = Math.round((1 - Math.pow(1 - k, 3)) * target);
             el.textContent = pre + v.toLocaleString('en-US') + post;
-            if (k < 1) requestAnimationFrame(tick);
+            if (k < 1) requestAnimationFrame(tick); else el.textContent = raw;
           })(t0);
         });
-      }, { threshold: 0.7 });
-      io.observe(el);
+      }, { threshold: 0.12 });
+      io.observe(el.closest('.stat'));
     });
   }
   function loopMarquees(root) {
