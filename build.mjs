@@ -77,8 +77,8 @@ written.push(write('site.webmanifest', JSON.stringify({
   description: 'AI-powered contact center & customer experience platform.',
   start_url: '/',
   display: 'standalone',
-  background_color: '#FAFAFC',
-  theme_color: '#4F6BFF',
+  background_color: '#FFFFFF',
+  theme_color: '#0B2A22',
   icons: [
     { src: '/assets/icon-192.png', sizes: '192x192', type: 'image/png' },
     { src: '/assets/icon-512.png', sizes: '512x512', type: 'image/png' },

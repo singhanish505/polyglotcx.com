@@ -2,23 +2,14 @@ import { SITE, PRODUCTS, SOLUTIONS, SERVICES, INTEGRATIONS, statusLabel } from '
 import {
   phero, section, ctaBand, cardGrid, cardHtml, vlist, faq, statusPill,
   orgJsonLd, websiteJsonLd, softwareAppJsonLd, webPageJsonLd, serviceJsonLd,
-  videoBlock, videoJsonLd,
+  videoBlock, videoJsonLd, languageSection, solutionTiles, scriptStrip,
 } from './ui.mjs';
+import { PLATFORM_FIGURE } from './platform-figure.mjs';
 import { ARTICLES, ARTICLE_PAGES } from './articles.mjs';
 
 const bc = (...items) => items;
 
-/* ═════════ ICON / COPY MAPS ═════════ */
-const PRODUCT_ICON = {
-  'softphone': 'phone', 'agent-desktop': 'monitor', 'realtime-agent-assist': 'sparkles', 'ai-quality-management': 'chart',
-  'case-management': 'clipboard', 'crm': 'users',
-};
-const SOLUTION_ICON = {
-  'contact-center': 'headset', 'bpo': 'building', 'enterprise': 'shield', 'government': 'scale',
-};
-const INTEGRATION_ICON = {
-  'amazon-connect': 'cloud', 'genesys-cloud': 'globe', 'twilio': 'phone',
-};
+/* ═════════ COPY MAPS ═════════ */
 const PRODUCT_LONG = {
   'softphone': 'A browser-based softphone for agent calling &mdash; call control, customer context and an AI copilot, connected to the telephony or CCaaS you already run.',
   'agent-desktop': 'A unified workspace bringing voice, chat, customer context, knowledge and AI assistance together in a single browser tab, on top of your existing telephony.',
@@ -30,50 +21,79 @@ const PRODUCT_LONG = {
 
 /* ═════════ SHARED FRAGMENTS ═════════ */
 
+// One sample call passing through the eight stages (app.js steps through them). This markup is the finished state, so it
+// reads the same without scripts or motion. data-s = the stage at which a part appears.
+const STAGES = [
+  ['Transcribe', 'words, times and language'], ['Diarize', 'who said what'], ['Redact PII', 'before any AI model'], ['Summarise', 'four readers, one pass'],
+  ['Ground', 'claims checked to quotes'], ['Ticket', 'P2, billing'], ['QA score', '87/100'], ['Rules', 'auto-approve'],
+];
 const PIPELINE = `
-<div class="pipe-wrap">
-  <div class="pipe-frame">
-    <div class="pipe-head">
-      <div class="pipe-title"><span class="ico" data-ico="settings" style="width:14px;height:14px"></span> AI Quality Management pipeline</div>
-      <div class="pipe-lang" id="pipe-lang">Detected: English + Hindi (code-switched)</div>
-      <div class="pipe-live">Live</div>
+<div class="pl" id="pipeline">
+  <ol class="pl-steps">${STAGES.map(([t, d], i) => `<li><button type="button" data-step="${i + 1}"><i aria-hidden="true">${i + 1}</i><b>${t}</b><span>${d}</span></button></li>`).join('')}</ol>
+  <div class="pl-stage">
+    <div class="pl-bar"><span>Billing call, sample data</span><span data-s="1">Hindi and English detected</span><button type="button" class="pz" id="pipeline-pause" hidden>Pause</button></div>
+    <div class="pl-tr">
+      <div class="pl-ln cust"><small><span data-s="1">00:04</span> <span data-s="2">Customer</span></small><p data-s="1"><mark class="on" data-s="5">मेरा March का payment दो बार कट गया है।</mark></p></div>
+      <div class="pl-ln"><small><span data-s="1">00:09</span> <span data-s="2">Agent</span></small><p data-s="1">I can see both charges. Which number can we reach you on?</p></div>
+      <div class="pl-ln cust"><small><span data-s="1">00:15</span> <span data-s="2">Customer</span></small><p data-s="1"><span class="rd"><i aria-hidden="true">98765 01234</i><b data-s="3">phone removed</b></span> Refund कब तक आएगा?</p></div>
+      <div class="pl-ln"><small><span data-s="1">00:21</span> <span data-s="2">Agent</span></small><p data-s="1"><mark class="on" data-s="5">Within five working days.</mark> I&rsquo;m raising it now.</p></div>
     </div>
-    <div class="wave" id="wave" aria-hidden="true"></div>
-    <div class="stages" id="stages">
-      <div class="stage"><span class="si" data-ico="mic"></span><span class="sn">Transcribe</span><span class="sd">whisper-asr</span></div>
-      <div class="stage"><span class="si" data-ico="users"></span><span class="sn">Diarize</span><span class="sd">speakers:2</span></div>
-      <div class="stage"><span class="si" data-ico="shield"></span><span class="sn">Redact PII</span><span class="sd">4 events</span></div>
-      <div class="stage"><span class="si" data-ico="edit"></span><span class="sn">Summarise</span><span class="sd">4 chains</span></div>
-      <div class="stage"><span class="si" data-ico="search"></span><span class="sn">Ground</span><span class="sd">claims &check;</span></div>
-      <div class="stage"><span class="si" data-ico="ticket"></span><span class="sn">Ticket</span><span class="sd">P2&middot;billing</span></div>
-      <div class="stage"><span class="si" data-ico="chart"></span><span class="sn">QA Score</span><span class="sd">87/100</span></div>
-      <div class="stage"><span class="si" data-ico="bolt"></span><span class="sn">Rules</span><span class="sd">auto-approve</span></div>
+    <div class="pl-out">
+      <div class="pl-c"><div data-s="4"><b>Summary</b><p>Charged twice for March. Refund due within five working days.</p><em data-s="5">Both claims matched to quotes</em></div></div>
+      <div class="pl-c"><div data-s="6"><b>CRM ticket</b><p>P2, billing. Refund request, 3 action items</p></div></div>
+      <div class="pl-c"><div data-s="7"><b>QA evaluation</b><p><strong>87</strong>/100, evidence quoted per criterion</p><em data-s="8">Auto-approved by your rules</em></div></div>
+      <div class="pl-c"><div data-s="7"><b>Coaching plan</b><p>2 strengths, 1 priority action</p></div></div>
     </div>
-    <div class="pipe-out" id="pipe-out">
-      <div class="pout"><div class="pl"><i style="background:var(--blue)"></i>Transcript</div><div class="pv">Word-level, speaker-labelled, <b>PII redacted</b></div></div>
-      <div class="pout"><div class="pl"><i style="background:var(--purple)"></i>CRM Ticket</div><div class="pv"><b>P2 &middot; Billing</b> &mdash; refund request, 3 action items</div></div>
-      <div class="pout"><div class="pl"><i style="background:var(--green)"></i>QA Evaluation</div><div class="pv"><b>87/100</b> &mdash; evidence quoted per criterion</div></div>
-      <div class="pout"><div class="pl"><i style="background:var(--amber)"></i>Coaching Plan</div><div class="pv">2 strengths &middot; <b>1 priority action</b></div></div>
-    </div>
-    <div class="pipe-timer">end-to-end <b id="pipe-t">0.0s</b></div>
   </div>
+</div>`;
+
+// Homepage hero: a sample call plays as captions, each with what PolyglotCX notes from it (app.js shows one at a time).
+// Without scripts every line is listed. The words and scores match the product screens in assets/product.
+const CAPTIONS = [
+  ['Caller', 'Mera March ka payment do baar cut gaya hai, please check kijiye', 'Hindi and English detected'],
+  ['Agent', 'I&rsquo;m sorry about that, I know a double charge is worrying.', 'Empathy, 4 out of 5'],
+  ['Caller', 'Haan, <span class="pii">birthdate removed</span>', 'Personal data removed'],
+  ['Agent', 'The refund will reach your account within five working days.', 'Resolution, 5 out of 5'],
+  ['Call ended', '88.3 out of 100, with a quote behind every mark', 'Coaching tip ready'],
+];
+const WAVE = Array.from({ length: 72 }, (_, i) => `<i style="height:${Math.round(6 + 20 * Math.abs(Math.sin(i * 0.9) * Math.cos(i * 0.37)))}px"></i>`).join('');
+const CALL_CAPTIONS = `<div class="cc" id="captions">
+    <ul>${CAPTIONS.map(([who, said, got]) => `<li><span class="cc-w">${who}</span><p>${said}</p><span class="cc-g">${got}</span></li>`).join('')}</ul>
+    <div class="cc-wave" aria-hidden="true">${WAVE}</div>
+    <div class="cc-f"><span>Sample call</span><button type="button" id="captions-pause" hidden>Pause</button></div>
+  </div>`;
+
+// Real product screens with sample data. Tabs in app.js; without scripts all three are shown.
+const EVAL_SHOT = `<picture><source media="(max-width:700px)" srcset="/assets/product/eval-m.webp" width="760" height="1711"><img src="/assets/product/eval.webp" width="1452" height="1250" loading="lazy" alt="PolyglotCX evaluation screen: 88.3 out of 100, with a score, a reason and a quote for greeting, verification, empathy, resolution, accuracy and closing"></picture>`;
+const VIEWS = [
+  ['Read the call', 'A transcript in the languages spoken, with detected personal data removed before the AI scores it.',
+    `<div class="pv-rows">${[108, 152, 104, 150, 110, 150].map((h, i) => `<img src="/assets/product/row${i + 1}.webp" width="644" height="${h}" loading="lazy" alt="">`).join('')}<p class="sr">Sample transcript of a caller and an agent about a duplicate March payment, in Hindi and English, with the date of birth removed.</p></div>`],
+  ['Check the score', 'Every mark comes with a reason and a quote. Reviewers can correct it, and both scores are kept.', EVAL_SHOT],
+  ['See the team', 'Compare agents and queues on the same scorecard, then open the calls behind any figure.',
+    '<img src="/assets/product/quality.webp" width="2560" height="1520" loading="lazy" alt="PolyglotCX analytics screen: total evaluations, average score, agent leaderboard and score distribution">'],
+];
+const PRODUCT_VIEWS = `<div class="pv" id="views">
+  <div class="pv-tabs" role="tablist" aria-label="Product screens" aria-orientation="vertical">
+    ${VIEWS.map(([t, d], i) => `<button type="button" role="tab" id="pv-t${i}" aria-controls="pv-p${i}"><b>${t}</b><span>${d}</span></button>`).join('')}
+  </div>
+  <div class="pv-panes">${VIEWS.map(([, , v], i) => `<div role="tabpanel" id="pv-p${i}" aria-labelledby="pv-t${i}">${v}</div>`).join('')}</div>
+  <a class="btn-xl mark" href="/products/ai-quality-management/">Explore the product</a>
 </div>`;
 
 const STATS_BAND = `
 <section class="stats-band">
   <div class="stats-in">
-    <div class="stat reveal"><div class="sv">100%</div><div class="sl">of calls QA-evaluated<br><b>not just a small sample</b></div></div>
-    <div class="stat reveal"><div class="sv">~1 min</div><div class="sl">to process a 5-minute call<br><b>end-to-end</b></div></div>
-    <div class="stat reveal"><div class="sv">20&rarr;2</div><div class="sl">minutes per QA review<br><b>a 90% reduction</b></div></div>
-    <div class="stat reveal"><div class="sv">40+</div><div class="sl">languages auto-detected<br><b>including code-switching</b></div></div>
+    <div class="stat"><div class="sv">100%</div><div class="sl">of calls QA-evaluated, not just a small sample</div></div>
+    <div class="stat"><div class="sv">~1 min</div><div class="sl">to process a 5-minute call, end-to-end</div></div>
+    <div class="stat"><div class="sv">20&rarr;2</div><div class="sl">minutes per QA review, a 90% reduction</div></div>
+    <div class="stat"><div class="sv">40+</div><div class="sl">languages auto-detected, including code-switching</div></div>
   </div>
 </section>`;
 
 const ROI = `
-<section class="wrap" style="padding-top:10px">
-  <div class="eyebrow reveal">ROI calculator</div>
-  <h2 class="h2 reveal">See what manual QA <span class="bl">is really costing you</span></h2>
-  <div class="roi reveal">
+<section class="wrap">
+  <h2 class="h2">See what manual QA is really costing you</h2>
+  <div class="roi">
     <div class="roi-l">
       <h3>Your contact center</h3>
       <p>Drag the sliders &mdash; savings update live.</p>
@@ -83,27 +103,26 @@ const ROI = `
     </div>
     <div class="roi-r">
       <div class="roi-card"><span class="rl">Reviewer hours freed per month</span><span class="rv" id="ro-hours">90</span></div>
-      <div class="roi-card"><span class="rl">Calls reviewed with PolyglotCX</span><span class="rv" style="color:var(--blue)" id="ro-after">10,000</span></div>
+      <div class="roi-card"><span class="rl">Calls reviewed with PolyglotCX</span><span class="rv" id="ro-after">10,000</span></div>
       <div class="roi-card hl"><span class="rl">Est. annual review time saved</span><span class="rv" id="ro-save">$23,600</span></div>
-      <div class="roi-card"><span class="rl">Coverage increase</span><span class="rv" style="color:var(--purple)" id="ro-x">33&times;</span></div>
+      <div class="roi-card"><span class="rl">Coverage increase</span><span class="rv" id="ro-x">33&times;</span></div>
       <p class="roi-note">Assumes ~20 min to score a call by hand, ~2 min to check an AI evaluation, 160 working hours per analyst per month, and that your team keeps reviewing the same number of calls. Does not include the cost of PolyglotCX. Indicative only &mdash; get a tailored model in your demo.</p>
-      <a class="btn-grad" style="padding:13px" href="/contact/">Get my tailored ROI report &rarr;</a>
+      <a class="btn-grad" href="/contact/">Get my tailored ROI report</a>
     </div>
   </div>
 </section>`;
 
 // guides: [[link text, resource slug], ...] shown under the points
-const guideLink = ([text, slug]) => `<a href="/resources/${slug}/" style="color:var(--blue)">${text}</a>`;
-const featHero = ({ rev, kicker, title, body, points, visual, guides }) => `<div class="feat-hero ${rev ? 'rev ' : ''}reveal">
-  ${rev ? visual : ''}
+const guideLink = ([text, slug]) => `<a href="/resources/${slug}/">${text}</a>`;
+const featHero = ({ kicker, title, body, points, visual, guides }) => `<div class="feat-hero">
   <div>
     ${kicker ? `<div class="fh-k">${kicker}</div>` : ''}
-    <div class="fh-t">${title}</div>
+    <h3 class="fh-t">${title}</h3>
     <p class="fh-d">${body}</p>
-    <div class="fh-list">${points.map((x) => `<div class="fh-li"><span>${x}</span></div>`).join('')}</div>${guides ? `
-    <p class="fh-g">${guides.length > 1 ? 'Guides' : 'Guide'}: ${guides.map(guideLink).join(' &middot; ')}</p>` : ''}
+    <ul class="fh-list">${points.map((x) => `<li>${x}</li>`).join('')}</ul>${guides ? `
+    <p class="fh-g">${guides.length > 1 ? 'Guides' : 'Guide'}: ${guides.map(guideLink).join(', ')}</p>` : ''}
   </div>
-  ${rev ? '' : visual}
+  ${visual}
 </div>`;
 
 /* ═════════════════ HOME ═════════════════ */
@@ -117,106 +136,57 @@ const homeFaq = faq([
   ['What about customer data and PII?', 'Card numbers, national IDs, phone numbers, emails and birthdates are detected and redacted before any AI model sees the transcript, with a full audit log. Tenant isolation is enforced at the API layer and BYOK keys are encrypted at rest.'],
 ]);
 
-const productHubCard = (p) => `<a class="prod-card reveal" href="/products/${p.slug}/">
-  <div class="card-ico" data-ico="${PRODUCT_ICON[p.slug]}"></div>
-  <div>${statusPill(p.status)}</div>
-  <h3>${p.name}</h3>
-  <p>${PRODUCT_LONG[p.slug]}</p>
-  <span class="card-link">Learn more</span>
-</a>`;
-
 const home = {
   path: '/',
   title: 'AI Contact Center QA & Transformation Platform | PolyglotCX',
   description: 'AI quality management for 100% of calls, chats and emails in any language on your existing CCaaS. Softphone, agent workspace and agent assist coming soon.',
-  jsonLd: [orgJsonLd(), websiteJsonLd(), homeFaq.jsonLd, videoJsonLd()],
+  jsonLd: [orgJsonLd(), websiteJsonLd(), homeFaq.jsonLd],
   body: `
 <section class="hero">
-  <div class="hero-grid-bg" aria-hidden="true"></div>
-  <div class="glow g1" aria-hidden="true"></div><div class="glow g2" aria-hidden="true"></div><div class="glow g3" aria-hidden="true"></div>
-  <div class="hero-badge">AI-powered contact center transformation</div>
-  <h1>AI Quality Management for <br>Every Call, in Any Language</h1>
-  <p class="hero-sub">Modernize your contact center with <b>AI quality management</b>, a <b>softphone</b> and a unified <b>agent workspace</b> that connect to the telephony and CCaaS you already run &mdash; Amazon Connect, Genesys, Twilio or your own SIP trunk. PolyglotCX is a software provider, not a telephony or carrier service.</p>
-  <div class="hero-ctas">
-    <a class="btn-xl primary" href="/contact/">Book a Demo &rarr;</a>
-    <a class="btn-xl outline" href="/products/">Explore Platform</a>
-  </div>
-  <a class="hero-announce" href="/products/"><span class="ico" data-ico="sparkles" style="width:14px;height:14px;color:var(--purple)"></span> <b>AI Quality Management</b> is open for pilots &middot; Softphone, Agent Workspace &amp; Realtime Agent Assist coming soon <span>&rarr;</span></a>
-  <p class="hero-trust">Connects to Amazon Connect, Genesys Cloud, Twilio and any telephony source in under a day</p>
-  <div class="marquee"><div class="marquee-track" data-loop><span class="marquee-item">Amazon Connect</span><span class="marquee-item">Genesys Cloud CX</span><span class="marquee-item">Twilio</span><span class="marquee-item">SIPREC &middot; RFC 7866</span><span class="marquee-item">NICE CXone</span><span class="marquee-item">Five9</span><span class="marquee-item">Dynamics 365</span><span class="marquee-item">Avaya</span><span class="marquee-item">Cisco</span><span class="marquee-item">Kafka &middot; Kinesis</span><span class="marquee-item">Salesforce</span><span class="marquee-item">ServiceNow</span><span class="marquee-item">Zendesk</span></div></div>
-  ${PIPELINE}
-</section>
-
-${STATS_BAND}
-
-${videoBlock({
-  eyebrow: 'See it in action',
-  h2: 'AI quality management <span class="gr">in 73 seconds</span>',
-  sub: 'Transcribe every call in any language, score 100% of them with evidence, turn each evaluation into a coaching plan and land the findings in your CRM.',
-})}
-
-<section class="wrap" style="padding-top:0">
-  <div class="eyebrow reveal">The platform</div>
-  <h2 class="h2 reveal">One platform for <span class="gr">contact center transformation</span></h2>
-  <p class="sub reveal">PolyglotCX started with automated quality management and is expanding into a broader transformation suite that layers onto the telephony and CCaaS you already run &mdash; we don&rsquo;t provide telephony or carrier services ourselves. Every product shares the same provider-agnostic backend, security model and AI services, and each is labelled by stage so you always know what is available.</p>
-  <div class="prod-grid">${PRODUCTS.map(productHubCard).join('')}</div>
-  <p class="center reveal" style="font-size:12.5px;color:var(--w45);margin-top:24px">Plus <a href="/services/" style="color:var(--blue)">Professional &amp; Managed Services</a> &mdash; transformation delivery, or we run your quality operations for you.</p>
-</section>
-
-<section class="wrap" style="padding-top:0">
-  <div class="eyebrow reveal">Why it matters</div>
-  <h2 class="h2 reveal">Most contact-center calls are never reviewed.<br><span class="bl">That&rsquo;s where risk and opportunity hide.</span></h2>
-  <div class="cmp">
-    <div class="cmp-col bad reveal">
-      <div class="cmp-h"><span class="ico" data-ico="x-circle" style="width:20px;height:20px;color:var(--rose-ink)"></span> Contact centers today</div>
-      <div class="cmp-li"><span class="x">&times;</span><span>Quality teams review <b>a small sample of calls</b> &mdash; the rest go unseen</span></div>
-      <div class="cmp-li"><span class="x">&times;</span><span>Agents juggle a softphone, a CRM and a knowledge base in <b>separate windows</b></span></div>
-      <div class="cmp-li"><span class="x">&times;</span><span>Non-English and code-switched calls transcribe poorly &mdash; <b>or not at all</b></span></div>
-      <div class="cmp-li"><span class="x">&times;</span><span>Compliance breaches surface <b>weeks later</b> in complaints and audits</span></div>
-    </div>
-    <div class="cmp-col good reveal">
-      <div class="cmp-h"><span class="ico" data-ico="bolt" style="width:20px;height:20px;color:var(--green-ink)"></span> With PolyglotCX</div>
-      <div class="cmp-li"><span class="y">&check;</span><span><b>Every call</b> scored automatically &mdash; <a href="/products/ai-quality-management/" style="color:var(--blue)">AI Quality Management</a></span></div>
-      <div class="cmp-li"><span class="y">&check;</span><span>Voice, context and AI assistance in <b>one workspace</b> &mdash; <a href="/products/agent-desktop/" style="color:var(--blue)">Agent Workspace</a> (coming soon)</span></div>
-      <div class="cmp-li"><span class="y">&check;</span><span>Auto language detection with custom vocabulary &mdash; <b>multilingual by design</b></span></div>
-      <div class="cmp-li"><span class="y">&check;</span><span>Compliance risks flagged <b>within minutes</b> of the call ending</span></div>
+  <div class="hero-t">
+    <h1>No call goes unheard</h1>
+    <p class="hero-sub">AI quality management for contact centers. Every call scored on your scorecard, in the languages your customers speak.</p>
+    <div class="acts">
+      <a class="btn-xl primary" href="/contact/">Book a demo</a>
+      <a class="btn-xl outline" href="#product">See the product</a>
     </div>
   </div>
+  ${CALL_CAPTIONS}
 </section>
-
-<section class="wrap" style="padding-top:0">
-  <div class="eyebrow reveal">By team &amp; sector</div>
-  <h2 class="h2 reveal">Built for the way your business runs</h2>
-  ${cardGrid(SOLUTIONS.map((s) => ({
-    icon: SOLUTION_ICON[s.slug], title: s.name, body: s.desc,
-    link: ['See the solution', `/solutions/${s.slug}/`],
-  })), 4)}
-</section>
-
-<section class="wrap" style="padding-top:0">
-  <div class="eyebrow reveal">Plug into your stack</div>
-  <h2 class="h2 reveal">Works with the telephony <span class="gr">you already run</span></h2>
-  <p class="sub reveal">PolyglotCX ingests recordings and events from cloud CCaaS, session border controllers and event streams &mdash; every source lands in the same pipeline.</p>
-  <div class="int-grid">
-    <div class="int-c reveal"><div class="int-ic" data-ico="cloud"></div><div><div class="int-n">Amazon Connect</div><div class="int-d">CTR events + S3 recordings</div></div></div>
-    <div class="int-c reveal"><div class="int-ic" data-ico="globe"></div><div><div class="int-n">Genesys Cloud CX</div><div class="int-d">API connector or AudioHook v2</div></div></div>
-    <div class="int-c reveal"><div class="int-ic" data-ico="phone"></div><div><div class="int-n">Twilio</div><div class="int-d">RecordingStatusCallback</div></div></div>
-    <div class="int-c reveal"><div class="int-ic" data-ico="plug"></div><div><div class="int-n">SIPREC (RFC 7866)</div><div class="int-d">Cisco &middot; Avaya &middot; Asterisk &middot; FreeSWITCH</div></div></div>
-    <div class="int-c reveal"><div class="int-ic" data-ico="refresh"></div><div><div class="int-n">Kafka / Kinesis</div><div class="int-d">HMAC-verified streams</div></div></div>
-    <div class="int-c reveal"><div class="int-ic" data-ico="database"></div><div><div class="int-n">S3 / Directory watchers</div><div class="int-d">auto-ingest on drop</div></div></div>
+<section class="stats-band">
+  <div class="stats-in tel">
+    <div class="stat"><div class="sv">100%</div><div class="sl">of calls scored, not a small sample</div></div>
+    <div class="stat"><div class="sv">40+</div><div class="sl">languages detected automatically</div></div>
+    <div class="stat"><div class="sv">~1 min</div><div class="sl">to process a five-minute call</div></div>
+    <div class="stat"><div class="sv">Your telephony</div><div class="sl">Amazon Connect, Genesys Cloud, Twilio, NICE CXone, Five9 and SIPREC recording. <a href="/integrations/">See all</a></div></div>
   </div>
-  <p class="center reveal" style="margin-top:34px"><a class="btn-ghost" href="/integrations/" style="padding:12px 28px">See all integrations &rarr;</a></p>
 </section>
-
-<section class="wrap" style="padding-top:0">
-  <div class="eyebrow reveal">Common questions</div>
-  <h2 class="h2 reveal">Before you ask&hellip;</h2>
+<section class="views" id="product">
+  <h2 class="h2">From the call to the coaching, in one place</h2>
+  ${PRODUCT_VIEWS}
+  <p class="fine">Real PolyglotCX screens with sample data</p>
+</section>
+${languageSection()}
+<section class="wrap">
+  <h2 class="h2">Made for the way your team runs</h2>
+  ${solutionTiles()}
+</section>
+<section class="trust">
+  <h2 class="h2">Ready for the questions your security team will ask</h2>
+  <dl>
+    <div><dt>What does the AI see?</dt><dd>Detected cards, IDs, phones, emails and birthdates are blanked first.</dd></div>
+    <div><dt>Who can see our calls?</dt><dd>Only your organisation, limited by role and queue, with single sign-on and two-step sign-in.</dd></div>
+    <div><dt>Can a score be challenged?</dt><dd>Yes. Agents can dispute it, reviewers can correct it, and it&rsquo;s all in the audit log.</dd></div>
+  </dl>
+</section>
+<section class="wrap">
+  <h2 class="h2">Before you ask&hellip;</h2>
   ${homeFaq.html}
 </section>
 
 ${ctaBand({
-  h2: 'See the platform on your own calls',
-  p: 'Bring a recording you have permission to share. We run it through AI Quality Management in front of you &mdash; transcript, QA score, coaching plan and ticket &mdash; and walk the softphone and agent-desktop roadmap.',
+  h2: 'Hear what your own calls are saying',
+  p: 'Bring a recording you have permission to share, and we&rsquo;ll score it in front of you. AI Quality Management is open for pilots.',
 })}
 `,
 };
@@ -244,11 +214,11 @@ const PRODUCT_VISUAL = {
     <div class="mini-row"><span class="mn">Opening &amp; Greeting</span><span class="score-pill sp-g">9/10</span></div>
     <div class="mini-row"><span class="mn">Knowledge Accuracy</span><span class="score-pill sp-b">7/10</span></div>
     <div class="mini-row"><span class="mn">Compliance Adherence</span><span class="score-pill sp-g">10/10</span></div>
-    <div class="mini-row" style="background:rgba(16,185,129,.06);border-color:rgba(16,185,129,.3)"><span class="mn" style="font-weight:600">Total &middot; weighted</span><span class="score-pill sp-g">87/100 &rarr; auto-approved</span></div>
-    <div style="font-size:11px;color:var(--w45);margin-top:10px;font-family:var(--fm)">every score cites a transcript line</div>
+    <div class="mini-row key"><span class="mn">Total &middot; weighted</span><span class="score-pill sp-g">87/100 &rarr; auto-approved</span></div>
+    <div class="cap">every score cites a transcript line</div>
   </div>`,
   'softphone': `<div class="fh-visual">
-    <div style="text-align:center;padding:4px 0 12px"><div style="font-size:11px;color:var(--w45);font-family:var(--fm);letter-spacing:1px">INCOMING CALL</div><div style="font-size:18px;font-weight:700;margin-top:6px;font-family:var(--fd)">Meera Krishnan</div><div style="font-size:12px;color:var(--w45)">Acme Insurance &middot; renewal dispute</div></div>
+    <div class="caller"><span>Incoming call</span><b>Meera Krishnan</b><span>Acme Insurance &middot; renewal dispute</span></div>
     <div class="mini-row"><span class="mn">AI risk score</span><span class="score-pill sp-y">0.62 &middot; watch</span></div>
     <div class="mini-row"><span class="mn">Open case</span><span class="score-pill sp-b">Renewal dispute</span></div>
     <div class="mini-row"><span class="mn">Copilot &middot; next best action</span><span class="score-pill sp-g">Offer pro-rata refund</span></div>
@@ -257,26 +227,26 @@ const PRODUCT_VISUAL = {
     <div class="mini-row"><span class="mn">&#9656; Voice &middot; Meera Krishnan</span><span class="score-pill sp-b">02:14 &middot; live</span></div>
     <div class="mini-row"><span class="mn">&#9656; Chat &middot; Ravi P.</span><span class="score-pill sp-y">waiting 0:40</span></div>
     <div class="mini-row"><span class="mn">&#9656; Email &middot; refund query</span><span class="score-pill sp-g">queued</span></div>
-    <div class="mini-row" style="background:rgba(79,107,255,.06);border-color:rgba(79,107,255,.3)"><span class="mn" style="font-weight:600">Wrap-up &middot; auto-drafted</span><span class="score-pill sp-b">summary &middot; disposition</span></div>
+    <div class="mini-row key"><span class="mn">Wrap-up &middot; auto-drafted</span><span class="score-pill sp-b">summary &middot; disposition</span></div>
   </div>`,
   'realtime-agent-assist': `<div class="fh-visual">
-    <div class="mini-row" style="background:rgba(79,107,255,.06);border-color:rgba(79,107,255,.3)"><span class="mn" style="font-weight:600">Agent Assist &middot; live call 03:12</span><span class="score-pill sp-b">listening</span></div>
+    <div class="mini-row key"><span class="mn">Agent Assist &middot; live call 03:12</span><span class="score-pill sp-b">listening</span></div>
     <div class="mini-row"><span class="mn">Customer intent</span><span class="score-pill sp-b">EMI date change</span></div>
     <div class="mini-row"><span class="mn">Next best action</span><span class="score-pill sp-g">Offer one-time shift</span></div>
     <div class="mini-row"><span class="mn">Compliance</span><span class="score-pill sp-y">Read late-fee disclosure</span></div>
-    <div style="font-size:11px;color:var(--w45);margin-top:10px;font-family:var(--fm)">coming soon &mdash; every suggestion cites its source</div>
+    <div class="cap">coming soon &mdash; every suggestion cites its source</div>
   </div>`,
   'case-management': `<div class="fh-visual">
     <div class="mini-row"><span class="mn">Case #4821 &middot; Billing</span><span class="score-pill sp-y">P2 &middot; SLA 6h</span></div>
     <div class="mini-row"><span class="mn">Source</span><span class="score-pill sp-b">Voice &mdash; call 09:14</span></div>
     <div class="mini-row"><span class="mn">Action items</span><span class="score-pill sp-g">3 &middot; assigned</span></div>
-    <div style="font-size:11px;color:var(--w45);margin-top:10px;font-family:var(--fm)">roadmap &mdash; drafted from the call today via voice-to-ticket</div>
+    <div class="cap">roadmap &mdash; drafted from the call today via voice-to-ticket</div>
   </div>`,
   'crm': `<div class="fh-visual">
     <div class="mini-row"><span class="mn">Meera Krishnan</span><span class="score-pill sp-b">Acme Insurance</span></div>
     <div class="mini-row"><span class="mn">Lifetime interactions</span><span class="score-pill sp-b">37 &middot; last 30d: 4</span></div>
     <div class="mini-row"><span class="mn">Sentiment trend</span><span class="score-pill sp-y">declining</span></div>
-    <div style="font-size:11px;color:var(--w45);margin-top:10px;font-family:var(--fm)">roadmap &mdash; integrates with your CRM today</div>
+    <div class="cap">roadmap &mdash; integrates with your CRM today</div>
   </div>`,
 };
 
@@ -288,28 +258,31 @@ const productsHub = {
   jsonLd: [webPageJsonLd({ name: 'PolyglotCX Products', description: 'The PolyglotCX contact-center transformation product line.', url: '/products/' })],
   body: `
 ${phero({
-  eyebrow: 'Products',
-  h1: 'One transformation platform. <span class="gr">A product line for your contact center.</span>',
+  h1: 'One transformation platform. <span class="hl">A product line for your contact center.</span>',
   lead: 'PolyglotCX layers onto the telephony and CCaaS you already run &mdash; we don&rsquo;t provide telephony or carrier services ourselves. It started with automated quality management &mdash; still the flagship &mdash; and the same backend now carries a growing set of products for agents, supervisors and the QA desk. Each is labelled by stage so you always know what is ready and what is planned.',
 })}
 <section class="wrap">
-  ${PRODUCTS.map((p, i) => featHero({
-    rev: i % 2 === 1,
+  ${PRODUCTS.map((p) => featHero({
     kicker: statusPill(p.status),
     title: p.name,
     body: PRODUCT_HUB_COPY[p.slug],
-    points: [...PRODUCT_HUB_POINTS[p.slug], `<a href="/products/${p.slug}/" style="color:var(--blue);font-weight:600">${p.status === 'road' ? 'See the roadmap' : `Explore ${p.short}`} &rarr;</a>`],
+    points: [...PRODUCT_HUB_POINTS[p.slug], `<a href="/products/${p.slug}/">${p.status === 'road' ? 'See the roadmap' : `Explore ${p.short}`}</a>`],
     visual: PRODUCT_VISUAL[p.slug],
   })).join('')}
 </section>
-<section class="wrap" style="padding-top:0">
-  <div class="eyebrow reveal">One platform underneath</div>
-  <h2 class="h2 reveal">Every product, <span class="bl">the same backbone</span></h2>
+<section class="wrap">
+  <div class="platform">
+    <div>
+      <h2 class="h2">Every product, the same backbone</h2>
+      <ul>${PRODUCTS.map((p) => `<li data-p="${p.slug}"><a href="/products/${p.slug}/">${p.name}</a>${statusPill(p.status)}</li>`).join('')}</ul>
+    </div>
+    <div class="platform-fig">${PLATFORM_FIGURE}<p class="fine">The taller the block, the further along the product is</p></div>
+  </div>
   ${cardGrid([
-    { icon: 'plug', title: 'Provider-agnostic', body: 'A Contact Center Abstraction Layer over Amazon Connect, Genesys, Dynamics 365 and your own SIP trunk &mdash; products never branch on the vendor. AI Quality Management also collects recordings from NICE CXone and Five9 today; call control for NICE CXone, Five9 and Talkdesk in the Softphone and Agent Workspace is planned. PolyglotCX does not provide telephony itself.' },
-    { icon: 'building', title: 'Multi-tenant core', body: 'Strict per-organisation isolation, token quotas and billing, BYOK keys encrypted at rest, per-tenant model configuration.' },
-    { icon: 'lock', title: 'One security model', body: 'MFA, per-tenant OIDC SSO, RBAC, an audit log with an append-only copy, and PII redaction before any AI model &mdash; shared by every product.' },
-    { icon: 'bot', title: 'Shared AI services', body: 'The same grounding, copilot and retrieval services feed QA scoring, the in-call copilot and agent-desktop wrap-up.' },
+    { title: 'Provider-agnostic', body: 'A Contact Center Abstraction Layer over Amazon Connect, Genesys, Dynamics 365 and your own SIP trunk &mdash; products never branch on the vendor. AI Quality Management also collects recordings from NICE CXone and Five9 today; call control for NICE CXone, Five9 and Talkdesk in the Softphone and Agent Workspace is planned. PolyglotCX does not provide telephony itself.' },
+    { title: 'Multi-tenant core', body: 'Strict per-organisation isolation, token quotas and billing, BYOK keys encrypted at rest, per-tenant model configuration.' },
+    { title: 'One security model', body: 'MFA, per-tenant OIDC SSO, RBAC, an audit log with an append-only copy, and PII redaction before any AI model &mdash; shared by every product.' },
+    { title: 'Shared AI services', body: 'The same grounding, copilot and retrieval services feed QA scoring, the in-call copilot and agent-desktop wrap-up.' },
   ], 4)}
 </section>
 ${ctaBand({ h2: 'See the platform &mdash; and where it&rsquo;s going', p: 'A 30-minute session: your calls scored live on AI Quality Management, plus an early look at the Softphone and Agent Workspace.' })}
@@ -343,75 +316,67 @@ const aiqm = {
   body: `
 ${phero({
   eyebrow: `${statusPill('live')} &middot; Flagship product`,
-  h1: 'AI contact center QA &amp; <span class="gr">quality management</span>',
+  h1: 'AI contact center QA &amp; <span class="hl">quality management</span>',
   lead: 'Automated quality assurance for 100% of calls, chats and emails, in any language &mdash; handled by people, AI voice bots or IVRs. Every conversation becomes a transcript, an evidence-backed QA score, role-specific summaries, a CRM ticket and a coaching plan &mdash; with a complete QA desk, screen-behaviour analytics and a rule engine on top.',
-  extra: `<div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:26px"><a class="btn-xl primary" href="/contact/">Book a Demo &rarr;</a><a class="btn-xl outline" href="/pricing/">See pricing</a></div>`,
+  extra: `<div class="acts"><a class="btn-xl primary" href="/contact/">Book a demo</a><a class="btn-xl outline" href="/pricing/">See pricing</a></div>`,
 })}
 ${STATS_BAND}
 ${videoBlock({
-  eyebrow: 'Product walkthrough',
-  h2: 'From raw call to <span class="gr">coaching plan</span>',
+  h2: 'From raw call to coaching plan',
   sub: 'A 73-second tour: multilingual transcription, evidence-backed scoring, automatic coaching and CRM write-back.',
 })}
-<section class="wrap" style="padding-top:0">
-  <div class="eyebrow reveal">The pipeline</div>
-  <h2 class="h2 reveal">Eight stages that turn <span class="gr">audio into action</span></h2>
-  <p class="sub reveal">Every call &mdash; from any source, in any language &mdash; flows through the same intelligence pipeline and lands as structured, evidence-backed output your team can act on immediately.</p>
+<section class="wrap">
+  <h2 class="h2">Eight stages that turn audio into action</h2>
+  <p class="sub">Every call &mdash; from any source, in any language &mdash; flows through the same intelligence pipeline and lands as structured, evidence-backed output your team can act on immediately.</p>
+  ${PIPELINE}
   ${cardGrid([
-    { icon: 'mic', title: 'Stage 1 · Transcription', body: 'Word-level timestamps, confidence scores and voice-activity detection. Auto-detects 40+ languages and handles code-switching natively. Choose the speech-to-text engine per organisation: Whisper-class, Sarvam for India&rsquo;s 22 scheduled languages, or any OpenAI-compatible endpoint.', tags: ['Whisper · Sarvam · OpenAI-compatible', 'VAD', 'hotwords'] },
-    { icon: 'users', title: 'Stage 2 · Diarization', body: 'Optional speaker separation assigns every segment to the right voice — agent, customer or third party — for clean attribution downstream.', tags: ['pyannote 3.1', 'flag-gated'] },
-    { icon: 'shield', title: 'Stage 3 · PII Redaction', body: 'Detected cards (Luhn-validated), national IDs, phones, emails and birthdates are blanked before the transcript goes to the AI model that analyses it. Full audit trail of every redaction.', tags: ['pre-LLM', 'audit log'] },
-    { icon: 'edit', title: 'Stage 4 · Call analysis', body: 'Four outputs, each written for its reader: structured CRM fields, a customer recap, supervisor coaching cues and a severity-ranked compliance audit &mdash; produced in one combined analysis that sends the transcript once, so AI cost per call stays low.', tags: ['4 role-specific outputs', 'one combined pass'] },
-    { icon: 'search', title: 'Stage 5 · Grounding', body: 'Every factual claim in every summary is mapped back to the exact transcript segment and timestamp that supports it. Verifiable summaries, not hallucinated ones.', tags: ['claim→quote', 'timestamps'] },
-    { icon: 'ticket', title: 'Stage 6 · Voice-to-Ticket', body: 'A complete CRM ticket from the conversation itself: priority, category, subject, narrative, action items and customer sentiment — ready to publish to your CRM.', tags: ['P1–P4', 'sentiment', 'action items'] },
-    { icon: 'chart', title: 'Stage 7 · QM Evaluation', body: 'Weighted scorecard evaluation with guaranteed structured output. Per-criterion score, justification and a direct evidence quote &mdash; checked against the transcript, with unverified quotes sent to review. Supervisors calibrate; both scores are kept.', tags: ['0–100 weighted', 'evidence-verified', 'calibration'] },
-    { icon: 'bolt', title: 'Stage 7b · Rule Engine', body: 'Your policy, automated: auto-approve strong calls, flag borderline ones, escalate compliance failures, notify the right people — all logged for audit.', tags: ['AND/OR logic', 'priority order'] },
-    { icon: 'signal', title: 'Stage 8 · Publisher', body: 'Structured results stream to Kafka for your CRM, BI warehouse and alerting systems — making PolyglotCX a data source, not a data silo.', tags: ['Kafka/Redpanda', 'JSON events'] },
+    { title: 'Stage 1: Transcription', body: 'Word-level timestamps, confidence scores and voice-activity detection. Auto-detects 40+ languages and handles code-switching natively. Choose the speech-to-text engine per organisation: Whisper-class, Sarvam for India&rsquo;s 22 scheduled languages, or any OpenAI-compatible endpoint.', tags: ['Whisper · Sarvam · OpenAI-compatible', 'VAD', 'hotwords'] },
+    { title: 'Stage 2: Diarization', body: 'Optional speaker separation assigns every segment to the right voice — agent, customer or third party — for clean attribution downstream.', tags: ['pyannote 3.1', 'flag-gated'] },
+    { title: 'Stage 3: PII Redaction', body: 'Detected cards (Luhn-validated), national IDs, phones, emails and birthdates are blanked before the transcript goes to the AI model that analyses it. Full audit trail of every redaction.', tags: ['pre-LLM', 'audit log'] },
+    { title: 'Stage 4: Call analysis', body: 'Four outputs, each written for its reader: structured CRM fields, a customer recap, supervisor coaching cues and a severity-ranked compliance audit &mdash; produced in one combined analysis that sends the transcript once, so AI cost per call stays low.', tags: ['4 role-specific outputs', 'one combined pass'] },
+    { title: 'Stage 5: Grounding', body: 'Every factual claim in every summary is mapped back to the exact transcript segment and timestamp that supports it. Verifiable summaries, not hallucinated ones.', tags: ['claim→quote', 'timestamps'] },
+    { title: 'Stage 6: Voice-to-Ticket', body: 'A complete CRM ticket from the conversation itself: priority, category, subject, narrative, action items and customer sentiment — ready to publish to your CRM.', tags: ['P1–P4', 'sentiment', 'action items'] },
+    { title: 'Stage 7: QM Evaluation', body: 'Weighted scorecard evaluation with guaranteed structured output. Per-criterion score, justification and a direct evidence quote &mdash; checked against the transcript, with unverified quotes sent to review. Supervisors calibrate; both scores are kept.', tags: ['0–100 weighted', 'evidence-verified', 'calibration'] },
+    { title: 'Stage 7b: Rule Engine', body: 'Your policy, automated: auto-approve strong calls, flag borderline ones, escalate compliance failures, notify the right people — all logged for audit.', tags: ['AND/OR logic', 'priority order'] },
+    { title: 'Stage 8: Publisher', body: 'Structured results stream to Kafka for your CRM, BI warehouse and alerting systems — making PolyglotCX a data source, not a data silo.', tags: ['Kafka/Redpanda', 'JSON events'] },
   ], 3)}
-  <p class="sub reveal" style="margin-top:28px">Connecting your calls? Follow the setup guide for ${guideLink(['Amazon Connect', 'amazon-connect-automated-qa'])}, ${guideLink(['Genesys Cloud', 'genesys-cloud-automated-qa'])} or ${guideLink(['Twilio', 'twilio-call-recording-qa'])}.</p>
+  <p class="sub after">Connecting your calls? Follow the setup guide for ${guideLink(['Amazon Connect', 'amazon-connect-automated-qa'])}, ${guideLink(['Genesys Cloud', 'genesys-cloud-automated-qa'])} or ${guideLink(['Twilio', 'twilio-call-recording-qa'])}.</p>
 </section>
-<section class="wrap" style="padding-top:20px">
-  <div class="eyebrow reveal">Capabilities</div>
-  <h2 class="h2 reveal">One platform. <span class="gr">Seven superpowers.</span></h2>
-  ${featHero({ guides: [['How automated call scoring works', 'how-automated-call-scoring-works'], ['Free QA scorecard template', 'call-center-qa-scorecard-template']], kicker: '01 · Evidence-backed AI call scoring', title: 'Every score comes with receipts', body: 'PolyglotCX evaluates every call against your weighted scorecard and quotes the exact transcript line behind every score. Supervisors calibrate when they disagree — and the rule engine auto-approves, flags or escalates evaluations the moment they land.', points: ['<b>Evidence-backed scoring</b> — justification plus a direct quote per criterion', '<b>Channel-aware scorecards</b> for human agents, AI bots and IVR flows', '<b>Rule engine</b> — auto-approve · flag · escalate · notify'], visual: `<div class="fh-visual is-sample">
-    <div class="mini-row"><span class="mn">Opening &amp; Greeting</span><span class="score-pill sp-g">9/10</span></div>
-    <div class="mini-row"><span class="mn">Communication Skills</span><span class="score-pill sp-g">8/10</span></div>
-    <div class="mini-row"><span class="mn">Knowledge Accuracy</span><span class="score-pill sp-b">7/10</span></div>
-    <div class="mini-row"><span class="mn">Resolution Effectiveness</span><span class="score-pill sp-y">6/10</span></div>
-    <div class="mini-row"><span class="mn">Compliance Adherence</span><span class="score-pill sp-g">10/10</span></div>
-    <div class="mini-row" style="background:rgba(16,185,129,.06);border-color:rgba(16,185,129,.3)"><span class="mn" style="font-weight:600">Total &middot; weighted</span><span class="score-pill sp-g">87/100 &rarr; auto-approved</span></div>
-  </div>` })}
-  ${featHero({ rev: true, guides: [['How many calls should QA review?', 'call-center-qa-sampling-vs-100-percent-coverage']], kicker: '02 · A complete QA desk', title: 'Sampling, disputes and calibration &mdash; built in', body: 'Scoring every call is the start, not the end. PolyglotCX runs the whole QA workflow: pick fair random samples for human review, route evaluations through a review queue, let agents dispute a score and appeal it to a QA manager, and calibrate reviewers against each other and the AI.', points: ['<b>Random sampling</b> &mdash; N calls per agent, filtered by queue, channel, call length or sentiment, with a preview and saved samples', '<b>Disputes &amp; appeals</b> routed to a QA manager, every decision audited', '<b>Scorecard versions &amp; import</b> &mdash; bring your existing form and keep its history'], visual: `<div class="fh-visual is-sample">
+<section class="wrap">
+  <h2 class="h2">Seven ways it goes beyond a score</h2>
+  ${featHero({ guides: [['How automated call scoring works', 'how-automated-call-scoring-works'], ['Free QA scorecard template', 'call-center-qa-scorecard-template']], kicker: 'Evidence-backed AI call scoring', title: 'Every score comes with receipts', body: 'PolyglotCX evaluates every call against your weighted scorecard and quotes the exact transcript line behind every score. Supervisors calibrate when they disagree — and the rule engine auto-approves, flags or escalates evaluations the moment they land.', points: ['<b>Evidence-backed scoring</b> — justification plus a direct quote per criterion', '<b>Channel-aware scorecards</b> for human agents, AI bots and IVR flows', '<b>Rule engine</b> — auto-approve · flag · escalate · notify'], visual: `<div class="fh-visual shot">${EVAL_SHOT}</div>` })}
+  ${featHero({ guides: [['How many calls should QA review?', 'call-center-qa-sampling-vs-100-percent-coverage']], kicker: 'A complete QA desk', title: 'Sampling, disputes and calibration &mdash; built in', body: 'Scoring every call is the start, not the end. PolyglotCX runs the whole QA workflow: pick fair random samples for human review, route evaluations through a review queue, let agents dispute a score and appeal it to a QA manager, and calibrate reviewers against each other and the AI.', points: ['<b>Random sampling</b> &mdash; N calls per agent, filtered by queue, channel, call length or sentiment, with a preview and saved samples', '<b>Disputes &amp; appeals</b> routed to a QA manager, every decision audited', '<b>Scorecard versions &amp; import</b> &mdash; bring your existing form and keep its history'], visual: `<div class="fh-visual">
     <div class="mini-row"><span class="mn">Sample &middot; Card services, last 14 days</span><span class="score-pill sp-b">5 per agent &middot; 60 calls</span></div>
     <div class="mini-row"><span class="mn">Review queue</span><span class="score-pill sp-y">9 waiting</span></div>
     <div class="mini-row"><span class="mn">Dispute &middot; eval #4821 &middot; Resolution</span><span class="score-pill sp-r">appealed &rarr; QA manager</span></div>
     <div class="mini-row"><span class="mn">Calibration</span><span class="score-pill sp-g">AI 72 &middot; reviewer 74</span></div>
   </div>` })}
-  ${featHero({ guides: [['Voice bot and IVR QA', 'voice-bot-ivr-quality-assurance']], kicker: '03 · Voice bot &amp; IVR QA', title: 'Score your bots like you score your agents', body: 'Mark any &ldquo;agent&rdquo; as a person, an AI voice bot or an IVR and its calls are scored on a scorecard built for that kind. Calls no person took &mdash; from Amazon Connect, Genesys or a stream &mdash; are matched to the right bot automatically. The voice bot analytics add-on reads every bot call for its outcome, hand-off reason, failed intents and caller effort.', points: ['<b>Containment rate</b> with hand-off reasons and a weekly trend', '<b>Failed and top intents</b>, misunderstandings and caller effort &mdash; checked against the transcript', '<b>Per-bot reports</b> and channel-specific scorecards for bots and IVR'], visual: `<div class="fh-visual is-sample">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><span style="font-size:13px;font-weight:600">Voice bot &middot; Card services</span><span class="score-pill sp-g">68% contained</span></div>
-    <div class="tbar"><i style="width:68%;background:var(--green)"></i><i style="width:21%;background:var(--blue)"></i><i style="width:7%;background:var(--amber)"></i><i style="width:4%;background:var(--rose)"></i></div>
-    <div class="tleg"><span><i style="background:var(--green)"></i>Contained 68%</span><span><i style="background:var(--blue)"></i>Handed off 21%</span><span><i style="background:var(--amber)"></i>Unresolved 7%</span><span><i style="background:var(--rose)"></i>Abandoned 4%</span></div>
-    <div class="mini-row" style="margin-top:14px"><span class="mn">Top hand-off reason</span><span class="score-pill sp-y">billing dispute</span></div>
+  ${featHero({ guides: [['Voice bot and IVR QA', 'voice-bot-ivr-quality-assurance']], kicker: 'Voice bot &amp; IVR QA', title: 'Score your bots like you score your agents', body: 'Mark any &ldquo;agent&rdquo; as a person, an AI voice bot or an IVR and its calls are scored on a scorecard built for that kind. Calls no person took &mdash; from Amazon Connect, Genesys or a stream &mdash; are matched to the right bot automatically. The voice bot analytics add-on reads every bot call for its outcome, hand-off reason, failed intents and caller effort.', points: ['<b>Containment rate</b> with hand-off reasons and a weekly trend', '<b>Failed and top intents</b>, misunderstandings and caller effort &mdash; checked against the transcript', '<b>Per-bot reports</b> and channel-specific scorecards for bots and IVR'], visual: `<div class="fh-visual">
+    <div class="vis-h"><span>Voice bot &middot; Card services</span><span class="score-pill sp-g">68% contained</span></div>
+    <div class="tbar"><i style="width:68%;background:var(--sage)"></i><i style="width:21%;background:var(--ink)"></i><i style="width:7%;background:var(--amber)"></i><i style="width:4%;background:var(--red)"></i></div>
+    <div class="tleg"><span><i style="background:var(--sage)"></i>Contained 68%</span><span><i style="background:var(--ink)"></i>Handed off 21%</span><span><i style="background:var(--amber)"></i>Unresolved 7%</span><span><i style="background:var(--red)"></i>Abandoned 4%</span></div>
+    <div class="mini-row"><span class="mn">Top hand-off reason</span><span class="score-pill sp-y">billing dispute</span></div>
     <div class="mini-row"><span class="mn">Most-failed intent</span><span class="score-pill sp-r">change EMI date</span></div>
   </div>` })}
-  ${featHero({ rev: true, kicker: '04 · Screen Behaviour QA', title: 'The first QA tool that can see the screen', body: 'Voice tells half the story. Upload the agent screen recording and vision AI reconstructs how the call was actually worked — CRM time, knowledge-base lookups, idle gaps, hold overuse, even sensitive data left on screen.', points: ['<b>0&ndash;100 behaviour score</b> with time distribution across activities', '<b>8 behaviour flags</b> — from crm_never_opened to sensitive_data_exposed', '<b>Frame-by-frame timeline</b> with coaching observations per moment'], visual: `<div class="fh-visual is-sample">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><span style="font-size:13px;font-weight:600">Screen Behaviour Score</span><span class="score-pill sp-b">78 &middot; Proficient</span></div>
-    <div class="tbar"><i style="width:46%;background:var(--blue)"></i><i style="width:18%;background:var(--purple)"></i><i style="width:14%;background:var(--green)"></i><i style="width:12%;background:var(--w15)"></i><i style="width:10%;background:var(--rose)"></i></div>
-    <div class="tleg"><span><i style="background:var(--blue)"></i>CRM 46%</span><span><i style="background:var(--purple)"></i>Knowledge 18%</span><span><i style="background:var(--green)"></i>Call Mgmt 14%</span><span><i style="background:var(--w15)"></i>Idle 12%</span><span><i style="background:var(--rose)"></i>Distraction 10%</span></div>
-    <div class="mini-row" style="margin-top:14px"><span class="mn">Behaviour flags</span><span class="score-pill sp-r">distraction_detected</span></div>
+  ${featHero({ kicker: 'Screen Behaviour QA', title: 'The first QA tool that can see the screen', body: 'Voice tells half the story. Upload the agent screen recording and vision AI reconstructs how the call was actually worked — CRM time, knowledge-base lookups, idle gaps, hold overuse, even sensitive data left on screen.', points: ['<b>0&ndash;100 behaviour score</b> with time distribution across activities', '<b>8 behaviour flags</b> — from crm_never_opened to sensitive_data_exposed', '<b>Frame-by-frame timeline</b> with coaching observations per moment'], visual: `<div class="fh-visual">
+    <div class="vis-h"><span>Screen Behaviour Score</span><span class="score-pill sp-b">78 &middot; Proficient</span></div>
+    <div class="tbar"><i style="width:46%;background:var(--ink)"></i><i style="width:18%;background:var(--teal)"></i><i style="width:14%;background:var(--sage)"></i><i style="width:12%;background:var(--line)"></i><i style="width:10%;background:var(--red)"></i></div>
+    <div class="tleg"><span><i style="background:var(--ink)"></i>CRM 46%</span><span><i style="background:var(--teal)"></i>Knowledge 18%</span><span><i style="background:var(--sage)"></i>Call Mgmt 14%</span><span><i style="background:var(--line)"></i>Idle 12%</span><span><i style="background:var(--red)"></i>Distraction 10%</span></div>
+    <div class="mini-row"><span class="mn">Behaviour flags</span><span class="score-pill sp-r">distraction_detected</span></div>
   </div>` })}
-  ${featHero({ guides: [['Hinglish speech analytics', 'hinglish-code-switching-speech-analytics'], ['QA for Hindi-only calls', 'hindi-call-quality-assurance'], ['Indian and APAC languages', 'indian-and-apac-languages-call-qa']], kicker: '05 · Multilingual ASR + Custom Vocabulary', title: 'Built for the way the world actually talks', body: 'Most ASR engines fall apart when a customer switches language mid-sentence. PolyglotCX detects languages automatically, handles code-switching natively, and learns your product names, acronyms and competitor terms through queue-scoped custom vocabulary. Each organisation can pick the speech engine that suits its languages.', points: ['<b>Auto language detection</b> — word-level timestamps and confidence', '<b>PII redacted before any AI call</b> — cards, IDs, phones, emails, DOBs', '<b>Custom vocabulary</b> scoped global &rarr; customer &rarr; queue'], visual: `<div class="fh-visual is-sample">
-    <div class="transcript-line agent"><span class="tl-who">AGT</span><span class="tl-txt">Thank you for calling. How may I help you today?</span></div>
-    <div class="transcript-line cust"><span class="tl-who">CUS</span><span class="tl-txt">Haan, mera <span class="hl">broadband plan</span> upgrade karna hai — the <span class="hl">FibreMax 500</span> one.</span></div>
-    <div class="transcript-line agent"><span class="tl-who">AGT</span><span class="tl-txt">Sure. Can I confirm the card ending <span class="pii">[CARD ****]</span> and your number <span class="pii">[PHONE ****]</span>?</span></div>
-    <div style="font-size:11px;color:var(--w45);margin-top:10px;font-family:var(--fm)">lang: en+hi &middot; custom vocab matched &middot; 2 PII events redacted</div>
+  ${featHero({ guides: [['Hinglish speech analytics', 'hinglish-code-switching-speech-analytics'], ['QA for Hindi-only calls', 'hindi-call-quality-assurance'], ['Indian and APAC languages', 'indian-and-apac-languages-call-qa']], kicker: 'Multilingual ASR + Custom Vocabulary', title: 'Built for the way the world actually talks', body: 'Most ASR engines fall apart when a customer switches language mid-sentence. PolyglotCX detects languages automatically, handles code-switching natively, and learns your product names, acronyms and competitor terms through queue-scoped custom vocabulary. Each organisation can pick the speech engine that suits its languages.', points: ['<b>Auto language detection</b> — word-level timestamps and confidence', '<b>PII redacted before any AI call</b> — cards, IDs, phones, emails, DOBs', '<b>Custom vocabulary</b> scoped global &rarr; customer &rarr; queue'], visual: `<div class="fh-visual">
+    ${scriptStrip}
+    <div class="transcript-line agent"><span class="tl-who">Agent</span><span class="tl-txt">Thank you for calling. How may I help you today?</span></div>
+    <div class="transcript-line cust"><span class="tl-who">Customer</span><span class="tl-txt">Haan, mera <span class="hl">broadband plan</span> upgrade karna hai — the <span class="hl">FibreMax 500</span> one.</span></div>
+    <div class="transcript-line agent"><span class="tl-who">Agent</span><span class="tl-txt">Sure. Can I confirm the card ending <span class="pii">[CARD ****]</span> and your number <span class="pii">[PHONE ****]</span>?</span></div>
+    <div class="cap">lang: en+hi &middot; custom vocab matched &middot; 2 PII events redacted</div>
   </div>` })}
-  ${featHero({ rev: true, kicker: '06 · Coaching Hub', title: 'From AI insight to a closed coaching loop', body: 'Every evaluation generates a coaching plan. The Coaching Hub turns those plans into structured programs, scheduled sessions and trackable action items — and flags agents who need attention before performance becomes a problem.', points: ['<b>One-click sessions</b> seeded from any evaluation&rsquo;s coaching plan', '<b>Action items with due dates</b> — open, in progress, done', '<b>Needs-coaching radar</b> — low scores and open items surface automatically'], visual: `<div class="fh-visual is-sample">
+  ${featHero({ kicker: 'Coaching Hub', title: 'From AI insight to a closed coaching loop', body: 'Every evaluation generates a coaching plan. The Coaching Hub turns those plans into structured programs, scheduled sessions and trackable action items — and flags agents who need attention before performance becomes a problem.', points: ['<b>One-click sessions</b> seeded from any evaluation&rsquo;s coaching plan', '<b>Action items with due dates</b> — open, in progress, done', '<b>Needs-coaching radar</b> — low scores and open items surface automatically'], visual: `<div class="fh-visual">
     <div class="mini-row"><span class="mn">Program &middot; Empathy Excellence Q3</span><span class="score-pill sp-b">active</span></div>
     <div class="mini-row"><span class="mn">Priya R. — avg score 64</span><span class="score-pill sp-r">needs coaching</span></div>
-    <div class="mini-row" style="flex-direction:column;align-items:flex-start;gap:6px"><span class="mn" style="font-weight:600">AI-seeded session &middot; from eval #4821</span><span style="font-size:11.5px;color:var(--w70);line-height:1.6">Strength: warm greeting, clear ownership<br>Development: interrupting during objections<br>&rarr; Priority: complete &ldquo;active listening&rdquo; module by Fri</span></div>
+    <div class="say"><b>AI-seeded session &middot; from eval #4821</b><br><span>Strength: warm greeting, clear ownership<br>Development: interrupting during objections<br>&rarr; Priority: complete &ldquo;active listening&rdquo; module by Fri</span></div>
   </div>` })}
-  ${featHero({ guides: [['AI QA for BPOs in India', 'ai-quality-assurance-for-bpos-india']], kicker: '07 · Multi-tenant, enterprise-grade', title: 'Run one platform. Serve every business unit.', body: 'PolyglotCX is multi-tenant from the ground up — strict data isolation per organisation, per-customer token quotas and billing, BYOK API keys encrypted at rest, and role-based access from agent to platform sysadmin.', points: ['<b>Hard tenant isolation</b> — cross-customer access blocked at the API layer', '<b>Token quotas &amp; cost tracking</b> per customer, per month, per call', '<b>BYOK</b> — customers bring their own AI keys, encrypted at rest'], visual: `<div class="fh-visual is-sample">
+  ${featHero({ guides: [['AI QA for BPOs in India', 'ai-quality-assurance-for-bpos-india']], kicker: 'Multi-tenant, enterprise-grade', title: 'Run one platform. Serve every business unit.', body: 'PolyglotCX is multi-tenant from the ground up — strict data isolation per organisation, per-customer token quotas and billing, BYOK API keys encrypted at rest, and role-based access from agent to platform sysadmin.', points: ['<b>Hard tenant isolation</b> — cross-customer access blocked at the API layer', '<b>Token quotas &amp; cost tracking</b> per customer, per month, per call', '<b>BYOK</b> — customers bring their own AI keys, encrypted at rest'], visual: `<div class="fh-visual">
     <div class="mini-row"><span class="mn">Acme Insurance</span><span class="score-pill sp-b">Professional &middot; 38% used</span></div>
     <div class="mini-row"><span class="mn">TeleSouth BPO</span><span class="score-pill sp-y">Standard &middot; 84% used</span></div>
     <div class="mini-row"><span class="mn">GovServe SG</span><span class="score-pill sp-g">Enterprise &middot; BYOK</span></div>
@@ -419,44 +384,41 @@ ${videoBlock({
   </div>` })}
 </section>
 ${ROI}
-<section class="wrap" style="padding-top:0">
-  <div class="eyebrow reveal">Beyond the pipeline</div>
-  <h2 class="h2 reveal">The workspaces your team lives in</h2>
+<section class="wrap">
+  <h2 class="h2">The workspaces your team lives in</h2>
   ${cardGrid([
-    { icon: 'monitor', title: 'Screen Behaviour QA', body: 'Score how an agent actually worked the call from a desktop recording — CRM vs idle vs distraction time, hold overuse, after-call work and 8 behaviour flags, with a coaching timeline.' },
-    { icon: 'target', title: 'Coaching Hub', body: 'Turn AI coaching plans into structured programs, enrollments, sessions and due-dated action items. The needs-coaching radar flags low scorers automatically.' },
-    { icon: 'headset', title: 'Practice with an AI Customer', body: 'Agents practise a typed conversation with an AI customer built around the scorecard items they missed, in English, Hindi or Hinglish, then get feedback on each item with their own words as evidence. Never counted in scores.' },
-    { icon: 'academic', title: 'Knowledge Checks from SOPs', body: 'Upload an SOP and AI writes multiple-choice questions from it, each with its source quote. QA managers review and publish them; supervisors assign them with due dates and see which questions agents get wrong.' },
-    { icon: 'message', title: 'Chat &amp; Email QA', body: 'Chat and email conversations are evaluated like calls &mdash; on their own scorecards, with the same evidence, coaching and review workflow.' },
-    { icon: 'folder', title: 'Queues as Lines of Business', body: 'Each queue gets its own call and chat/email scorecards and analysis modules. Agent profiles show per-category scores and link to every evaluated call; supervisors see only their queues.' },
-    { icon: 'trending-up', title: 'Admin Analytics', body: 'Pipeline health, compliance pass rates, language and sentiment distribution, agent leaderboards and score distributions &mdash; click any chart, leaderboard or score band to drill into the calls behind it.' },
-    { icon: 'sparkles', title: 'Business Analysis Add-ons', body: 'Optional per-queue modules: customer-dissatisfaction risk (ACPT), churn and sales analytics, and voice bot analytics &mdash; each finding backed by a quote checked against the transcript.' },
-    { icon: 'type', title: 'Custom Vocabulary', body: 'Teach the ASR your product names, acronyms and competitor terms. Phrases resolve global → customer → queue and apply at transcription time plus post-ASR correction.' },
-    { icon: 'building', title: 'Multi-Tenant Console', body: 'Onboard customers in minutes. Licenses, seat counts, token quotas with per-customer overrides, BYOK key management and per-tenant AI model configuration.' },
+    { title: 'Screen Behaviour QA', body: 'Score how an agent actually worked the call from a desktop recording — CRM vs idle vs distraction time, hold overuse, after-call work and 8 behaviour flags, with a coaching timeline.' },
+    { title: 'Coaching Hub', body: 'Turn AI coaching plans into structured programs, enrollments, sessions and due-dated action items. The needs-coaching radar flags low scorers automatically.' },
+    { title: 'Practice with an AI Customer', body: 'Agents practise a typed conversation with an AI customer built around the scorecard items they missed, in English, Hindi or Hinglish, then get feedback on each item with their own words as evidence. Never counted in scores.' },
+    { title: 'Knowledge Checks from SOPs', body: 'Upload an SOP and AI writes multiple-choice questions from it, each with its source quote. QA managers review and publish them; supervisors assign them with due dates and see which questions agents get wrong.' },
+    { title: 'Chat &amp; Email QA', body: 'Chat and email conversations are evaluated like calls &mdash; on their own scorecards, with the same evidence, coaching and review workflow.' },
+    { title: 'Queues as Lines of Business', body: 'Each queue gets its own call and chat/email scorecards and analysis modules. Agent profiles show per-category scores and link to every evaluated call; supervisors see only their queues.' },
+    { title: 'Admin Analytics', body: 'Pipeline health, compliance pass rates, language and sentiment distribution, agent leaderboards and score distributions &mdash; click any chart, leaderboard or score band to drill into the calls behind it.' },
+    { title: 'Business Analysis Add-ons', body: 'Optional per-queue modules: customer-dissatisfaction risk (ACPT), churn and sales analytics, and voice bot analytics &mdash; each finding backed by a quote checked against the transcript.' },
+    { title: 'Custom Vocabulary', body: 'Teach the ASR your product names, acronyms and competitor terms. Phrases resolve global → customer → queue and apply at transcription time plus post-ASR correction.' },
+    { title: 'Multi-Tenant Console', body: 'Onboard customers in minutes. Licenses, seat counts, token quotas with per-customer overrides, BYOK key management and per-tenant AI model configuration.' },
   ], 2)}
 </section>
-<section class="wrap" style="padding-top:0">
-  <div class="eyebrow reveal">Trust &amp; security</div>
-  <h2 class="h2 reveal">Engineered for regulated environments</h2>
+<section class="wrap">
+  <h2 class="h2">Engineered for regulated environments</h2>
   ${cardGrid([
-    { icon: 'shield', title: 'PII redacted before AI analysis', body: 'Detected cards, IDs, phones, emails and birthdates are blanked before the transcript goes to the AI model that scores it, and silenced in the stored recording. Raw audio stays encrypted until it is muted, and unredacted originals are deleted. No automatic redaction catches everything, so <a href="/resources/indian-and-apac-languages-call-qa/" style="color:var(--blue)">see the limits</a> and test it on your own calls.' },
-    { icon: 'lock', title: 'Keys encrypted at rest', body: 'BYOK API keys are stored with symmetric encryption and never returned by the API — only a configured flag and prefix.' },
-    { icon: 'file-text', title: 'Verified ingestion', body: 'HMAC-SHA256 signature verification on streaming sources; content-hash dedup makes every retry safe.' },
-    { icon: 'user', title: 'Role-based access', body: 'Sysadmin, admin, QA manager and supervisor roles with queue-level scoping. Cross-tenant requests return 403 &mdash; enforced at the API.' },
-    { icon: 'timer', title: 'Two-step sign-in', body: 'Authenticator-app codes required for admins and optional for everyone else, with one-time recovery codes, lockout on wrong codes and short-lived sessions.' },
-    { icon: 'clipboard', title: 'Everything is logged', body: 'Rule triggers, redactions, calibrations, disputes and token usage are all auditable. The audit log is kept for at least 180 days, with an append-only copy.' },
-    { icon: 'bot', title: 'AI guardrails', body: 'Conversations are treated as data, never as instructions. Attempts to steer the AI, unverified evidence and cut-off answers go to human review, and nothing is written back to your CRM until the score is final.' },
-    { icon: 'search', title: 'AI provenance &amp; labels', body: 'Every evaluation records the model, a fingerprint of the exact instructions and the app version. AI-generated scores and coaching are labelled as such for agents and supervisors.' },
-    { icon: 'mic', title: 'Recording consent', body: 'Set how callers are told per organisation. Each call gets a consent record from your contact-center system or the disclosure heard on the call; declined or missing disclosures go to review.' },
+    { title: 'PII redacted before AI analysis', body: 'Detected cards, IDs, phones, emails and birthdates are blanked before the transcript goes to the AI model that scores it, and silenced in the stored recording. Raw audio stays encrypted until it is muted, and unredacted originals are deleted. No automatic redaction catches everything, so <a href="/resources/indian-and-apac-languages-call-qa/">see the limits</a> and test it on your own calls.' },
+    { title: 'Keys encrypted at rest', body: 'BYOK API keys are stored with symmetric encryption and never returned by the API — only a configured flag and prefix.' },
+    { title: 'Verified ingestion', body: 'HMAC-SHA256 signature verification on streaming sources; content-hash dedup makes every retry safe.' },
+    { title: 'Role-based access', body: 'Sysadmin, admin, QA manager and supervisor roles with queue-level scoping. Cross-tenant requests return 403 &mdash; enforced at the API.' },
+    { title: 'Two-step sign-in', body: 'Authenticator-app codes required for admins and optional for everyone else, with one-time recovery codes, lockout on wrong codes and short-lived sessions.' },
+    { title: 'Everything is logged', body: 'Rule triggers, redactions, calibrations, disputes and token usage are all auditable. The audit log is kept for at least 180 days, with an append-only copy.' },
+    { title: 'AI guardrails', body: 'Conversations are treated as data, never as instructions. Attempts to steer the AI, unverified evidence and cut-off answers go to human review, and nothing is written back to your CRM until the score is final.' },
+    { title: 'AI provenance &amp; labels', body: 'Every evaluation records the model, a fingerprint of the exact instructions and the app version. AI-generated scores and coaching are labelled as such for agents and supervisors.' },
+    { title: 'Recording consent', body: 'Set how callers are told per organisation. Each call gets a consent record from your contact-center system or the disclosure heard on the call; declined or missing disclosures go to review.' },
   ], 3)}
 </section>
-<section class="wrap" style="padding-top:0">
-  <div class="eyebrow reveal">Common questions</div>
-  <h2 class="h2 reveal">AI Quality Management, in short</h2>
+<section class="wrap">
+  <h2 class="h2">AI Quality Management, in short</h2>
   ${aiqmFaq.html}
-  <p class="sub reveal" style="margin-top:28px">Comparing vendors? Start with the ${guideLink(['AI contact center QA buyer&rsquo;s guide', 'ai-contact-center-qa-buyers-guide'])}, or see ${guideLink(['Observe.AI vs Convin vs PolyglotCX', 'observe-ai-vs-convin-vs-polyglotcx'])}.</p>
+  <p class="sub after">Comparing vendors? Start with the ${guideLink(['AI contact center QA buyer&rsquo;s guide', 'ai-contact-center-qa-buyers-guide'])}, or see ${guideLink(['Observe.AI vs Convin vs PolyglotCX', 'observe-ai-vs-convin-vs-polyglotcx'])}.</p>
 </section>
-${ctaBand({ h2: 'Two minutes. One call. Full intelligence.', p: 'Watch the pipeline run on your own recording in a live demo.' })}
+${ctaBand({ h2: 'See one of your calls scored, start to finish', p: 'Watch the pipeline run on your own recording in a live demo.' })}
 `,
 };
 
@@ -484,42 +446,40 @@ const softphone = {
   body: `
 ${phero({
   eyebrow: `${statusPill('dev')} &middot; Contact Center Softphone`,
-  h1: 'A softphone for <span class="gr">your existing telephony</span>, with AI built in',
+  h1: 'A softphone for <span class="hl">your existing telephony</span>, with AI built in',
   lead: 'A browser-based softphone that connects to the telephony or CCaaS you already run &mdash; full call control, customer context on screen-pop and an inline AI copilot. PolyglotCX does not provide telephony or carrier services; you keep your existing SIP trunk or CCaaS voice connection. In active development and open to design partners.',
-  extra: `<div style="margin-top:24px"><span class="pill-new">Coming soon &middot; browser + mobile</span></div><div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:24px"><a class="btn-xl primary" href="/contact/">Join the early-access list &rarr;</a><a class="btn-xl outline" href="/products/">See all products</a></div>`,
+  extra: `<p class="fine">Browser + mobile</p><div class="acts"><a class="btn-xl primary" href="/contact/">Join the early-access list</a><a class="btn-xl outline" href="/products/">See all products</a></div>`,
 })}
 <section class="wrap">
-  <div class="eyebrow reveal">One softphone, any CCaaS</div>
-  <h2 class="h2 reveal">Sits on top of the stack <span class="gr">you already run</span></h2>
-  <p class="sub reveal">The softphone reads each tenant&rsquo;s capabilities at sign-in and renders only the controls its provider supports &mdash; the same Contact Center Abstraction Layer behind the rest of the platform.</p>
+  <h2 class="h2">Sits on top of the stack you already run</h2>
+  <p class="sub">The softphone reads each tenant&rsquo;s capabilities at sign-in and renders only the controls its provider supports &mdash; the same Contact Center Abstraction Layer behind the rest of the platform.</p>
   <div class="plat-strip">
-    <div class="plat-c reveal"><div class="pn">Built-in SIP &middot; WebRTC</div><div class="pd">your SIP trunk, HD voice</div></div>
-    <div class="plat-c reveal"><div class="pn">Amazon Connect</div><div class="pd">CCP-backed voice</div></div>
-    <div class="plat-c reveal"><div class="pn">Genesys Cloud CX</div><div class="pd">WebRTC station</div></div>
-    <div class="plat-c reveal"><div class="pn">NICE CXone</div><div class="pd">planned</div></div>
-    <div class="plat-c reveal"><div class="pn">Talkdesk</div><div class="pd">planned</div></div>
-    <div class="plat-c reveal"><div class="pn">Five9</div><div class="pd">planned</div></div>
-    <div class="plat-c reveal"><div class="pn">Dynamics 365</div><div class="pd">Contact Center</div></div>
-    <div class="plat-c reveal"><div class="pn">+ your stack</div><div class="pd">one abstraction layer</div></div>
+    <div class="plat-c"><div class="pn">Built-in SIP &middot; WebRTC</div><div class="pd">your SIP trunk, HD voice</div></div>
+    <div class="plat-c"><div class="pn">Amazon Connect</div><div class="pd">CCP-backed voice</div></div>
+    <div class="plat-c"><div class="pn">Genesys Cloud CX</div><div class="pd">WebRTC station</div></div>
+    <div class="plat-c"><div class="pn">NICE CXone</div><div class="pd">planned</div></div>
+    <div class="plat-c"><div class="pn">Talkdesk</div><div class="pd">planned</div></div>
+    <div class="plat-c"><div class="pn">Five9</div><div class="pd">planned</div></div>
+    <div class="plat-c"><div class="pn">Dynamics 365</div><div class="pd">Contact Center</div></div>
+    <div class="plat-c"><div class="pn">+ your stack</div><div class="pd">one abstraction layer</div></div>
   </div>
-  <div class="roadmap-note reveal"><b>Bring your own telephony.</b> The Softphone is a call-control client, not a carrier &mdash; it needs an underlying SIP trunk or CCaaS voice connection (your own SIP provider, or Amazon Connect, Genesys Cloud, Twilio and others). PolyglotCX does not sell PSTN lines, SIP trunks or carrier minutes.</div>
+  <div class="roadmap-note"><b>Bring your own telephony.</b> The Softphone is a call-control client, not a carrier &mdash; it needs an underlying SIP trunk or CCaaS voice connection (your own SIP provider, or Amazon Connect, Genesys Cloud, Twilio and others). PolyglotCX does not sell PSTN lines, SIP trunks or carrier minutes.</div>
 </section>
-<section class="wrap" style="padding-top:10px">
-  <div class="eyebrow reveal">What it does</div>
-  <h2 class="h2 reveal">Call control, context and a copilot &mdash; <span class="gr">in one place</span></h2>
-  ${featHero({ kicker: '01 · Native call experience', title: 'Full agent call control over WebRTC', body: 'The softphone registers over WebRTC with the full set of controls agents expect. A native iOS and Android companion app registers with CallKit and ConnectionService, so inbound calls ring on a locked device.', points: ['<b>Hold, mute, speaker, DTMF keypad, blind &amp; consult transfer, conference</b>', '<b>Lock-screen answer</b> on mobile via a VoIP push', '<b>Capability-aware UI</b> — a control only shows when the provider supports it'], visual: `<div class="fh-visual">
-    <div style="text-align:center;padding:4px 0 14px"><div style="font-size:11px;color:var(--w45);font-family:var(--fm);letter-spacing:1px">INCOMING CALL</div><div style="font-size:18px;font-weight:700;margin-top:6px;font-family:var(--fd)">Meera Krishnan</div><div style="font-size:12px;color:var(--w45)">Acme Insurance</div></div>
+<section class="wrap">
+  <h2 class="h2">Call control, context and a copilot &mdash; in one place</h2>
+  ${featHero({ kicker: 'Native call experience', title: 'Full agent call control over WebRTC', body: 'The softphone registers over WebRTC with the full set of controls agents expect. A native iOS and Android companion app registers with CallKit and ConnectionService, so inbound calls ring on a locked device.', points: ['<b>Hold, mute, speaker, DTMF keypad, blind &amp; consult transfer, conference</b>', '<b>Lock-screen answer</b> on mobile via a VoIP push', '<b>Capability-aware UI</b> — a control only shows when the provider supports it'], visual: `<div class="fh-visual">
+    <div class="caller"><span>Incoming call</span><b>Meera Krishnan</b><span>Acme Insurance</span></div>
     <div class="mini-row"><span class="mn">AI risk score</span><span class="score-pill sp-y">0.62 &middot; watch</span></div>
     <div class="mini-row"><span class="mn">Open case</span><span class="score-pill sp-b">Renewal dispute</span></div>
-    <div style="display:flex;gap:10px;margin-top:12px"><div style="flex:1;text-align:center;background:rgba(244,63,94,.1);color:var(--rose-ink);border-radius:10px;padding:10px;font-weight:600;font-size:13px">Decline</div><div style="flex:1;text-align:center;background:rgba(16,185,129,.12);color:var(--green-ink);border-radius:10px;padding:10px;font-weight:600;font-size:13px">Answer</div></div>
+    <div class="call-b"><span>Decline</span><span>Answer</span></div>
   </div>` })}
-  ${featHero({ rev: true, kicker: '02 · Live AI copilot', title: 'Guidance that keeps up with the conversation', body: 'As the live transcript grows the copilot re-runs: a plain-language read of the situation, ranked next-best actions with rationale, a suggested reply, compliance alerts, and citations back to the knowledge base.', points: ['<b>Streamed in-call</b> — the panel fills in as the call unfolds', '<b>Grounded</b> — every suggestion names the source document', '<b>Compliance watch</b> — missed disclosures and risky commitments flagged live'], visual: `<div class="fh-visual">
-    <div class="mini-row" style="background:rgba(79,107,255,.06);border-color:rgba(79,107,255,.3)"><span class="mn" style="font-weight:600">Copilot &middot; updates as they talk</span><span class="score-pill sp-b">live</span></div>
-    <div style="background:var(--w04);border:1px solid var(--w08);border-radius:10px;padding:12px;margin-top:8px;font-size:12.5px;color:var(--w70)"><b>Customer wants a pro-rata refund</b> — policy allows it within 14 days of renewal. She is on day 9.</div>
-    <div class="mini-row" style="margin-top:8px"><span class="mn">Next best action</span><span class="score-pill sp-g">Offer pro-rata refund</span></div>
-    <div class="mini-row" style="margin-top:8px"><span class="mn">Compliance</span><span class="score-pill sp-y">Read the recording disclosure</span></div>
+  ${featHero({ kicker: 'Live AI copilot', title: 'Guidance that keeps up with the conversation', body: 'As the live transcript grows the copilot re-runs: a plain-language read of the situation, ranked next-best actions with rationale, a suggested reply, compliance alerts, and citations back to the knowledge base.', points: ['<b>Streamed in-call</b> — the panel fills in as the call unfolds', '<b>Grounded</b> — every suggestion names the source document', '<b>Compliance watch</b> — missed disclosures and risky commitments flagged live'], visual: `<div class="fh-visual">
+    <div class="mini-row key"><span class="mn">Copilot &middot; updates as they talk</span><span class="score-pill sp-b">live</span></div>
+    <div class="say"><b>Customer wants a pro-rata refund</b> — policy allows it within 14 days of renewal. She is on day 9.</div>
+    <div class="mini-row"><span class="mn">Next best action</span><span class="score-pill sp-g">Offer pro-rata refund</span></div>
+    <div class="mini-row"><span class="mn">Compliance</span><span class="score-pill sp-y">Read the recording disclosure</span></div>
   </div>` })}
-  ${featHero({ kicker: '03 · Unified customer context', title: 'The screen-pop, before you say hello', body: 'Every call opens with who is calling and why: identity resolved from the number, company, tags, AI risk score, open cases and the history of past contacts. Transfer the call and the context travels with it.', points: ['<b>Instant identity</b> — no &ldquo;can I take your account number&rdquo; to start', '<b>Open cases &amp; past summaries</b> one click away mid-call', '<b>Context-preserving transfer</b> — the next agent starts where you left off'], visual: `<div class="fh-visual">
+  ${featHero({ kicker: 'Unified customer context', title: 'The screen-pop, before you say hello', body: 'Every call opens with who is calling and why: identity resolved from the number, company, tags, AI risk score, open cases and the history of past contacts. Transfer the call and the context travels with it.', points: ['<b>Instant identity</b> — no &ldquo;can I take your account number&rdquo; to start', '<b>Open cases &amp; past summaries</b> one click away mid-call', '<b>Context-preserving transfer</b> — the next agent starts where you left off'], visual: `<div class="fh-visual">
     <div class="mini-row"><span class="mn">Name</span><span class="score-pill sp-b">Meera Krishnan</span></div>
     <div class="mini-row"><span class="mn">Company</span><span class="score-pill sp-b">Acme Insurance</span></div>
     <div class="mini-row"><span class="mn">Tags</span><span class="score-pill sp-y">VIP &middot; at-risk</span></div>
@@ -527,21 +487,19 @@ ${phero({
     <div class="mini-row"><span class="mn">Past interactions</span><span class="score-pill sp-g">7 &middot; last 30 days</span></div>
   </div>` })}
 </section>
-<section class="wrap" style="padding-top:0">
-  <div class="eyebrow reveal">Enterprise from day one</div>
-  <h2 class="h2 reveal">The same security model <span class="bl">as the rest of the platform</span></h2>
+<section class="wrap">
+  <h2 class="h2">The same security model as the rest of the platform</h2>
   ${cardGrid([
-    { icon: 'lock', title: 'MFA &amp; per-tenant SSO', body: 'TOTP multi-factor at sign-in and OIDC single sign-on per organisation. Short-lived tokens with silent refresh.' },
-    { icon: 'shield', title: 'Credentials never leave the server', body: 'Trunk credentials are encrypted at rest and vended after auth — the app never keeps a reusable secret in the clear.' },
-    { icon: 'globe', title: 'Your region', body: 'Designed to run in the cloud region you choose, alongside the rest of your PolyglotCX deployment.' },
-    { icon: 'user', title: 'Role-based access', body: 'Agent, supervisor and admin scopes — the supervisor and field tools only appear for the roles that own them.' },
-    { icon: 'phone-device', title: 'On-device secure storage', body: 'On mobile, session tokens live in the iOS Keychain / Android Keystore, not plain app storage.' },
-    { icon: 'bell', title: 'Push that respects the lock screen', body: 'High-priority call pushes wake a locked device and bypass Do-Not-Disturb on Android; everything else is a normal notification.' },
+    { title: 'MFA &amp; per-tenant SSO', body: 'TOTP multi-factor at sign-in and OIDC single sign-on per organisation. Short-lived tokens with silent refresh.' },
+    { title: 'Credentials never leave the server', body: 'Trunk credentials are encrypted at rest and vended after auth — the app never keeps a reusable secret in the clear.' },
+    { title: 'Your region', body: 'Designed to run in the cloud region you choose, alongside the rest of your PolyglotCX deployment.' },
+    { title: 'Role-based access', body: 'Agent, supervisor and admin scopes — the supervisor and field tools only appear for the roles that own them.' },
+    { title: 'On-device secure storage', body: 'On mobile, session tokens live in the iOS Keychain / Android Keystore, not plain app storage.' },
+    { title: 'Push that respects the lock screen', body: 'High-priority call pushes wake a locked device and bypass Do-Not-Disturb on Android; everything else is a normal notification.' },
   ], 3)}
 </section>
-<section class="wrap" style="padding-top:10px">
-  <div class="eyebrow reveal">Common questions</div>
-  <h2 class="h2 reveal">Contact Center Softphone, in short</h2>
+<section class="wrap">
+  <h2 class="h2">Contact Center Softphone, in short</h2>
   ${softphoneFaq.html}
 </section>
 ${ctaBand({ h2: 'Be first on the softphone', p: 'We&rsquo;re looking for design partners. Tell us your telephony platform and team size and we&rsquo;ll bring you into early access.', cta: ['Join the early-access list', '/contact/'] })}
@@ -571,50 +529,47 @@ const agentDesktop = {
   body: `
 ${phero({
   eyebrow: `${statusPill('dev')} &middot; Agent Workspace`,
-  h1: 'Every channel, every tool &mdash; <span class="gr">one browser tab</span>',
+  h1: 'Every channel, every tool &mdash; <span class="hl">one browser tab</span>',
   lead: 'A unified agent workspace: an embedded softphone, omnichannel queues, full customer context, an inline AI copilot and one-click wrap-up &mdash; connected to the telephony and CCaaS you already run. In active development.',
-  extra: `<div style="margin-top:24px"><span class="pill-new">Coming soon &middot; browser-based</span></div><div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:24px"><a class="btn-xl primary" href="/contact/">Join the early-access list &rarr;</a><a class="btn-xl outline" href="/products/">See all products</a></div>`,
+  extra: `<p class="fine">Browser-based</p><div class="acts"><a class="btn-xl primary" href="/contact/">Join the early-access list</a><a class="btn-xl outline" href="/products/">See all products</a></div>`,
 })}
 <section class="wrap">
-  <div class="eyebrow reveal">One workspace, any CCaaS</div>
-  <h2 class="h2 reveal">Sits on top of the stack <span class="gr">you already run</span></h2>
-  <p class="sub reveal">Agent Workspace reads each tenant&rsquo;s capabilities and renders only what their provider supports &mdash; the same Contact Center Abstraction Layer behind the softphone. PolyglotCX does not provide telephony itself; the embedded softphone connects to your existing SIP trunk or CCaaS voice connection.</p>
+  <h2 class="h2">Sits on top of the stack you already run</h2>
+  <p class="sub">Agent Workspace reads each tenant&rsquo;s capabilities and renders only what their provider supports &mdash; the same Contact Center Abstraction Layer behind the softphone. PolyglotCX does not provide telephony itself; the embedded softphone connects to your existing SIP trunk or CCaaS voice connection.</p>
   <div class="plat-strip">
-    <div class="plat-c reveal"><div class="pn">Built-in SIP &middot; WebRTC</div><div class="pd">embedded softphone</div></div>
-    <div class="plat-c reveal"><div class="pn">Amazon Connect</div><div class="pd">CCP / Streams</div></div>
-    <div class="plat-c reveal"><div class="pn">Genesys Cloud CX</div><div class="pd">embeddable / WebRTC</div></div>
-    <div class="plat-c reveal"><div class="pn">NICE CXone</div><div class="pd">planned</div></div>
-    <div class="plat-c reveal"><div class="pn">Talkdesk</div><div class="pd">planned</div></div>
-    <div class="plat-c reveal"><div class="pn">Five9</div><div class="pd">planned</div></div>
-    <div class="plat-c reveal"><div class="pn">Dynamics 365</div><div class="pd">Contact Center</div></div>
-    <div class="plat-c reveal"><div class="pn">+ your stack</div><div class="pd">one abstraction layer</div></div>
+    <div class="plat-c"><div class="pn">Built-in SIP &middot; WebRTC</div><div class="pd">embedded softphone</div></div>
+    <div class="plat-c"><div class="pn">Amazon Connect</div><div class="pd">CCP / Streams</div></div>
+    <div class="plat-c"><div class="pn">Genesys Cloud CX</div><div class="pd">embeddable / WebRTC</div></div>
+    <div class="plat-c"><div class="pn">NICE CXone</div><div class="pd">planned</div></div>
+    <div class="plat-c"><div class="pn">Talkdesk</div><div class="pd">planned</div></div>
+    <div class="plat-c"><div class="pn">Five9</div><div class="pd">planned</div></div>
+    <div class="plat-c"><div class="pn">Dynamics 365</div><div class="pd">Contact Center</div></div>
+    <div class="plat-c"><div class="pn">+ your stack</div><div class="pd">one abstraction layer</div></div>
   </div>
 </section>
-<section class="wrap" style="padding-top:10px">
-  <div class="eyebrow reveal">What it does</div>
-  <h2 class="h2 reveal">The whole interaction, <span class="gr">in one place</span></h2>
-  ${featHero({ kicker: '01 · One workspace for voice and digital', title: 'Voice, chat, email and tasks in a single queue', body: 'An embedded WebRTC softphone with hold, mute, transfer and conference sits next to a unified interaction list. Presence and routing states sync back to the provider, so one status covers every channel.', points: ['<b>Embedded CTI</b> — no separate phone window', '<b>Unified queue</b> across voice, chat, email and tasks', '<b>Capability-aware</b> — controls match the tenant provider'], visual: PRODUCT_VISUAL['agent-desktop'] })}
-  ${featHero({ rev: true, kicker: '02 · Context on arrival', title: 'The screen-pop, before you say hello', body: 'Identity resolved from the number or channel, company, tags, AI risk score, open cases and the full interaction history — loaded the moment the interaction connects, and carried along on a transfer.', points: ['<b>Instant identity</b> and account status', '<b>Open cases &amp; past summaries</b> inline', '<b>Context-preserving transfer</b> between agents'], visual: `<div class="fh-visual">
+<section class="wrap">
+  <h2 class="h2">The whole interaction, in one place</h2>
+  ${featHero({ kicker: 'One workspace for voice and digital', title: 'Voice, chat, email and tasks in a single queue', body: 'An embedded WebRTC softphone with hold, mute, transfer and conference sits next to a unified interaction list. Presence and routing states sync back to the provider, so one status covers every channel.', points: ['<b>Embedded CTI</b> — no separate phone window', '<b>Unified queue</b> across voice, chat, email and tasks', '<b>Capability-aware</b> — controls match the tenant provider'], visual: PRODUCT_VISUAL['agent-desktop'] })}
+  ${featHero({ kicker: 'Context on arrival', title: 'The screen-pop, before you say hello', body: 'Identity resolved from the number or channel, company, tags, AI risk score, open cases and the full interaction history — loaded the moment the interaction connects, and carried along on a transfer.', points: ['<b>Instant identity</b> and account status', '<b>Open cases &amp; past summaries</b> inline', '<b>Context-preserving transfer</b> between agents'], visual: `<div class="fh-visual">
     <div class="mini-row"><span class="mn">Name</span><span class="score-pill sp-b">Meera Krishnan</span></div>
     <div class="mini-row"><span class="mn">Tags</span><span class="score-pill sp-y">VIP &middot; at-risk</span></div>
     <div class="mini-row"><span class="mn">Open cases</span><span class="score-pill sp-r">2 &middot; renewal dispute</span></div>
     <div class="mini-row"><span class="mn">Past interactions</span><span class="score-pill sp-g">7 &middot; last 30 days</span></div>
   </div>` })}
-  ${featHero({ kicker: '03 · AI copilot, inline', title: 'Guidance beside the conversation &mdash; and the wrap-up done for you', body: 'A live transcript, ranked next-best actions, suggested replies and knowledge-base retrieval sit beside every interaction. At the end, the copilot drafts the summary, the disposition and the CRM ticket for a one-click close.', points: ['<b>Live transcript</b> with next-best-action and citations', '<b>One-click wrap-up</b> — summary, disposition, ticket', '<b>Feeds QA</b> — every interaction lands in the same pipeline'], visual: `<div class="fh-visual">
-    <div style="background:var(--w04);border:1px solid var(--w08);border-radius:10px;padding:12px;font-size:12.5px;color:var(--w70)"><b>Situation:</b> pro-rata refund, day 9 of 14 — within policy.</div>
-    <div class="mini-row" style="margin-top:8px"><span class="mn">Next best action</span><span class="score-pill sp-g">Offer pro-rata refund</span></div>
-    <div class="mini-row" style="margin-top:8px;background:rgba(79,107,255,.06);border-color:rgba(79,107,255,.3)"><span class="mn" style="font-weight:600">Wrap-up</span><span class="score-pill sp-b">draft ready</span></div>
+  ${featHero({ kicker: 'AI copilot, inline', title: 'Guidance beside the conversation &mdash; and the wrap-up done for you', body: 'A live transcript, ranked next-best actions, suggested replies and knowledge-base retrieval sit beside every interaction. At the end, the copilot drafts the summary, the disposition and the CRM ticket for a one-click close.', points: ['<b>Live transcript</b> with next-best-action and citations', '<b>One-click wrap-up</b> — summary, disposition, ticket', '<b>Feeds QA</b> — every interaction lands in the same pipeline'], visual: `<div class="fh-visual">
+    <div class="say"><b>Situation:</b> pro-rata refund, day 9 of 14 — within policy.</div>
+    <div class="mini-row"><span class="mn">Next best action</span><span class="score-pill sp-g">Offer pro-rata refund</span></div>
+    <div class="mini-row key"><span class="mn">Wrap-up</span><span class="score-pill sp-b">draft ready</span></div>
   </div>` })}
-  ${featHero({ rev: true, kicker: '04 · Supervisor &amp; real-time ops', title: 'Run the floor from the same screen', body: 'Live queue health, agent states and SLA, monitor / whisper / barge on any interaction, and compliance flags the moment they happen — no separate supervisor app.', points: ['<b>Live dashboards</b> pushed over WebSocket', '<b>Monitor &middot; Whisper &middot; Barge</b> where the provider allows it', '<b>Admin built in</b> — dial plans, scorecards, vocabulary, users'], visual: `<div class="fh-visual">
+  ${featHero({ kicker: 'Supervisor &amp; real-time ops', title: 'Run the floor from the same screen', body: 'Live queue health, agent states and SLA, monitor / whisper / barge on any interaction, and compliance flags the moment they happen — no separate supervisor app.', points: ['<b>Live dashboards</b> pushed over WebSocket', '<b>Monitor &middot; Whisper &middot; Barge</b> where the provider allows it', '<b>Admin built in</b> — dial plans, scorecards, vocabulary, users'], visual: `<div class="fh-visual">
     <div class="mini-row"><span class="mn">Queue &middot; Billing</span><span class="score-pill sp-y">6 waiting &middot; SLA 82%</span></div>
     <div class="mini-row"><span class="mn">Agents</span><span class="score-pill sp-b">12 online &middot; 6 on a call</span></div>
-    <div class="mini-row" style="background:rgba(244,63,94,.05);border-color:rgba(244,63,94,.25)"><span class="mn" style="font-weight:600">Live compliance flag</span><span class="score-pill sp-r">disclosure missed</span></div>
-    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px"><span class="score-pill sp-b">Monitor</span><span class="score-pill sp-b">Whisper</span><span class="score-pill sp-b">Barge</span></div>
+    <div class="mini-row key"><span class="mn">Live compliance flag</span><span class="score-pill sp-r">disclosure missed</span></div>
+    <div class="call-b"><span class="score-pill sp-b">Monitor</span><span class="score-pill sp-b">Whisper</span><span class="score-pill sp-b">Barge</span></div>
   </div>` })}
 </section>
-<section class="wrap" style="padding-top:10px">
-  <div class="eyebrow reveal">Common questions</div>
-  <h2 class="h2 reveal">Agent Workspace, in short</h2>
+<section class="wrap">
+  <h2 class="h2">Agent Workspace, in short</h2>
   ${deskFaq.html}
 </section>
 ${ctaBand({ h2: 'Want it on the early list?', p: 'Agent Workspace is in build. Tell us your CCaaS and team size and we&rsquo;ll bring you in as a design partner.', cta: ['Join the early-access list', '/contact/'] })}
@@ -644,60 +599,56 @@ const agentAssist = {
   body: `
 ${phero({
   eyebrow: `${statusPill('dev')} &middot; Realtime Agent Assist`,
-  h1: 'Help agents get it right <span class="gr">while the customer is still on the line</span>',
+  h1: 'Help agents get it right <span class="hl">while the customer is still on the line</span>',
   lead: 'Live transcription, next-best actions, knowledge answers and compliance prompts that update as the conversation unfolds &mdash; on top of the telephony and CCaaS you already run. Built on the same multilingual speech, grounding and guardrails as AI Quality Management.',
-  extra: `<div style="margin-top:24px"><span class="pill-new">Coming soon &middot; open to design partners</span></div><div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:24px"><a class="btn-xl primary" href="/contact/">Join the early-access list &rarr;</a><a class="btn-xl outline" href="/products/ai-quality-management/">See what&rsquo;s ready for pilots</a></div>`,
+  extra: `<p class="fine">Open to design partners</p><div class="acts"><a class="btn-xl primary" href="/contact/">Join the early-access list</a><a class="btn-xl outline" href="/products/ai-quality-management/">See what&rsquo;s ready for pilots</a></div>`,
 })}
 <section class="wrap">
-  <div class="eyebrow reveal">Why real time</div>
-  <h2 class="h2 reveal">QA tells you what went wrong. <span class="gr">Assist stops it happening.</span></h2>
+  <h2 class="h2">QA tells you what went wrong. Assist stops it happening.</h2>
   <div class="cmp">
-    <div class="cmp-col bad reveal">
-      <div class="cmp-h"><span class="ico" data-ico="x-circle" style="width:20px;height:20px;color:var(--rose-ink)"></span> After the call</div>
+    <div class="cmp-col bad">
+      <div class="cmp-h">After the call</div>
       <div class="cmp-li"><span class="x">&times;</span><span>A missed disclosure is found in QA &mdash; <b>after</b> the customer has hung up</span></div>
       <div class="cmp-li"><span class="x">&times;</span><span>Agents search the knowledge base while the customer <b>waits on hold</b></span></div>
       <div class="cmp-li"><span class="x">&times;</span><span>New hires learn the policy from a coaching session <b>a week later</b></span></div>
     </div>
-    <div class="cmp-col good reveal">
-      <div class="cmp-h"><span class="ico" data-ico="bolt" style="width:20px;height:20px;color:var(--green-ink)"></span> With Agent Assist</div>
+    <div class="cmp-col good">
+      <div class="cmp-h">With Agent Assist</div>
       <div class="cmp-li"><span class="y">&check;</span><span>A compliance prompt appears <b>before the call ends</b></span></div>
       <div class="cmp-li"><span class="y">&check;</span><span>The right answer surfaces as the customer asks &mdash; <b>with its source</b></span></div>
       <div class="cmp-li"><span class="y">&check;</span><span>Your QA scorecard becomes <b>live guidance</b>, not just a grade</span></div>
     </div>
   </div>
 </section>
-<section class="wrap" style="padding-top:10px">
-  <div class="eyebrow reveal">What it will do</div>
-  <h2 class="h2 reveal">Guidance that keeps up <span class="gr">with the conversation</span></h2>
-  ${featHero({ kicker: '01 · Live transcript', title: 'Every word, in every language, as it is spoken', body: 'Audio streams in from your contact-center platform and is transcribed live, with the language detected per utterance &mdash; including code-switched speech &mdash; and sensitive data redacted before any AI sees it.', points: ['<b>Per-utterance language detection</b> and code-switching', '<b>PII redacted</b> before any AI call', '<b>Custom vocabulary</b> for your products and acronyms'], visual: `<div class="fh-visual">
-    <div class="transcript-line cust"><span class="tl-who">CUS</span><span class="tl-txt">Meri EMI ki date <span class="hl">change</span> ho sakti hai? Salary is coming late this month.</span></div>
-    <div class="transcript-line agent"><span class="tl-who">AGT</span><span class="tl-txt">Let me check that for you. Can I confirm the card ending <span class="pii">[CARD ****]</span>?</span></div>
-    <div style="font-size:11px;color:var(--w45);margin-top:10px;font-family:var(--fm)">live &middot; lang: hi+en &middot; 1 PII event redacted</div>
+<section class="wrap">
+  <h2 class="h2">Guidance that keeps up with the conversation</h2>
+  ${featHero({ kicker: 'Live transcript', title: 'Every word, in every language, as it is spoken', body: 'Audio streams in from your contact-center platform and is transcribed live, with the language detected per utterance &mdash; including code-switched speech &mdash; and sensitive data redacted before any AI sees it.', points: ['<b>Per-utterance language detection</b> and code-switching', '<b>PII redacted</b> before any AI call', '<b>Custom vocabulary</b> for your products and acronyms'], visual: `<div class="fh-visual">
+    <div class="transcript-line cust"><span class="tl-who">Customer</span><span class="tl-txt">Meri EMI ki date <span class="hl">change</span> ho sakti hai? Salary is coming late this month.</span></div>
+    <div class="transcript-line agent"><span class="tl-who">Agent</span><span class="tl-txt">Let me check that for you. Can I confirm the card ending <span class="pii">[CARD ****]</span>?</span></div>
+    <div class="cap">live &middot; lang: hi+en &middot; 1 PII event redacted</div>
   </div>` })}
-  ${featHero({ rev: true, kicker: '02 · Next-best actions &amp; knowledge', title: 'The right answer, with its source', body: 'As the conversation grows, Agent Assist re-reads it: a plain-language read of the situation, ranked next-best actions with rationale, a suggested reply and answers drawn from your knowledge sources &mdash; each one citing where it came from.', points: ['<b>Ranked next-best actions</b> with a one-line reason', '<b>Knowledge answers</b> that cite the source document', '<b>Suggested replies</b> the agent can use or ignore'], visual: `<div class="fh-visual">
-    <div class="mini-row" style="background:rgba(79,107,255,.06);border-color:rgba(79,107,255,.3)"><span class="mn" style="font-weight:600">Assist &middot; updates as they talk</span><span class="score-pill sp-b">live</span></div>
-    <div style="background:var(--w04);border:1px solid var(--w08);border-radius:10px;padding:12px;margin-top:8px;font-size:12.5px;color:var(--w70)"><b>Customer wants to move the EMI date</b> &mdash; one shift per year is allowed with no fee. <span style="color:var(--w45)">Source: Card servicing policy &sect;4.2</span></div>
-    <div class="mini-row" style="margin-top:8px"><span class="mn">Next best action</span><span class="score-pill sp-g">Offer one-time shift</span></div>
+  ${featHero({ kicker: 'Next-best actions &amp; knowledge', title: 'The right answer, with its source', body: 'As the conversation grows, Agent Assist re-reads it: a plain-language read of the situation, ranked next-best actions with rationale, a suggested reply and answers drawn from your knowledge sources &mdash; each one citing where it came from.', points: ['<b>Ranked next-best actions</b> with a one-line reason', '<b>Knowledge answers</b> that cite the source document', '<b>Suggested replies</b> the agent can use or ignore'], visual: `<div class="fh-visual">
+    <div class="mini-row key"><span class="mn">Assist &middot; updates as they talk</span><span class="score-pill sp-b">live</span></div>
+    <div class="say"><b>Customer wants to move the EMI date</b> &mdash; one shift per year is allowed with no fee. <span style="color:var(--mut)">Source: Card servicing policy &sect;4.2</span></div>
+    <div class="mini-row"><span class="mn">Next best action</span><span class="score-pill sp-g">Offer one-time shift</span></div>
   </div>` })}
-  ${featHero({ kicker: '03 · Live compliance prompts', title: 'Fix it before the call ends', body: 'Your scorecard&rsquo;s mandatory items &mdash; identity verification, disclosures, consent &mdash; are tracked during the call. If one is still missing as the conversation wraps up, the agent is prompted while there is still time to say it.', points: ['<b>Scorecard-driven checklist</b> that ticks itself off', '<b>Disclosure and consent prompts</b> at the right moment', '<b>Feeds QA</b> &mdash; the same criteria score the call afterwards'], visual: `<div class="fh-visual">
+  ${featHero({ kicker: 'Live compliance prompts', title: 'Fix it before the call ends', body: 'Your scorecard&rsquo;s mandatory items &mdash; identity verification, disclosures, consent &mdash; are tracked during the call. If one is still missing as the conversation wraps up, the agent is prompted while there is still time to say it.', points: ['<b>Scorecard-driven checklist</b> that ticks itself off', '<b>Disclosure and consent prompts</b> at the right moment', '<b>Feeds QA</b> &mdash; the same criteria score the call afterwards'], visual: `<div class="fh-visual">
     <div class="mini-row"><span class="mn">Identity verified</span><span class="score-pill sp-g">done 00:41</span></div>
     <div class="mini-row"><span class="mn">Recording disclosure</span><span class="score-pill sp-g">done 00:05</span></div>
-    <div class="mini-row" style="background:rgba(245,158,11,.07);border-color:rgba(245,158,11,.35)"><span class="mn" style="font-weight:600">Late-fee disclosure</span><span class="score-pill sp-y">say before closing</span></div>
+    <div class="mini-row key"><span class="mn">Late-fee disclosure</span><span class="score-pill sp-y">say before closing</span></div>
   </div>` })}
 </section>
-<section class="wrap" style="padding-top:0">
-  <div class="eyebrow reveal">Where it&rsquo;s going</div>
-  <h2 class="h2 reveal">Development <span class="bl">&amp; roadmap</span></h2>
+<section class="wrap">
+  <h2 class="h2">Development &amp; roadmap</h2>
   ${cardGrid([
-    { icon: 'rocket', title: 'In development now', body: 'Live transcript, next-best actions with grounded knowledge answers, and scorecard-driven compliance prompts. Open to design partners.', tags: ['Coming Soon'] },
-    { icon: 'headset', title: 'Roadmap &middot; supervisor live view', body: 'See live calls across a queue, with alerts when a call is going badly or a compliance step is missed, so supervisors can step in at the right moment.', tags: ['Roadmap'] },
-    { icon: 'edit', title: 'Roadmap &middot; automatic wrap-up', body: 'Summary, disposition and CRM case drafted the moment the call ends, using the voice-to-ticket engine already live in AI Quality Management.', tags: ['Roadmap'] },
+    { title: 'In development now', body: 'Live transcript, next-best actions with grounded knowledge answers, and scorecard-driven compliance prompts. Open to design partners.', tags: ['Coming Soon'] },
+    { title: 'Roadmap &middot; supervisor live view', body: 'See live calls across a queue, with alerts when a call is going badly or a compliance step is missed, so supervisors can step in at the right moment.', tags: ['Roadmap'] },
+    { title: 'Roadmap &middot; automatic wrap-up', body: 'Summary, disposition and CRM case drafted the moment the call ends, using the voice-to-ticket engine already live in AI Quality Management.', tags: ['Roadmap'] },
   ], 3)}
-  <div class="roadmap-note reveal"><b>Status: in development.</b> Realtime Agent Assist is not generally available yet. The pieces it is built on &mdash; multilingual transcription, PII redaction, evidence grounding and AI guardrails &mdash; are already built into <a href="/products/ai-quality-management/" style="color:var(--blue)">AI Quality Management</a>. Roadmap items are plans, not commitments.</div>
+  <div class="roadmap-note"><b>Status: in development.</b> Realtime Agent Assist is not generally available yet. The pieces it is built on &mdash; multilingual transcription, PII redaction, evidence grounding and AI guardrails &mdash; are already built into <a href="/products/ai-quality-management/">AI Quality Management</a>. Roadmap items are plans, not commitments.</div>
 </section>
-<section class="wrap" style="padding-top:10px">
-  <div class="eyebrow reveal">Common questions</div>
-  <h2 class="h2 reveal">Realtime Agent Assist, in short</h2>
+<section class="wrap">
+  <h2 class="h2">Realtime Agent Assist, in short</h2>
   ${assistFaq.html}
 </section>
 ${ctaBand({ h2: 'Shape real-time assist with us', p: 'We&rsquo;re looking for design partners. Tell us your CCaaS platform, languages and the compliance steps your agents miss most.', cta: ['Join the early-access list', '/contact/'] })}
@@ -721,34 +672,32 @@ const caseMgmt = {
   body: `
 ${phero({
   eyebrow: `${statusPill('road')} &middot; Case Management`,
-  h1: 'Contact center <span class="gr">case management</span>, connected to the conversation',
+  h1: 'Contact center <span class="hl">case management</span>, connected to the conversation',
   lead: 'Customer cases, workflows, SLA tracking and escalation &mdash; linked to the calls and messages that created them. This is on the PolyglotCX platform roadmap. Today, voice-to-ticket already drafts a structured case from every call.',
-  extra: `<div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:24px"><a class="btn-xl primary" href="/contact/">Shape it with us &rarr;</a><a class="btn-xl outline" href="/products/ai-quality-management/">See voice-to-ticket today</a></div>`,
+  extra: `<div class="acts"><a class="btn-xl primary" href="/contact/">Shape it with us</a><a class="btn-xl outline" href="/products/ai-quality-management/">See voice-to-ticket today</a></div>`,
 })}
 <section class="wrap">
-  <div class="eyebrow reveal">On the roadmap</div>
-  <h2 class="h2 reveal">Where case management fits</h2>
-  <p class="sub reveal">PolyglotCX already turns a conversation into a structured ticket with priority, category, action items and sentiment. Native case management extends that into a full workflow layer for customer service teams.</p>
+  <h2 class="h2">Where case management fits</h2>
+  <p class="sub">PolyglotCX already turns a conversation into a structured ticket with priority, category, action items and sentiment. Native case management extends that into a full workflow layer for customer service teams.</p>
   ${cardGrid([
-    { icon: 'clipboard', title: 'Cases from conversations', body: 'Every call and message drafts a case automatically via voice-to-ticket — no manual re-keying. Built into AI Quality Management; the case workspace is planned.' },
-    { icon: 'refresh', title: 'Workflows &amp; SLAs', body: 'Configurable states, assignment rules and SLA timers, with escalation when a target is at risk. Planned.' },
-    { icon: 'signal', title: 'Escalation with evidence', body: 'Escalate a case with the transcript, the grounded summary and the QA evaluation attached — the back office has the full picture. Planned.' },
+    { title: 'Cases from conversations', body: 'Every call and message drafts a case automatically via voice-to-ticket — no manual re-keying. Built into AI Quality Management; the case workspace is planned.' },
+    { title: 'Workflows &amp; SLAs', body: 'Configurable states, assignment rules and SLA timers, with escalation when a target is at risk. Planned.' },
+    { title: 'Escalation with evidence', body: 'Escalate a case with the transcript, the grounded summary and the QA evaluation attached — the back office has the full picture. Planned.' },
   ], 3)}
 </section>
-<section class="wrap" style="padding-top:0">
-  <div class="eyebrow reveal">Already built</div>
-  <h2 class="h2 reveal">Works with the helpdesk you already run</h2>
-  <p class="sub reveal">Until native case management ships, PolyglotCX connects to the case and helpdesk systems you use now.</p>
+<section class="wrap">
+  <h2 class="h2">Works with the helpdesk you already run</h2>
+  <p class="sub">Until native case management ships, PolyglotCX connects to the case and helpdesk systems you use now.</p>
   ${cardGrid([
-    { icon: 'clipboard', title: 'Voice-to-ticket', body: 'Every call produces a structured ticket: priority P1&ndash;P4, category, a one-line subject, a full description, action items and sentiment.' },
-    { icon: 'message', title: 'QA for resolved cases', body: 'Connectors collect resolved email and chat cases from Salesforce Service Cloud, Dynamics 365 Customer Service, ServiceNow, Zendesk and Freshdesk, match the case owner to an agent, and score them. Zoho Desk and HubSpot connectors are in testing.' },
-    { icon: 'file-text', title: 'A QA note on the case', body: 'Optionally, a private note is added to the case with the score, scorecard and reason, written only once the score is final and labelled as AI-generated or reviewed by a person.' },
+    { title: 'Voice-to-ticket', body: 'Every call produces a structured ticket: priority P1&ndash;P4, category, a one-line subject, a full description, action items and sentiment.' },
+    { title: 'QA for resolved cases', body: 'Connectors collect resolved email and chat cases from Salesforce Service Cloud, Dynamics 365 Customer Service, ServiceNow, Zendesk and Freshdesk, match the case owner to an agent, and score them. Zoho Desk and HubSpot connectors are in testing.' },
+    { title: 'A QA note on the case', body: 'Optionally, a private note is added to the case with the score, scorecard and reason, written only once the score is final and labelled as AI-generated or reviewed by a person.' },
   ], 3)}
 </section>
-<section class="wrap" style="padding-top:0">
-  <div class="roadmap-note reveal"><b>Status: roadmap.</b> We are not selling a case-management product today. If customer-service case management is on your evaluation list, talk to us &mdash; design-partner input shapes what we build first, and voice-to-ticket is already built.</div>
+<section class="wrap">
+  <div class="roadmap-note"><b>Status: roadmap.</b> We are not selling a case-management product today. If customer-service case management is on your evaluation list, talk to us &mdash; design-partner input shapes what we build first, and voice-to-ticket is already built.</div>
 </section>
-<section class="wrap" style="padding-top:0"><div class="eyebrow reveal">Questions</div><h2 class="h2 reveal">Case management FAQ</h2>${caseFaq.html}</section>
+<section class="wrap"><h2 class="h2">Case management FAQ</h2>${caseFaq.html}</section>
 ${ctaBand({ h2: 'Tell us how you run cases today', p: 'A short call on your current case workflow and escalation paths &mdash; it directly informs the roadmap.', cta: ['Talk to us', '/contact/'] })}
 `,
 };
@@ -770,23 +719,21 @@ const crm = {
   body: `
 ${phero({
   eyebrow: `${statusPill('road')} &middot; CRM &amp; Customer 360`,
-  h1: 'A <span class="gr">Customer 360</span> built for contact centers',
+  h1: 'A <span class="hl">Customer 360</span> built for contact centers',
   lead: 'Customer profiles, interaction history and full contact-center context &mdash; queues, dispositions, sentiment and QA outcomes &mdash; in one record. A native CRM / Customer 360 is on the PolyglotCX roadmap. Today the platform integrates with the CRM you already run.',
-  extra: `<div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:24px"><a class="btn-xl primary" href="/contact/">Shape it with us &rarr;</a><a class="btn-xl outline" href="/integrations/">See CRM integrations</a></div>`,
+  extra: `<div class="acts"><a class="btn-xl primary" href="/contact/">Shape it with us</a><a class="btn-xl outline" href="/integrations/">See CRM integrations</a></div>`,
 })}
 <section class="wrap">
-  <div class="eyebrow reveal">On the roadmap</div>
-  <h2 class="h2 reveal">Contact-center context, in one place</h2>
-  <p class="sub reveal">Most CRMs were not built for the contact center. A PolyglotCX Customer 360 would centre the record on interactions &mdash; every call, message, disposition, sentiment reading and QA score against the customer.</p>
+  <h2 class="h2">Contact-center context, in one place</h2>
+  <p class="sub">Most CRMs were not built for the contact center. A PolyglotCX Customer 360 would centre the record on interactions &mdash; every call, message, disposition, sentiment reading and QA score against the customer.</p>
   ${cardGrid([
-    { icon: 'users', title: 'Unified customer record', body: 'Identity resolved across channels, with tags, risk score and lifetime interaction history. Planned.' },
-    { icon: 'trending-up', title: 'Interaction analytics', body: 'Sentiment trend, contact frequency, unresolved cases and QA outcomes per customer. Planned.' },
-    { icon: 'link', title: 'CRM integrations today', body: 'Voice-to-ticket already publishes structured results to your CRM and BI warehouse over Kafka. Already built.' },
+    { title: 'Unified customer record', body: 'Identity resolved across channels, with tags, risk score and lifetime interaction history. Planned.' },
+    { title: 'Interaction analytics', body: 'Sentiment trend, contact frequency, unresolved cases and QA outcomes per customer. Planned.' },
+    { title: 'CRM integrations today', body: 'Voice-to-ticket already publishes structured results to your CRM and BI warehouse over Kafka. Already built.' },
   ], 3)}
 </section>
-<section class="wrap" style="padding-top:0">
-  <div class="eyebrow reveal">Already built</div>
-  <h2 class="h2 reveal">Contact-center context in the CRM you run now</h2>
+<section class="wrap">
+  <h2 class="h2">Contact-center context in the CRM you run now</h2>
   ${vlist([
     '<b>Structured ticket from every call</b> &mdash; priority, category, subject, description, action items and sentiment',
     '<b>CRM-ready summary</b> &mdash; one of four summaries written for each call, alongside a customer recap and a supervisor note',
@@ -794,10 +741,10 @@ ${phero({
     '<b>Every result as an event</b> &mdash; call, language, ticket, summaries and evaluation published over Kafka for your CRM, warehouse and alerting',
   ])}
 </section>
-<section class="wrap" style="padding-top:0">
-  <div class="roadmap-note reveal"><b>Status: roadmap.</b> PolyglotCX does not ship a CRM today. If a contact-center Customer 360 matters to your evaluation, talk to us &mdash; and use the <a href="/integrations/">integrations</a> to push PolyglotCX context into your current CRM now.</div>
+<section class="wrap">
+  <div class="roadmap-note"><b>Status: roadmap.</b> PolyglotCX does not ship a CRM today. If a contact-center Customer 360 matters to your evaluation, talk to us &mdash; and use the <a href="/integrations/">integrations</a> to push PolyglotCX context into your current CRM now.</div>
 </section>
-<section class="wrap" style="padding-top:0"><div class="eyebrow reveal">Questions</div><h2 class="h2 reveal">CRM FAQ</h2>${crmFaq.html}</section>
+<section class="wrap"><h2 class="h2">CRM FAQ</h2>${crmFaq.html}</section>
 ${ctaBand({ h2: 'What would your Customer 360 need?', p: 'Tell us which fields and signals your agents actually need at a glance &mdash; it shapes the roadmap.', cta: ['Talk to us', '/contact/'] })}
 `,
 };
@@ -839,7 +786,7 @@ const SOLUTION_PAGES = {
     audience: 'contact centers',
     title: 'AI QA and Agent Tools for Contact Centers | PolyglotCX',
     description: 'Score 100% of calls, chats and emails with evidence, coach every agent and catch compliance risks, on the telephony you already run.',
-    h1: 'AI-powered <span class="gr">contact center transformation</span>',
+    h1: 'AI-powered <span class="hl">contact center transformation</span>',
     lead: 'Give agents better tools and give quality teams 100% coverage &mdash; without ripping out your telephony. PolyglotCX layers AI quality management, an agent softphone and a unified workspace on top of the CCaaS you already run.',
     values: [
       '<b>100% QA coverage</b> instead of the small sample you review manually today',
@@ -851,21 +798,19 @@ const SOLUTION_PAGES = {
     ],
     products: ['ai-quality-management', 'softphone', 'agent-desktop'],
     extra: `
-<section class="wrap" style="padding-top:0">
-  <div class="eyebrow reveal">What changes, by role</div>
-  <h2 class="h2 reveal">Every person in the contact center gets something different</h2>
+<section class="wrap">
+  <h2 class="h2">Every person in the contact center gets something different</h2>
   ${cardGrid([
-    { icon: 'clipboard', title: 'QA analysts', body: 'Stop listening to calls to fill in forms. Check AI evaluations in about two minutes using the quote and the moment in the recording behind each score, work a review queue with due dates, and calibrate with colleagues.' },
-    { icon: 'users', title: 'Supervisors', body: 'See every call in your queues scored, not a sample. Agents who need attention are flagged automatically, and a coaching session can be created straight from an evaluation or a dispute.' },
-    { icon: 'user', title: 'Agents', body: 'Your own evaluations with the evidence behind each score, a weekly trend for the last 12 weeks and your most-missed items. Acknowledge, dispute specific items, and appeal once to a different QA manager.' },
-    { icon: 'shield', title: 'Compliance', body: 'A severity-ranked compliance audit on every call, a recording-consent record for every voice call, and rules that escalate failures, with optional alerts to Slack or Teams.' },
-    { icon: 'trending-up', title: 'Operations leaders', body: 'Compliance pass rates, language and sentiment, score distributions and leaderboards, with a click through to the calls behind any chart, and average score by business outcome.' },
-    { icon: 'monitor', title: 'Workforce and process teams', body: 'Screen Behaviour QA shows how calls were actually worked: CRM, idle and distraction time, hold overuse and after-call work, from a desktop recording.' },
+    { title: 'QA analysts', body: 'Stop listening to calls to fill in forms. Check AI evaluations in about two minutes using the quote and the moment in the recording behind each score, work a review queue with due dates, and calibrate with colleagues.' },
+    { title: 'Supervisors', body: 'See every call in your queues scored, not a sample. Agents who need attention are flagged automatically, and a coaching session can be created straight from an evaluation or a dispute.' },
+    { title: 'Agents', body: 'Your own evaluations with the evidence behind each score, a weekly trend for the last 12 weeks and your most-missed items. Acknowledge, dispute specific items, and appeal once to a different QA manager.' },
+    { title: 'Compliance', body: 'A severity-ranked compliance audit on every call, a recording-consent record for every voice call, and rules that escalate failures, with optional alerts to Slack or Teams.' },
+    { title: 'Operations leaders', body: 'Compliance pass rates, language and sentiment, score distributions and leaderboards, with a click through to the calls behind any chart, and average score by business outcome.' },
+    { title: 'Workforce and process teams', body: 'Screen Behaviour QA shows how calls were actually worked: CRM, idle and distraction time, hold overuse and after-call work, from a desktop recording.' },
   ], 3)}
 </section>
-<section class="wrap" style="padding-top:0">
-  <div class="eyebrow reveal">One programme, every channel</div>
-  <h2 class="h2 reveal">Calls, chats, emails, bots and IVRs on one standard</h2>
+<section class="wrap">
+  <h2 class="h2">Calls, chats, emails, bots and IVRs on one standard</h2>
   ${vlist([
     '<b>Calls</b> &mdash; from Amazon Connect, Genesys Cloud, Twilio, NICE CXone, Five9, Dynamics 365 Contact Center, SIPREC or a file drop',
     '<b>Chats and emails</b> &mdash; scored on their own scorecards, including resolved cases collected from your helpdesk',
@@ -875,19 +820,18 @@ const SOLUTION_PAGES = {
     '<b>Your rules</b> &mdash; auto-approve, flag, escalate or notify, based on score, compliance, risk and sentiment',
   ])}
 </section>
-<section class="wrap" style="padding-top:0">
-  <div class="eyebrow reveal">Getting started</div>
-  <h2 class="h2 reveal">From first recording to full coverage</h2>
-  <p class="sub reveal">Connect one queue&rsquo;s recordings, import its scorecard and let PolyglotCX score every call for a week while your QA team reviews a random sample alongside it. Once AI and reviewers agree, switch on rules, start coaching from the AI&rsquo;s plans, and add the next queue. Read <a href="/resources/how-automated-call-scoring-works/" style="color:var(--blue)">how automated call scoring works</a> and <a href="/resources/call-center-qa-sampling-vs-100-percent-coverage/" style="color:var(--blue)">sampling vs 100% coverage</a> before you start.</p>
+<section class="wrap">
+  <h2 class="h2">From first recording to full coverage</h2>
+  <p class="sub">Connect one queue&rsquo;s recordings, import its scorecard and let PolyglotCX score every call for a week while your QA team reviews a random sample alongside it. Once AI and reviewers agree, switch on rules, start coaching from the AI&rsquo;s plans, and add the next queue. Read <a href="/resources/how-automated-call-scoring-works/">how automated call scoring works</a> and <a href="/resources/call-center-qa-sampling-vs-100-percent-coverage/">sampling vs 100% coverage</a> before you start.</p>
 </section>
-<section class="wrap" style="padding-top:0"><div class="eyebrow reveal">Contact center questions</div><h2 class="h2 reveal">What contact centers ask us</h2>${ccFaq.html}</section>`,
+<section class="wrap"><h2 class="h2">What contact centers ask us</h2>${ccFaq.html}</section>`,
     faqJsonLd: () => ccFaq.jsonLd,
   },
   'bpo': {
     audience: 'BPOs &amp; outsourcers',
     title: 'QA Software for BPOs: Multi-Client Call QA | PolyglotCX',
     description: 'Multi-client QA for BPOs: each client isolated with its own scorecards, quotas, AI keys and reports, and 100% of calls scored with evidence.',
-    h1: 'QA and reporting <span class="gr">across every client</span>',
+    h1: 'QA and reporting <span class="hl">across every client</span>',
     lead: 'BPOs live or die on quality scores and client trust. PolyglotCX is multi-tenant at the core &mdash; run every client from one deployment with hard isolation, per-client quotas and billing, and client-ready reporting.',
     values: [
       '<b>Hard tenant isolation</b> — cross-client access blocked at the API layer',
@@ -899,22 +843,20 @@ const SOLUTION_PAGES = {
     ],
     products: ['ai-quality-management', 'agent-desktop'],
     extra: `
-<section class="wrap" style="padding-top:0">
-  <div class="eyebrow reveal">How it works for a BPO</div>
-  <h2 class="h2 reveal">One deployment. Every client kept apart.</h2>
-  <p class="sub reveal">In BPO mode each client is its own organisation inside PolyglotCX. Your platform team works across all of them; each client&rsquo;s own users see only their organisation, and requests across clients are blocked at the API, not just hidden in the interface.</p>
+<section class="wrap">
+  <h2 class="h2">One deployment. Every client kept apart.</h2>
+  <p class="sub">In BPO mode each client is its own organisation inside PolyglotCX. Your platform team works across all of them; each client&rsquo;s own users see only their organisation, and requests across clients are blocked at the API, not just hidden in the interface.</p>
   ${cardGrid([
-    { icon: 'building', title: 'An organisation per client', body: 'Each client gets its own queues, agents, people and roles, evaluation settings, retention and agent sign-ins. A client admin manages their own settings and sees their own reports.' },
-    { icon: 'clipboard', title: 'The client&rsquo;s scorecard, not yours', body: 'Import each client&rsquo;s existing form from PDF, Word or text, keep it client-specific with its version history, or share one global scorecard across clients that use the same standard.' },
-    { icon: 'folder', title: 'Campaigns as lines of business', body: 'Each queue gets its own call and chat/email scorecards and analysis modules, so a sales campaign and a service campaign for the same client are scored on different terms.' },
-    { icon: 'lock', title: 'Per-client data governance', body: 'Per-client usage quotas and cost tracking, a client&rsquo;s own AI key (BYOK, encrypted at rest), and AI model and speech engine chosen per client.' },
-    { icon: 'globe', title: 'Every language the client serves', body: '40+ languages auto-detected, code-switching included, with custom vocabulary per client and per queue for product names and plan names.' },
-    { icon: 'plug', title: 'Whatever telephony the client runs', body: 'Amazon Connect, Genesys Cloud CX, Twilio, NICE CXone, Five9, Dynamics 365 Contact Center and SIPREC, set up per organisation, so each client&rsquo;s calls land in the right place.' },
+    { title: 'An organisation per client', body: 'Each client gets its own queues, agents, people and roles, evaluation settings, retention and agent sign-ins. A client admin manages their own settings and sees their own reports.' },
+    { title: 'The client&rsquo;s scorecard, not yours', body: 'Import each client&rsquo;s existing form from PDF, Word or text, keep it client-specific with its version history, or share one global scorecard across clients that use the same standard.' },
+    { title: 'Campaigns as lines of business', body: 'Each queue gets its own call and chat/email scorecards and analysis modules, so a sales campaign and a service campaign for the same client are scored on different terms.' },
+    { title: 'Per-client data governance', body: 'Per-client usage quotas and cost tracking, a client&rsquo;s own AI key (BYOK, encrypted at rest), and AI model and speech engine chosen per client.' },
+    { title: 'Every language the client serves', body: '40+ languages auto-detected, code-switching included, with custom vocabulary per client and per queue for product names and plan names.' },
+    { title: 'Whatever telephony the client runs', body: 'Amazon Connect, Genesys Cloud CX, Twilio, NICE CXone, Five9, Dynamics 365 Contact Center and SIPREC, set up per organisation, so each client&rsquo;s calls land in the right place.' },
   ], 3)}
 </section>
-<section class="wrap" style="padding-top:0">
-  <div class="eyebrow reveal">Defending quality SLAs</div>
-  <h2 class="h2 reveal">Numbers a client will accept</h2>
+<section class="wrap">
+  <h2 class="h2">Numbers a client will accept</h2>
   ${vlist([
     '<b>100% coverage</b> &mdash; every call, chat and email scored against the client&rsquo;s scorecard, not just a small sample',
     '<b>Evidence in every evaluation</b> &mdash; a justification and transcript quote per criterion, checked against the transcript',
@@ -924,19 +866,18 @@ const SOLUTION_PAGES = {
     '<b>Everything logged</b> &mdash; rule triggers, redactions, calibrations, disputes and token usage, kept for at least 180 days',
   ])}
 </section>
-<section class="wrap" style="padding-top:0">
-  <div class="eyebrow reveal">Rollout</div>
-  <h2 class="h2 reveal">Start with one client campaign</h2>
-  <p class="sub reveal">Connect one campaign&rsquo;s recordings, import its scorecard, score 100% of its calls and calibrate against your QA team for a week. Then show the client full-coverage results before you scale to the next. Our guide to <a href="/resources/ai-quality-assurance-for-bpos-india/" style="color:var(--blue)">AI QA for BPOs</a> has a 30-day plan, and <a href="/services/managed-services/" style="color:var(--blue)">Managed Services</a> can run calibration and reporting for you.</p>
+<section class="wrap">
+  <h2 class="h2">Start with one client campaign</h2>
+  <p class="sub">Connect one campaign&rsquo;s recordings, import its scorecard, score 100% of its calls and calibrate against your QA team for a week. Then show the client full-coverage results before you scale to the next. Our guide to <a href="/resources/ai-quality-assurance-for-bpos-india/">AI QA for BPOs</a> has a 30-day plan, and <a href="/services/managed-services/">Managed Services</a> can run calibration and reporting for you.</p>
 </section>
-${bpoFaq.html ? `<section class="wrap" style="padding-top:0"><div class="eyebrow reveal">BPO questions</div><h2 class="h2 reveal">What BPOs ask us</h2>${bpoFaq.html}</section>` : ''}`,
+${bpoFaq.html ? `<section class="wrap"><h2 class="h2">What BPOs ask us</h2>${bpoFaq.html}</section>` : ''}`,
     faqJsonLd: () => bpoFaq.jsonLd,
   },
   'enterprise': {
     audience: 'enterprises',
     title: 'Enterprise Contact Center AI Software | PolyglotCX',
     description: 'Enterprise contact center AI with SSO, MFA, role-based access, a full access audit, per-organisation retention and PII redaction before any AI model.',
-    h1: 'Enterprise contact center AI, <span class="gr">governed properly</span>',
+    h1: 'Enterprise contact center AI, <span class="hl">governed properly</span>',
     lead: 'One security and governance model across quality management, the softphone and the agent workspace. Built for regulated industries and multi-region rollouts.',
     values: [
       '<b>MFA + per-tenant OIDC SSO</b> and role-based access with queue scoping',
@@ -948,18 +889,16 @@ ${bpoFaq.html ? `<section class="wrap" style="padding-top:0"><div class="eyebrow
     ],
     products: ['ai-quality-management', 'softphone', 'agent-desktop'],
     extra: `
-<section class="wrap" style="padding-top:0">
-  <div class="eyebrow reveal">Identity and access</div>
-  <h2 class="h2 reveal">The right people, and only them</h2>
+<section class="wrap">
+  <h2 class="h2">The right people, and only them</h2>
   ${cardGrid([
-    { icon: 'lock', title: 'Single sign-on per organisation', body: 'OpenID Connect with Microsoft Entra ID, Okta, Google Workspace or any OIDC provider, set up per organisation. Password sign-in can be switched off for that organisation&rsquo;s users.' },
-    { icon: 'shield', title: 'Two-step sign-in', body: 'An authenticator app is required for admins by default and available to everyone else, with one-time recovery codes. Repeated wrong passwords lock the account.' },
-    { icon: 'users', title: 'Roles that separate duties', body: 'Agents see only their own evaluations. Supervisors work their own queues, QA managers the whole organisation. Admins configure and read everything but cannot change a score.' },
+    { title: 'Single sign-on per organisation', body: 'OpenID Connect with Microsoft Entra ID, Okta, Google Workspace or any OIDC provider, set up per organisation. Password sign-in can be switched off for that organisation&rsquo;s users.' },
+    { title: 'Two-step sign-in', body: 'An authenticator app is required for admins by default and available to everyone else, with one-time recovery codes. Repeated wrong passwords lock the account.' },
+    { title: 'Roles that separate duties', body: 'Agents see only their own evaluations. Supervisors work their own queues, QA managers the whole organisation. Admins configure and read everything but cannot change a score.' },
   ], 3)}
 </section>
-<section class="wrap" style="padding-top:0">
-  <div class="eyebrow reveal">Data protection</div>
-  <h2 class="h2 reveal">Personal data handled with care at every step</h2>
+<section class="wrap">
+  <h2 class="h2">Personal data handled with care at every step</h2>
   ${vlist([
     '<b>Redaction before AI</b> &mdash; cards, codes and government IDs always, plus your organisation&rsquo;s policy, including digits and names in Indian scripts',
     '<b>Recordings muted too</b> &mdash; every redacted word is silenced in the stored recording, and raw audio is encrypted until it has been muted',
@@ -969,20 +908,19 @@ ${bpoFaq.html ? `<section class="wrap" style="padding-top:0"><div class="eyebrow
     '<b>AI guardrails</b> &mdash; conversations are treated as data, not instructions; attempts to instruct the AI send the evaluation to a person',
   ])}
 </section>
-<section class="wrap" style="padding-top:0">
-  <div class="eyebrow reveal">Audit and deployment</div>
-  <h2 class="h2 reveal">Evidence for your auditors</h2>
-  <p class="sub reveal">Every change, every sign-in and every read of sensitive data &mdash; viewing a transcript, playing a recording &mdash; is written to the audit log with user, role, organisation, action and time. The audit log is kept for at least 180 days, and every entry is also written to an append-only copy the application cannot change.</p>
-  <p class="sub reveal" style="margin-top:14px">For regulated organisations, PolyglotCX can run as a dedicated deployment in your own AWS account and region, with encrypted storage, off-server backups and alarms. AI scoring uses a cloud AI service, and transcripts are redacted before they are sent; talk to us about where AI processing runs for your deployment.</p>
+<section class="wrap">
+  <h2 class="h2">Evidence for your auditors</h2>
+  <p class="sub">Every change, every sign-in and every read of sensitive data &mdash; viewing a transcript, playing a recording &mdash; is written to the audit log with user, role, organisation, action and time. The audit log is kept for at least 180 days, and every entry is also written to an append-only copy the application cannot change.</p>
+  <p class="sub">For regulated organisations, PolyglotCX can run as a dedicated deployment in your own AWS account and region, with encrypted storage, off-server backups and alarms. AI scoring uses a cloud AI service, and transcripts are redacted before they are sent; talk to us about where AI processing runs for your deployment.</p>
 </section>
-<section class="wrap" style="padding-top:0"><div class="eyebrow reveal">Enterprise questions</div><h2 class="h2 reveal">What security teams ask us</h2>${entFaq.html}</section>`,
+<section class="wrap"><h2 class="h2">What security teams ask us</h2>${entFaq.html}</section>`,
     faqJsonLd: () => entFaq.jsonLd,
   },
   'government': {
     audience: 'government &amp; public sector teams',
     title: 'Government & Public Sector Contact Center AI | PolyglotCX',
     description: 'Multilingual, auditable contact center AI for government: transparent scoring, PII redaction, consent records and a full access audit.',
-    h1: 'Public service that <span class="gr">speaks every language</span>',
+    h1: 'Public service that <span class="hl">speaks every language</span>',
     lead: 'Citizen contact centers handle many languages and high scrutiny. PolyglotCX brings multilingual analytics, transparent evidence-backed scoring and a full audit trail &mdash; with PII protection built in and deployment in the region you need.',
     values: [
       '<b>Auto language detection</b> and code-switching for real citizen calls',
@@ -994,18 +932,17 @@ ${bpoFaq.html ? `<section class="wrap" style="padding-top:0"><div class="eyebrow
     ],
     products: ['ai-quality-management', 'agent-desktop'],
     extra: `
-<section class="wrap" style="padding-top:0">
-  <div class="eyebrow reveal">Serving every citizen</div>
-  <h2 class="h2 reveal">Quality you can show, in every language</h2>
+${languageSection()}
+<section class="wrap">
+  <h2 class="h2">Quality you can show, in every language</h2>
   ${cardGrid([
-    { icon: 'globe', title: 'Citizens&rsquo; languages, not just English', body: '40+ languages detected automatically, including calls that mix languages. For India, Sarvam can be chosen as the speech engine for the 22 scheduled languages.' },
-    { icon: 'lock', title: 'Redaction that understands Indian scripts', body: 'Government IDs and card numbers are always removed before AI, including digits written in Indian scripts or spoken as words, and names given after cues such as &ldquo;मेरा नाम&rdquo;.' },
-    { icon: 'monitor', title: 'Bots and IVRs held to a standard', body: 'Self-service lines are scored on their own scorecards, with containment, hand-off reasons and failed intents, so citizens who cannot use them are visible.' },
+    { title: 'Citizens&rsquo; languages, not just English', body: '40+ languages detected automatically, including calls that mix languages. For India, Sarvam can be chosen as the speech engine for the 22 scheduled languages.' },
+    { title: 'Redaction that understands Indian scripts', body: 'Government IDs and card numbers are always removed before AI, including digits written in Indian scripts or spoken as words, and names given after cues such as &ldquo;मेरा नाम&rdquo;.' },
+    { title: 'Bots and IVRs held to a standard', body: 'Self-service lines are scored on their own scorecards, with containment, hand-off reasons and failed intents, so citizens who cannot use them are visible.' },
   ], 3)}
 </section>
-<section class="wrap" style="padding-top:0">
-  <div class="eyebrow reveal">Accountability</div>
-  <h2 class="h2 reveal">Every decision can be explained</h2>
+<section class="wrap">
+  <h2 class="h2">Every decision can be explained</h2>
   ${vlist([
     '<b>Scores with evidence</b> &mdash; every criterion carries a justification and a transcript quote, checked against the transcript',
     '<b>Consent on record</b> &mdash; each voice call records how the caller was told about recording; calls where they declined go to a person',
@@ -1014,9 +951,9 @@ ${bpoFaq.html ? `<section class="wrap" style="padding-top:0"><div class="eyebrow
     '<b>Retention you control</b> &mdash; set how long recordings, transcripts and records are kept, and lock it so local admins cannot change it',
     '<b>Plain reporting</b> &mdash; search and export evaluations, outcome reports by queue, and a disputes report with decision times',
   ])}
-  <p class="sub reveal" style="margin-top:24px">PolyglotCX can run as a dedicated deployment in your own cloud account and region. AI scoring uses a cloud AI service, and transcripts are redacted before they are sent; talk to us about AI processing location requirements for your programme.</p>
+  <p class="sub after">PolyglotCX can run as a dedicated deployment in your own cloud account and region. AI scoring uses a cloud AI service, and transcripts are redacted before they are sent; talk to us about AI processing location requirements for your programme.</p>
 </section>
-<section class="wrap" style="padding-top:0"><div class="eyebrow reveal">Public sector questions</div><h2 class="h2 reveal">What public bodies ask us</h2>${govFaq.html}</section>`,
+<section class="wrap"><h2 class="h2">What public bodies ask us</h2>${govFaq.html}</section>`,
     faqJsonLd: () => govFaq.jsonLd,
   },
 };
@@ -1031,18 +968,16 @@ function solutionPage(slug) {
     breadcrumbs: bc({ name: 'Home', href: '/' }, { name: 'Solutions', href: '/solutions/' }, { name: s.name }),
     jsonLd: [webPageJsonLd({ name: d.title, description: d.description, url: `/solutions/${slug}/` }), ...(d.faqJsonLd ? [d.faqJsonLd()] : [])],
     body: `
-${phero({ eyebrow: `Solutions &middot; ${s.name}`, h1: d.h1, lead: d.lead, extra: `<div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:24px"><a class="btn-xl primary" href="/contact/">Book a Demo &rarr;</a><a class="btn-xl outline" href="/products/">Explore the platform</a></div>` })}
+${phero({ h1: d.h1, lead: d.lead, extra: `<div class="acts"><a class="btn-xl primary" href="/contact/">Book a demo</a><a class="btn-xl outline" href="/products/">Explore the platform</a></div>` })}
 <section class="wrap">
-  <div class="eyebrow reveal">Why PolyglotCX</div>
-  <h2 class="h2 reveal">What ${d.audience} get from the platform</h2>
+  <h2 class="h2">What ${d.audience} get from the platform</h2>
   ${vlist(d.values)}
 </section>
-<section class="wrap" style="padding-top:0">
-  <div class="eyebrow reveal">Products in this solution</div>
-  <h2 class="h2 reveal">Where to start</h2>
+<section class="wrap">
+  <h2 class="h2">Where to start</h2>
   ${cardGrid(d.products.map((ps) => {
     const p = PRODUCTS.find((x) => x.slug === ps);
-    return { icon: PRODUCT_ICON[ps], title: `${p.name} <span style="font-weight:400;color:var(--w45);font-size:12px">&middot; ${statusLabel(p.status)}</span>`, body: PRODUCT_LONG[ps], link: ['Learn more', `/products/${ps}/`] };
+    return { title: `${p.name} <span class="st">${statusLabel(p.status)}</span>`, body: PRODUCT_LONG[ps], link: ['Learn more', `/products/${ps}/`] };
   }), 3)}
 </section>${d.extra ? '\n' + d.extra : ''}
 ${ctaBand({ h2: `See PolyglotCX for ${d.audience}`, p: 'A 30-minute session mapped to your environment, your telephony and your reporting.' })}
@@ -1057,19 +992,19 @@ const solutionsHub = {
   breadcrumbs: bc({ name: 'Home', href: '/' }, { name: 'Solutions' }),
   jsonLd: [webPageJsonLd({ name: 'PolyglotCX Solutions', description: 'Contact center solutions by team and sector.', url: '/solutions/' })],
   body: `
-${phero({ eyebrow: 'Solutions', h1: 'Contact center solutions, <span class="gr">by team and sector</span>', lead: 'The same platform, framed around the outcomes each kind of organisation needs &mdash; from quality coverage in an enterprise contact center to multi-client reporting in a BPO.' })}
+${phero({ h1: 'Contact center solutions, <span class="hl">by team and sector</span>', lead: 'The same platform, framed around the outcomes each kind of organisation needs &mdash; from quality coverage in an enterprise contact center to multi-client reporting in a BPO.' })}
 <section class="wrap">
-  ${cardGrid(SOLUTIONS.map((s) => ({ icon: SOLUTION_ICON[s.slug], title: s.name, body: s.desc, link: ['See the solution', `/solutions/${s.slug}/`] })), 2)}
-  <div class="mg-band reveal" style="margin-top:44px">
+  ${solutionTiles()}
+  <div class="mg-band">
     <div>
-      <h2 class="h2" style="font-size:clamp(20px,2.4vw,30px)">Need help getting there? <span class="bl">Services</span></h2>
-      <p class="sub" style="margin-top:14px"><a href="/services/professional-services/" style="color:var(--blue)">Professional Services</a> plans and delivers the transformation; <a href="/services/managed-services/" style="color:var(--blue)">Managed Services</a> runs your quality operations once it is live &mdash; calibration, reporting and compliance escalation.</p>
-      <div style="margin-top:22px"><a class="btn-xl primary" href="/services/" style="padding:13px 26px;font-size:15px">Explore services &rarr;</a></div>
+      <h2 class="h3">Need help getting there? Services</h2>
+      <p class="sub"><a href="/services/professional-services/">Professional Services</a> plans and delivers the transformation; <a href="/services/managed-services/">Managed Services</a> runs your quality operations once it is live &mdash; calibration, reporting and compliance escalation.</p>
+      <div class="acts"><a class="btn-xl primary" href="/services/">Explore services</a></div>
     </div>
-    <div style="display:flex;flex-direction:column;gap:12px">
-      <div class="roi-card"><span class="rl">Time to first scored call</span><span class="rv" style="font-size:20px;color:var(--blue)">&lt; 1 week</span></div>
-      <div class="roi-card"><span class="rl">Calibration cadence</span><span class="rv" style="font-size:20px">Weekly</span></div>
-      <div class="roi-card"><span class="rl">Compliance escalation SLA</span><span class="rv" style="font-size:20px;color:var(--green-ink)">Same day</span></div>
+    <div>
+      <div class="roi-card"><span class="rl">Time to first scored call</span><span class="rv">&lt; 1 week</span></div>
+      <div class="roi-card"><span class="rl">Calibration cadence</span><span class="rv">Weekly</span></div>
+      <div class="roi-card"><span class="rl">Compliance escalation SLA</span><span class="rv">Same day</span></div>
     </div>
   </div>
 </section>
@@ -1083,7 +1018,7 @@ const INTEGRATION_PAGES = {
   'amazon-connect': {
     title: 'Amazon Connect Integration for AI QA | PolyglotCX',
     description: 'Integrate Amazon Connect with PolyglotCX: CTR event ingestion and S3 recording pickup for automated quality management, speech analytics and AI call scoring.',
-    h1: 'PolyglotCX for <span class="gr">Amazon Connect</span>',
+    h1: 'PolyglotCX for <span class="hl">Amazon Connect</span>',
     lead: 'Calls land in PolyglotCX the moment Amazon Connect writes them &mdash; agent ID, queue and metadata included &mdash; and flow straight into the AI Quality Management pipeline.',
     supported: [
       ['Contact Trace Record events', 'Connect posts CTR events to PolyglotCX as calls complete, carrying agent, queue and disposition metadata.'],
@@ -1095,7 +1030,7 @@ const INTEGRATION_PAGES = {
   'genesys-cloud': {
     title: 'Genesys Cloud Integration for AI QA | PolyglotCX',
     description: 'Connect Genesys Cloud CX to PolyglotCX: collect finished calls with agent, queue and bot details over the API, or stream audio with AudioHook.',
-    h1: 'PolyglotCX for <span class="gr">Genesys Cloud CX</span>',
+    h1: 'PolyglotCX for <span class="hl">Genesys Cloud CX</span>',
     lead: 'Two ways in: a native connector that collects finished calls and recordings with their agent, queue and bot details, or AudioHook v2 streaming. Either way, every call is transcribed, redacted and scored with evidence.',
     supported: [
       ['Genesys Cloud API connector', 'Collects finished voice conversations and their recordings using an OAuth client, with the agent, the queue and, when no person joined, the bot or IVR flow. Filter by queue and choose your Genesys region.'],
@@ -1107,7 +1042,7 @@ const INTEGRATION_PAGES = {
   'twilio': {
     title: 'Twilio Recording Integration for AI QA | PolyglotCX',
     description: 'Integrate Twilio with PolyglotCX: signature-validated recording callbacks feeding automated quality management, AI call scoring and speech analytics.',
-    h1: 'PolyglotCX for <span class="gr">Twilio</span>',
+    h1: 'PolyglotCX for <span class="hl">Twilio</span>',
     lead: 'Recordings flow into PolyglotCX as they complete, via a signature-validated RecordingStatusCallback &mdash; no polling, and failed downloads are retried.',
     supported: [
       ['RecordingStatusCallback', 'Twilio calls a PolyglotCX webhook when each recording is ready; the file is fetched and queued.'],
@@ -1130,17 +1065,15 @@ function integrationPage(slug) {
     breadcrumbs: bc({ name: 'Home', href: '/' }, { name: 'Integrations', href: '/integrations/' }, { name: it.name }),
     jsonLd: [webPageJsonLd({ name: d.title, description: d.description, url: `/integrations/${slug}/` })],
     body: `
-${phero({ eyebrow: `Integrations &middot; ${it.name}`, h1: d.h1, lead: d.lead, extra: `<div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:24px"><a class="btn-xl primary" href="/contact/">Talk to an architect &rarr;</a><a class="btn-xl outline" href="/products/ai-quality-management/">See AI Quality Management</a></div>` })}
+${phero({ h1: d.h1, lead: d.lead, extra: `<div class="acts"><a class="btn-xl primary" href="/contact/">Talk to an architect</a><a class="btn-xl outline" href="/products/ai-quality-management/">See AI Quality Management</a></div>` })}
 <section class="wrap">
-  <div class="eyebrow reveal">Supported today</div>
-  <h2 class="h2 reveal">How the ${it.name} integration works</h2>
-  ${cardGrid(d.supported.map(([t, b], i) => ({ icon: ['plug', 'link', 'refresh'][i] || 'plug', title: t, body: b })), 3)}
-  ${INTEGRATION_GUIDE[slug] ? `<p class="sub reveal" style="margin-top:22px">Step by step: <a href="/resources/${INTEGRATION_GUIDE[slug]}/" style="color:var(--blue)">read the ${it.name} QA setup guide &rarr;</a></p>` : ''}
-  <div class="roadmap-note reveal"><b>On the roadmap:</b> ${d.roadmap} Follow the <a href="/products/softphone/">softphone</a> and <a href="/products/agent-desktop/">agent workspace</a> for progress.</div>
+  <h2 class="h2">How the ${it.name} integration works</h2>
+  ${cardGrid(d.supported.map(([t, b], i) => ({ title: t, body: b })), 3)}
+  ${INTEGRATION_GUIDE[slug] ? `<p class="sub after">Step by step: <a href="/resources/${INTEGRATION_GUIDE[slug]}/">read the ${it.name} QA setup guide</a></p>` : ''}
+  <div class="roadmap-note"><b>On the roadmap:</b> ${d.roadmap} Follow the <a href="/products/softphone/">softphone</a> and <a href="/products/agent-desktop/">agent workspace</a> for progress.</div>
 </section>
-<section class="wrap" style="padding-top:0">
-  <div class="eyebrow reveal">What you get</div>
-  <h2 class="h2 reveal">Every call, scored and structured</h2>
+<section class="wrap">
+  <h2 class="h2">Every call, scored and structured</h2>
   ${vlist([
     '<b>100% QA coverage</b> — every ' + it.name + ' call evaluated against your scorecard',
     '<b>Multilingual transcription</b> with auto language detection and custom vocabulary',
@@ -1162,37 +1095,37 @@ const integrationsHub = {
   breadcrumbs: bc({ name: 'Home', href: '/' }, { name: 'Integrations' }),
   jsonLd: [webPageJsonLd({ name: 'PolyglotCX Integrations', description: 'Contact center telephony and event-stream integrations.', url: '/integrations/' })],
   body: `
-${phero({ eyebrow: 'Integrations', h1: 'Works with the stack <span class="gr">you already run</span>', lead: 'Native contact-center connectors, streaming and file ingestion, and CRM write-back &mdash; one unified pipeline. Every source is validated, deduplicated by content hash and processed identically &mdash; safe for retries, safe for scale.' })}
+${phero({ h1: 'Works with the stack <span class="hl">you already run</span>', lead: 'Native contact-center connectors, streaming and file ingestion, and CRM write-back &mdash; one unified pipeline. Every source is validated, deduplicated by content hash and processed identically &mdash; safe for retries, safe for scale.' })}
 <section class="wrap">
-  <div class="eyebrow reveal">CCaaS &amp; telephony</div>
+  <h2 class="h2">CCaaS &amp; telephony</h2>
   ${cardGrid([
-    { icon: 'cloud', title: 'Amazon Connect', body: 'CTR event integration plus S3 recording pickup. Calls land the moment Connect writes them.', tags: ['CTR + S3 events', 'API key auth'], link: ['Amazon Connect integration', '/integrations/amazon-connect/'] },
-    { icon: 'globe', title: 'Genesys Cloud CX', body: 'Two ways in: a native connector that collects finished calls with agent, queue and bot details, or AudioHook v2 streaming, secured by an API key and optionally limited to your organisation ID.', tags: ['native connector', 'AudioHook v2'], link: ['Genesys Cloud integration', '/integrations/genesys-cloud/'] },
-    { icon: 'phone', title: 'Twilio', body: 'RecordingStatusCallback with full signature validation. Callbacks are answered at once and recordings downloaded in the background, with failed downloads retried for about two and a half hours.', tags: ['signature verified', 'retried downloads'], link: ['Twilio integration', '/integrations/twilio/'] },
-    { icon: 'headset', title: 'NICE CXone', body: 'Native connector that syncs contacts and their recordings from CXone into the pipeline on a schedule.', tags: ['native connector'] },
-    { icon: 'folder', title: 'Five9', body: 'Native connector that collects Five9 recordings and call data over SFTP.', tags: ['native connector', 'SFTP'] },
-    { icon: 'building', title: 'Dynamics 365 Contact Center', body: 'Native connector for conversations handled in Microsoft Dynamics 365 Contact Center.', tags: ['native connector'] },
-    { icon: 'plug', title: 'SIPREC (RFC 7866)', body: 'Standards-based session recording from Cisco Unified CM, Avaya Communication Manager, Asterisk and FreeSWITCH. HMAC-SHA256 secured.', tags: ['Cisco · Avaya · Asterisk', 'HMAC'] },
-    { icon: 'refresh', title: 'Kafka Connect / Kinesis Firehose', body: 'Stream recordings at scale through your existing event backbone. SHA-256 dedup makes retries idempotent.', tags: ['idempotent', 'HMAC'] },
-    { icon: 'database', title: 'S3 / Directory watchers', body: 'Point PolyglotCX at a bucket or a folder. New recordings are picked up automatically.', tags: ['auto-poll', 'backfill'] },
+    { title: 'Amazon Connect', body: 'CTR event integration plus S3 recording pickup. Calls land the moment Connect writes them.', tags: ['CTR + S3 events', 'API key auth'], link: ['Amazon Connect integration', '/integrations/amazon-connect/'] },
+    { title: 'Genesys Cloud CX', body: 'Two ways in: a native connector that collects finished calls with agent, queue and bot details, or AudioHook v2 streaming, secured by an API key and optionally limited to your organisation ID.', tags: ['native connector', 'AudioHook v2'], link: ['Genesys Cloud integration', '/integrations/genesys-cloud/'] },
+    { title: 'Twilio', body: 'RecordingStatusCallback with full signature validation. Callbacks are answered at once and recordings downloaded in the background, with failed downloads retried for about two and a half hours.', tags: ['signature verified', 'retried downloads'], link: ['Twilio integration', '/integrations/twilio/'] },
+    { title: 'NICE CXone', body: 'Native connector that syncs contacts and their recordings from CXone into the pipeline on a schedule.', tags: ['native connector'] },
+    { title: 'Five9', body: 'Native connector that collects Five9 recordings and call data over SFTP.', tags: ['native connector', 'SFTP'] },
+    { title: 'Dynamics 365 Contact Center', body: 'Native connector for conversations handled in Microsoft Dynamics 365 Contact Center.', tags: ['native connector'] },
+    { title: 'SIPREC (RFC 7866)', body: 'Standards-based session recording from Cisco Unified CM, Avaya Communication Manager, Asterisk and FreeSWITCH. HMAC-SHA256 secured.', tags: ['Cisco · Avaya · Asterisk', 'HMAC'] },
+    { title: 'Kafka Connect / Kinesis Firehose', body: 'Stream recordings at scale through your existing event backbone. SHA-256 dedup makes retries idempotent.', tags: ['idempotent', 'HMAC'] },
+    { title: 'S3 / Directory watchers', body: 'Point PolyglotCX at a bucket or a folder. New recordings are picked up automatically.', tags: ['auto-poll', 'backfill'] },
   ], 3)}
-  <div class="eyebrow reveal" style="margin-top:60px">CRM &amp; helpdesk</div>
-  <p class="sub reveal">Link each evaluated conversation to its case and, optionally, write a private QA note back &mdash; only once the score is final, labelled as AI or reviewed.</p>
+  <h2 class="h2">CRM &amp; helpdesk</h2>
+  <p class="sub">Link each evaluated conversation to its case and, optionally, write a private QA note back &mdash; only once the score is final, labelled as AI or reviewed.</p>
   <div class="plat-strip">
-    <div class="plat-c reveal"><div class="pn">Salesforce</div><div class="pd">Service Cloud</div></div>
-    <div class="plat-c reveal"><div class="pn">Dynamics 365</div><div class="pd">Customer Service</div></div>
-    <div class="plat-c reveal"><div class="pn">ServiceNow</div><div class="pd">CSM</div></div>
-    <div class="plat-c reveal"><div class="pn">Zendesk</div><div class="pd">Support</div></div>
-    <div class="plat-c reveal"><div class="pn">Freshdesk</div><div class="pd">tickets</div></div>
-    <div class="plat-c reveal"><div class="pn">Zoho Desk</div><div class="pd">in testing</div></div>
-    <div class="plat-c reveal"><div class="pn">HubSpot</div><div class="pd">Service Hub &middot; in testing</div></div>
-    <div class="plat-c reveal"><div class="pn">+ Kafka events</div><div class="pd">your BI &amp; alerting</div></div>
+    <div class="plat-c"><div class="pn">Salesforce</div><div class="pd">Service Cloud</div></div>
+    <div class="plat-c"><div class="pn">Dynamics 365</div><div class="pd">Customer Service</div></div>
+    <div class="plat-c"><div class="pn">ServiceNow</div><div class="pd">CSM</div></div>
+    <div class="plat-c"><div class="pn">Zendesk</div><div class="pd">Support</div></div>
+    <div class="plat-c"><div class="pn">Freshdesk</div><div class="pd">tickets</div></div>
+    <div class="plat-c"><div class="pn">Zoho Desk</div><div class="pd">in testing</div></div>
+    <div class="plat-c"><div class="pn">HubSpot</div><div class="pd">Service Hub &middot; in testing</div></div>
+    <div class="plat-c"><div class="pn">+ Kafka events</div><div class="pd">your BI &amp; alerting</div></div>
   </div>
-  <div class="eyebrow reveal" style="margin-top:60px">Developer-first</div>
+  <h2 class="h2">Developer-first</h2>
   ${cardGrid([
-    { icon: 'upload', title: 'REST API + drag &amp; drop', body: 'POST a multipart file or drop it in the browser. WAV, MP3, M4A, OGG, FLAC, WebM, MP4, MOV — validated by magic bytes.' },
-    { icon: 'signal', title: 'WebSocket streaming', body: 'Push live audio over an API-key-authenticated socket for near-real-time processing.' },
-    { icon: 'link', title: 'Results out via Kafka', body: 'Every processed call publishes a structured JSON event — call ID, language, ticket, summaries, evaluation.' },
+    { title: 'REST API + drag &amp; drop', body: 'POST a multipart file or drop it in the browser. WAV, MP3, M4A, OGG, FLAC, WebM, MP4, MOV — validated by magic bytes.' },
+    { title: 'WebSocket streaming', body: 'Push live audio over an API-key-authenticated socket for near-real-time processing.' },
+    { title: 'Results out via Kafka', body: 'Every processed call publishes a structured JSON event — call ID, language, ticket, summaries, evaluation.' },
   ], 3)}
 </section>
 ${ctaBand({ h2: 'Don&rsquo;t see your platform?', p: 'If it can produce an audio file or a webhook, we can ingest it. Tell us what you run.', cta: ['Talk to an architect', '/contact/'] })}
@@ -1200,8 +1133,6 @@ ${ctaBand({ h2: 'Don&rsquo;t see your platform?', p: 'If it can produce an audio
 };
 
 /* ═════════════════ SERVICES ═════════════════ */
-
-const SERVICE_ICON = { 'professional-services': 'settings', 'managed-services': 'headset' };
 
 const servicesHub = {
   path: '/services/',
@@ -1211,25 +1142,24 @@ const servicesHub = {
   jsonLd: [webPageJsonLd({ name: 'PolyglotCX Services', description: 'Professional Services and Managed Services for the contact center.', url: '/services/' })],
   body: `
 ${phero({
-  eyebrow: 'Services',
-  h1: 'Get to value faster &mdash; <span class="gr">with people who have run contact centers</span>',
+  h1: 'Get to value faster &mdash; <span class="hl">with people who have run contact centers</span>',
   lead: 'Software is half the job. PolyglotCX offers <b>Professional Services</b> to plan and deliver a contact center transformation, and <b>Managed Services</b> to run your quality operations once it is live.',
 })}
 <section class="wrap">
   ${cardGrid(SERVICES.map((s) => ({
-    icon: SERVICE_ICON[s.slug], title: s.name, body: s.desc,
+    title: s.name, body: s.desc,
     link: ['Learn more', `/services/${s.slug}/`],
   })), 2)}
-  <div class="mg-band reveal" style="margin-top:44px">
+  <div class="mg-band">
     <div>
-      <h2 class="h2" style="font-size:clamp(20px,2.4vw,30px)">Built by CCaaS practitioners, <span class="bl">not just software engineers</span></h2>
-      <p class="sub" style="margin-top:14px">Our founding architects have delivered CCaaS and AI programmes for banks, insurers, telcos and public sector across Asia. We know what a QA week actually looks like &mdash; and what supervisors will and won&rsquo;t adopt.</p>
-      <div style="margin-top:22px"><a class="btn-xl primary" href="/contact/" style="padding:13px 26px;font-size:15px">Scope an engagement &rarr;</a></div>
+      <h2 class="h3">Built by CCaaS practitioners, not just software engineers</h2>
+      <p class="sub">Our founding architects have delivered CCaaS and AI programmes for banks, insurers, telcos and public sector across Asia. We know what a QA week actually looks like &mdash; and what supervisors will and won&rsquo;t adopt.</p>
+      <div class="acts"><a class="btn-xl primary" href="/contact/">Scope an engagement</a></div>
     </div>
-    <div style="display:flex;flex-direction:column;gap:12px">
-      <div class="roi-card"><span class="rl">Time to first scored call</span><span class="rv" style="font-size:20px;color:var(--blue)">&lt; 1 week</span></div>
-      <div class="roi-card"><span class="rl">Calibration cadence</span><span class="rv" style="font-size:20px">Weekly</span></div>
-      <div class="roi-card"><span class="rl">Compliance escalation SLA</span><span class="rv" style="font-size:20px;color:var(--green-ink)">Same day</span></div>
+    <div>
+      <div class="roi-card"><span class="rl">Time to first scored call</span><span class="rv">&lt; 1 week</span></div>
+      <div class="roi-card"><span class="rl">Calibration cadence</span><span class="rv">Weekly</span></div>
+      <div class="roi-card"><span class="rl">Compliance escalation SLA</span><span class="rv">Same day</span></div>
     </div>
   </div>
 </section>
@@ -1256,26 +1186,23 @@ const professionalServices = {
   ],
   body: `
 ${phero({
-  eyebrow: 'Professional Services',
-  h1: 'Contact center <span class="gr">transformation</span>, delivered',
+  h1: 'Contact center <span class="hl">transformation</span>, delivered',
   lead: 'Advisory and delivery for teams modernising their contact center &mdash; from operating model and CCaaS migration through PolyglotCX implementation, integrations and enablement. Run in stages so value lands early.',
-  extra: `<div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:24px"><a class="btn-xl primary" href="/contact/">Scope an engagement &rarr;</a><a class="btn-xl outline" href="/services/managed-services/">See Managed Services</a></div>`,
+  extra: `<div class="acts"><a class="btn-xl primary" href="/contact/">Scope an engagement</a><a class="btn-xl outline" href="/services/managed-services/">See Managed Services</a></div>`,
 })}
 <section class="wrap">
-  <div class="eyebrow reveal">What we do</div>
-  <h2 class="h2 reveal">From strategy to <span class="gr">first scored call</span></h2>
+  <h2 class="h2">From strategy to first scored call</h2>
   ${cardGrid([
-    { icon: 'search', title: 'Assessment &amp; strategy', body: 'Current-state review of your telephony, QA process, tooling and metrics, and a target operating model with a staged roadmap.' },
-    { icon: 'refresh', title: 'CCaaS selection &amp; migration', body: 'Provider-agnostic advice on Amazon Connect, Genesys, Twilio and others &mdash; and hands-on migration support with minimal disruption.' },
-    { icon: 'settings', title: 'Platform implementation', body: 'Stand up PolyglotCX end to end: ingestion, weighted scorecards, the rule engine, custom vocabulary, queues and roles.' },
-    { icon: 'link', title: 'Integration engineering', body: 'Wire PolyglotCX into your CRM, BI warehouse, ticketing and alerting over Kafka, webhooks and APIs.' },
-    { icon: 'academic', title: 'Training &amp; enablement', body: 'Working sessions for QA leads, supervisors and agents so the new process is adopted, not just installed.' },
-    { icon: 'trending-up', title: 'Change management', body: 'Rollout planning, calibration workshops and success metrics to make the transformation stick.' },
+    { title: 'Assessment &amp; strategy', body: 'Current-state review of your telephony, QA process, tooling and metrics, and a target operating model with a staged roadmap.' },
+    { title: 'CCaaS selection &amp; migration', body: 'Provider-agnostic advice on Amazon Connect, Genesys, Twilio and others &mdash; and hands-on migration support with minimal disruption.' },
+    { title: 'Platform implementation', body: 'Stand up PolyglotCX end to end: ingestion, weighted scorecards, the rule engine, custom vocabulary, queues and roles.' },
+    { title: 'Integration engineering', body: 'Wire PolyglotCX into your CRM, BI warehouse, ticketing and alerting over Kafka, webhooks and APIs.' },
+    { title: 'Training &amp; enablement', body: 'Working sessions for QA leads, supervisors and agents so the new process is adopted, not just installed.' },
+    { title: 'Change management', body: 'Rollout planning, calibration workshops and success metrics to make the transformation stick.' },
   ], 3)}
 </section>
-<section class="wrap" style="padding-top:0">
-  <div class="eyebrow reveal">Why PolyglotCX</div>
-  <h2 class="h2 reveal">Practitioners, not a body shop</h2>
+<section class="wrap">
+  <h2 class="h2">Practitioners, not a body shop</h2>
   ${vlist([
     '<b>CCaaS delivery experience</b> across banking, insurance, telco and public sector in Asia',
     '<b>Provider-agnostic</b> &mdash; advice that isn&rsquo;t tied to one telephony vendor',
@@ -1285,9 +1212,8 @@ ${phero({
     '<b>Hand-off to Managed Services</b> if you&rsquo;d rather we keep running it',
   ])}
 </section>
-<section class="wrap" style="padding-top:10px">
-  <div class="eyebrow reveal">Common questions</div>
-  <h2 class="h2 reveal">Professional Services, in short</h2>
+<section class="wrap">
+  <h2 class="h2">Professional Services, in short</h2>
   ${psFaq.html}
 </section>
 ${ctaBand({ h2: 'Plan your transformation with us', p: 'A scoping call on your current stack, quality process and goals &mdash; we&rsquo;ll come back with a staged plan.', cta: ['Scope an engagement', '/contact/'] })}
@@ -1314,37 +1240,34 @@ const managedServices = {
   ],
   body: `
 ${phero({
-  eyebrow: 'Managed Services',
-  h1: 'Your quality function, <span class="gr">run for you</span>',
+  h1: 'Your quality function, <span class="hl">run for you</span>',
   lead: 'Don&rsquo;t have a QA team &mdash; or want yours focused on coaching, not scoring? Our specialists operate PolyglotCX on your behalf: calibration, scorecard tuning, weekly insight reports and compliance escalation.',
-  extra: `<div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:24px"><a class="btn-xl primary" href="/contact/">Scope a managed engagement &rarr;</a><a class="btn-xl outline" href="/services/professional-services/">See Professional Services</a></div>`,
+  extra: `<div class="acts"><a class="btn-xl primary" href="/contact/">Scope a managed engagement</a><a class="btn-xl outline" href="/services/professional-services/">See Professional Services</a></div>`,
 })}
 <section class="wrap">
-  <div class="eyebrow reveal">What we operate</div>
-  <h2 class="h2 reveal">QA coverage <span class="gr">without the headcount</span></h2>
+  <h2 class="h2">QA coverage without the headcount</h2>
   ${cardGrid([
-    { icon: 'settings', title: 'Platform operations', body: 'We run ingestion, monitor pipeline health, manage custom vocabulary and keep your scorecards aligned to evolving business rules.' },
-    { icon: 'scale', title: 'Human calibration', body: 'Our QA specialists review AI evaluations weekly, calibrate scores, and tune rule-engine thresholds so auto-approval stays trustworthy.' },
-    { icon: 'clipboard', title: 'Insight reporting', body: 'Weekly executive summaries: agent leaderboards, compliance trends, coaching priorities and root-cause themes across your queues.' },
-    { icon: 'alert', title: 'Compliance watch', body: 'High-severity risks are triaged and escalated to your named contacts within agreed SLAs &mdash; with the evidence quote attached.' },
-    { icon: 'academic', title: 'Coaching program design', body: 'We design and run coaching programs in the Coaching Hub &mdash; enrollment, session cadence and action-item follow-through.' },
-    { icon: 'rocket', title: 'Onboarding &amp; migration', body: 'From telephony connection to first scored call in days. We handle source integration, scorecard build and team training.' },
+    { title: 'Platform operations', body: 'We run ingestion, monitor pipeline health, manage custom vocabulary and keep your scorecards aligned to evolving business rules.' },
+    { title: 'Human calibration', body: 'Our QA specialists review AI evaluations weekly, calibrate scores, and tune rule-engine thresholds so auto-approval stays trustworthy.' },
+    { title: 'Insight reporting', body: 'Weekly executive summaries: agent leaderboards, compliance trends, coaching priorities and root-cause themes across your queues.' },
+    { title: 'Compliance watch', body: 'High-severity risks are triaged and escalated to your named contacts within agreed SLAs &mdash; with the evidence quote attached.' },
+    { title: 'Coaching program design', body: 'We design and run coaching programs in the Coaching Hub &mdash; enrollment, session cadence and action-item follow-through.' },
+    { title: 'Onboarding &amp; migration', body: 'From telephony connection to first scored call in days. We handle source integration, scorecard build and team training.' },
   ], 3)}
-  <div class="mg-band reveal">
+  <div class="mg-band">
     <div>
-      <h2 class="h2" style="font-size:clamp(20px,2.4vw,30px)">Built by architects who designed and ran contact centers &mdash; <span class="bl">not just software</span></h2>
-      <p class="sub" style="margin-top:14px">Our founding architects have delivered CCaaS and AI programmes for banks, insurers, telcos and public sector across Asia. We know what a QA week actually looks like &mdash; and what supervisors will and won&rsquo;t adopt.</p>
+      <h2 class="h3">Built by architects who designed and ran contact centers &mdash; not just software</h2>
+      <p class="sub">Our founding architects have delivered CCaaS and AI programmes for banks, insurers, telcos and public sector across Asia. We know what a QA week actually looks like &mdash; and what supervisors will and won&rsquo;t adopt.</p>
     </div>
-    <div style="display:flex;flex-direction:column;gap:12px">
-      <div class="roi-card"><span class="rl">Time to first scored call</span><span class="rv" style="font-size:20px;color:var(--blue)">&lt; 1 week</span></div>
-      <div class="roi-card"><span class="rl">Calibration cadence</span><span class="rv" style="font-size:20px">Weekly</span></div>
-      <div class="roi-card"><span class="rl">Compliance escalation SLA</span><span class="rv" style="font-size:20px;color:var(--green-ink)">Same day</span></div>
+    <div>
+      <div class="roi-card"><span class="rl">Time to first scored call</span><span class="rv">&lt; 1 week</span></div>
+      <div class="roi-card"><span class="rl">Calibration cadence</span><span class="rv">Weekly</span></div>
+      <div class="roi-card"><span class="rl">Compliance escalation SLA</span><span class="rv">Same day</span></div>
     </div>
   </div>
 </section>
-<section class="wrap" style="padding-top:10px">
-  <div class="eyebrow reveal">Common questions</div>
-  <h2 class="h2 reveal">Managed Services, in short</h2>
+<section class="wrap">
+  <h2 class="h2">Managed Services, in short</h2>
   ${msFaq.html}
 </section>
 ${ctaBand({ h2: 'QA coverage without the headcount', p: 'Tell us your volumes and languages &mdash; we&rsquo;ll scope a managed engagement in one call.', cta: ['Scope a managed engagement', '/contact/'] })}
@@ -1384,30 +1307,27 @@ const resourcesHub = {
   breadcrumbs: bc({ name: 'Home', href: '/' }, { name: 'Resources' }),
   jsonLd: [webPageJsonLd({ name: 'PolyglotCX Resources', description: 'Available AI quality management and coaching capabilities, plus guides on contact center technology.', url: '/resources/' })],
   body: `
-${phero({ eyebrow: 'Resources', h1: 'Learn the <span class="gr">modern contact center</span>', lead: 'Automated AI quality management &mdash; scoring, speech analytics and agent coaching for voice conversations &mdash; is available on the platform today. Our guides cover multilingual and Hinglish QA, QA for BPOs, Amazon Connect and how to choose a vendor.' })}
+${phero({ h1: 'Learn the <span class="hl">modern contact center</span>', lead: 'Automated AI quality management &mdash; scoring, speech analytics and agent coaching for voice conversations &mdash; is available on the platform today. Our guides cover multilingual and Hinglish QA, QA for BPOs, Amazon Connect and how to choose a vendor.' })}
 <section class="wrap">
-  <div class="eyebrow reveal">Available on the platform today</div>
-  <h2 class="h2 reveal">Automated AI QA &amp; coaching &mdash; <span class="gr">live now</span></h2>
-  <p class="sub reveal">These are shipping capabilities of <a href="/products/ai-quality-management/" style="color:var(--blue)">AI Quality Management</a>, not roadmap items. Each links to the details.</p>
+  <h2 class="h2">Automated AI QA &amp; coaching &mdash; live now</h2>
+  <p class="sub">These are shipping capabilities of <a href="/products/ai-quality-management/">AI Quality Management</a>, not roadmap items. Each links to the details.</p>
   <div class="res-grid">
-    ${CAPABILITIES.map(([k, t, d]) => `<a class="res-card is-live reveal" href="/products/ai-quality-management/"><div class="rk">${k}</div><h3>${t}</h3><p>${d}</p><span class="badge-live">Open for pilots</span></a>`).join('')}
+    ${CAPABILITIES.map(([k, t, d]) => `<a class="res-card is-live" href="/products/ai-quality-management/"><div class="rk">${k}</div><h3>${t}</h3><p>${d}</p>${statusPill('live')}</a>`).join('')}
   </div>
 </section>
-<section class="wrap" style="padding-top:0">
-  <div class="eyebrow reveal">Guides</div>
-  <h2 class="h2 reveal">Read now</h2>
+<section class="wrap">
+  <h2 class="h2">Read now</h2>
   <div class="res-grid">
-    ${ARTICLES.map((a) => `<a class="res-card is-live reveal" href="/resources/${a.slug}/"><div class="rk">${a.kicker}</div><h3>${a.h1.replace(/<[^>]+>/g, '')}</h3><p>${a.card}</p><span class="badge-live">Read guide</span></a>`).join('')}
+    ${ARTICLES.map((a) => `<a class="res-card is-live" href="/resources/${a.slug}/"><div class="rk">${a.kicker}</div><h3>${a.h1.replace(/<[^>]+>/g, '')}</h3><p>${a.card}</p><span class="badge-live">Read guide</span></a>`).join('')}
   </div>
 </section>
-<section class="wrap" style="padding-top:0">
-  <div class="eyebrow reveal">Guides &amp; explainers</div>
-  <h2 class="h2 reveal">More guides on the way</h2>
-  <p class="sub reveal">Deep-dive articles on the topics below. The capability exists today where it maps to a shipping feature &mdash; these are the written guides that are still on the way.</p>
+<section class="wrap">
+  <h2 class="h2">More guides on the way</h2>
+  <p class="sub">Deep-dive articles on the topics below. The capability exists today where it maps to a shipping feature &mdash; these are the written guides that are still on the way.</p>
   <div class="res-grid">
-    ${GUIDES.map(([k, t, d]) => `<article class="res-card reveal"><div class="rk">${k}</div><h3>${t}</h3><p>${d}</p><span class="badge-soon">Coming soon</span></article>`).join('')}
+    ${GUIDES.map(([k, t, d]) => `<article class="res-card"><div class="rk">${k}</div><h3>${t}</h3><p>${d}</p><span class="badge-soon">Coming soon</span></article>`).join('')}
   </div>
-  <p class="center reveal" style="margin-top:32px;font-size:13px;color:var(--w45)">Want one of these sooner, or a topic that isn&rsquo;t listed? <a href="/contact/" style="color:var(--blue)">Tell us</a>.</p>
+  <p class="fine">Want one of these sooner, or a topic that isn&rsquo;t listed? <a href="/contact/">Tell us</a>.</p>
 </section>
 ${ctaBand({ h2: 'Rather see it than read it?', p: 'Book a working session and we&rsquo;ll run your calls through automated QA and coaching, live.' })}
 `,
@@ -1430,36 +1350,35 @@ const pricing = {
   breadcrumbs: bc({ name: 'Home', href: '/' }, { name: 'Pricing' }),
   jsonLd: [webPageJsonLd({ name: 'PolyglotCX Pricing', description: 'Pricing for PolyglotCX AI Quality Management.', url: '/pricing/' }), pricingFaq.jsonLd],
   body: `
-${phero({ eyebrow: 'Pricing', h1: 'Start free. <span class="gr">Scale when it proves itself.</span>', lead: 'Simple monthly plans for <b>AI Quality Management</b>, sized by call volume. Every plan includes the full pipeline — transcription, QA, coaching and analytics. Bring your own AI key on Professional and Enterprise. Softphone and Agent Workspace will be priced with design partners.' })}
+${phero({ h1: 'Start free. <span class="hl">Scale when it proves itself.</span>', lead: 'Simple monthly plans for <b>AI Quality Management</b>, sized by call volume. Every plan includes the full pipeline — transcription, QA, coaching and analytics. Bring your own AI key on Professional and Enterprise. Softphone and Agent Workspace will be priced with design partners.' })}
 <section class="wrap">
   <div class="price-grid">
-    <div class="price-c reveal">
+    <div class="price-c">
       <div class="price-n">Trial</div><div class="price-v">Free<span> &middot; 14 days</span></div><div class="price-d">~90 calls / month</div>
       <div class="price-f"><div>Full 8-stage pipeline</div><div>All 4 AI summaries</div><div>Automated QA scoring</div><div>1 organisation</div><div>Community support</div></div>
       <a class="btn-ghost" href="/contact/">Request a trial</a>
     </div>
-    <div class="price-c reveal">
+    <div class="price-c">
       <div class="price-n">Starter</div><div class="price-v">Talk to us</div><div class="price-d">~500 calls / month</div>
       <div class="price-f"><div>Everything in Trial</div><div>Custom scorecards + rule engine</div><div>Custom vocabulary</div><div>Coaching Hub</div><div>Email support</div></div>
       <a class="btn-ghost" href="/contact/">Get a quote</a>
     </div>
-    <div class="price-c pop reveal">
+    <div class="price-c pop">
       <div class="pop-badge">Recommended</div>
       <div class="price-n">Professional</div><div class="price-v">Talk to us</div><div class="price-d">~2,000 calls / month</div>
       <div class="price-f"><div>Everything in Starter</div><div>Screen Behaviour QA</div><div>All 9 ingestion sources</div><div>Kafka results publishing</div><div>BYOK (bring your own AI key)</div><div>Priority support</div></div>
-      <a class="btn-grad" href="/contact/">Book a demo &rarr;</a>
+      <a class="btn-grad" href="/contact/">Book a demo</a>
     </div>
-    <div class="price-c reveal">
+    <div class="price-c">
       <div class="price-n">Enterprise</div><div class="price-v">Custom</div><div class="price-d">Unlimited calls</div>
       <div class="price-f"><div>Everything in Professional</div><div>Unlimited token quota</div><div>Multi-tenant / BPO mode</div><div>Per-tenant model configuration</div><div>Managed Services option</div><div>SLA + dedicated architect</div></div>
       <a class="btn-ghost" href="/contact/">Contact sales</a>
     </div>
   </div>
-  <p class="center reveal" style="font-size:12.5px;color:var(--w45);margin-top:28px">Volumes are indicative, based on typical 5-minute calls. Quotas are token-based with transparent per-customer usage tracking &mdash; and on Professional and Enterprise you can bring your own key to pay AI costs at source.</p>
+  <p class="fine">Volumes are indicative, based on typical 5-minute calls. Quotas are token-based with transparent per-customer usage tracking &mdash; and on Professional and Enterprise you can bring your own key to pay AI costs at source.</p>
 </section>
-<section class="wrap" style="padding-top:10px">
-  <div class="eyebrow reveal">Pricing questions</div>
-  <h2 class="h2 reveal">Fair questions, straight answers</h2>
+<section class="wrap">
+  <h2 class="h2">Fair questions, straight answers</h2>
   ${pricingFaq.html}
 </section>
 ${ctaBand({ h2: 'Not sure which plan fits?', p: 'Tell us your monthly call volume and languages &mdash; we&rsquo;ll size it in one call.', cta: ['Get a tailored quote', '/contact/'] })}
@@ -1475,9 +1394,9 @@ const company = {
   breadcrumbs: bc({ name: 'Home', href: '/' }, { name: 'Company' }),
   jsonLd: [webPageJsonLd({ name: 'About PolyglotCX', description: 'About the PolyglotCX platform and team.', url: '/company/' })],
   body: `
-${phero({ eyebrow: 'Company', h1: 'Built by architects who<br> <span class="gr">designed and ran contact centers</span>', lead: 'PolyglotCX is a contact center transformation platform. We started with the problem we knew best &mdash; quality management that never covers enough calls &mdash; and we are building outward from there, on top of the telephony you already run.' })}
+${phero({ h1: 'Built by architects who<br> <span class="hl">designed and ran contact centers</span>', lead: 'PolyglotCX is a contact center transformation platform. We started with the problem we knew best &mdash; quality management that never covers enough calls &mdash; and we are building outward from there, on top of the telephony you already run.' })}
 <section class="wrap">
-  <div class="prose reveal">
+  <div class="prose">
     <h2>What we are &mdash; and aren&rsquo;t</h2>
     <p>PolyglotCX is a <strong>software platform for contact center transformation</strong>: AI Quality Management, a softphone and an agent workspace, plus Professional and Managed Services to deliver and run them. <strong>PolyglotCX is not a telecommunications carrier</strong> and does not provide PSTN, SIP trunking or telephony/carrier services. Voice connectivity is provided by your existing telephony provider or CCaaS &mdash; Amazon Connect, Genesys Cloud, Twilio, or your own SIP trunk &mdash; and our products connect to it. You keep your existing telephony relationship; we don&rsquo;t replace it.</p>
     <h2>Why we built this</h2>
@@ -1510,8 +1429,8 @@ const contact = {
   breadcrumbs: bc({ name: 'Home', href: '/' }, { name: 'Contact' }),
   jsonLd: [webPageJsonLd({ name: 'Contact PolyglotCX', description: 'Contact the PolyglotCX team.', url: '/contact/' })],
   body: `
-${phero({ eyebrow: 'Contact', h1: 'See PolyglotCX on <span class="gr">your own calls</span>', lead: '30 minutes. We score a recording you have permission to share, size your ROI, and map the integration to your telephony. No slideware.' })}
-<section class="wrap" style="max-width:900px;margin:0 auto">
+${phero({ h1: 'See PolyglotCX on <span class="hl">your own calls</span>', lead: '30 minutes. We score a recording you have permission to share, size your ROI, and map the integration to your telephony. No slideware.' })}
+<section class="wrap contact">
   <form class="form-grid" id="lead-form" novalidate>
     <div class="fg"><label for="f-name">Full name *</label><input id="f-name" name="name" type="text" autocomplete="name" placeholder="Jane Tan" required></div>
     <div class="fg"><label for="f-email">Work email *</label><input id="f-email" name="email" type="email" autocomplete="email" placeholder="jane@company.com" required></div>
@@ -1520,18 +1439,18 @@ ${phero({ eyebrow: 'Contact', h1: 'See PolyglotCX on <span class="gr">your own c
     <div class="fg"><label for="f-vol">Monthly call volume</label><select id="f-vol" name="volume"><option>Under 1,000</option><option selected>1,000 – 10,000</option><option>10,000 – 50,000</option><option>50,000+</option></select></div>
     <div class="fg"><label for="f-tel">Telephony platform</label><select id="f-tel" name="telephony"><option>Amazon Connect</option><option>Genesys Cloud CX</option><option>Twilio</option><option>Avaya / Cisco (SIPREC)</option><option>Other / multiple</option></select></div>
     <div class="fg full"><label for="f-msg">What are you trying to solve?</label><textarea id="f-msg" name="message" rows="4" placeholder="e.g. We review under 2% of calls and our Tamil + English mix breaks our current transcription tool…"></textarea></div>
-    <div class="fg full"><button class="btn-xl primary" style="width:100%" id="lead-submit" type="submit">Email my demo request &rarr;</button></div>
+    <div class="fg full"><button class="btn-xl primary" style="width:100%" id="lead-submit" type="submit">Email my demo request</button></div>
   </form>
   <p class="form-note">The button opens your email app with your request written out, addressed to contactus@polyglotcx.com. Press Send there to finish. We reply within one business day. Your details are used only to arrange the demo &mdash; no mailing lists, no spam.</p>
   <div class="form-success" id="form-success" role="status" aria-live="polite">
     <p style="margin:0 0 10px"><b>Your email app should now be open with your request.</b> Press Send there to finish &mdash; we reply within one business day.</p>
-    <p style="margin:0 0 14px;color:var(--w70)">Nothing opened, or you use webmail? Copy your request and send it to <a href="mailto:contactus@polyglotcx.com" style="color:var(--blue)">contactus@polyglotcx.com</a>.</p>
+    <p style="margin:0 0 14px;color:var(--mut)">Nothing opened, or you use webmail? Copy your request and send it to <a href="mailto:contactus@polyglotcx.com">contactus@polyglotcx.com</a>.</p>
     <button type="button" class="btn-xl" id="lead-copy">Copy my request</button>
   </div>
-  <div class="grid3" style="margin-top:56px">
-    <div class="card reveal" style="text-align:center;align-items:center"><div class="card-ico" data-ico="mail" style="margin:0 auto 14px"></div><div class="card-t">Email</div><div class="card-d"><a href="mailto:contactus@polyglotcx.com" style="color:var(--w70)">contactus@polyglotcx.com</a></div></div>
-    <div class="card reveal" style="text-align:center;align-items:center"><div class="card-ico" data-ico="map-pin" style="margin:0 auto 14px"></div><div class="card-t">Based in</div><div class="card-d">Bengaluru, India &mdash; built for APAC and beyond</div></div>
-    <div class="card reveal" style="text-align:center;align-items:center"><div class="card-ico" data-ico="bolt" style="margin:0 auto 14px"></div><div class="card-t">Response time</div><div class="card-d">Within one business day</div></div>
+  <div class="grid3">
+    <div class="card"><div class="card-t">Email</div><div class="card-d"><a href="mailto:contactus@polyglotcx.com" style="color:var(--mut)">contactus@polyglotcx.com</a></div></div>
+    <div class="card"><div class="card-t">Based in</div><div class="card-d">Bengaluru, India &mdash; built for APAC and beyond</div></div>
+    <div class="card"><div class="card-t">Response time</div><div class="card-d">Within one business day</div></div>
   </div>
 </section>
 `,
@@ -1569,7 +1488,7 @@ const privacy = {
   breadcrumbs: bc({ name: 'Home', href: '/' }, { name: 'Privacy &amp; cookies' }),
   jsonLd: [webPageJsonLd({ name: 'Privacy and cookies', description: 'How the polyglotcx.com website handles visitor data.', url: '/privacy/' })],
   body: `
-${phero({ eyebrow: 'Privacy', h1: 'Privacy &amp; cookies', lead: 'What this website collects, why, and how to change your choice. This page covers polyglotcx.com only, not the PolyglotCX product, which is covered by each customer&rsquo;s agreement.' })}
+${phero({ h1: 'Privacy &amp; cookies', lead: 'What this website collects, why, and how to change your choice. This page covers polyglotcx.com only, not the PolyglotCX product, which is covered by each customer&rsquo;s agreement.' })}
 <section class="wrap"><article class="prose">
 <h2>Who we are</h2>
 <p>PolyglotCX, based in Bengaluru, India. Questions about this page or your data: <a href="mailto:contactus@polyglotcx.com">contactus@polyglotcx.com</a>.</p>

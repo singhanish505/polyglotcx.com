@@ -1,6 +1,9 @@
 // Resource articles: long-form guides under /resources/<slug>/.
 // Claims here must match what the product pages already state. Never invent customers, numbers or features.
-import { phero, ctaBand, faq, articleJsonLd } from './ui.mjs';
+import { phero, ctaBand, faq, articleJsonLd, scriptStrip } from './ui.mjs';
+
+// Guides about languages carry the strip of scripts under their heading.
+const LANGUAGE_GUIDES = ['hinglish-code-switching-speech-analytics', 'indian-and-apac-languages-call-qa', 'hindi-call-quality-assurance'];
 
 const PUBLISHED = '2026-12-15';
 
@@ -12,7 +15,7 @@ export const ARTICLES = [
     kicker: 'Guide',
     title: 'Hinglish Speech Analytics for Contact Centers | PolyglotCX',
     description: 'Why most speech analytics breaks on Hinglish and other code-switched calls, and how to run accurate, evidence-backed QA across Indian languages.',
-    h1: 'Hinglish speech analytics: <span class="gr">QA for code-switched calls</span>',
+    h1: 'Hinglish speech analytics: <span class="hl">QA for code-switched calls</span>',
     lead: 'Indian customers rarely stay in one language for a whole call. Here is why that breaks most speech analytics, and what accurate QA on mixed-language calls actually needs.',
     card: 'Why mixed-language calls break most speech analytics, and what accurate QA on them needs.',
     body: `
@@ -61,7 +64,7 @@ export const ARTICLES = [
     kicker: 'Guide',
     title: 'AI QA for BPOs in India: A Practical Guide | PolyglotCX',
     description: 'How Indian BPOs can move from small manual samples to 100% AI-scored QA across clients, campaigns and languages, without losing client trust.',
-    h1: 'AI quality assurance for <span class="gr">BPOs in India</span>',
+    h1: 'AI quality assurance for <span class="hl">BPOs in India</span>',
     lead: 'BPOs win and keep clients on quality scores. Here is how to move from small manual samples to 100% AI-scored QA across every client, campaign and language.',
     card: 'Moving from small manual samples to 100% AI-scored QA across clients and languages.',
     body: `
@@ -90,7 +93,7 @@ export const ARTICLES = [
 <p>Random sampling for human review, disputes and appeals to a QA manager, and calibration between reviewers and the AI keep the programme credible with agents and clients alike.</p>
 
 <h2>A 30-day rollout plan</h2>
-<ol style="margin:0 0 16px 20px;color:var(--w70);font-size:15px;line-height:1.7">
+<ol>
 <li><b>Week 1:</b> pick one client campaign. Import its existing scorecard and connect recordings from the telephony you already run.</li>
 <li><b>Week 2:</b> score 100% of that campaign&rsquo;s calls. Have QA analysts review a random sample and calibrate against the AI.</li>
 <li><b>Week 3:</b> switch on rules &mdash; auto-approve strong calls, flag borderline ones, escalate compliance failures &mdash; and start coaching from AI-generated plans.</li>
@@ -115,7 +118,7 @@ export const ARTICLES = [
     kicker: 'Guide',
     title: 'Amazon Connect QA: Score 100% of Calls | PolyglotCX',
     description: 'How to add automated, evidence-backed quality management to Amazon Connect using CTR events and S3 call recordings, in any language.',
-    h1: 'Amazon Connect QA: <span class="gr">automated scoring for every call</span>',
+    h1: 'Amazon Connect QA: <span class="hl">automated scoring for every call</span>',
     lead: 'Amazon Connect already records your calls and writes a Contact Trace Record for each one. Here is how to turn those into automated, evidence-backed QA for 100% of calls.',
     card: 'Using CTR events and S3 recordings to score 100% of Amazon Connect calls automatically.',
     body: `
@@ -131,7 +134,7 @@ export const ARTICLES = [
 <p>From there each call enters the same <a href="/products/ai-quality-management/">AI Quality Management</a> pipeline as any other source.</p>
 
 <h2>What you get for each call</h2>
-<ol style="margin:0 0 16px 20px;color:var(--w70);font-size:15px;line-height:1.7">
+<ol>
 <li>A transcript with automatic language detection (40+ languages, code-switching included) and word-level timestamps.</li>
 <li>PII redaction &mdash; cards, IDs, phones, emails, birthdates &mdash; before any AI model sees the text.</li>
 <li>Role-specific outputs: structured CRM fields, a customer recap, supervisor coaching cues and a severity-ranked compliance audit.</li>
@@ -185,7 +188,7 @@ export const ARTICLES = [
 <li>You run one QA programme across Connect and other phone systems, or for several BPO clients.</li>
 </ul>
 <p>Whichever way you lean, score the same set of calls in both and compare the results with your QA team&rsquo;s. We have a similar comparison for <a href="/resources/genesys-cloud-automated-qa/">Genesys Cloud</a>.</p>
-<p style="font-size:13px;color:var(--w45)">Amazon Connect and AWS are trademarks of Amazon.com, Inc. or its affiliates. PolyglotCX is not affiliated with Amazon.</p>
+<p class="fine">Amazon Connect and AWS are trademarks of Amazon.com, Inc. or its affiliates. PolyglotCX is not affiliated with Amazon.</p>
 `,
     faq: [
       ['Does Amazon Connect have its own AI quality scoring?', 'Yes. AWS documents generative AI evaluations for up to 100% of interactions, with a justification and transcript references. When we read the documentation on 26 December 2026, automatically submitted evaluations were limited to 10 AI-answered questions per contact, and AI-filled evaluations were not available for instances in the Asia Pacific (Mumbai) Region.'],
@@ -202,7 +205,7 @@ export const ARTICLES = [
     kicker: 'Guide',
     title: 'AI Contact Center QA: A Buyer’s Guide (2026) | PolyglotCX',
     description: 'What to evaluate in automated call QA software, and the questions that expose weak vendors: coverage, evidence, languages, privacy, workflow and cost.',
-    h1: 'AI contact center QA: <span class="gr">a buyer&rsquo;s guide</span>',
+    h1: 'AI contact center QA: <span class="hl">a buyer&rsquo;s guide</span>',
     lead: 'Every QA vendor now says &ldquo;AI&rdquo; and &ldquo;100% coverage&rdquo;. These are the questions that separate a tool you can trust from a demo that looks good.',
     card: 'What to evaluate in automated call QA, and the questions that expose weak vendors.',
     body: `
@@ -258,7 +261,7 @@ export const ARTICLES = [
     kicker: 'Template',
     title: 'Free Call Center QA Scorecard Template (Excel) | PolyglotCX',
     description: 'Download a free call center QA scorecard template for Excel, with weights, critical items and automatic scoring, plus how to write consistent criteria.',
-    h1: 'Call center QA scorecard: <span class="gr">a free template and how to use it</span>',
+    h1: 'Call center QA scorecard: <span class="hl">a free template and how to use it</span>',
     lead: 'A good scorecard is short, weighted towards what matters, and written so two reviewers score the same call the same way. Here is a template you can download or copy, and the rules behind it.',
     card: 'A copy-ready QA scorecard with sections, weights and pass rules, and how to write criteria that score consistently.',
     body: `
@@ -328,7 +331,7 @@ export const ARTICLES = [
     kicker: 'Guide',
     title: 'How Many Calls Should QA Review per Agent? | PolyglotCX',
     description: 'How many calls per agent QA teams review, what that sample misses, the real cost of manual QA, and when 100% AI coverage makes sense.',
-    h1: 'How many calls should QA review? <span class="gr">Sampling vs 100% coverage</span>',
+    h1: 'How many calls should QA review? <span class="hl">Sampling vs 100% coverage</span>',
     lead: 'Most QA teams review a handful of calls per agent each month. Here is what that sample can tell you, what it misses, and the arithmetic behind moving to 100% coverage.',
     card: 'What a few calls per agent can and cannot tell you, the real cost of manual QA, and the case for 100% coverage.',
     body: `
@@ -389,7 +392,7 @@ export const ARTICLES = [
     kicker: 'Guide',
     title: 'Voice Bot and IVR QA: How to Score Your Bots | PolyglotCX',
     description: 'How to run QA on AI voice bots and IVRs in production: the metrics that matter, a bot scorecard, and how bot QA differs from testing.',
-    h1: 'Voice bot and IVR QA: <span class="gr">score your bots like your agents</span>',
+    h1: 'Voice bot and IVR QA: <span class="hl">score your bots like your agents</span>',
     lead: 'AI voice bots and IVRs now handle a large share of calls, yet most QA programmes only score people. Here is how to measure bot conversations in production and what a bot scorecard looks like.',
     card: 'The metrics that matter for voice bots and IVRs in production, and what a bot scorecard looks like.',
     body: `
@@ -447,7 +450,7 @@ export const ARTICLES = [
     kicker: 'Comparison',
     title: 'Observe.AI vs Convin vs PolyglotCX | AI QA Compared',
     description: 'A side-by-side look at AI QA from Observe.AI, Convin and PolyglotCX, based only on each vendor’s public pages, with the questions to ask in a pilot.',
-    h1: 'Observe.AI vs Convin vs PolyglotCX: <span class="gr">AI QA compared</span>',
+    h1: 'Observe.AI vs Convin vs PolyglotCX: <span class="hl">AI QA compared</span>',
     lead: 'If you are looking at alternatives to Observe.AI or Convin, this compares what each vendor says publicly about automated QA, where PolyglotCX differs, and where it does not.',
     card: 'What each vendor says publicly about automated QA, where PolyglotCX differs, and the questions to ask in a pilot.',
     body: `
@@ -500,7 +503,7 @@ export const ARTICLES = [
 <li>What is generally available today, and what is roadmap?</li>
 </ol>
 <p>For a longer checklist see our <a href="/resources/ai-contact-center-qa-buyers-guide/">AI contact center QA buyer&rsquo;s guide</a>. The best test is your own recordings: run the same set of calls through each shortlisted tool and compare the scores with your QA team&rsquo;s.</p>
-<p style="font-size:13px;color:var(--w45)">Observe.AI and Convin are trademarks of their respective owners. PolyglotCX is not affiliated with either company.</p>
+<p class="fine">Observe.AI and Convin are trademarks of their respective owners. PolyglotCX is not affiliated with either company.</p>
 `,
     faq: [
       ['What are the alternatives to Observe.AI for automated QA?', 'Vendors offering automated contact center QA include Convin and PolyglotCX, among others. Compare them on evidence behind scores, human review workflow, languages, data privacy and the integrations you need, using your own recordings.'],
@@ -518,7 +521,7 @@ export const ARTICLES = [
     kicker: 'Guide',
     title: 'Genesys Cloud QA: Score 100% of Calls with AI | PolyglotCX',
     description: 'Two ways to add automated, evidence-backed QA to Genesys Cloud CX: an API connector with agent, queue and bot details, or AudioHook streaming.',
-    h1: 'Genesys Cloud QA: <span class="gr">automated scoring for every call</span>',
+    h1: 'Genesys Cloud QA: <span class="hl">automated scoring for every call</span>',
     lead: 'Genesys Cloud CX already records your calls and knows who handled them. Here is how to turn that into automated, evidence-backed QA for 100% of calls, including the ones your bots handle.',
     card: 'Two ways to connect Genesys Cloud CX, what each gives you, and a setup checklist.',
     body: `
@@ -589,7 +592,7 @@ export const ARTICLES = [
 <li>You run one QA programme across Genesys and other phone systems, or for several BPO clients.</li>
 </ul>
 <p>Whichever way you lean, score the same set of calls in both and compare the results with your QA team&rsquo;s. See the <a href="/integrations/genesys-cloud/">Genesys Cloud integration page</a>, or our similar guide for <a href="/resources/amazon-connect-automated-qa/">Amazon Connect</a>.</p>
-<p style="font-size:13px;color:var(--w45)">Genesys and Genesys Cloud are trademarks of Genesys. PolyglotCX is not affiliated with Genesys.</p>
+<p class="fine">Genesys and Genesys Cloud are trademarks of Genesys. PolyglotCX is not affiliated with Genesys.</p>
 `,
     faq: [
       ['Does Genesys Cloud have its own AI quality scoring?', 'Yes. Genesys Cloud AI Scoring can score every matching interaction and explains each answer. When we read the help pages on 26 December 2026, the default limits were 20 AI-scored questions per form and 50 AI-scored evaluations per agent per day, both raisable on request, and Hindi was the only Indian language listed for AI Scoring.'],
@@ -608,7 +611,7 @@ export const ARTICLES = [
     kicker: 'Guide',
     title: 'Twilio Call Recording QA: Automate Scoring | PolyglotCX',
     description: 'How to send Twilio call recordings to automated, evidence-backed QA using the recording status callback, with signature checks and retried downloads.',
-    h1: 'Twilio call recording QA: <span class="gr">score every recorded call</span>',
+    h1: 'Twilio call recording QA: <span class="hl">score every recorded call</span>',
     lead: 'If you built your contact center on Twilio, your recordings are already there. Here is how to send each one to automated QA the moment it is ready, securely and without losing long calls.',
     card: 'Sending Twilio recordings to automated QA with the recording status callback, securely and reliably.',
     body: `
@@ -662,7 +665,7 @@ export const ARTICLES = [
     kicker: 'Explainer',
     title: 'How Automated Call Scoring Works | PolyglotCX',
     description: 'How AI scores a call against your QA scorecard, how evidence and confidence checks keep scores honest, and how to measure accuracy on your own calls.',
-    h1: 'How automated call scoring works, <span class="gr">and when to trust it</span>',
+    h1: 'How automated call scoring works, <span class="hl">and when to trust it</span>',
     lead: 'AI call scoring is only useful if your QA team and your agents believe the scores. Here is what happens between a recording and a score, where it can go wrong, and the checks that catch it.',
     card: 'What happens between a recording and a score, where AI scoring goes wrong, and the checks that catch it.',
     body: `
@@ -743,7 +746,7 @@ export const ARTICLES = [
     kicker: 'Guide',
     title: 'Multilingual Call QA for India and APAC | PolyglotCX',
     description: 'How to run accurate call QA across India’s 22 scheduled languages and APAC markets: choosing a speech engine, code-mixing, scripts, redaction and testing.',
-    h1: 'Call QA in Indian and APAC languages: <span class="gr">a practical guide</span>',
+    h1: 'Call QA in Indian and APAC languages: <span class="hl">a practical guide</span>',
     lead: 'QA is only as good as the transcript underneath it. Here is how to choose a speech engine for the languages you serve, what changes with Indian scripts and code-mixed calls, and how to test before you trust the scores.',
     card: 'Choosing a speech engine for India’s 22 scheduled languages and APAC markets, and how to test it.',
     body: `
@@ -826,7 +829,7 @@ export const ARTICLES = [
     kicker: 'Guide',
     title: 'Hindi Call QA: Scoring Hindi-Only Calls | PolyglotCX',
     description: 'How to run automated QA on Hindi-only calls: choosing the speech engine, stopping Hindi being read as Urdu, numbers, scorecards, redaction and testing.',
-    h1: 'QA for Hindi-only calls: <span class="gr">what changes and how to test it</span>',
+    h1: 'QA for Hindi-only calls: <span class="hl">what changes and how to test it</span>',
     lead: 'Many customers in north and central India speak Hindi from the first word to the last. QA built for English, or even for Hinglish, misses things on these calls. Here is what to set up and how to check it before you trust the scores.',
     card: 'Automated QA on calls in Hindi only: speech engine, numbers, scorecards, redaction and testing.',
     body: `
@@ -926,7 +929,7 @@ export function articlePage(a) {
       f.jsonLd,
     ],
     body: `
-${phero({ eyebrow: `${a.kicker} &middot; Published ${a.date || PUBLISHED}`, h1: a.h1, lead: a.lead })}
+${phero({ eyebrow: `${a.kicker} &middot; Published ${a.date || PUBLISHED}`, h1: a.h1, lead: a.lead, extra: LANGUAGE_GUIDES.includes(a.slug) ? scriptStrip : '' })}
 <section class="wrap"><article class="prose">
 ${a.body}
 <h2>Frequently asked questions</h2>

@@ -4,211 +4,74 @@
 URL: https://polyglotcx.com/
 Title: AI Contact Center QA & Transformation Platform | PolyglotCX
 
-AI-powered contact center transformation
+## No call goes unheard
 
-## AI Quality Management for Every Call, in Any Language
+AI quality management for contact centers. Every call scored on your scorecard, in the languages your customers speak.
 
-Modernize your contact center with AI quality management , a softphone and a unified agent workspace that connect to the telephony and CCaaS you already run — Amazon Connect, Genesys, Twilio or your own SIP trunk. PolyglotCX is a software provider, not a telephony or carrier service.
+Book a demo
+See the product
 
-Book a Demo →
-Explore Platform
+- Caller Mera March ka payment do baar cut gaya hai, please check kijiye
+Hindi and English detected
+- Agent I'm sorry about that, I know a double charge is worrying.
+Empathy, 4 out of 5
+- Caller Haan, birthdate removed
+Personal data removed
+- Agent The refund will reach your account within five working days.
+Resolution, 5 out of 5
+- Call ended 88.3 out of 100, with a quote behind every mark
+Coaching tip ready
 
-AI Quality Management is open for pilots · Softphone, Agent Workspace & Realtime Agent Assist coming soon →
-Connects to Amazon Connect, Genesys Cloud, Twilio and any telephony source in under a day
-
-Amazon Connect Genesys Cloud CX Twilio SIPREC · RFC 7866 NICE CXone Five9 Dynamics 365 Avaya Cisco Kafka · Kinesis Salesforce ServiceNow Zendesk
-
-AI Quality Management pipeline
-
-Detected: English + Hindi (code-switched)
-
-Live
-
-Transcribe whisper-asr
-
-Diarize speakers:2
-
-Redact PII 4 events
-
-Summarise 4 chains
-
-Ground claims &check;
-
-Ticket P2·billing
-
-QA Score 87/100
-
-Rules auto-approve
-
-Transcript
-Word-level, speaker-labelled, PII redacted
-
-CRM Ticket
-P2 · Billing — refund request, 3 action items
-
-QA Evaluation
-87/100 — evidence quoted per criterion
-
-Coaching Plan
-2 strengths · 1 priority action
-
-end-to-end 0.0s
+Sample call Pause
 
 100%
-of calls QA-evaluated not just a small sample
-
-~1 min
-to process a 5-minute call end-to-end
-
-20→2
-minutes per QA review a 90% reduction
+of calls scored, not a small sample
 
 40+
-languages auto-detected including code-switching
+languages detected automatically
 
-See it in action
+~1 min
+to process a five-minute call
 
-### AI quality management in 73 seconds
+Your telephony
+Amazon Connect, Genesys Cloud, Twilio, NICE CXone, Five9 and SIPREC recording. See all
 
-Transcribe every call in any language, score 100% of them with evidence, turn each evaluation into a coaching plan and land the findings in your CRM.
+### From the call to the coaching, in one place
 
-Download the video
+Read the call A transcript in the languages spoken, with detected personal data removed before the AI scores it. Check the score Every mark comes with a reason and a quote. Reviewers can correct it, and both scores are kept. See the team Compare agents and queues on the same scorecard, then open the calls behind any figure.
 
-The platform
+Sample transcript of a caller and an agent about a duplicate March payment, in Hindi and English, with the date of birth removed.
 
-### One platform for contact center transformation
+Explore the product
 
-PolyglotCX started with automated quality management and is expanding into a broader transformation suite that layers onto the telephony and CCaaS you already run — we don't provide telephony or carrier services ourselves. Every product shares the same provider-agnostic backend, security model and AI services, and each is labelled by stage so you always know what is available.
+Real PolyglotCX screens with sample data
 
-Open for Pilots
+### Customers switch languages mid-sentence. We keep up
 
-#### AI Quality Management
+- Hinglish: Mera card block हो गया है
+- Hindi: मेरा कार्ड ब्लॉक हो गया है
+- Tamil: என் கார்டு பிளாக் ஆகிவிட்டது
+- Bengali: আমার কার্ড ব্লক হয়ে গেছে
+- Telugu: నా కార్డ్ బ్లాక్ అయింది
+- Kannada: ನನ್ನ ಕಾರ್ಡ್ ಬ್ಲಾಕ್ ಆಗಿದೆ
+- Marathi: माझे कार्ड ब्लॉक झाले आहे
+- English: My card is blocked
 
-Automated quality assurance, speech analytics, evidence-backed scoring and agent coaching — for 100% of calls, chats and emails, in any language.
+Hinglish Hindi Tamil Bengali Telugu Kannada Marathi English Pause
 
-Learn more
+40+ languages are detected automatically, and the scorecard stays the same whichever one was spoken.
 
-Coming Soon
+### Made for the way your team runs
 
-#### Contact Center Softphone
+Contact Centers Coach every agent from the calls they actually took. BPO & Outsourcers Separate scorecards and reports for every client. Enterprise Roles, single sign-on and one standard across regions. Government & Public Sector Multilingual service with a clear record of every decision.
 
-A browser-based softphone for agent calling — call control, customer context and an AI copilot, connected to the telephony or CCaaS you already run.
+### Ready for the questions your security team will ask
 
-Learn more
+What does the AI see? Detected cards, IDs, phones, emails and birthdates are blanked first.
 
-Coming Soon
+Who can see our calls? Only your organisation, limited by role and queue, with single sign-on and two-step sign-in.
 
-#### Agent Workspace
-
-A unified workspace bringing voice, chat, customer context, knowledge and AI assistance together in a single browser tab, on top of your existing telephony.
-
-Learn more
-
-Coming Soon
-
-#### Realtime Agent Assist
-
-Real-time guidance for agents during the conversation — live transcript, next-best actions, grounded knowledge answers and compliance prompts, on top of the CCaaS you already run.
-
-Learn more
-
-Roadmap
-
-#### Case Management
-
-Customer cases, workflows, SLA tracking and escalation, connected to the conversations that created them.
-
-Learn more
-
-Roadmap
-
-#### CRM & Customer 360
-
-Customer profiles, interaction history and full contact-center context — a Customer 360 built for service teams.
-
-Learn more
-
-Plus Professional & Managed Services — transformation delivery, or we run your quality operations for you.
-
-Why it matters
-
-### Most contact-center calls are never reviewed. That's where risk and opportunity hide.
-
-Contact centers today
-
-&times; Quality teams review a small sample of calls — the rest go unseen
-
-&times; Agents juggle a softphone, a CRM and a knowledge base in separate windows
-
-&times; Non-English and code-switched calls transcribe poorly — or not at all
-
-&times; Compliance breaches surface weeks later in complaints and audits
-
-With PolyglotCX
-
-&check; Every call scored automatically — AI Quality Management
-
-&check; Voice, context and AI assistance in one workspace — Agent Workspace (coming soon)
-
-&check; Auto language detection with custom vocabulary — multilingual by design
-
-&check; Compliance risks flagged within minutes of the call ending
-
-By team & sector
-
-### Built for the way your business runs
-
-Contact Centers
-
-Modernize agent tooling and quality assurance.
-
-See the solution →
-
-BPO & Outsourcers
-
-Multi-client QA, coverage and reporting at scale.
-
-See the solution →
-
-Enterprise
-
-Governance, security and multi-region rollout.
-
-See the solution →
-
-Government & Public Sector
-
-Compliance, transparency and multilingual service.
-
-See the solution →
-
-Plug into your stack
-
-### Works with the telephony you already run
-
-PolyglotCX ingests recordings and events from cloud CCaaS, session border controllers and event streams — every source lands in the same pipeline.
-
-Amazon Connect
-CTR events + S3 recordings
-
-Genesys Cloud CX
-API connector or AudioHook v2
-
-Twilio
-RecordingStatusCallback
-
-SIPREC (RFC 7866)
-Cisco · Avaya · Asterisk · FreeSWITCH
-
-Kafka / Kinesis
-HMAC-verified streams
-
-S3 / Directory watchers
-auto-ingest on drop
-
-See all integrations →
-
-Common questions
+Can a score be challenged? Yes. Agents can dispute it, reviewers can correct it, and it's all in the audit log.
 
 ### Before you ask&hellip;
 
@@ -224,32 +87,30 @@ How does PolyglotCX handle non-English and multilingual calls? + Language is aut
 
 What about customer data and PII? + Card numbers, national IDs, phone numbers, emails and birthdates are detected and redacted before any AI model sees the transcript, with a full audit log. Tenant isolation is enforced at the API layer and BYOK keys are encrypted at rest.
 
-### See the platform on your own calls
+### Hear what your own calls are saying
 
-Bring a recording you have permission to share. We run it through AI Quality Management in front of you — transcript, QA score, coaching plan and ticket — and walk the softphone and agent-desktop roadmap.
+Bring a recording you have permission to share, and we'll score it in front of you. AI Quality Management is open for pilots.
 
-Book a Demo →
+Book a demo
 
 ---
 URL: https://polyglotcx.com/products/
 Title: AI Contact Center Products & Roadmap | PolyglotCX
 
-Products
-
 ## One transformation platform. A product line for your contact center.
 
 PolyglotCX layers onto the telephony and CCaaS you already run — we don't provide telephony or carrier services ourselves. It started with automated quality management — still the flagship — and the same backend now carries a growing set of products for agents, supervisors and the QA desk. Each is labelled by stage so you always know what is ready and what is planned.
 
-Open for Pilots
+Open for pilots
 
-AI Quality Management
+#### AI Quality Management
 
 Automated QA for 100% of calls, chats and emails, in any language — whether a person, an AI voice bot or an IVR handled them. Every conversation becomes a transcript, a weighted QA score with a verified transcript quote behind every criterion, role-specific summaries, a CRM ticket and a coaching plan — with a full QA desk for sampling, disputes and calibration, screen-behaviour scoring and a rule engine that auto-approves, flags or escalates.
 
-100% coverage of calls, chats and emails, not a small manual sample
-40+ languages auto-detected, code-switching included
-Full QA desk — random sampling, disputes, calibration and voice-bot QA
-Explore AI Quality Management →
+- 100% coverage of calls, chats and emails, not a small manual sample
+- 40+ languages auto-detected, code-switching included
+- Full QA desk — random sampling, disputes, calibration and voice-bot QA
+- Explore AI Quality Management
 
 Opening & Greeting 9/10
 
@@ -261,9 +122,18 @@ Total · weighted 87/100 → auto-approved
 
 every score cites a transcript line
 
-INCOMING CALL
-Meera Krishnan
-Acme Insurance · renewal dispute
+Coming soon
+
+#### Contact Center Softphone
+
+A browser-based softphone for agent calling, connected to the telephony or CCaaS you already run — not a telephony or carrier service itself. Registered over WebRTC with full call control, customer context on screen-pop and an inline AI copilot. Provider-agnostic and enterprise-secured. In active development and open to design partners.
+
+- Browser-based agent telephony over WebRTC — nothing to install
+- Screen-pop context and an inline AI copilot on every call
+- Provider-agnostic — the same abstraction layer as the rest of the platform
+- Explore Softphone
+
+Incoming call Meera Krishnan Acme Insurance · renewal dispute
 
 AI risk score 0.62 · watch
 
@@ -271,27 +141,16 @@ Open case Renewal dispute
 
 Copilot · next best action Offer pro-rata refund
 
-Coming Soon
+Coming soon
 
-Contact Center Softphone
-
-A browser-based softphone for agent calling, connected to the telephony or CCaaS you already run — not a telephony or carrier service itself. Registered over WebRTC with full call control, customer context on screen-pop and an inline AI copilot. Provider-agnostic and enterprise-secured. In active development and open to design partners.
-
-Browser-based agent telephony over WebRTC — nothing to install
-Screen-pop context and an inline AI copilot on every call
-Provider-agnostic — the same abstraction layer as the rest of the platform
-Explore Softphone →
-
-Coming Soon
-
-Agent Workspace
+#### Agent Workspace
 
 One browser workspace for the whole interaction. An embedded softphone (connected to your existing telephony) plus chat, email and tasks in a single queue; a screen-pop with full customer context; an inline AI copilot; and one-click wrap-up that drafts the summary, disposition and CRM ticket — on top of any CCaaS. In active development.
 
-Voice + digital in one queue, with an embedded CTI
-Copilot and knowledge beside every conversation
-Supervisor and admin without a second console
-Explore Agent Workspace →
+- Voice + digital in one queue, with an embedded CTI
+- Copilot and knowledge beside every conversation
+- Supervisor and admin without a second console
+- Explore Agent Workspace
 
 &#9656; Voice · Meera Krishnan 02:14 · live
 
@@ -300,6 +159,17 @@ Explore Agent Workspace →
 &#9656; Email · refund query queued
 
 Wrap-up · auto-drafted summary · disposition
+
+Coming soon
+
+#### Realtime Agent Assist
+
+Guidance while the customer is still on the line. As the live transcript grows, Agent Assist surfaces a plain-language read of the situation, ranked next-best actions, answers grounded in your knowledge sources and compliance prompts — on top of the CCaaS agent desktop you already run, or inside the PolyglotCX Softphone and Agent Workspace. In development and open to design partners.
+
+- Live transcript with per-utterance language detection
+- Next-best actions and knowledge answers, each grounded to a source
+- Compliance prompts before the call ends, not weeks later
+- Explore Agent Assist
 
 Agent Assist · live call 03:12 listening
 
@@ -311,27 +181,16 @@ Compliance Read late-fee disclosure
 
 coming soon — every suggestion cites its source
 
-Coming Soon
-
-Realtime Agent Assist
-
-Guidance while the customer is still on the line. As the live transcript grows, Agent Assist surfaces a plain-language read of the situation, ranked next-best actions, answers grounded in your knowledge sources and compliance prompts — on top of the CCaaS agent desktop you already run, or inside the PolyglotCX Softphone and Agent Workspace. In development and open to design partners.
-
-Live transcript with per-utterance language detection
-Next-best actions and knowledge answers, each grounded to a source
-Compliance prompts before the call ends, not weeks later
-Explore Agent Assist →
-
 Roadmap
 
-Case Management
+#### Case Management
 
 Customer cases, workflows, SLA tracking and escalation, connected to the conversations that created them. Voice-to-ticket already drafts cases from calls today; structured case management is on the platform roadmap.
 
-Voice-to-ticket drafts a case from the call today
-Workflows & SLA tracking planned, linked to interactions
-Escalation with the transcript and evidence attached
-See the roadmap →
+- Voice-to-ticket drafts a case from the call today
+- Workflows & SLA tracking planned, linked to interactions
+- Escalation with the transcript and evidence attached
+- See the roadmap
 
 Case #4821 · Billing P2 · SLA 6h
 
@@ -341,6 +200,17 @@ Action items 3 · assigned
 
 roadmap — drafted from the call today via voice-to-ticket
 
+Roadmap
+
+#### CRM & Customer 360
+
+A Customer 360 for service teams: customer profiles, interaction history and full contact-center context in one record. On the platform roadmap — today PolyglotCX integrates with your existing CRM.
+
+- Customer profiles and interaction history in one record
+- Contact-center context — queues, dispositions, sentiment
+- CRM integrations already built while the native module is built
+- See the roadmap
+
 Meera Krishnan Acme Insurance
 
 Lifetime interactions 37 · last 30d: 4
@@ -349,34 +219,30 @@ Sentiment trend declining
 
 roadmap — integrates with your CRM today
 
-Roadmap
-
-CRM & Customer 360
-
-A Customer 360 for service teams: customer profiles, interaction history and full contact-center context in one record. On the platform roadmap — today PolyglotCX integrates with your existing CRM.
-
-Customer profiles and interaction history in one record
-Contact-center context — queues, dispositions, sentiment
-CRM integrations already built while the native module is built
-See the roadmap →
-
-One platform underneath
-
 ### Every product, the same backbone
 
-Provider-agnostic
+- AI Quality Management Open for pilots
+- Contact Center Softphone Coming soon
+- Agent Workspace Coming soon
+- Realtime Agent Assist Coming soon
+- Case Management Roadmap
+- CRM & Customer 360 Roadmap
+
+The taller the block, the further along the product is
+
+#### Provider-agnostic
 
 A Contact Center Abstraction Layer over Amazon Connect, Genesys, Dynamics 365 and your own SIP trunk — products never branch on the vendor. AI Quality Management also collects recordings from NICE CXone and Five9 today; call control for NICE CXone, Five9 and Talkdesk in the Softphone and Agent Workspace is planned. PolyglotCX does not provide telephony itself.
 
-Multi-tenant core
+#### Multi-tenant core
 
 Strict per-organisation isolation, token quotas and billing, BYOK keys encrypted at rest, per-tenant model configuration.
 
-One security model
+#### One security model
 
 MFA, per-tenant OIDC SSO, RBAC, an audit log with an append-only copy, and PII redaction before any AI model — shared by every product.
 
-Shared AI services
+#### Shared AI services
 
 The same grounding, copilot and retrieval services feed QA scoring, the in-call copilot and agent-desktop wrap-up.
 
@@ -384,33 +250,31 @@ The same grounding, copilot and retrieval services feed QA scoring, the in-call 
 
 A 30-minute session: your calls scored live on AI Quality Management, plus an early look at the Softphone and Agent Workspace.
 
-Book a Demo →
+Book a demo
 
 ---
 URL: https://polyglotcx.com/products/ai-quality-management/
 Title: AI Contact Center QA & Quality Management | PolyglotCX
 
-Open for Pilots · Flagship product
+Open for pilots · Flagship product
 
 ## AI contact center QA & quality management
 
 Automated quality assurance for 100% of calls, chats and emails, in any language — handled by people, AI voice bots or IVRs. Every conversation becomes a transcript, an evidence-backed QA score, role-specific summaries, a CRM ticket and a coaching plan — with a complete QA desk, screen-behaviour analytics and a rule engine on top.
 
-Book a Demo → See pricing
+Book a demo See pricing
 
 100%
-of calls QA-evaluated not just a small sample
+of calls QA-evaluated, not just a small sample
 
 ~1 min
-to process a 5-minute call end-to-end
+to process a 5-minute call, end-to-end
 
 20→2
-minutes per QA review a 90% reduction
+minutes per QA review, a 90% reduction
 
 40+
-languages auto-detected including code-switching
-
-Product walkthrough
+languages auto-detected, including code-switching
 
 ### From raw call to coaching plan
 
@@ -418,61 +282,88 @@ A 73-second tour: multilingual transcription, evidence-backed scoring, automatic
 
 Download the video
 
-The pipeline
-
 ### Eight stages that turn audio into action
 
 Every call — from any source, in any language — flows through the same intelligence pipeline and lands as structured, evidence-backed output your team can act on immediately.
 
-Stage 1 · Transcription
+- 1 Transcribe words, times and language
+- 2 Diarize who said what
+- 3 Redact PII before any AI model
+- 4 Summarise four readers, one pass
+- 5 Ground claims checked to quotes
+- 6 Ticket P2, billing
+- 7 QA score 87/100
+- 8 Rules auto-approve
+
+Billing call, sample data Hindi and English detected Pause
+
+00:04 Customer मेरा March का payment दो बार कट गया है।
+
+00:09 Agent I can see both charges. Which number can we reach you on?
+
+00:15 Customer 98765 01234 phone removed Refund कब तक आएगा?
+
+00:21 Agent Within five working days. I'm raising it now.
+
+Summary Charged twice for March. Refund due within five working days.
+Both claims matched to quotes
+
+CRM ticket P2, billing. Refund request, 3 action items
+
+QA evaluation 87 /100, evidence quoted per criterion
+Auto-approved by your rules
+
+Coaching plan 2 strengths, 1 priority action
+
+#### Stage 1: Transcription
 
 Word-level timestamps, confidence scores and voice-activity detection. Auto-detects 40+ languages and handles code-switching natively. Choose the speech-to-text engine per organisation: Whisper-class, Sarvam for India's 22 scheduled languages, or any OpenAI-compatible endpoint.
 
 Whisper · Sarvam · OpenAI-compatible VAD hotwords
 
-Stage 2 · Diarization
+#### Stage 2: Diarization
 
 Optional speaker separation assigns every segment to the right voice — agent, customer or third party — for clean attribution downstream.
 
 pyannote 3.1 flag-gated
 
-Stage 3 · PII Redaction
+#### Stage 3: PII Redaction
 
 Detected cards (Luhn-validated), national IDs, phones, emails and birthdates are blanked before the transcript goes to the AI model that analyses it. Full audit trail of every redaction.
 
 pre-LLM audit log
 
-Stage 4 · Call analysis
+#### Stage 4: Call analysis
 
 Four outputs, each written for its reader: structured CRM fields, a customer recap, supervisor coaching cues and a severity-ranked compliance audit — produced in one combined analysis that sends the transcript once, so AI cost per call stays low.
 
 4 role-specific outputs one combined pass
 
-Stage 5 · Grounding
+#### Stage 5: Grounding
 
 Every factual claim in every summary is mapped back to the exact transcript segment and timestamp that supports it. Verifiable summaries, not hallucinated ones.
 
 claim→quote timestamps
 
-Stage 6 · Voice-to-Ticket
+#### Stage 6: Voice-to-Ticket
 
 A complete CRM ticket from the conversation itself: priority, category, subject, narrative, action items and customer sentiment — ready to publish to your CRM.
 
 P1–P4 sentiment action items
 
-Stage 7 · QM Evaluation
+#### Stage 7: QM Evaluation
 
 Weighted scorecard evaluation with guaranteed structured output. Per-criterion score, justification and a direct evidence quote — checked against the transcript, with unverified quotes sent to review. Supervisors calibrate; both scores are kept.
 
 0–100 weighted evidence-verified calibration
 
-Stage 7b · Rule Engine
+#### Stage 7b: Rule Engine
 
 Your policy, automated: auto-approve strong calls, flag borderline ones, escalate compliance failures, notify the right people — all logged for audit.
 
 AND/OR logic priority order
 
-Stage 8 · Publisher
+#### Stage 8: Publisher
 
 Structured results stream to Kafka for your CRM, BI warehouse and alerting systems — making PolyglotCX a data source, not a data silo.
 
@@ -480,33 +371,31 @@ Kafka/Redpanda JSON events
 
 Connecting your calls? Follow the setup guide for Amazon Connect , Genesys Cloud or Twilio .
 
-Capabilities
+### Seven ways it goes beyond a score
 
-### One platform. Seven superpowers.
+Evidence-backed AI call scoring
 
-01 · Evidence-backed AI call scoring
-
-Every score comes with receipts
+#### Every score comes with receipts
 
 PolyglotCX evaluates every call against your weighted scorecard and quotes the exact transcript line behind every score. Supervisors calibrate when they disagree — and the rule engine auto-approves, flags or escalates evaluations the moment they land.
 
-Evidence-backed scoring — justification plus a direct quote per criterion
-Channel-aware scorecards for human agents, AI bots and IVR flows
-Rule engine — auto-approve · flag · escalate · notify
+- Evidence-backed scoring — justification plus a direct quote per criterion
+- Channel-aware scorecards for human agents, AI bots and IVR flows
+- Rule engine — auto-approve · flag · escalate · notify
 
-Guides: How automated call scoring works · Free QA scorecard template
+Guides: How automated call scoring works , Free QA scorecard template
 
-Opening & Greeting 9/10
+A complete QA desk
 
-Communication Skills 8/10
+#### Sampling, disputes and calibration — built in
 
-Knowledge Accuracy 7/10
+Scoring every call is the start, not the end. PolyglotCX runs the whole QA workflow: pick fair random samples for human review, route evaluations through a review queue, let agents dispute a score and appeal it to a QA manager, and calibrate reviewers against each other and the AI.
 
-Resolution Effectiveness 6/10
+- Random sampling — N calls per agent, filtered by queue, channel, call length or sentiment, with a preview and saved samples
+- Disputes & appeals routed to a QA manager, every decision audited
+- Scorecard versions & import — bring your existing form and keep its history
 
-Compliance Adherence 10/10
-
-Total · weighted 87/100 → auto-approved
+Guide: How many calls should QA review?
 
 Sample · Card services, last 14 days 5 per agent · 60 calls
 
@@ -516,27 +405,15 @@ Dispute · eval #4821 · Resolution appealed → QA manager
 
 Calibration AI 72 · reviewer 74
 
-02 · A complete QA desk
+Voice bot & IVR QA
 
-Sampling, disputes and calibration — built in
-
-Scoring every call is the start, not the end. PolyglotCX runs the whole QA workflow: pick fair random samples for human review, route evaluations through a review queue, let agents dispute a score and appeal it to a QA manager, and calibrate reviewers against each other and the AI.
-
-Random sampling — N calls per agent, filtered by queue, channel, call length or sentiment, with a preview and saved samples
-Disputes & appeals routed to a QA manager, every decision audited
-Scorecard versions & import — bring your existing form and keep its history
-
-Guide: How many calls should QA review?
-
-03 · Voice bot & IVR QA
-
-Score your bots like you score your agents
+#### Score your bots like you score your agents
 
 Mark any "agent" as a person, an AI voice bot or an IVR and its calls are scored on a scorecard built for that kind. Calls no person took — from Amazon Connect, Genesys or a stream — are matched to the right bot automatically. The voice bot analytics add-on reads every bot call for its outcome, hand-off reason, failed intents and caller effort.
 
-Containment rate with hand-off reasons and a weekly trend
-Failed and top intents , misunderstandings and caller effort — checked against the transcript
-Per-bot reports and channel-specific scorecards for bots and IVR
+- Containment rate with hand-off reasons and a weekly trend
+- Failed and top intents , misunderstandings and caller effort — checked against the transcript
+- Per-bot reports and channel-specific scorecards for bots and IVR
 
 Guide: Voice bot and IVR QA
 
@@ -548,41 +425,53 @@ Top hand-off reason billing dispute
 
 Most-failed intent change EMI date
 
+Screen Behaviour QA
+
+#### The first QA tool that can see the screen
+
+Voice tells half the story. Upload the agent screen recording and vision AI reconstructs how the call was actually worked — CRM time, knowledge-base lookups, idle gaps, hold overuse, even sensitive data left on screen.
+
+- 0–100 behaviour score with time distribution across activities
+- 8 behaviour flags — from crm_never_opened to sensitive_data_exposed
+- Frame-by-frame timeline with coaching observations per moment
+
 Screen Behaviour Score 78 · Proficient
 
 CRM 46% Knowledge 18% Call Mgmt 14% Idle 12% Distraction 10%
 
 Behaviour flags distraction_detected
 
-04 · Screen Behaviour QA
+Multilingual ASR + Custom Vocabulary
 
-The first QA tool that can see the screen
-
-Voice tells half the story. Upload the agent screen recording and vision AI reconstructs how the call was actually worked — CRM time, knowledge-base lookups, idle gaps, hold overuse, even sensitive data left on screen.
-
-0–100 behaviour score with time distribution across activities
-8 behaviour flags — from crm_never_opened to sensitive_data_exposed
-Frame-by-frame timeline with coaching observations per moment
-
-05 · Multilingual ASR + Custom Vocabulary
-
-Built for the way the world actually talks
+#### Built for the way the world actually talks
 
 Most ASR engines fall apart when a customer switches language mid-sentence. PolyglotCX detects languages automatically, handles code-switching natively, and learns your product names, acronyms and competitor terms through queue-scoped custom vocabulary. Each organisation can pick the speech engine that suits its languages.
 
-Auto language detection — word-level timestamps and confidence
-PII redacted before any AI call — cards, IDs, phones, emails, DOBs
-Custom vocabulary scoped global → customer → queue
+- Auto language detection — word-level timestamps and confidence
+- PII redacted before any AI call — cards, IDs, phones, emails, DOBs
+- Custom vocabulary scoped global → customer → queue
 
-Guides: Hinglish speech analytics · QA for Hindi-only calls · Indian and APAC languages
+Guides: Hinglish speech analytics , QA for Hindi-only calls , Indian and APAC languages
 
-AGT Thank you for calling. How may I help you today?
+अ அ a অ అ ಅ അ ਅ અ ଅ म
 
-CUS Haan, mera broadband plan upgrade karna hai — the FibreMax 500 one.
+Agent Thank you for calling. How may I help you today?
 
-AGT Sure. Can I confirm the card ending [CARD ****] and your number [PHONE ****] ?
+Customer Haan, mera broadband plan upgrade karna hai — the FibreMax 500 one.
+
+Agent Sure. Can I confirm the card ending [CARD ****] and your number [PHONE ****] ?
 
 lang: en+hi · custom vocab matched · 2 PII events redacted
+
+Coaching Hub
+
+#### From AI insight to a closed coaching loop
+
+Every evaluation generates a coaching plan. The Coaching Hub turns those plans into structured programs, scheduled sessions and trackable action items — and flags agents who need attention before performance becomes a problem.
+
+- One-click sessions seeded from any evaluation's coaching plan
+- Action items with due dates — open, in progress, done
+- Needs-coaching radar — low scores and open items surface automatically
 
 Program · Empathy Excellence Q3 active
 
@@ -590,25 +479,15 @@ Priya R. — avg score 64 needs coaching
 
 AI-seeded session · from eval #4821 Strength: warm greeting, clear ownership Development: interrupting during objections → Priority: complete "active listening" module by Fri
 
-06 · Coaching Hub
+Multi-tenant, enterprise-grade
 
-From AI insight to a closed coaching loop
-
-Every evaluation generates a coaching plan. The Coaching Hub turns those plans into structured programs, scheduled sessions and trackable action items — and flags agents who need attention before performance becomes a problem.
-
-One-click sessions seeded from any evaluation's coaching plan
-Action items with due dates — open, in progress, done
-Needs-coaching radar — low scores and open items surface automatically
-
-07 · Multi-tenant, enterprise-grade
-
-Run one platform. Serve every business unit.
+#### Run one platform. Serve every business unit.
 
 PolyglotCX is multi-tenant from the ground up — strict data isolation per organisation, per-customer token quotas and billing, BYOK API keys encrypted at rest, and role-based access from agent to platform sysadmin.
 
-Hard tenant isolation — cross-customer access blocked at the API layer
-Token quotas & cost tracking per customer, per month, per call
-BYOK — customers bring their own AI keys, encrypted at rest
+- Hard tenant isolation — cross-customer access blocked at the API layer
+- Token quotas & cost tracking per customer, per month, per call
+- BYOK — customers bring their own AI keys, encrypted at rest
 
 Guide: AI QA for BPOs in India
 
@@ -619,8 +498,6 @@ TeleSouth BPO Standard · 84% used
 GovServe SG Enterprise · BYOK
 
 Cross-tenant access blocked at the API
-
-ROI calculator
 
 ### See what manual QA is really costing you
 
@@ -644,93 +521,87 @@ Coverage increase 33&times;
 
 Assumes ~20 min to score a call by hand, ~2 min to check an AI evaluation, 160 working hours per analyst per month, and that your team keeps reviewing the same number of calls. Does not include the cost of PolyglotCX. Indicative only — get a tailored model in your demo.
 
-Get my tailored ROI report →
-
-Beyond the pipeline
+Get my tailored ROI report
 
 ### The workspaces your team lives in
 
-Screen Behaviour QA
+#### Screen Behaviour QA
 
 Score how an agent actually worked the call from a desktop recording — CRM vs idle vs distraction time, hold overuse, after-call work and 8 behaviour flags, with a coaching timeline.
 
-Coaching Hub
+#### Coaching Hub
 
 Turn AI coaching plans into structured programs, enrollments, sessions and due-dated action items. The needs-coaching radar flags low scorers automatically.
 
-Practice with an AI Customer
+#### Practice with an AI Customer
 
 Agents practise a typed conversation with an AI customer built around the scorecard items they missed, in English, Hindi or Hinglish, then get feedback on each item with their own words as evidence. Never counted in scores.
 
-Knowledge Checks from SOPs
+#### Knowledge Checks from SOPs
 
 Upload an SOP and AI writes multiple-choice questions from it, each with its source quote. QA managers review and publish them; supervisors assign them with due dates and see which questions agents get wrong.
 
-Chat & Email QA
+#### Chat & Email QA
 
 Chat and email conversations are evaluated like calls — on their own scorecards, with the same evidence, coaching and review workflow.
 
-Queues as Lines of Business
+#### Queues as Lines of Business
 
 Each queue gets its own call and chat/email scorecards and analysis modules. Agent profiles show per-category scores and link to every evaluated call; supervisors see only their queues.
 
-Admin Analytics
+#### Admin Analytics
 
 Pipeline health, compliance pass rates, language and sentiment distribution, agent leaderboards and score distributions — click any chart, leaderboard or score band to drill into the calls behind it.
 
-Business Analysis Add-ons
+#### Business Analysis Add-ons
 
 Optional per-queue modules: customer-dissatisfaction risk (ACPT), churn and sales analytics, and voice bot analytics — each finding backed by a quote checked against the transcript.
 
-Custom Vocabulary
+#### Custom Vocabulary
 
 Teach the ASR your product names, acronyms and competitor terms. Phrases resolve global → customer → queue and apply at transcription time plus post-ASR correction.
 
-Multi-Tenant Console
+#### Multi-Tenant Console
 
 Onboard customers in minutes. Licenses, seat counts, token quotas with per-customer overrides, BYOK key management and per-tenant AI model configuration.
 
-Trust & security
-
 ### Engineered for regulated environments
 
-PII redacted before AI analysis
+#### PII redacted before AI analysis
 
 Detected cards, IDs, phones, emails and birthdates are blanked before the transcript goes to the AI model that scores it, and silenced in the stored recording. Raw audio stays encrypted until it is muted, and unredacted originals are deleted. No automatic redaction catches everything, so see the limits and test it on your own calls.
 
-Keys encrypted at rest
+#### Keys encrypted at rest
 
 BYOK API keys are stored with symmetric encryption and never returned by the API — only a configured flag and prefix.
 
-Verified ingestion
+#### Verified ingestion
 
 HMAC-SHA256 signature verification on streaming sources; content-hash dedup makes every retry safe.
 
-Role-based access
+#### Role-based access
 
 Sysadmin, admin, QA manager and supervisor roles with queue-level scoping. Cross-tenant requests return 403 — enforced at the API.
 
-Two-step sign-in
+#### Two-step sign-in
 
 Authenticator-app codes required for admins and optional for everyone else, with one-time recovery codes, lockout on wrong codes and short-lived sessions.
 
-Everything is logged
+#### Everything is logged
 
 Rule triggers, redactions, calibrations, disputes and token usage are all auditable. The audit log is kept for at least 180 days, with an append-only copy.
 
-AI guardrails
+#### AI guardrails
 
 Conversations are treated as data, never as instructions. Attempts to steer the AI, unverified evidence and cut-off answers go to human review, and nothing is written back to your CRM until the score is final.
 
-AI provenance & labels
+#### AI provenance & labels
 
 Every evaluation records the model, a fingerprint of the exact instructions and the app version. AI-generated scores and coaching are labelled as such for agents and supervisors.
 
-Recording consent
+#### Recording consent
 
 Set how callers are told per organisation. Each call gets a consent record from your contact-center system or the disclosure heard on the call; declined or missing disclosures go to review.
-
-Common questions
 
 ### AI Quality Management, in short
 
@@ -752,26 +623,24 @@ How fast can we go live? + A typical 5-minute call processes end-to-end, includi
 
 Comparing vendors? Start with the AI contact center QA buyer's guide , or see Observe.AI vs Convin vs PolyglotCX .
 
-### Two minutes. One call. Full intelligence.
+### See one of your calls scored, start to finish
 
 Watch the pipeline run on your own recording in a live demo.
 
-Book a Demo →
+Book a demo
 
 ---
 URL: https://polyglotcx.com/products/softphone/
 Title: Contact Center Softphone for Your Telephony | PolyglotCX
 
-Coming Soon · Contact Center Softphone
+Coming soon · Contact Center Softphone
 
 ## A softphone for your existing telephony , with AI built in
 
 A browser-based softphone that connects to the telephony or CCaaS you already run — full call control, customer context on screen-pop and an inline AI copilot. PolyglotCX does not provide telephony or carrier services; you keep your existing SIP trunk or CCaaS voice connection. In active development and open to design partners.
 
-Coming soon · browser + mobile
-Join the early-access list → See all products
-
-One softphone, any CCaaS
+Browser + mobile
+Join the early-access list See all products
 
 ### Sits on top of the stack you already run
 
@@ -803,30 +672,35 @@ one abstraction layer
 
 Bring your own telephony. The Softphone is a call-control client, not a carrier — it needs an underlying SIP trunk or CCaaS voice connection (your own SIP provider, or Amazon Connect, Genesys Cloud, Twilio and others). PolyglotCX does not sell PSTN lines, SIP trunks or carrier minutes.
 
-What it does
-
 ### Call control, context and a copilot — in one place
 
-01 · Native call experience
+Native call experience
 
-Full agent call control over WebRTC
+#### Full agent call control over WebRTC
 
 The softphone registers over WebRTC with the full set of controls agents expect. A native iOS and Android companion app registers with CallKit and ConnectionService, so inbound calls ring on a locked device.
 
-Hold, mute, speaker, DTMF keypad, blind & consult transfer, conference
-Lock-screen answer on mobile via a VoIP push
-Capability-aware UI — a control only shows when the provider supports it
+- Hold, mute, speaker, DTMF keypad, blind & consult transfer, conference
+- Lock-screen answer on mobile via a VoIP push
+- Capability-aware UI — a control only shows when the provider supports it
 
-INCOMING CALL
-Meera Krishnan
-Acme Insurance
+Incoming call Meera Krishnan Acme Insurance
 
 AI risk score 0.62 · watch
 
 Open case Renewal dispute
 
-Decline
-Answer
+Decline Answer
+
+Live AI copilot
+
+#### Guidance that keeps up with the conversation
+
+As the live transcript grows the copilot re-runs: a plain-language read of the situation, ranked next-best actions with rationale, a suggested reply, compliance alerts, and citations back to the knowledge base.
+
+- Streamed in-call — the panel fills in as the call unfolds
+- Grounded — every suggestion names the source document
+- Compliance watch — missed disclosures and risky commitments flagged live
 
 Copilot · updates as they talk live
 
@@ -836,25 +710,15 @@ Next best action Offer pro-rata refund
 
 Compliance Read the recording disclosure
 
-02 · Live AI copilot
+Unified customer context
 
-Guidance that keeps up with the conversation
-
-As the live transcript grows the copilot re-runs: a plain-language read of the situation, ranked next-best actions with rationale, a suggested reply, compliance alerts, and citations back to the knowledge base.
-
-Streamed in-call — the panel fills in as the call unfolds
-Grounded — every suggestion names the source document
-Compliance watch — missed disclosures and risky commitments flagged live
-
-03 · Unified customer context
-
-The screen-pop, before you say hello
+#### The screen-pop, before you say hello
 
 Every call opens with who is calling and why: identity resolved from the number, company, tags, AI risk score, open cases and the history of past contacts. Transfer the call and the context travels with it.
 
-Instant identity — no "can I take your account number" to start
-Open cases & past summaries one click away mid-call
-Context-preserving transfer — the next agent starts where you left off
+- Instant identity — no "can I take your account number" to start
+- Open cases & past summaries one click away mid-call
+- Context-preserving transfer — the next agent starts where you left off
 
 Name Meera Krishnan
 
@@ -866,35 +730,31 @@ Open cases 2 · renewal dispute
 
 Past interactions 7 · last 30 days
 
-Enterprise from day one
-
 ### The same security model as the rest of the platform
 
-MFA & per-tenant SSO
+#### MFA & per-tenant SSO
 
 TOTP multi-factor at sign-in and OIDC single sign-on per organisation. Short-lived tokens with silent refresh.
 
-Credentials never leave the server
+#### Credentials never leave the server
 
 Trunk credentials are encrypted at rest and vended after auth — the app never keeps a reusable secret in the clear.
 
-Your region
+#### Your region
 
 Designed to run in the cloud region you choose, alongside the rest of your PolyglotCX deployment.
 
-Role-based access
+#### Role-based access
 
 Agent, supervisor and admin scopes — the supervisor and field tools only appear for the roles that own them.
 
-On-device secure storage
+#### On-device secure storage
 
 On mobile, session tokens live in the iOS Keychain / Android Keystore, not plain app storage.
 
-Push that respects the lock screen
+#### Push that respects the lock screen
 
 High-priority call pushes wake a locked device and bypass Do-Not-Disturb on Android; everything else is a normal notification.
-
-Common questions
 
 ### Contact Center Softphone, in short
 
@@ -914,22 +774,20 @@ How is it different from the Agent Workspace? + Same backend and copilot, differ
 
 We're looking for design partners. Tell us your telephony platform and team size and we'll bring you into early access.
 
-Join the early-access list →
+Join the early-access list
 
 ---
 URL: https://polyglotcx.com/products/agent-desktop/
 Title: Unified Contact Center Agent Workspace | PolyglotCX
 
-Coming Soon · Agent Workspace
+Coming soon · Agent Workspace
 
 ## Every channel, every tool — one browser tab
 
 A unified agent workspace: an embedded softphone, omnichannel queues, full customer context, an inline AI copilot and one-click wrap-up — connected to the telephony and CCaaS you already run. In active development.
 
-Coming soon · browser-based
-Join the early-access list → See all products
-
-One workspace, any CCaaS
+Browser-based
+Join the early-access list See all products
 
 ### Sits on top of the stack you already run
 
@@ -959,19 +817,17 @@ Contact Center
 + your stack
 one abstraction layer
 
-What it does
-
 ### The whole interaction, in one place
 
-01 · One workspace for voice and digital
+One workspace for voice and digital
 
-Voice, chat, email and tasks in a single queue
+#### Voice, chat, email and tasks in a single queue
 
 An embedded WebRTC softphone with hold, mute, transfer and conference sits next to a unified interaction list. Presence and routing states sync back to the provider, so one status covers every channel.
 
-Embedded CTI — no separate phone window
-Unified queue across voice, chat, email and tasks
-Capability-aware — controls match the tenant provider
+- Embedded CTI — no separate phone window
+- Unified queue across voice, chat, email and tasks
+- Capability-aware — controls match the tenant provider
 
 &#9656; Voice · Meera Krishnan 02:14 · live
 
@@ -981,6 +837,16 @@ Capability-aware — controls match the tenant provider
 
 Wrap-up · auto-drafted summary · disposition
 
+Context on arrival
+
+#### The screen-pop, before you say hello
+
+Identity resolved from the number or channel, company, tags, AI risk score, open cases and the full interaction history — loaded the moment the interaction connects, and carried along on a transfer.
+
+- Instant identity and account status
+- Open cases & past summaries inline
+- Context-preserving transfer between agents
+
 Name Meera Krishnan
 
 Tags VIP · at-risk
@@ -989,31 +855,31 @@ Open cases 2 · renewal dispute
 
 Past interactions 7 · last 30 days
 
-02 · Context on arrival
+AI copilot, inline
 
-The screen-pop, before you say hello
-
-Identity resolved from the number or channel, company, tags, AI risk score, open cases and the full interaction history — loaded the moment the interaction connects, and carried along on a transfer.
-
-Instant identity and account status
-Open cases & past summaries inline
-Context-preserving transfer between agents
-
-03 · AI copilot, inline
-
-Guidance beside the conversation — and the wrap-up done for you
+#### Guidance beside the conversation — and the wrap-up done for you
 
 A live transcript, ranked next-best actions, suggested replies and knowledge-base retrieval sit beside every interaction. At the end, the copilot drafts the summary, the disposition and the CRM ticket for a one-click close.
 
-Live transcript with next-best-action and citations
-One-click wrap-up — summary, disposition, ticket
-Feeds QA — every interaction lands in the same pipeline
+- Live transcript with next-best-action and citations
+- One-click wrap-up — summary, disposition, ticket
+- Feeds QA — every interaction lands in the same pipeline
 
 Situation: pro-rata refund, day 9 of 14 — within policy.
 
 Next best action Offer pro-rata refund
 
 Wrap-up draft ready
+
+Supervisor & real-time ops
+
+#### Run the floor from the same screen
+
+Live queue health, agent states and SLA, monitor / whisper / barge on any interaction, and compliance flags the moment they happen — no separate supervisor app.
+
+- Live dashboards pushed over WebSocket
+- Monitor · Whisper · Barge where the provider allows it
+- Admin built in — dial plans, scorecards, vocabulary, users
 
 Queue · Billing 6 waiting · SLA 82%
 
@@ -1022,18 +888,6 @@ Agents 12 online · 6 on a call
 Live compliance flag disclosure missed
 
 Monitor Whisper Barge
-
-04 · Supervisor & real-time ops
-
-Run the floor from the same screen
-
-Live queue health, agent states and SLA, monitor / whisper / barge on any interaction, and compliance flags the moment they happen — no separate supervisor app.
-
-Live dashboards pushed over WebSocket
-Monitor · Whisper · Barge where the provider allows it
-Admin built in — dial plans, scorecards, vocabulary, users
-
-Common questions
 
 ### Agent Workspace, in short
 
@@ -1051,22 +905,20 @@ Does it feed AI Quality Management? + Yes. Every interaction handled in Agent Wo
 
 Agent Workspace is in build. Tell us your CCaaS and team size and we'll bring you in as a design partner.
 
-Join the early-access list →
+Join the early-access list
 
 ---
 URL: https://polyglotcx.com/products/realtime-agent-assist/
 Title: Realtime Agent Assist: Live AI Agent Guidance | PolyglotCX
 
-Coming Soon · Realtime Agent Assist
+Coming soon · Realtime Agent Assist
 
 ## Help agents get it right while the customer is still on the line
 
 Live transcription, next-best actions, knowledge answers and compliance prompts that update as the conversation unfolds — on top of the telephony and CCaaS you already run. Built on the same multilingual speech, grounding and guardrails as AI Quality Management.
 
-Coming soon · open to design partners
-Join the early-access list → See what's ready for pilots
-
-Why real time
+Open to design partners
+Join the early-access list See what's ready for pilots
 
 ### QA tells you what went wrong. Assist stops it happening.
 
@@ -1086,25 +938,33 @@ With Agent Assist
 
 &check; Your QA scorecard becomes live guidance , not just a grade
 
-What it will do
-
 ### Guidance that keeps up with the conversation
 
-01 · Live transcript
+Live transcript
 
-Every word, in every language, as it is spoken
+#### Every word, in every language, as it is spoken
 
 Audio streams in from your contact-center platform and is transcribed live, with the language detected per utterance — including code-switched speech — and sensitive data redacted before any AI sees it.
 
-Per-utterance language detection and code-switching
-PII redacted before any AI call
-Custom vocabulary for your products and acronyms
+- Per-utterance language detection and code-switching
+- PII redacted before any AI call
+- Custom vocabulary for your products and acronyms
 
-CUS Meri EMI ki date change ho sakti hai? Salary is coming late this month.
+Customer Meri EMI ki date change ho sakti hai? Salary is coming late this month.
 
-AGT Let me check that for you. Can I confirm the card ending [CARD ****] ?
+Agent Let me check that for you. Can I confirm the card ending [CARD ****] ?
 
 live · lang: hi+en · 1 PII event redacted
+
+Next-best actions & knowledge
+
+#### The right answer, with its source
+
+As the conversation grows, Agent Assist re-reads it: a plain-language read of the situation, ranked next-best actions with rationale, a suggested reply and answers drawn from your knowledge sources — each one citing where it came from.
+
+- Ranked next-best actions with a one-line reason
+- Knowledge answers that cite the source document
+- Suggested replies the agent can use or ignore
 
 Assist · updates as they talk live
 
@@ -1112,25 +972,15 @@ Customer wants to move the EMI date — one shift per year is allowed with no fe
 
 Next best action Offer one-time shift
 
-02 · Next-best actions & knowledge
+Live compliance prompts
 
-The right answer, with its source
-
-As the conversation grows, Agent Assist re-reads it: a plain-language read of the situation, ranked next-best actions with rationale, a suggested reply and answers drawn from your knowledge sources — each one citing where it came from.
-
-Ranked next-best actions with a one-line reason
-Knowledge answers that cite the source document
-Suggested replies the agent can use or ignore
-
-03 · Live compliance prompts
-
-Fix it before the call ends
+#### Fix it before the call ends
 
 Your scorecard's mandatory items — identity verification, disclosures, consent — are tracked during the call. If one is still missing as the conversation wraps up, the agent is prompted while there is still time to say it.
 
-Scorecard-driven checklist that ticks itself off
-Disclosure and consent prompts at the right moment
-Feeds QA — the same criteria score the call afterwards
+- Scorecard-driven checklist that ticks itself off
+- Disclosure and consent prompts at the right moment
+- Feeds QA — the same criteria score the call afterwards
 
 Identity verified done 00:41
 
@@ -1138,31 +988,27 @@ Recording disclosure done 00:05
 
 Late-fee disclosure say before closing
 
-Where it's going
-
 ### Development & roadmap
 
-In development now
+#### In development now
 
 Live transcript, next-best actions with grounded knowledge answers, and scorecard-driven compliance prompts. Open to design partners.
 
 Coming Soon
 
-Roadmap · supervisor live view
+#### Roadmap · supervisor live view
 
 See live calls across a queue, with alerts when a call is going badly or a compliance step is missed, so supervisors can step in at the right moment.
 
 Roadmap
 
-Roadmap · automatic wrap-up
+#### Roadmap · automatic wrap-up
 
 Summary, disposition and CRM case drafted the moment the call ends, using the voice-to-ticket engine already live in AI Quality Management.
 
 Roadmap
 
 Status: in development. Realtime Agent Assist is not generally available yet. The pieces it is built on — multilingual transcription, PII redaction, evidence grounding and AI guardrails — are already built into AI Quality Management . Roadmap items are plans, not commitments.
-
-Common questions
 
 ### Realtime Agent Assist, in short
 
@@ -1180,7 +1026,7 @@ How is it different from AI Quality Management? + AI Quality Management evaluate
 
 We're looking for design partners. Tell us your CCaaS platform, languages and the compliance steps your agents miss most.
 
-Join the early-access list →
+Join the early-access list
 
 ---
 URL: https://polyglotcx.com/products/case-management/
@@ -1192,47 +1038,41 @@ Roadmap · Case Management
 
 Customer cases, workflows, SLA tracking and escalation — linked to the calls and messages that created them. This is on the PolyglotCX platform roadmap. Today, voice-to-ticket already drafts a structured case from every call.
 
-Shape it with us → See voice-to-ticket today
-
-On the roadmap
+Shape it with us See voice-to-ticket today
 
 ### Where case management fits
 
 PolyglotCX already turns a conversation into a structured ticket with priority, category, action items and sentiment. Native case management extends that into a full workflow layer for customer service teams.
 
-Cases from conversations
+#### Cases from conversations
 
 Every call and message drafts a case automatically via voice-to-ticket — no manual re-keying. Built into AI Quality Management; the case workspace is planned.
 
-Workflows & SLAs
+#### Workflows & SLAs
 
 Configurable states, assignment rules and SLA timers, with escalation when a target is at risk. Planned.
 
-Escalation with evidence
+#### Escalation with evidence
 
 Escalate a case with the transcript, the grounded summary and the QA evaluation attached — the back office has the full picture. Planned.
-
-Already built
 
 ### Works with the helpdesk you already run
 
 Until native case management ships, PolyglotCX connects to the case and helpdesk systems you use now.
 
-Voice-to-ticket
+#### Voice-to-ticket
 
 Every call produces a structured ticket: priority P1–P4, category, a one-line subject, a full description, action items and sentiment.
 
-QA for resolved cases
+#### QA for resolved cases
 
 Connectors collect resolved email and chat cases from Salesforce Service Cloud, Dynamics 365 Customer Service, ServiceNow, Zendesk and Freshdesk, match the case owner to an agent, and score them. Zoho Desk and HubSpot connectors are in testing.
 
-A QA note on the case
+#### A QA note on the case
 
 Optionally, a private note is added to the case with the score, scorecard and reason, written only once the score is final and labelled as AI-generated or reviewed by a person.
 
 Status: roadmap. We are not selling a case-management product today. If customer-service case management is on your evaluation list, talk to us — design-partner input shapes what we build first, and voice-to-ticket is already built.
-
-Questions
 
 ### Case management FAQ
 Does PolyglotCX have case management today? + Not as a product. Native case management is on the roadmap. Today, voice-to-ticket drafts a structured ticket from every call, and connectors work with the helpdesk you already run.
@@ -1245,7 +1085,7 @@ Can QA results be written back to a case? + Yes, optionally. A private note with
 
 A short call on your current case workflow and escalation paths — it directly informs the roadmap.
 
-Talk to us →
+Talk to us
 
 ---
 URL: https://polyglotcx.com/products/crm/
@@ -1257,38 +1097,32 @@ Roadmap · CRM & Customer 360
 
 Customer profiles, interaction history and full contact-center context — queues, dispositions, sentiment and QA outcomes — in one record. A native CRM / Customer 360 is on the PolyglotCX roadmap. Today the platform integrates with the CRM you already run.
 
-Shape it with us → See CRM integrations
-
-On the roadmap
+Shape it with us See CRM integrations
 
 ### Contact-center context, in one place
 
 Most CRMs were not built for the contact center. A PolyglotCX Customer 360 would centre the record on interactions — every call, message, disposition, sentiment reading and QA score against the customer.
 
-Unified customer record
+#### Unified customer record
 
 Identity resolved across channels, with tags, risk score and lifetime interaction history. Planned.
 
-Interaction analytics
+#### Interaction analytics
 
 Sentiment trend, contact frequency, unresolved cases and QA outcomes per customer. Planned.
 
-CRM integrations today
+#### CRM integrations today
 
 Voice-to-ticket already publishes structured results to your CRM and BI warehouse over Kafka. Already built.
 
-Already built
-
 ### Contact-center context in the CRM you run now
 
-Structured ticket from every call — priority, category, subject, description, action items and sentiment
-CRM-ready summary — one of four summaries written for each call, alongside a customer recap and a supervisor note
-QA notes on cases — a private note with the score and reason on Salesforce, Dynamics 365, ServiceNow, Zendesk and Freshdesk cases
-Every result as an event — call, language, ticket, summaries and evaluation published over Kafka for your CRM, warehouse and alerting
+- Structured ticket from every call — priority, category, subject, description, action items and sentiment
+- CRM-ready summary — one of four summaries written for each call, alongside a customer recap and a supervisor note
+- QA notes on cases — a private note with the score and reason on Salesforce, Dynamics 365, ServiceNow, Zendesk and Freshdesk cases
+- Every result as an event — call, language, ticket, summaries and evaluation published over Kafka for your CRM, warehouse and alerting
 
 Status: roadmap. PolyglotCX does not ship a CRM today. If a contact-center Customer 360 matters to your evaluation, talk to us — and use the integrations to push PolyglotCX context into your current CRM now.
-
-Questions
 
 ### CRM FAQ
 Does PolyglotCX include a CRM? + Not today. A contact-center CRM and Customer 360 is on the roadmap. PolyglotCX works with the CRM you already run.
@@ -1301,47 +1135,23 @@ Can we influence what the Customer 360 includes? + Yes. Design-partner input sha
 
 Tell us which fields and signals your agents actually need at a glance — it shapes the roadmap.
 
-Talk to us →
+Talk to us
 
 ---
 URL: https://polyglotcx.com/solutions/
 Title: Contact Center Solutions by Team & Sector | PolyglotCX
 
-Solutions
-
 ## Contact center solutions, by team and sector
 
 The same platform, framed around the outcomes each kind of organisation needs — from quality coverage in an enterprise contact center to multi-client reporting in a BPO.
 
-Contact Centers
-
-Modernize agent tooling and quality assurance.
-
-See the solution →
-
-BPO & Outsourcers
-
-Multi-client QA, coverage and reporting at scale.
-
-See the solution →
-
-Enterprise
-
-Governance, security and multi-region rollout.
-
-See the solution →
-
-Government & Public Sector
-
-Compliance, transparency and multilingual service.
-
-See the solution →
+Contact Centers Coach every agent from the calls they actually took. BPO & Outsourcers Separate scorecards and reports for every client. Enterprise Roles, single sign-on and one standard across regions. Government & Public Sector Multilingual service with a clear record of every decision.
 
 ### Need help getting there? Services
 
 Professional Services plans and delivers the transformation; Managed Services runs your quality operations once it is live — calibration, reporting and compliance escalation.
 
-Explore services →
+Explore services
 
 Time to first scored call < 1 week
 
@@ -1353,99 +1163,85 @@ Compliance escalation SLA Same day
 
 Tell us your sector, telephony and team size — we'll map the fastest path to value.
 
-Book a Demo →
+Book a demo
 
 ---
 URL: https://polyglotcx.com/solutions/contact-center/
 Title: AI QA and Agent Tools for Contact Centers | PolyglotCX
 
-Solutions · Contact Centers
-
 ## AI-powered contact center transformation
 
 Give agents better tools and give quality teams 100% coverage — without ripping out your telephony. PolyglotCX layers AI quality management, an agent softphone and a unified workspace on top of the CCaaS you already run.
 
-Book a Demo → Explore the platform
-
-Why PolyglotCX
+Book a demo Explore the platform
 
 ### What contact centers get from the platform
 
-100% QA coverage instead of the small sample you review manually today
-Multilingual by design — auto language detection and code-switching
-Evidence-backed scoring supervisors and agents actually trust
-One agent workspace for voice, context and AI assistance (in development)
-Screen Behaviour QA — the half of performance no voice tool can see
-Connects in a day to Amazon Connect, Genesys Cloud, Twilio and SIPREC
-
-Products in this solution
+- 100% QA coverage instead of the small sample you review manually today
+- Multilingual by design — auto language detection and code-switching
+- Evidence-backed scoring supervisors and agents actually trust
+- One agent workspace for voice, context and AI assistance (in development)
+- Screen Behaviour QA — the half of performance no voice tool can see
+- Connects in a day to Amazon Connect, Genesys Cloud, Twilio and SIPREC
 
 ### Where to start
 
-AI Quality Management · Open for Pilots
+#### AI Quality Management Open for pilots
 
 Automated quality assurance, speech analytics, evidence-backed scoring and agent coaching — for 100% of calls, chats and emails, in any language.
 
-Learn more →
+Learn more
 
-Contact Center Softphone · Coming Soon
+#### Contact Center Softphone Coming soon
 
 A browser-based softphone for agent calling — call control, customer context and an AI copilot, connected to the telephony or CCaaS you already run.
 
-Learn more →
+Learn more
 
-Agent Workspace · Coming Soon
+#### Agent Workspace Coming soon
 
 A unified workspace bringing voice, chat, customer context, knowledge and AI assistance together in a single browser tab, on top of your existing telephony.
 
-Learn more →
-
-What changes, by role
+Learn more
 
 ### Every person in the contact center gets something different
 
-QA analysts
+#### QA analysts
 
 Stop listening to calls to fill in forms. Check AI evaluations in about two minutes using the quote and the moment in the recording behind each score, work a review queue with due dates, and calibrate with colleagues.
 
-Supervisors
+#### Supervisors
 
 See every call in your queues scored, not a sample. Agents who need attention are flagged automatically, and a coaching session can be created straight from an evaluation or a dispute.
 
-Agents
+#### Agents
 
 Your own evaluations with the evidence behind each score, a weekly trend for the last 12 weeks and your most-missed items. Acknowledge, dispute specific items, and appeal once to a different QA manager.
 
-Compliance
+#### Compliance
 
 A severity-ranked compliance audit on every call, a recording-consent record for every voice call, and rules that escalate failures, with optional alerts to Slack or Teams.
 
-Operations leaders
+#### Operations leaders
 
 Compliance pass rates, language and sentiment, score distributions and leaderboards, with a click through to the calls behind any chart, and average score by business outcome.
 
-Workforce and process teams
+#### Workforce and process teams
 
 Screen Behaviour QA shows how calls were actually worked: CRM, idle and distraction time, hold overuse and after-call work, from a desktop recording.
 
-One programme, every channel
-
 ### Calls, chats, emails, bots and IVRs on one standard
 
-Calls — from Amazon Connect, Genesys Cloud, Twilio, NICE CXone, Five9, Dynamics 365 Contact Center, SIPREC or a file drop
-Chats and emails — scored on their own scorecards, including resolved cases collected from your helpdesk
-Voice bots and IVRs — scored on bot and IVR scorecards, with containment and hand-off reasons
-Every language — 40+ detected automatically, including calls that switch languages mid-sentence
-Your scorecards — import your existing forms, one per queue and channel, with version history
-Your rules — auto-approve, flag, escalate or notify, based on score, compliance, risk and sentiment
-
-Getting started
+- Calls — from Amazon Connect, Genesys Cloud, Twilio, NICE CXone, Five9, Dynamics 365 Contact Center, SIPREC or a file drop
+- Chats and emails — scored on their own scorecards, including resolved cases collected from your helpdesk
+- Voice bots and IVRs — scored on bot and IVR scorecards, with containment and hand-off reasons
+- Every language — 40+ detected automatically, including calls that switch languages mid-sentence
+- Your scorecards — import your existing forms, one per queue and channel, with version history
+- Your rules — auto-approve, flag, escalate or notify, based on score, compliance, risk and sentiment
 
 ### From first recording to full coverage
 
 Connect one queue's recordings, import its scorecard and let PolyglotCX score every call for a week while your QA team reviews a random sample alongside it. Once AI and reviewers agree, switch on rules, start coaching from the AI's plans, and add the next queue. Read how automated call scoring works and sampling vs 100% coverage before you start.
-
-Contact center questions
 
 ### What contact centers ask us
 What does PolyglotCX do for a contact center today? + AI Quality Management scores 100% of calls, chats and emails against your scorecards with evidence, runs the QA workflow of sampling, disputes and calibration, turns evaluations into coaching, and flags compliance risks. The Softphone, Agent Workspace and Realtime Agent Assist are in development.
@@ -1460,95 +1256,81 @@ Can we keep our existing QA scorecards? + Yes. Import them from PDF, Word or tex
 
 A 30-minute session mapped to your environment, your telephony and your reporting.
 
-Book a Demo →
+Book a demo
 
 ---
 URL: https://polyglotcx.com/solutions/bpo/
 Title: QA Software for BPOs: Multi-Client Call QA | PolyglotCX
 
-Solutions · BPO & Outsourcers
-
 ## QA and reporting across every client
 
 BPOs live or die on quality scores and client trust. PolyglotCX is multi-tenant at the core — run every client from one deployment with hard isolation, per-client quotas and billing, and client-ready reporting.
 
-Book a Demo → Explore the platform
-
-Why PolyglotCX
+Book a demo Explore the platform
 
 ### What BPOs & outsourcers get from the platform
 
-Hard tenant isolation — cross-client access blocked at the API layer
-Per-client quotas & billing with transparent usage tracking
-Client-ready scorecards and weekly insight reports out of the box
-100% coverage to win and defend SLAs on quality
-BYOK — clients can bring their own AI keys for data governance
-Managed option — our specialists calibrate and report for you
-
-Products in this solution
+- Hard tenant isolation — cross-client access blocked at the API layer
+- Per-client quotas & billing with transparent usage tracking
+- Client-ready scorecards and weekly insight reports out of the box
+- 100% coverage to win and defend SLAs on quality
+- BYOK — clients can bring their own AI keys for data governance
+- Managed option — our specialists calibrate and report for you
 
 ### Where to start
 
-AI Quality Management · Open for Pilots
+#### AI Quality Management Open for pilots
 
 Automated quality assurance, speech analytics, evidence-backed scoring and agent coaching — for 100% of calls, chats and emails, in any language.
 
-Learn more →
+Learn more
 
-Agent Workspace · Coming Soon
+#### Agent Workspace Coming soon
 
 A unified workspace bringing voice, chat, customer context, knowledge and AI assistance together in a single browser tab, on top of your existing telephony.
 
-Learn more →
-
-How it works for a BPO
+Learn more
 
 ### One deployment. Every client kept apart.
 
 In BPO mode each client is its own organisation inside PolyglotCX. Your platform team works across all of them; each client's own users see only their organisation, and requests across clients are blocked at the API, not just hidden in the interface.
 
-An organisation per client
+#### An organisation per client
 
 Each client gets its own queues, agents, people and roles, evaluation settings, retention and agent sign-ins. A client admin manages their own settings and sees their own reports.
 
-The client's scorecard, not yours
+#### The client's scorecard, not yours
 
 Import each client's existing form from PDF, Word or text, keep it client-specific with its version history, or share one global scorecard across clients that use the same standard.
 
-Campaigns as lines of business
+#### Campaigns as lines of business
 
 Each queue gets its own call and chat/email scorecards and analysis modules, so a sales campaign and a service campaign for the same client are scored on different terms.
 
-Per-client data governance
+#### Per-client data governance
 
 Per-client usage quotas and cost tracking, a client's own AI key (BYOK, encrypted at rest), and AI model and speech engine chosen per client.
 
-Every language the client serves
+#### Every language the client serves
 
 40+ languages auto-detected, code-switching included, with custom vocabulary per client and per queue for product names and plan names.
 
-Whatever telephony the client runs
+#### Whatever telephony the client runs
 
 Amazon Connect, Genesys Cloud CX, Twilio, NICE CXone, Five9, Dynamics 365 Contact Center and SIPREC, set up per organisation, so each client's calls land in the right place.
 
-Defending quality SLAs
-
 ### Numbers a client will accept
 
-100% coverage — every call, chat and email scored against the client's scorecard, not just a small sample
-Evidence in every evaluation — a justification and transcript quote per criterion, checked against the transcript
-Fair human review — random samples per agent, disputes and appeals to a QA manager, and calibration with both scores kept
-Recording consent on record — every voice call carries a consent record; calls where the caller declined go to review
-Reports and exports — evaluation search and CSV export, outcome reports by queue, and a disputes report with overturn rate and decision time
-Everything logged — rule triggers, redactions, calibrations, disputes and token usage, kept for at least 180 days
-
-Rollout
+- 100% coverage — every call, chat and email scored against the client's scorecard, not just a small sample
+- Evidence in every evaluation — a justification and transcript quote per criterion, checked against the transcript
+- Fair human review — random samples per agent, disputes and appeals to a QA manager, and calibration with both scores kept
+- Recording consent on record — every voice call carries a consent record; calls where the caller declined go to review
+- Reports and exports — evaluation search and CSV export, outcome reports by queue, and a disputes report with overturn rate and decision time
+- Everything logged — rule triggers, redactions, calibrations, disputes and token usage, kept for at least 180 days
 
 ### Start with one client campaign
 
 Connect one campaign's recordings, import its scorecard, score 100% of its calls and calibrate against your QA team for a week. Then show the client full-coverage results before you scale to the next. Our guide to AI QA for BPOs has a 30-day plan, and Managed Services can run calibration and reporting for you.
-
-BPO questions
 
 ### What BPOs ask us
 Can one PolyglotCX deployment serve many BPO clients? + Yes. In BPO mode each client is its own organisation with isolated data, its own scorecards, quotas and settings. Your platform team works across clients, each client's users see only their own organisation, and cross-client requests are blocked at the API.
@@ -1565,89 +1347,75 @@ Which telephony do your BPO clients need? + PolyglotCX connects to Amazon Connec
 
 A 30-minute session mapped to your environment, your telephony and your reporting.
 
-Book a Demo →
+Book a demo
 
 ---
 URL: https://polyglotcx.com/solutions/enterprise/
 Title: Enterprise Contact Center AI Software | PolyglotCX
 
-Solutions · Enterprise
-
 ## Enterprise contact center AI, governed properly
 
 One security and governance model across quality management, the softphone and the agent workspace. Built for regulated industries and multi-region rollouts.
 
-Book a Demo → Explore the platform
-
-Why PolyglotCX
+Book a demo Explore the platform
 
 ### What enterprises get from the platform
 
-MFA + per-tenant OIDC SSO and role-based access with queue scoping
-PII redacted before any AI call — cards, IDs, phones, emails, DOBs
-Dedicated deployment — your own AWS account and region on request
-Full access audit — every change and every transcript view or recording play
-Multi-tenant for business units, with per-unit model configuration
-BYOK keys encrypted at rest, never returned by the API
-
-Products in this solution
+- MFA + per-tenant OIDC SSO and role-based access with queue scoping
+- PII redacted before any AI call — cards, IDs, phones, emails, DOBs
+- Dedicated deployment — your own AWS account and region on request
+- Full access audit — every change and every transcript view or recording play
+- Multi-tenant for business units, with per-unit model configuration
+- BYOK keys encrypted at rest, never returned by the API
 
 ### Where to start
 
-AI Quality Management · Open for Pilots
+#### AI Quality Management Open for pilots
 
 Automated quality assurance, speech analytics, evidence-backed scoring and agent coaching — for 100% of calls, chats and emails, in any language.
 
-Learn more →
+Learn more
 
-Contact Center Softphone · Coming Soon
+#### Contact Center Softphone Coming soon
 
 A browser-based softphone for agent calling — call control, customer context and an AI copilot, connected to the telephony or CCaaS you already run.
 
-Learn more →
+Learn more
 
-Agent Workspace · Coming Soon
+#### Agent Workspace Coming soon
 
 A unified workspace bringing voice, chat, customer context, knowledge and AI assistance together in a single browser tab, on top of your existing telephony.
 
-Learn more →
-
-Identity and access
+Learn more
 
 ### The right people, and only them
 
-Single sign-on per organisation
+#### Single sign-on per organisation
 
 OpenID Connect with Microsoft Entra ID, Okta, Google Workspace or any OIDC provider, set up per organisation. Password sign-in can be switched off for that organisation's users.
 
-Two-step sign-in
+#### Two-step sign-in
 
 An authenticator app is required for admins by default and available to everyone else, with one-time recovery codes. Repeated wrong passwords lock the account.
 
-Roles that separate duties
+#### Roles that separate duties
 
 Agents see only their own evaluations. Supervisors work their own queues, QA managers the whole organisation. Admins configure and read everything but cannot change a score.
 
-Data protection
-
 ### Personal data handled with care at every step
 
-Redaction before AI — cards, codes and government IDs always, plus your organisation's policy, including digits and names in Indian scripts
-Recordings muted too — every redacted word is silenced in the stored recording, and raw audio is encrypted until it has been muted
-Speech engine choice — with the default engine, recordings never leave your PolyglotCX server; external engines are chosen per organisation
-Retention per organisation — separate periods for recordings, transcripts, summaries and whole calls, which a platform administrator can lock
-Encrypted secrets — connector credentials, SSO secrets and BYOK keys encrypted at rest and never returned by the API
-AI guardrails — conversations are treated as data, not instructions; attempts to instruct the AI send the evaluation to a person
-
-Audit and deployment
+- Redaction before AI — cards, codes and government IDs always, plus your organisation's policy, including digits and names in Indian scripts
+- Recordings muted too — every redacted word is silenced in the stored recording, and raw audio is encrypted until it has been muted
+- Speech engine choice — with the default engine, recordings never leave your PolyglotCX server; external engines are chosen per organisation
+- Retention per organisation — separate periods for recordings, transcripts, summaries and whole calls, which a platform administrator can lock
+- Encrypted secrets — connector credentials, SSO secrets and BYOK keys encrypted at rest and never returned by the API
+- AI guardrails — conversations are treated as data, not instructions; attempts to instruct the AI send the evaluation to a person
 
 ### Evidence for your auditors
 
 Every change, every sign-in and every read of sensitive data — viewing a transcript, playing a recording — is written to the audit log with user, role, organisation, action and time. The audit log is kept for at least 180 days, and every entry is also written to an append-only copy the application cannot change.
 
 For regulated organisations, PolyglotCX can run as a dedicated deployment in your own AWS account and region, with encrypted storage, off-server backups and alarms. AI scoring uses a cloud AI service, and transcripts are redacted before they are sent; talk to us about where AI processing runs for your deployment.
-
-Enterprise questions
 
 ### What security teams ask us
 Does PolyglotCX support single sign-on? + Yes. Each organisation can use OpenID Connect single sign-on with Microsoft Entra ID, Okta, Google Workspace or any OIDC provider, and password sign-in can be switched off for its users.
@@ -1664,77 +1432,80 @@ Who can change an evaluation score? + Only supervisors for their own queues and 
 
 A 30-minute session mapped to your environment, your telephony and your reporting.
 
-Book a Demo →
+Book a demo
 
 ---
 URL: https://polyglotcx.com/solutions/government/
 Title: Government & Public Sector Contact Center AI | PolyglotCX
 
-Solutions · Government & Public Sector
-
 ## Public service that speaks every language
 
 Citizen contact centers handle many languages and high scrutiny. PolyglotCX brings multilingual analytics, transparent evidence-backed scoring and a full audit trail — with PII protection built in and deployment in the region you need.
 
-Book a Demo → Explore the platform
-
-Why PolyglotCX
+Book a demo Explore the platform
 
 ### What government & public sector teams get from the platform
 
-Auto language detection and code-switching for real citizen calls
-Transparent scoring — every result cites the transcript line
-Full audit trail for FOI, oversight and complaints handling
-PII redaction before any AI processing, with a redaction log
-Dedicated deployment in your own cloud account and region
-Accessibility — QA covers IVR and AI-bot "agents" too
-
-Products in this solution
+- Auto language detection and code-switching for real citizen calls
+- Transparent scoring — every result cites the transcript line
+- Full audit trail for FOI, oversight and complaints handling
+- PII redaction before any AI processing, with a redaction log
+- Dedicated deployment in your own cloud account and region
+- Accessibility — QA covers IVR and AI-bot "agents" too
 
 ### Where to start
 
-AI Quality Management · Open for Pilots
+#### AI Quality Management Open for pilots
 
 Automated quality assurance, speech analytics, evidence-backed scoring and agent coaching — for 100% of calls, chats and emails, in any language.
 
-Learn more →
+Learn more
 
-Agent Workspace · Coming Soon
+#### Agent Workspace Coming soon
 
 A unified workspace bringing voice, chat, customer context, knowledge and AI assistance together in a single browser tab, on top of your existing telephony.
 
-Learn more →
+Learn more
 
-Serving every citizen
+### Customers switch languages mid-sentence. We keep up
+
+- Hinglish: Mera card block हो गया है
+- Hindi: मेरा कार्ड ब्लॉक हो गया है
+- Tamil: என் கார்டு பிளாக் ஆகிவிட்டது
+- Bengali: আমার কার্ড ব্লক হয়ে গেছে
+- Telugu: నా కార్డ్ బ్లాక్ అయింది
+- Kannada: ನನ್ನ ಕಾರ್ಡ್ ಬ್ಲಾಕ್ ಆಗಿದೆ
+- Marathi: माझे कार्ड ब्लॉक झाले आहे
+- English: My card is blocked
+
+Hinglish Hindi Tamil Bengali Telugu Kannada Marathi English Pause
+
+40+ languages are detected automatically, and the scorecard stays the same whichever one was spoken.
 
 ### Quality you can show, in every language
 
-Citizens' languages, not just English
+#### Citizens' languages, not just English
 
 40+ languages detected automatically, including calls that mix languages. For India, Sarvam can be chosen as the speech engine for the 22 scheduled languages.
 
-Redaction that understands Indian scripts
+#### Redaction that understands Indian scripts
 
 Government IDs and card numbers are always removed before AI, including digits written in Indian scripts or spoken as words, and names given after cues such as "मेरा नाम".
 
-Bots and IVRs held to a standard
+#### Bots and IVRs held to a standard
 
 Self-service lines are scored on their own scorecards, with containment, hand-off reasons and failed intents, so citizens who cannot use them are visible.
 
-Accountability
-
 ### Every decision can be explained
 
-Scores with evidence — every criterion carries a justification and a transcript quote, checked against the transcript
-Consent on record — each voice call records how the caller was told about recording; calls where they declined go to a person
-Fair to staff — agents can dispute a score and appeal to a different QA manager, with every decision justified and logged
-Who saw what — every transcript view and recording play is audited, and the audit log is kept for at least 180 days
-Retention you control — set how long recordings, transcripts and records are kept, and lock it so local admins cannot change it
-Plain reporting — search and export evaluations, outcome reports by queue, and a disputes report with decision times
+- Scores with evidence — every criterion carries a justification and a transcript quote, checked against the transcript
+- Consent on record — each voice call records how the caller was told about recording; calls where they declined go to a person
+- Fair to staff — agents can dispute a score and appeal to a different QA manager, with every decision justified and logged
+- Who saw what — every transcript view and recording play is audited, and the audit log is kept for at least 180 days
+- Retention you control — set how long recordings, transcripts and records are kept, and lock it so local admins cannot change it
+- Plain reporting — search and export evaluations, outcome reports by queue, and a disputes report with decision times
 
 PolyglotCX can run as a dedicated deployment in your own cloud account and region. AI scoring uses a cloud AI service, and transcripts are redacted before they are sent; talk to us about AI processing location requirements for your programme.
-
-Public sector questions
 
 ### What public bodies ask us
 Can PolyglotCX handle Indian languages and mixed-language calls? + Yes. 40+ languages are detected automatically, including calls that switch languages, and Sarvam can be chosen as the speech engine for India's 22 scheduled languages.
@@ -1749,35 +1520,33 @@ How long is data kept? + Each organisation sets its own retention periods for re
 
 A 30-minute session mapped to your environment, your telephony and your reporting.
 
-Book a Demo →
+Book a demo
 
 ---
 URL: https://polyglotcx.com/services/
 Title: Professional & Managed Contact Center Services | PolyglotCX
 
-Services
-
 ## Get to value faster — with people who have run contact centers
 
 Software is half the job. PolyglotCX offers Professional Services to plan and deliver a contact center transformation, and Managed Services to run your quality operations once it is live.
 
-Professional Services
+#### Professional Services
 
 Contact center transformation — advisory, migration, implementation and enablement.
 
-Learn more →
+Learn more
 
-Managed Services
+#### Managed Services
 
 We run your quality operations — calibration, reporting and compliance escalation.
 
-Learn more →
+Learn more
 
 ### Built by CCaaS practitioners, not just software engineers
 
 Our founding architects have delivered CCaaS and AI programmes for banks, insurers, telcos and public sector across Asia. We know what a QA week actually looks like — and what supervisors will and won't adopt.
 
-Scope an engagement →
+Scope an engagement
 
 Time to first scored call < 1 week
 
@@ -1789,60 +1558,52 @@ Compliance escalation SLA Same day
 
 A short call on your current stack, quality process and goals — we'll propose the right mix of software and services.
 
-Book a Demo →
+Book a demo
 
 ---
 URL: https://polyglotcx.com/services/professional-services/
 Title: Contact Center Transformation Services | PolyglotCX
 
-Professional Services
-
 ## Contact center transformation , delivered
 
 Advisory and delivery for teams modernising their contact center — from operating model and CCaaS migration through PolyglotCX implementation, integrations and enablement. Run in stages so value lands early.
 
-Scope an engagement → See Managed Services
-
-What we do
+Scope an engagement See Managed Services
 
 ### From strategy to first scored call
 
-Assessment & strategy
+#### Assessment & strategy
 
 Current-state review of your telephony, QA process, tooling and metrics, and a target operating model with a staged roadmap.
 
-CCaaS selection & migration
+#### CCaaS selection & migration
 
 Provider-agnostic advice on Amazon Connect, Genesys, Twilio and others — and hands-on migration support with minimal disruption.
 
-Platform implementation
+#### Platform implementation
 
 Stand up PolyglotCX end to end: ingestion, weighted scorecards, the rule engine, custom vocabulary, queues and roles.
 
-Integration engineering
+#### Integration engineering
 
 Wire PolyglotCX into your CRM, BI warehouse, ticketing and alerting over Kafka, webhooks and APIs.
 
-Training & enablement
+#### Training & enablement
 
 Working sessions for QA leads, supervisors and agents so the new process is adopted, not just installed.
 
-Change management
+#### Change management
 
 Rollout planning, calibration workshops and success metrics to make the transformation stick.
 
-Why PolyglotCX
-
 ### Practitioners, not a body shop
 
-CCaaS delivery experience across banking, insurance, telco and public sector in Asia
-Provider-agnostic — advice that isn't tied to one telephony vendor
-Staged delivery — first scored calls in weeks, not a big-bang cutover
-Evidence-first QA design — scorecards and rules supervisors will actually trust
-Multilingual by default — built for real, code-switched customer conversations
-Hand-off to Managed Services if you'd rather we keep running it
-
-Common questions
+- CCaaS delivery experience across banking, insurance, telco and public sector in Asia
+- Provider-agnostic — advice that isn't tied to one telephony vendor
+- Staged delivery — first scored calls in weeks, not a big-bang cutover
+- Evidence-first QA design — scorecards and rules supervisors will actually trust
+- Multilingual by default — built for real, code-switched customer conversations
+- Hand-off to Managed Services if you'd rather we keep running it
 
 ### Professional Services, in short
 
@@ -1858,45 +1619,41 @@ Who delivers the work? + Practitioners who have built and run contact-center and
 
 A scoping call on your current stack, quality process and goals — we'll come back with a staged plan.
 
-Scope an engagement →
+Scope an engagement
 
 ---
 URL: https://polyglotcx.com/services/managed-services/
 Title: Managed Contact Center QA Services | PolyglotCX
 
-Managed Services
-
 ## Your quality function, run for you
 
 Don't have a QA team — or want yours focused on coaching, not scoring? Our specialists operate PolyglotCX on your behalf: calibration, scorecard tuning, weekly insight reports and compliance escalation.
 
-Scope a managed engagement → See Professional Services
-
-What we operate
+Scope a managed engagement See Professional Services
 
 ### QA coverage without the headcount
 
-Platform operations
+#### Platform operations
 
 We run ingestion, monitor pipeline health, manage custom vocabulary and keep your scorecards aligned to evolving business rules.
 
-Human calibration
+#### Human calibration
 
 Our QA specialists review AI evaluations weekly, calibrate scores, and tune rule-engine thresholds so auto-approval stays trustworthy.
 
-Insight reporting
+#### Insight reporting
 
 Weekly executive summaries: agent leaderboards, compliance trends, coaching priorities and root-cause themes across your queues.
 
-Compliance watch
+#### Compliance watch
 
 High-severity risks are triaged and escalated to your named contacts within agreed SLAs — with the evidence quote attached.
 
-Coaching program design
+#### Coaching program design
 
 We design and run coaching programs in the Coaching Hub — enrollment, session cadence and action-item follow-through.
 
-Onboarding & migration
+#### Onboarding & migration
 
 From telephony connection to first scored call in days. We handle source integration, scorecard build and team training.
 
@@ -1909,8 +1666,6 @@ Time to first scored call < 1 week
 Calibration cadence Weekly
 
 Compliance escalation SLA Same day
-
-Common questions
 
 ### Managed Services, in short
 
@@ -1928,81 +1683,79 @@ Is it a fixed scope? + Engagements are scoped to your volumes, languages and com
 
 Tell us your volumes and languages — we'll scope a managed engagement in one call.
 
-Scope a managed engagement →
+Scope a managed engagement
 
 ---
 URL: https://polyglotcx.com/integrations/
 Title: Contact Center & CRM Integrations | PolyglotCX
 
-Integrations
-
 ## Works with the stack you already run
 
 Native contact-center connectors, streaming and file ingestion, and CRM write-back — one unified pipeline. Every source is validated, deduplicated by content hash and processed identically — safe for retries, safe for scale.
 
-CCaaS & telephony
+### CCaaS & telephony
 
-Amazon Connect
+#### Amazon Connect
 
 CTR event integration plus S3 recording pickup. Calls land the moment Connect writes them.
 
 CTR + S3 events API key auth
 
-Amazon Connect integration →
+Amazon Connect integration
 
-Genesys Cloud CX
+#### Genesys Cloud CX
 
 Two ways in: a native connector that collects finished calls with agent, queue and bot details, or AudioHook v2 streaming, secured by an API key and optionally limited to your organisation ID.
 
 native connector AudioHook v2
 
-Genesys Cloud integration →
+Genesys Cloud integration
 
-Twilio
+#### Twilio
 
 RecordingStatusCallback with full signature validation. Callbacks are answered at once and recordings downloaded in the background, with failed downloads retried for about two and a half hours.
 
 signature verified retried downloads
 
-Twilio integration →
+Twilio integration
 
-NICE CXone
+#### NICE CXone
 
 Native connector that syncs contacts and their recordings from CXone into the pipeline on a schedule.
 
 native connector
 
-Five9
+#### Five9
 
 Native connector that collects Five9 recordings and call data over SFTP.
 
 native connector SFTP
 
-Dynamics 365 Contact Center
+#### Dynamics 365 Contact Center
 
 Native connector for conversations handled in Microsoft Dynamics 365 Contact Center.
 
 native connector
 
-SIPREC (RFC 7866)
+#### SIPREC (RFC 7866)
 
 Standards-based session recording from Cisco Unified CM, Avaya Communication Manager, Asterisk and FreeSWITCH. HMAC-SHA256 secured.
 
 Cisco · Avaya · Asterisk HMAC
 
-Kafka Connect / Kinesis Firehose
+#### Kafka Connect / Kinesis Firehose
 
 Stream recordings at scale through your existing event backbone. SHA-256 dedup makes retries idempotent.
 
 idempotent HMAC
 
-S3 / Directory watchers
+#### S3 / Directory watchers
 
 Point PolyglotCX at a bucket or a folder. New recordings are picked up automatically.
 
 auto-poll backfill
 
-CRM & helpdesk
+### CRM & helpdesk
 
 Link each evaluated conversation to its case and, optionally, write a private QA note back — only once the score is final, labelled as AI or reviewed.
 
@@ -2030,17 +1783,17 @@ Service Hub · in testing
 + Kafka events
 your BI & alerting
 
-Developer-first
+### Developer-first
 
-REST API + drag & drop
+#### REST API + drag & drop
 
 POST a multipart file or drop it in the browser. WAV, MP3, M4A, OGG, FLAC, WebM, MP4, MOV — validated by magic bytes.
 
-WebSocket streaming
+#### WebSocket streaming
 
 Push live audio over an API-key-authenticated socket for near-real-time processing.
 
-Results out via Kafka
+#### Results out via Kafka
 
 Every processed call publishes a structured JSON event — call ID, language, ticket, summaries, evaluation.
 
@@ -2048,166 +1801,144 @@ Every processed call publishes a structured JSON event — call ID, language, ti
 
 If it can produce an audio file or a webhook, we can ingest it. Tell us what you run.
 
-Talk to an architect →
+Talk to an architect
 
 ---
 URL: https://polyglotcx.com/integrations/amazon-connect/
 Title: Amazon Connect Integration for AI QA | PolyglotCX
 
-Integrations · Amazon Connect
-
 ## PolyglotCX for Amazon Connect
 
 Calls land in PolyglotCX the moment Amazon Connect writes them — agent ID, queue and metadata included — and flow straight into the AI Quality Management pipeline.
 
-Talk to an architect → See AI Quality Management
-
-Supported today
+Talk to an architect See AI Quality Management
 
 ### How the Amazon Connect integration works
 
-Contact Trace Record events
+#### Contact Trace Record events
 
 Connect posts CTR events to PolyglotCX as calls complete, carrying agent, queue and disposition metadata.
 
-S3 recording pickup
+#### S3 recording pickup
 
 PolyglotCX reads the call recording from your Connect S3 bucket automatically, validated by magic bytes.
 
-API-key authentication
+#### API-key authentication
 
 A per-tenant API key secures the ingestion endpoint; content-hash dedup makes retries safe.
 
-Step by step: read the Amazon Connect QA setup guide →
+Step by step: read the Amazon Connect QA setup guide
 
 On the roadmap: An embedded softphone / agent-workspace experience for Amazon Connect (via the CCP and amazon-connect-streams) is part of the Softphone and Agent Workspace development track. Follow the softphone and agent workspace for progress.
 
-What you get
-
 ### Every call, scored and structured
 
-100% QA coverage — every Amazon Connect call evaluated against your scorecard
-Multilingual transcription with auto language detection and custom vocabulary
-Evidence-backed scores with a transcript quote behind every criterion
-Voice-to-ticket — a structured CRM ticket drafted from each call
-Screen Behaviour QA and a Coaching Hub on top of the same data
-Results out over Kafka to your CRM, BI warehouse and alerting
+- 100% QA coverage — every Amazon Connect call evaluated against your scorecard
+- Multilingual transcription with auto language detection and custom vocabulary
+- Evidence-backed scores with a transcript quote behind every criterion
+- Voice-to-ticket — a structured CRM ticket drafted from each call
+- Screen Behaviour QA and a Coaching Hub on top of the same data
+- Results out over Kafka to your CRM, BI warehouse and alerting
 
 ### Connect Amazon Connect in a day
 
 Bring one real recording and we'll run it through the full pipeline on the call.
 
-Book a Demo →
+Book a demo
 
 ---
 URL: https://polyglotcx.com/integrations/genesys-cloud/
 Title: Genesys Cloud Integration for AI QA | PolyglotCX
 
-Integrations · Genesys Cloud CX
-
 ## PolyglotCX for Genesys Cloud CX
 
 Two ways in: a native connector that collects finished calls and recordings with their agent, queue and bot details, or AudioHook v2 streaming. Either way, every call is transcribed, redacted and scored with evidence.
 
-Talk to an architect → See AI Quality Management
-
-Supported today
+Talk to an architect See AI Quality Management
 
 ### How the Genesys Cloud CX integration works
 
-Genesys Cloud API connector
+#### Genesys Cloud API connector
 
 Collects finished voice conversations and their recordings using an OAuth client, with the agent, the queue and, when no person joined, the bot or IVR flow. Filter by queue and choose your Genesys region.
 
-AudioHook v2 streaming
+#### AudioHook v2 streaming
 
 Genesys streams call audio to PolyglotCX over a WebSocket; each connection needs the integration's API key, can require a signed request, and can be limited to your organisation ID.
 
-Same pipeline, same output
+#### Same pipeline, same output
 
 Calls from either route produce the same transcript, summaries, ticket and evidence-backed QA evaluation as any other source.
 
-Step by step: read the Genesys Cloud CX QA setup guide →
+Step by step: read the Genesys Cloud CX QA setup guide
 
 On the roadmap: A Genesys embeddable / WebRTC-station agent experience is part of the Softphone and Agent Workspace development track. Follow the softphone and agent workspace for progress.
 
-What you get
-
 ### Every call, scored and structured
 
-100% QA coverage — every Genesys Cloud CX call evaluated against your scorecard
-Multilingual transcription with auto language detection and custom vocabulary
-Evidence-backed scores with a transcript quote behind every criterion
-Voice-to-ticket — a structured CRM ticket drafted from each call
-Screen Behaviour QA and a Coaching Hub on top of the same data
-Results out over Kafka to your CRM, BI warehouse and alerting
+- 100% QA coverage — every Genesys Cloud CX call evaluated against your scorecard
+- Multilingual transcription with auto language detection and custom vocabulary
+- Evidence-backed scores with a transcript quote behind every criterion
+- Voice-to-ticket — a structured CRM ticket drafted from each call
+- Screen Behaviour QA and a Coaching Hub on top of the same data
+- Results out over Kafka to your CRM, BI warehouse and alerting
 
 ### Connect Genesys Cloud CX in a day
 
 Bring one real recording and we'll run it through the full pipeline on the call.
 
-Book a Demo →
+Book a demo
 
 ---
 URL: https://polyglotcx.com/integrations/twilio/
 Title: Twilio Recording Integration for AI QA | PolyglotCX
 
-Integrations · Twilio
-
 ## PolyglotCX for Twilio
 
 Recordings flow into PolyglotCX as they complete, via a signature-validated RecordingStatusCallback — no polling, and failed downloads are retried.
 
-Talk to an architect → See AI Quality Management
-
-Supported today
+Talk to an architect See AI Quality Management
 
 ### How the Twilio integration works
 
-RecordingStatusCallback
+#### RecordingStatusCallback
 
 Twilio calls a PolyglotCX webhook when each recording is ready; the file is fetched and queued.
 
-Full signature validation
+#### Full signature validation
 
 Every callback is verified against the Twilio signature before it is trusted.
 
-Retried downloads
+#### Retried downloads
 
 Twilio is answered at once and the recording is downloaded in the background, so long recordings do not time out. If a download fails, it is retried for about two and a half hours, then logged as an error.
 
-Step by step: read the Twilio QA setup guide →
+Step by step: read the Twilio QA setup guide
 
 On the roadmap: A Twilio-backed browser softphone using Twilio Voice SDK is part of the softphone development track. Follow the softphone and agent workspace for progress.
 
-What you get
-
 ### Every call, scored and structured
 
-100% QA coverage — every Twilio call evaluated against your scorecard
-Multilingual transcription with auto language detection and custom vocabulary
-Evidence-backed scores with a transcript quote behind every criterion
-Voice-to-ticket — a structured CRM ticket drafted from each call
-Screen Behaviour QA and a Coaching Hub on top of the same data
-Results out over Kafka to your CRM, BI warehouse and alerting
+- 100% QA coverage — every Twilio call evaluated against your scorecard
+- Multilingual transcription with auto language detection and custom vocabulary
+- Evidence-backed scores with a transcript quote behind every criterion
+- Voice-to-ticket — a structured CRM ticket drafted from each call
+- Screen Behaviour QA and a Coaching Hub on top of the same data
+- Results out over Kafka to your CRM, BI warehouse and alerting
 
 ### Connect Twilio in a day
 
 Bring one real recording and we'll run it through the full pipeline on the call.
 
-Book a Demo →
+Book a demo
 
 ---
 URL: https://polyglotcx.com/resources/
 Title: Contact Center Resources & Guides | PolyglotCX
 
-Resources
-
 ## Learn the modern contact center
 
 Automated AI quality management — scoring, speech analytics and agent coaching for voice conversations — is available on the platform today. Our guides cover multilingual and Hinglish QA, QA for BPOs, Amazon Connect and how to choose a vendor.
-
-Available on the platform today
 
 ### Automated AI QA & coaching — live now
 
@@ -2254,8 +1985,6 @@ Open for pilots Multilingual
 #### Multilingual & code-switching analytics
 Auto language detection, native transcription of mixed-language speech such as Hinglish, and queue-scoped custom vocabulary.
 Open for pilots
-
-Guides
 
 ### Read now
 
@@ -2313,8 +2042,6 @@ Read guide Guide
 Automated QA on calls in Hindi only: speech engine, numbers, scorecards, redaction and testing.
 Read guide
 
-Guides & explainers
-
 ### More guides on the way
 
 Deep-dive articles on the topics below. The capability exists today where it maps to a shipping feature — these are the written guides that are still on the way.
@@ -2356,7 +2083,7 @@ Want one of these sooner, or a topic that isn't listed? Tell us .
 
 Book a working session and we'll run your calls through automated QA and coaching, live.
 
-Book a Demo →
+Book a demo
 
 ---
 URL: https://polyglotcx.com/resources/hinglish-code-switching-speech-analytics/
@@ -2367,6 +2094,8 @@ Guide · Published 2026-12-15
 ## Hinglish speech analytics: QA for code-switched calls
 
 Indian customers rarely stay in one language for a whole call. Here is why that breaks most speech analytics, and what accurate QA on mixed-language calls actually needs.
+
+अ அ a অ అ ಅ അ ਅ અ ଅ म
 
 ### What code-switching looks like on a real call
 
@@ -2428,7 +2157,7 @@ Is customer data protected on multilingual calls? + Cards, national IDs, phone n
 
 Book a working session and we'll run your recordings through automated QA and coaching, live.
 
-Book a Demo →
+Book a demo
 
 ---
 URL: https://polyglotcx.com/resources/ai-quality-assurance-for-bpos-india/
@@ -2506,7 +2235,7 @@ Can we start with a pilot? + Yes. A managed QA pilot runs the analysis on your o
 
 Book a working session and we'll run your recordings through automated QA and coaching, live.
 
-Book a Demo →
+Book a demo
 
 ---
 URL: https://polyglotcx.com/resources/amazon-connect-automated-qa/
@@ -2620,7 +2349,7 @@ How long does setup take? + Expect to connect a source in under a day, then to s
 
 Book a working session and we'll run your recordings through automated QA and coaching, live.
 
-Book a Demo →
+Book a demo
 
 ---
 URL: https://polyglotcx.com/resources/ai-contact-center-qa-buyers-guide/
@@ -2696,7 +2425,7 @@ How do I test an AI QA vendor? + Run a pilot on your own recordings, including y
 
 Book a working session and we'll run your recordings through automated QA and coaching, live.
 
-Book a Demo →
+Book a demo
 
 ---
 URL: https://polyglotcx.com/resources/call-center-qa-scorecard-template/
@@ -2792,7 +2521,7 @@ Can AI score calls against our own scorecard? + Yes. PolyglotCX imports your exi
 
 Book a working session and we'll run your recordings through automated QA and coaching, live.
 
-Book a Demo →
+Book a demo
 
 ---
 URL: https://polyglotcx.com/resources/call-center-qa-sampling-vs-100-percent-coverage/
@@ -2871,7 +2600,7 @@ Does 100% AI QA remove the need for human reviewers? + No. Reviewers move from s
 
 Book a working session and we'll run your recordings through automated QA and coaching, live.
 
-Book a Demo →
+Book a demo
 
 ---
 URL: https://polyglotcx.com/resources/voice-bot-ivr-quality-assurance/
@@ -2951,7 +2680,7 @@ Can PolyglotCX score Amazon Lex or Genesys bot calls? + Yes. Calls no person too
 
 Book a working session and we'll run your recordings through automated QA and coaching, live.
 
-Book a Demo →
+Book a demo
 
 ---
 URL: https://polyglotcx.com/resources/observe-ai-vs-convin-vs-polyglotcx/
@@ -3040,7 +2769,7 @@ How was this comparison made? + From each vendor's public product pages, read on
 
 Book a working session and we'll run your recordings through automated QA and coaching, live.
 
-Book a Demo →
+Book a demo
 
 ---
 URL: https://polyglotcx.com/resources/genesys-cloud-automated-qa/
@@ -3150,7 +2879,7 @@ Which Genesys regions are supported? + The connector lets you pick your Genesys 
 
 Book a working session and we'll run your recordings through automated QA and coaching, live.
 
-Book a Demo →
+Book a demo
 
 ---
 URL: https://polyglotcx.com/resources/twilio-call-recording-qa/
@@ -3224,7 +2953,7 @@ Can scores be broken down by agent? + The Twilio callback does not identify the 
 
 Book a working session and we'll run your recordings through automated QA and coaching, live.
 
-Book a Demo →
+Book a demo
 
 ---
 URL: https://polyglotcx.com/resources/how-automated-call-scoring-works/
@@ -3340,7 +3069,7 @@ Can someone on the call manipulate the AI score? + PolyglotCX treats the convers
 
 Book a working session and we'll run your recordings through automated QA and coaching, live.
 
-Book a Demo →
+Book a demo
 
 ---
 URL: https://polyglotcx.com/resources/indian-and-apac-languages-call-qa/
@@ -3351,6 +3080,8 @@ Guide · Published 2026-12-21
 ## Call QA in Indian and APAC languages: a practical guide
 
 QA is only as good as the transcript underneath it. Here is how to choose a speech engine for the languages you serve, what changes with Indian scripts and code-mixed calls, and how to test before you trust the scores.
+
+अ அ a অ అ ಅ അ ਅ અ ଅ म
 
 ### Why language coverage decides QA quality
 
@@ -3450,7 +3181,7 @@ Do we need a separate scorecard for each language? + No. One scorecard per queue
 
 Book a working session and we'll run your recordings through automated QA and coaching, live.
 
-Book a Demo →
+Book a demo
 
 ---
 URL: https://polyglotcx.com/resources/hindi-call-quality-assurance/
@@ -3461,6 +3192,8 @@ Guide · Published 2026-12-21
 ## QA for Hindi-only calls: what changes and how to test it
 
 Many customers in north and central India speak Hindi from the first word to the last. QA built for English, or even for Hinglish, misses things on these calls. Here is what to set up and how to check it before you trust the scores.
+
+अ அ a অ అ ಅ അ ਅ અ ଅ म
 
 ### Hindi-only calls are a different problem from Hinglish
 
@@ -3572,13 +3305,11 @@ Are the evidence quotes in Hindi? + Yes. Each score's evidence is a quote from t
 
 Book a working session and we'll run your recordings through automated QA and coaching, live.
 
-Book a Demo →
+Book a demo
 
 ---
 URL: https://polyglotcx.com/pricing/
 Title: Pricing | AI Contact Center Quality Management | PolyglotCX
-
-Pricing
 
 ## Start free. Scale when it proves itself.
 
@@ -3621,7 +3352,7 @@ Kafka results publishing
 BYOK (bring your own AI key)
 Priority support
 
-Book a demo →
+Book a demo
 
 Enterprise
 Custom
@@ -3637,8 +3368,6 @@ SLA + dedicated architect
 Contact sales
 
 Volumes are indicative, based on typical 5-minute calls. Quotas are token-based with transparent per-customer usage tracking — and on Professional and Enterprise you can bring your own key to pay AI costs at source.
-
-Pricing questions
 
 ### Fair questions, straight answers
 
@@ -3656,13 +3385,11 @@ Is there a commitment? + Trials are set up with you on request: free for 14 days
 
 Tell us your monthly call volume and languages — we'll size it in one call.
 
-Get a tailored quote →
+Get a tailored quote
 
 ---
 URL: https://polyglotcx.com/company/
 Title: About PolyglotCX | Contact Center Transformation Platform
-
-Company
 
 ## Built by architects who designed and ran contact centers
 
@@ -3702,13 +3429,11 @@ PolyglotCX is based in Bengaluru, India, and is built for contact centers across
 
 Bring your hardest call — heavy accent, mixed language, compliance-sensitive — as long as you have permission to share it. We'll score it in front of you.
 
-Put us to the test →
+Put us to the test
 
 ---
 URL: https://polyglotcx.com/contact/
 Title: Contact PolyglotCX | Book a Contact Center QA Demo
-
-Contact
 
 ## See PolyglotCX on your own calls
 
@@ -3728,7 +3453,7 @@ Telephony platform Amazon Connect Genesys Cloud CX Twilio Avaya / Cisco (SIPREC)
 
 What are you trying to solve?
 
-Email my demo request →
+Email my demo request
 
 The button opens your email app with your request written out, addressed to contactus@polyglotcx.com. Press Send there to finish. We reply within one business day. Your details are used only to arrange the demo — no mailing lists, no spam.
 
@@ -3750,8 +3475,6 @@ Within one business day
 ---
 URL: https://polyglotcx.com/privacy/
 Title: Privacy & Cookies | PolyglotCX
-
-Privacy
 
 ## Privacy & cookies
 

@@ -1,5 +1,5 @@
 // Shared content components + structured-data helpers.
-import { SITE, statusLabel } from './nav.mjs';
+import { SITE, SOLUTIONS, statusLabel } from './nav.mjs';
 
 export const esc = (s = '') =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -7,56 +7,98 @@ export const esc = (s = '') =>
 // ── page hero (inner pages) ──
 export function phero({ eyebrow, h1, lead, extra = '' }) {
   return `<section class="phero">
-  <div class="hero-grid-bg" aria-hidden="true"></div>
-  <div class="phero-in">
-    ${eyebrow ? `<div class="eyebrow">${eyebrow}</div>` : ''}
+  <div>
+    ${eyebrow ? `<div class="phero-k">${eyebrow}</div>` : ''}
     <h1>${h1}</h1>
-    ${lead ? `<p>${lead}</p>` : ''}
+  </div>
+  <div>
+    ${lead ? `<p class="phero-l">${lead}</p>` : ''}
     ${extra}
   </div>
 </section>`;
 }
 
 export const statusPill = (status) =>
-  `<span class="status-pill ${status}">${statusLabel(status)}</span>`;
+  `<span class="st ${status}">${statusLabel(status)}</span>`;
 
 // ── generic section ──
-export function section({ eyebrow, h2, sub, body, style = '' }) {
-  return `<section class="wrap"${style ? ` style="${style}"` : ''}>
-  ${eyebrow ? `<div class="eyebrow reveal">${eyebrow}</div>` : ''}
-  ${h2 ? `<h2 class="h2 reveal">${h2}</h2>` : ''}
-  ${sub ? `<p class="sub reveal">${sub}</p>` : ''}
+export function section({ h2, sub, body }) {
+  return `<section class="wrap">
+  ${h2 ? `<h2 class="h2">${h2}</h2>` : ''}
+  ${sub ? `<p class="sub">${sub}</p>` : ''}
   ${body || ''}
 </section>`;
 }
 
 // ── card grid ──
 export function cardGrid(cards, cols = 3) {
-  return `<div class="grid${cols}" style="margin-top:40px">${cards.map(cardHtml).join('')}</div>`;
+  return `<div class="grid${cols}">${cards.map(cardHtml).join('')}</div>`;
 }
-export function cardHtml({ icon, title, body, tags, link }) {
-  return `<div class="card reveal">
-  ${icon ? `<div class="card-ico" data-ico="${icon}"></div>` : ''}
-  <div class="card-t">${title}</div>
+export function cardHtml({ title, body, tags, link }) {
+  return `<div class="card">
+  <h3 class="card-t">${title}</h3>
   <div class="card-d">${body}</div>
   ${tags ? `<div class="tagrow">${tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>` : ''}
-  ${link ? `<a class="card-link" href="${link[1]}">${link[0]} &rarr;</a>` : ''}
+  ${link ? `<a class="card-link" href="${link[1]}">${link[0]}</a>` : ''}
 </div>`;
 }
 
 // ── value list (solutions) ──
 export function vlist(items) {
-  return `<div class="vlist reveal">${items.map(i => `<div class="vi">${i}</div>`).join('')}</div>`;
+  return `<ul class="vlist">${items.map(i => `<li>${i}</li>`).join('')}</ul>`;
 }
 
 // ── CTA band ──
-export function ctaBand({ h2, p, cta = ['Book a Demo', '/contact/'] }) {
-  return `<div class="cta-band reveal">
+export function ctaBand({ h2, p, cta = ['Book a demo', '/contact/'] }) {
+  return `<section class="cta-band">
   <h2>${h2}</h2>
-  <p>${p}</p>
-  <a class="btn-xl primary" href="${cta[1]}">${cta[0]} &rarr;</a>
-</div>`;
+  <div><p>${p}</p>
+  <a class="btn-xl mark" href="${cta[1]}">${cta[0]}</a></div>
+</section>`;
 }
+
+// ── languages: the same request in many languages ──
+// [letter, language, lang code, "My card is blocked", tile colour]
+const SCRIPTS = [
+  ['अ', 'Hindi', 'hi', 'मेरा कार्ड ब्लॉक हो गया है', 'red'],
+  ['அ', 'Tamil', 'ta', 'என் கார்டு பிளாக் ஆகிவிட்டது', 'yel'],
+  ['a', 'English', 'en', 'My card is blocked', 'ink'],
+  ['অ', 'Bengali', 'bn', 'আমার কার্ড ব্লক হয়ে গেছে', 'teal'],
+  ['అ', 'Telugu', 'te', 'నా కార్డ్ బ్లాక్ అయింది', 'pink'],
+  ['ಅ', 'Kannada', 'kn', 'ನನ್ನ ಕಾರ್ಡ್ ಬ್ಲಾಕ್ ಆಗಿದೆ', 'teal'],
+  ['അ', 'Malayalam', 'ml', 'എന്റെ കാർഡ് ബ്ലോക്ക് ആയി', 'red'],
+  ['ਅ', 'Punjabi', 'pa', 'ਮੇਰਾ ਕਾਰਡ ਬਲਾਕ ਹੋ ਗਿਆ ਹੈ', 'yel'],
+  ['અ', 'Gujarati', 'gu', 'મારું કાર્ડ બ્લોક થઈ ગયું છે', 'ink'],
+  ['ଅ', 'Odia', 'or', 'ମୋ କାର୍ଡ ବ୍ଲକ ହୋଇଯାଇଛି', 'yel'],
+  ['म', 'Marathi', 'mr', 'माझे कार्ड ब्लॉक झाले आहे', 'pink'],
+  ['aअ', 'Hinglish', 'hi', 'Mera card block हो गया है', 'red'],
+];
+// Google Fonts sends only the characters named in text=, so ten scripts stay a small download.
+// layout.mjs links this on pages that contain the phrases or the letter tiles.
+export const SCRIPT_FONTS = 'https://fonts.googleapis.com/css2?' +
+  ['Latin', 'Devanagari', 'Tamil', 'Bangla', 'Telugu', 'Kannada', 'Malayalam', 'Gurmukhi', 'Gujarati', 'Odia'].map((f) => `family=Anek+${f}:wght@500`).join('&') +
+  '&display=swap&text=' + encodeURIComponent([...new Set(SCRIPTS.map((x) => x[0] + x[3]).join(''))].sort().join(''));
+
+// One phrase shows at a time (app.js); without scripts all of them are listed.
+const SPOKEN = ['Hinglish', 'Hindi', 'Tamil', 'Bengali', 'Telugu', 'Kannada', 'Marathi', 'English'].map((n) => SCRIPTS.find((x) => x[1] === n));
+export const languageSection = () => `<section class="talk" id="languages">
+  <img src="/assets/photo/caller.webp" width="1100" height="733" loading="lazy" alt="A customer smiling on a phone call in their kitchen">
+  <div class="talk-t">
+    <h2>Customers switch languages mid-sentence. We keep up</h2>
+    <ul class="phr">${SPOKEN.map(([, n, l, p]) => `<li><span class="sr">${n}: </span><span lang="${l}">${p}</span></li>`).join('')}</ul>
+    <div class="phr-n" role="group" aria-label="Choose a language" hidden>${SPOKEN.map(([, n]) => `<button type="button" aria-pressed="false">${n}</button>`).join('')}<button type="button" class="phr-p" id="phrase-pause">Pause</button></div>
+    <p>40+ languages are detected automatically, and the scorecard stays the same whichever one was spoken.</p>
+  </div>
+</section>`;
+
+// ── solutions as photo tiles (home, solutions hub) ──
+const SOLUTION_LINES = {
+  'contact-center': 'Coach every agent from the calls they actually took.', bpo: 'Separate scorecards and reports for every client.',
+  enterprise: 'Roles, single sign-on and one standard across regions.', government: 'Multilingual service with a clear record of every decision.',
+};
+export const solutionTiles = () => `<div class="sols">${SOLUTIONS.map((s) => `<a class="sol" href="/solutions/${s.slug}/"><img src="/assets/photo/${s.slug}-s.webp" width="900" height="600" loading="lazy" alt=""><span><b>${s.name}</b><em>${SOLUTION_LINES[s.slug]}</em></span></a>`).join('')}</div>`;
+
+export const scriptStrip = `<div class="tile-strip" aria-hidden="true">${SCRIPTS.slice(0, 11).map(([k, , l, , c]) => `<b class="tile ${c}" lang="${l}">${k}</b>`).join('')}</div>`;
 
 // ── FAQ: renders visible HTML + returns matching FAQPage JSON-LD ──
 export function faq(pairs) {
@@ -152,11 +194,11 @@ export const DEMO_VIDEO = {
   uploadDate: '2026-12-13',
 };
 
-export function videoBlock({ eyebrow, h2, sub, style = '' } = {}) {
+export function videoBlock({ h2, sub } = {}) {
   const v = DEMO_VIDEO;
   return section({
-    eyebrow, h2, sub, style,
-    body: `<figure class="vid-frame reveal">
+    h2, sub,
+    body: `<figure class="vid-frame">
     <video controls preload="none" playsinline poster="${v.poster}" width="1920" height="1080" aria-label="${esc(v.name)}">
       <source src="${v.src}" type="video/mp4">
       <a href="${v.src}">Download the video</a>

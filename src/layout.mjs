@@ -1,16 +1,15 @@
 import { SITE, navHtml, footerHtml, breadcrumbHtml, breadcrumbJsonLd } from './nav.mjs';
-import { esc } from './ui.mjs';
+import { esc, SCRIPT_FONTS } from './ui.mjs';
 import { createHash } from 'node:crypto';
 
 const FONTS =
-  'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap';
+  'https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap';
 
-// Runs before paint: marks <html class="js"> (so reveal animations hide content only when scripts run),
-// then the legacy hash-route redirect (old SPA links like /#platform).
-const HASH_REDIRECT = `<script>document.documentElement.classList.add('js');(function(){var m={platform:"/products/ai-quality-management/",phone:"/products/softphone/",desktop:"/products/agent-desktop/",products:"/products/",integrations:"/integrations/",pricing:"/pricing/",managed:"/services/managed-services/",services:"/services/",why:"/company/",contact:"/contact/",home:"/"};var h=location.hash.replace('#','');if(h&&m[h])location.replace(m[h]);})();</script>`;
+// Runs before paint: the legacy hash-route redirect (old SPA links like /#platform).
+const HASH_REDIRECT = `<script>(function(){var m={platform:"/products/ai-quality-management/",phone:"/products/softphone/",desktop:"/products/agent-desktop/",products:"/products/",integrations:"/integrations/",pricing:"/pricing/",managed:"/services/managed-services/",services:"/services/",why:"/company/",contact:"/contact/",home:"/"};var h=location.hash.replace('#','');if(h&&m[h])location.replace(m[h]);})();</script>`;
 
 // Content-Security-Policy, as a <meta> tag because GitHub Pages can't send headers. Scripts: our own files,
-// plus the two inline snippets above, allowed by hash (recomputed on every build, so editing them is safe).
+// plus the inline snippet above and the font onload below, allowed by hash (recomputed on every build, so editing them is safe).
 // Google Analytics hosts are allowed, but app.js loads Analytics only after the visitor accepts cookies.
 // frame-ancestors, HSTS and X-Frame-Options can't be set from a <meta>: they need real headers.
 const FONT_ONLOAD = "this.media='all'";
@@ -59,7 +58,19 @@ export function renderPage(p) {
     .map((j) => `<script type="application/ld+json">${jsonLdString(j)}</script>`)
     .join('\n');
 
+  const fonts = /class="(tile|phr)/.test(p.body) ? [FONTS, SCRIPT_FONTS] : [FONTS];
+  // Breadcrumbs sit on the page head's photograph when the page has one.
+  const HEAD = '<section class="phero">';
   const crumbs = p.breadcrumbs ? breadcrumbHtml(p.breadcrumbs) : '';
+  const main = p.body.includes(HEAD) ? p.body.replace(HEAD, HEAD + crumbs) : crumbs + p.body;
+  // Each part of the site opens on its own photograph (.s-* in styles.css, assets/photo); each solution has its own.
+  // The About page shows agents at work: a portrait there would read as one of the founders.
+  const [, part, slug] = p.path.split('/');
+  const scene = p.path === '/' ? 'home' : part === 'solutions' && slug ? slug : { products: 'products', solutions: 'bpo', services: 'services', integrations: 'integrations', resources: 'resources', company: 'home' }[part] || 'contact';
+  const head = p.path === '/' || p.body.includes(HEAD);
+  const photo = head ? `<link rel="preload" as="image" type="image/webp" href="/assets/photo/${scene}-s.webp" media="(max-width:700px)">
+<link rel="preload" as="image" type="image/webp" href="/assets/photo/${scene}.webp" media="(min-width:700.1px)">
+` : '';
 
   return `<!doctype html>
 <html lang="en">
@@ -72,7 +83,7 @@ export function renderPage(p) {
 <meta name="description" content="${esc(p.description)}">
 <link rel="canonical" href="${canonical}">
 <meta name="robots" content="${p.noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large'}">
-<meta name="theme-color" content="#FAFAFC">
+<meta name="theme-color" content="#0B2A22">
 <meta property="og:type" content="${p.ogType || 'website'}">
 <meta property="og:site_name" content="PolyglotCX">
 <meta property="og:title" content="${esc(p.title)}">
@@ -82,7 +93,7 @@ export function renderPage(p) {
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="PolyglotCX — AI-Powered Contact Center & Customer Experience Platform">
+<meta property="og:image:alt" content="PolyglotCX: no call goes unheard">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(p.title)}">
 <meta name="twitter:description" content="${esc(p.description)}">
@@ -95,19 +106,17 @@ ${HASH_REDIRECT}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="${FONTS}">
-<link rel="stylesheet" href="${FONTS}" media="print" onload="${FONT_ONLOAD}">
-<noscript><link rel="stylesheet" href="${FONTS}"></noscript>
-<link rel="stylesheet" href="/assets/styles.css">
+${fonts.map((f) => `<link rel="stylesheet" href="${esc(f)}" media="print" onload="${FONT_ONLOAD}">`).join('\n')}
+<noscript>${fonts.map((f) => `<link rel="stylesheet" href="${esc(f)}">`).join('')}</noscript>
+${photo}<link rel="stylesheet" href="/assets/styles.css">
 ${jsonLdTags}
 </head>
-<body>
+<body class="s-${scene}${head ? ' over' : ''}">
 ${navHtml()}
 <main id="main">
-${crumbs}
-${p.body}
+${main}
 </main>
 ${footerHtml()}
-<a class="sticky-cta" id="sticky-cta" href="/contact/">Book a Demo</a>
 <script src="/assets/app.js" defer></script>
 </body>
 </html>
