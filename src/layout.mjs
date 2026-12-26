@@ -3,7 +3,7 @@ import { esc, SCRIPT_FONTS } from './ui.mjs';
 import { createHash } from 'node:crypto';
 
 const FONTS =
-  'https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap';
+  'https://fonts.googleapis.com/css2?family=Sora:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap';
 
 // Runs before paint: the legacy hash-route redirect (old SPA links like /#platform).
 const HASH_REDIRECT = `<script>(function(){var m={platform:"/products/ai-quality-management/",phone:"/products/softphone/",desktop:"/products/agent-desktop/",products:"/products/",integrations:"/integrations/",pricing:"/pricing/",managed:"/services/managed-services/",services:"/services/",why:"/company/",contact:"/contact/",home:"/"};var h=location.hash.replace('#','');if(h&&m[h])location.replace(m[h]);})();</script>`;
@@ -38,6 +38,15 @@ const plain = (s) => s
   .replace(/&(#\d+|[a-z]+);/gi, (m, e) => (e[0] === '#' ? String.fromCodePoint(Number(e.slice(1))) : ENTITIES[e] ?? m));
 const jsonLdString = (j) => JSON.stringify(j, (k, v) => (typeof v === 'string' ? plain(v) : v)).replace(/</g, '\\u003c');
 
+// route part or page slug → [colour, photograph]
+const LOOK = {
+  products: ['or', 'products'], 'ai-quality-management': ['or', 'products'], softphone: ['ye', 'contact'], 'agent-desktop': ['mi', 'integrations'],
+  'realtime-agent-assist': ['bl', 'contact-center'], 'case-management': ['sa', 'resources'], crm: ['pi', 'caller'],
+  solutions: ['ye', 'bpo'], 'contact-center': ['mi', 'contact-center'], bpo: ['ye', 'bpo'], enterprise: ['bl', 'enterprise'], government: ['pi', 'government'],
+  services: ['mi', 'services'], integrations: ['bl', 'integrations'], resources: ['ye', 'resources'], company: ['pi', 'home'], contact: ['or', 'contact'],
+};
+const HEX = { or: '#FF6B3D', ye: '#FFC93D', mi: '#7FD3B2', bl: '#8FBDF3', pi: '#F5A8C4', sa: '#EADFCF' };
+
 /**
  * @param {object} p
  * @param {string} p.path        route path, e.g. "/products/softphone/" ("/" for home, "/404.html" for 404)
@@ -59,18 +68,17 @@ export function renderPage(p) {
     .join('\n');
 
   const fonts = /class="(tile|phr)/.test(p.body) ? [FONTS, SCRIPT_FONTS] : [FONTS];
-  // Breadcrumbs sit on the page head's photograph when the page has one.
+  // Breadcrumbs sit in the coloured page head when the page has one.
   const HEAD = '<section class="phero">';
   const crumbs = p.breadcrumbs ? breadcrumbHtml(p.breadcrumbs) : '';
   const main = p.body.includes(HEAD) ? p.body.replace(HEAD, HEAD + crumbs) : crumbs + p.body;
-  // Each part of the site opens on its own photograph (.s-* in styles.css, assets/photo); each solution has its own.
+  // Each part of the site has its own colour and photograph (.c-* and .s-* in styles.css, assets/photo).
   // The About page shows agents at work: a portrait there would read as one of the founders.
   const [, part, slug] = p.path.split('/');
-  const scene = p.path === '/' ? 'home' : part === 'solutions' && slug ? slug : { products: 'products', solutions: 'bpo', services: 'services', integrations: 'integrations', resources: 'resources', company: 'home' }[part] || 'contact';
+  const [colour, scene] = LOOK[slug] || LOOK[part] || (p.path === '/' ? ['or', 'caller'] : ['ye', 'contact']);
   const head = p.path === '/' || p.body.includes(HEAD);
-  const photo = head ? `<link rel="preload" as="image" type="image/webp" href="/assets/photo/${scene}-s.webp" media="(max-width:700px)">
-<link rel="preload" as="image" type="image/webp" href="/assets/photo/${scene}.webp" media="(min-width:700.1px)">
-` : '';
+  const pre = (f, m) => `<link rel="preload" as="image" type="image/webp" href="/assets/photo/${f}.webp"${m ? ` media="(${m})"` : ''}>\n`;
+  const photo = !head ? '' : scene === 'caller' ? pre(scene) : pre(scene + '-s', 'max-width:700px') + pre(scene, 'min-width:700.1px');
 
   return `<!doctype html>
 <html lang="en">
@@ -83,7 +91,7 @@ export function renderPage(p) {
 <meta name="description" content="${esc(p.description)}">
 <link rel="canonical" href="${canonical}">
 <meta name="robots" content="${p.noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large'}">
-<meta name="theme-color" content="#0B2A22">
+<meta name="theme-color" content="${HEX[colour]}">
 <meta property="og:type" content="${p.ogType || 'website'}">
 <meta property="og:site_name" content="PolyglotCX">
 <meta property="og:title" content="${esc(p.title)}">
@@ -111,7 +119,7 @@ ${fonts.map((f) => `<link rel="stylesheet" href="${esc(f)}" media="print" onload
 ${photo}<link rel="stylesheet" href="/assets/styles.css">
 ${jsonLdTags}
 </head>
-<body class="s-${scene}${head ? ' over' : ''}">
+<body class="s-${scene} c-${colour}">
 ${navHtml()}
 <main id="main">
 ${main}

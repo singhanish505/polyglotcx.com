@@ -6,60 +6,66 @@ Title: AI Contact Center QA & Transformation Platform | PolyglotCX
 
 ## No call goes unheard
 
-AI quality management for contact centers. Every call scored on your scorecard, in the languages your customers speak.
+AI quality management for contact centers. Follow one call and see everything it can tell you.
 
 Book a demo
-See the product
+Follow the call
 
-- Caller Mera March ka payment do baar cut gaya hai, please check kijiye
-Hindi and English detected
-- Agent I'm sorry about that, I know a double charge is worrying.
-Empathy, 4 out of 5
-- Caller Haan, birthdate removed
-Personal data removed
-- Agent The refund will reach your account within five working days.
-Resolution, 5 out of 5
-- Call ended 88.3 out of 100, with a quote behind every mark
-Coaching tip ready
+Pause
+Incoming call Card services, sample
+मेरा card block हो गया है
 
-Sample call Pause
+#### Transcript, Hindi and English
+मेरा card block हो गया है
+I'm sorry. Let me help you with that
 
-100%
-of calls scored, not a small sample
+### We write down every word
+In 40+ languages, detected automatically, even when a customer switches mid-sentence.
 
-40+
-languages detected automatically
+#### Private details removed
+May I have your date of birth?
+It's 12 March 1990 (hidden)
 
-~1 min
-to process a five-minute call
+### We hide what is private
+Detected card numbers, IDs, phone numbers and birthdates are removed before any AI model reads the call.
 
-Your telephony
-Amazon Connect, Genesys Cloud, Twilio, NICE CXone, Five9 and SIPREC recording. See all
+Real PolyglotCX screen, sample data
 
-### From the call to the coaching, in one place
+### We score it, with proof
+Your scorecard, applied to every call. Each mark quotes the line that earned it.
 
-Read the call A transcript in the languages spoken, with detected personal data removed before the AI scores it. Check the score Every mark comes with a reason and a quote. Reviewers can correct it, and both scores are kept. See the team Compare agents and queues on the same scorecard, then open the calls behind any figure.
+#### After the call
+Coaching plan ready
+Ticket drafted for your CRM
 
-Sample transcript of a caller and an agent about a duplicate March payment, in Hindi and English, with the date of birth removed.
+### Your team gets better
+A coaching plan for the agent, a ticket for the case, and a reviewer who can correct any score.
 
-Explore the product
+### Quality first. The whole floor next
 
-Real PolyglotCX screens with sample data
+#### AI Quality Management
+Every call, chat and email scored with evidence
+Open for pilots
 
-### Customers switch languages mid-sentence. We keep up
+#### Contact Center Softphone
+Agent calling in the browser, on your telephony
+Coming soon
 
-- Hinglish: Mera card block हो गया है
-- Hindi: मेरा कार्ड ब्लॉक हो गया है
-- Tamil: என் கார்டு பிளாக் ஆகிவிட்டது
-- Bengali: আমার কার্ড ব্লক হয়ে গেছে
-- Telugu: నా కార్డ్ బ్లాక్ అయింది
-- Kannada: ನನ್ನ ಕಾರ್ಡ್ ಬ್ಲಾಕ್ ಆಗಿದೆ
-- Marathi: माझे कार्ड ब्लॉक झाले आहे
-- English: My card is blocked
+#### Agent Workspace
+Voice, chat, context and knowledge in one tab
+Coming soon
 
-Hinglish Hindi Tamil Bengali Telugu Kannada Marathi English Pause
+#### Realtime Agent Assist
+Guidance while the customer is on the line
+Coming soon
 
-40+ languages are detected automatically, and the scorecard stays the same whichever one was spoken.
+#### Case Management
+Cases drafted from the call that created them
+Roadmap
+
+#### CRM & Customer 360
+Customer history with contact center context
+Roadmap
 
 ### Made for the way your team runs
 
@@ -1526,7 +1532,7 @@ Book a demo
 URL: https://polyglotcx.com/services/
 Title: Professional & Managed Contact Center Services | PolyglotCX
 
-## Get to value faster — with people who have run contact centers
+## We help you launch, then keep quality running
 
 Software is half the job. PolyglotCX offers Professional Services to plan and deliver a contact center transformation, and Managed Services to run your quality operations once it is live.
 

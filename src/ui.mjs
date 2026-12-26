@@ -91,12 +91,13 @@ export const languageSection = () => `<section class="talk" id="languages">
   </div>
 </section>`;
 
-// ── solutions as photo tiles (home, solutions hub) ──
+// ── solutions as colour tiles with a photograph (home, solutions hub) ──
 const SOLUTION_LINES = {
   'contact-center': 'Coach every agent from the calls they actually took.', bpo: 'Separate scorecards and reports for every client.',
   enterprise: 'Roles, single sign-on and one standard across regions.', government: 'Multilingual service with a clear record of every decision.',
 };
-export const solutionTiles = () => `<div class="sols">${SOLUTIONS.map((s) => `<a class="sol" href="/solutions/${s.slug}/"><img src="/assets/photo/${s.slug}-s.webp" width="900" height="600" loading="lazy" alt=""><span><b>${s.name}</b><em>${SOLUTION_LINES[s.slug]}</em></span></a>`).join('')}</div>`;
+const SOLUTION_COLOURS = { 'contact-center': 'mi', bpo: 'ye', enterprise: 'bl', government: 'pi' };
+export const solutionTiles = () => `<div class="sols">${SOLUTIONS.map((s) => `<a class="sol c-${SOLUTION_COLOURS[s.slug]}" href="/solutions/${s.slug}/"><img src="/assets/photo/${s.slug}-s.webp" width="900" height="600" loading="lazy" alt=""><span><b>${s.name}</b><em>${SOLUTION_LINES[s.slug]}</em></span></a>`).join('')}</div>`;
 
 export const scriptStrip = `<div class="tile-strip" aria-hidden="true">${SCRIPTS.slice(0, 11).map(([k, , l, , c]) => `<b class="tile ${c}" lang="${l}">${k}</b>`).join('')}</div>`;
 

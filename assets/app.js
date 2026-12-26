@@ -23,7 +23,7 @@
 
   var REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ─────────── ONE AT A TIME: hero captions and language phrases ───────────
+  /* ─────────── ONE AT A TIME: language phrases ───────────
      Steps through a list while it is on screen. With reduced motion it stays on the first item until Play is pressed. */
   function cycle(box, items, btn, every, show) {
     var at = 0, timer = 0, playing = !REDUCED, visible = false;
@@ -37,15 +37,6 @@
     new IntersectionObserver(function (e) { visible = e[e.length - 1].isIntersecting; run(); }).observe(box);
     return function (i) { setPlaying(false); go(i); };
   }
-  function initCaptions() {
-    var box = document.getElementById('captions');
-    if (!box) return;
-    var items = [].slice.call(box.querySelectorAll('li')), bars = [].slice.call(box.querySelectorAll('.cc-wave i'));
-    cycle(box, items, document.getElementById('captions-pause'), 3400, function (i) {
-      var n = Math.round(bars.length * (i + 1) / items.length);
-      bars.forEach(function (b, k) { b.classList.toggle('on', k < n); });
-    });
-  }
   function initPhrases() {
     var box = document.querySelector('.phr');
     if (!box) return;
@@ -57,27 +48,40 @@
     names.forEach(function (b, i) { b.addEventListener('click', function () { pick(i); }); });
   }
 
-  /* ─────────── HOMEPAGE: product screens as tabs ─────────── */
-  function initViews() {
-    var box = document.getElementById('views');
-    if (!box) return;
-    var tabs = [].slice.call(box.querySelectorAll('[role=tab]'));
-    function pick(i) {
-      tabs.forEach(function (b, k) {
-        b.setAttribute('aria-selected', String(k === i)); b.tabIndex = k === i ? 0 : -1;
-        document.getElementById(b.getAttribute('aria-controls')).hidden = k !== i;
+  /* ─────────── HOMEPAGE: follow one call ───────────
+     The page colour follows the step being read. On wide screens the pictures move into one stage that stays put. */
+  function initStory() {
+    var story = document.getElementById('story');
+    if (!story) return;
+    var box = story.querySelector('.sy'), stage = box.querySelector('.sy-stage');
+    var steps = [].slice.call(box.querySelectorAll('.sy-step')), figs = steps.map(function (s) { return s.querySelector('.sy-fig'); });
+    var colours = ['--or', '--ye', '--mi', '--bl', '--pi'], wide = window.matchMedia('(min-width:961px)'), at = -2;
+    function follow() {
+      var line = window.innerHeight * (wide.matches ? 0.55 : 0.6), i = -1;
+      steps.forEach(function (s, k) { if (s.getBoundingClientRect().top < line) i = k; });
+      if (story.getBoundingClientRect().bottom < 80) i = steps.length; // past the story the menu bar is white
+      if (i === at) return;
+      at = i;
+      document.body.style.setProperty('--c', i === steps.length ? '#fff' : 'var(' + colours[i + 1] + ')');
+      var shown = Math.min(steps.length - 1, Math.max(0, i));
+      steps.forEach(function (s, k) {
+        s.classList.toggle('on', k === shown);
+        figs[k].classList.toggle('on', wide.matches ? k === shown : k <= shown);
+        figs[k].classList.toggle('past', wide.matches && k < shown);
       });
     }
-    tabs.forEach(function (b, i) {
-      b.addEventListener('click', function () { pick(i); });
-      b.addEventListener('keydown', function (e) {
-        var d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
-        if (!d) return;
-        e.preventDefault(); d = (i + d + tabs.length) % tabs.length; pick(d); tabs[d].focus();
-      });
-    });
+    function place() {
+      figs.forEach(function (f, k) { if (wide.matches) stage.appendChild(f); else steps[k].insertBefore(f, steps[k].firstChild); });
+      at = -2; follow();
+    }
     box.classList.add('js');
-    pick(1);
+    place();
+    wide.addEventListener('change', place);
+    window.addEventListener('scroll', follow, { passive: true });
+    window.addEventListener('resize', follow);
+    var hero = document.getElementById('hero-call'), btn = hero.querySelector('.sy-p');
+    btn.hidden = false;
+    btn.addEventListener('click', function () { btn.textContent = hero.classList.toggle('off') ? 'Play' : 'Pause'; });
   }
 
   /* ─────────── PRODUCT PAGE: one call through the eight stages ───────────
@@ -141,7 +145,7 @@
         e.target.classList.add('in');
       });
     }, { rootMargin: '0px 0px -6% 0px' });
-    document.querySelectorAll('.wrap>.h2,.views>.h2,.trust>.h2,.trust dl>div,.pv,.sol,.card,.int-c,.res-card,.feat-hero>*,.stat,.cmp-col,.price-c,.pl,.plat-c,.vid-frame,.roi,.mg-band,.platform>*').forEach(function (el) {
+    document.querySelectorAll('.wrap>.h2,.trust>.h2,.trust dl>div,.t,.sol,.card,.int-c,.res-card,.feat-hero>*,.stat,.cmp-col,.price-c,.pl,.plat-c,.vid-frame,.roi,.mg-band,.platform>*').forEach(function (el) {
       if (el.getBoundingClientRect().top < window.innerHeight) return;
       var i = [].indexOf.call(el.parentElement.children, el);
       el.style.setProperty('--i', el.matches('.h2') ? 0 : i % 4);
@@ -274,10 +278,6 @@
 
   /* ─────────── NAV: scroll state, mega-menu, mobile drawer ─────────── */
   function initNav() {
-    var nav = document.getElementById('site-nav');
-    function onScroll() { nav.classList.toggle('scrolled', window.scrollY > 8); }
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
 
     // desktop mega-menu — click toggles for touch, Esc closes, click-outside closes
     var items = [].slice.call(document.querySelectorAll('.nav-item'));
@@ -355,8 +355,7 @@
     var d = document;
     initNav();
     initFaq(d);
-    initCaptions();
-    initViews();
+    initStory();
     initPipeline();
     initPhrases();
     initArrivals();

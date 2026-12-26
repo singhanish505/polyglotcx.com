@@ -78,7 +78,7 @@ written.push(write('site.webmanifest', JSON.stringify({
   start_url: '/',
   display: 'standalone',
   background_color: '#FFFFFF',
-  theme_color: '#0B2A22',
+  theme_color: '#FF6B3D',
   icons: [
     { src: '/assets/icon-192.png', sizes: '192x192', type: 'image/png' },
     { src: '/assets/icon-512.png', sizes: '512x512', type: 'image/png' },

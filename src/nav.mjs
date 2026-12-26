@@ -2,8 +2,8 @@
 
 export const SITE = 'https://polyglotcx.com';
 
-// Fills come from CSS (.lg-a bubble, .lg-b bars) so the mark can sit on white or on green.
-const LOGO_SVG = `<svg viewBox="0 0 48 44" fill="none" aria-hidden="true"><g class="lg-a"><rect x="1" y="3" width="31" height="27" rx="8"/><path d="M8 28v10l11-9z"/></g><g class="lg-b"><rect x="7" y="11" width="3.4" height="11" rx="1.7"/><rect x="12.6" y="7.5" width="3.4" height="18" rx="1.7"/><rect x="18.2" y="12.5" width="3.4" height="9" rx="1.7"/><rect x="23.8" y="9" width="3.4" height="15" rx="1.7"/></g><rect x="34" y="6" width="13" height="9" rx="4.5" fill="#F2A03D"/><rect x="33.5" y="21.5" width="12.5" height="9.5" rx="4.75" fill="#2FA37A"/></svg>`;
+// Fills come from CSS (.lg-a bubble, .lg-b bars) so the mark can sit on any page colour; .lg-d/.lg-e are the two small bubbles.
+const LOGO_SVG = `<svg viewBox="0 0 48 44" fill="none" aria-hidden="true"><g class="lg-a"><rect x="1" y="3" width="31" height="27" rx="8"/><path d="M8 28v10l11-9z"/></g><g class="lg-b"><rect x="7" y="11" width="3.4" height="11" rx="1.7"/><rect x="12.6" y="7.5" width="3.4" height="18" rx="1.7"/><rect x="18.2" y="12.5" width="3.4" height="9" rx="1.7"/><rect x="23.8" y="9" width="3.4" height="15" rx="1.7"/></g><rect x="34" y="6" width="13" height="9" rx="4.5" class="lg-d"/><rect x="33.5" y="21.5" width="12.5" height="9.5" rx="4.75" class="lg-d lg-e"/></svg>`;
 
 const CARET = `<svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>`;
 

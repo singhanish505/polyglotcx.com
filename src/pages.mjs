@@ -47,38 +47,31 @@ const PIPELINE = `
   </div>
 </div>`;
 
-// Homepage hero: a sample call plays as captions, each with what PolyglotCX notes from it (app.js shows one at a time).
-// Without scripts every line is listed. The words and scores match the product screens in assets/product.
-const CAPTIONS = [
-  ['Caller', 'Mera March ka payment do baar cut gaya hai, please check kijiye', 'Hindi and English detected'],
-  ['Agent', 'I&rsquo;m sorry about that, I know a double charge is worrying.', 'Empathy, 4 out of 5'],
-  ['Caller', 'Haan, <span class="pii">birthdate removed</span>', 'Personal data removed'],
-  ['Agent', 'The refund will reach your account within five working days.', 'Resolution, 5 out of 5'],
-  ['Call ended', '88.3 out of 100, with a quote behind every mark', 'Coaching tip ready'],
+// Homepage: one sample call, followed step by step. [heading, text, picture, white card or note on it]
+const WAVE = Array.from({ length: 30 }, (_, i) => `<i style="--h:${(0.25 + 0.75 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.6))).toFixed(2)};animation-delay:-${((i * 0.37) % 1).toFixed(2)}s"></i>`).join('');
+const TICK = '<svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="#127A54"/><path d="M8 14.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const stepPhoto = (name, alt, at) => `<div class="sy-pic"><img src="/assets/photo/${name}.webp" width="1600" height="1066" loading="lazy" alt="${alt}" style="object-position:${at}"></div>`;
+const STEPS = [
+  ['We write down every word', 'In 40+ languages, detected automatically, even when a customer switches mid-sentence.',
+    stepPhoto('home', 'Contact center agents wearing headsets', '66% 30%'),
+    '<div class="sy-card"><h3>Transcript, Hindi and English</h3><div class="sy-b" lang="hi">मेरा card block हो गया है</div><div class="sy-b a">I&rsquo;m sorry. Let me help you with that</div></div>'],
+  ['We hide what is private', 'Detected card numbers, IDs, phone numbers and birthdates are removed before any AI model reads the call.',
+    stepPhoto('products', 'An agent on a call at a desk', '72% 40%'),
+    '<div class="sy-card"><h3>Private details removed</h3><div class="sy-b a">May I have your date of birth?</div><div class="sy-b">It&rsquo;s <span class="sy-r" aria-hidden="true">12 March 1990</span><span class="sr">(hidden)</span></div></div>'],
+  ['We score it, with proof', 'Your scorecard, applied to every call. Each mark quotes the line that earned it.',
+    '<div class="sy-pic sy-shot"><img src="/assets/product/eval-m.webp" width="760" height="1711" loading="lazy" alt="PolyglotCX evaluation screen: 88.3 out of 100, with a score, a reason and a quote for each criterion"></div>',
+    '<span class="sy-note">Real PolyglotCX screen, sample data</span>'],
+  ['Your team gets better', 'A coaching plan for the agent, a ticket for the case, and a reviewer who can correct any score.',
+    stepPhoto('resources', 'Two colleagues talking across a desk', '60% 40%'),
+    `<div class="sy-card"><h3>After the call</h3><div class="sy-t">${TICK}Coaching plan ready</div><div class="sy-t">${TICK}Ticket drafted for your CRM</div></div>`],
 ];
-const WAVE = Array.from({ length: 72 }, (_, i) => `<i style="height:${Math.round(6 + 20 * Math.abs(Math.sin(i * 0.9) * Math.cos(i * 0.37)))}px"></i>`).join('');
-const CALL_CAPTIONS = `<div class="cc" id="captions">
-    <ul>${CAPTIONS.map(([who, said, got]) => `<li><span class="cc-w">${who}</span><p>${said}</p><span class="cc-g">${got}</span></li>`).join('')}</ul>
-    <div class="cc-wave" aria-hidden="true">${WAVE}</div>
-    <div class="cc-f"><span>Sample call</span><button type="button" id="captions-pause" hidden>Pause</button></div>
-  </div>`;
+const PRODUCT_TILES = [
+  ['softphone', 'ye', 'Agent calling in the browser, on your telephony'], ['agent-desktop', 'mi', 'Voice, chat, context and knowledge in one tab'],
+  ['realtime-agent-assist', 'bl', 'Guidance while the customer is on the line'], ['case-management', 'sa', 'Cases drafted from the call that created them'],
+  ['crm', 'pi', 'Customer history with contact center context'],
+];
 
-// Real product screens with sample data. Tabs in app.js; without scripts all three are shown.
 const EVAL_SHOT = `<picture><source media="(max-width:700px)" srcset="/assets/product/eval-m.webp" width="760" height="1711"><img src="/assets/product/eval.webp" width="1452" height="1250" loading="lazy" alt="PolyglotCX evaluation screen: 88.3 out of 100, with a score, a reason and a quote for greeting, verification, empathy, resolution, accuracy and closing"></picture>`;
-const VIEWS = [
-  ['Read the call', 'A transcript in the languages spoken, with detected personal data removed before the AI scores it.',
-    `<div class="pv-rows">${[108, 152, 104, 150, 110, 150].map((h, i) => `<img src="/assets/product/row${i + 1}.webp" width="644" height="${h}" loading="lazy" alt="">`).join('')}<p class="sr">Sample transcript of a caller and an agent about a duplicate March payment, in Hindi and English, with the date of birth removed.</p></div>`],
-  ['Check the score', 'Every mark comes with a reason and a quote. Reviewers can correct it, and both scores are kept.', EVAL_SHOT],
-  ['See the team', 'Compare agents and queues on the same scorecard, then open the calls behind any figure.',
-    '<img src="/assets/product/quality.webp" width="2560" height="1520" loading="lazy" alt="PolyglotCX analytics screen: total evaluations, average score, agent leaderboard and score distribution">'],
-];
-const PRODUCT_VIEWS = `<div class="pv" id="views">
-  <div class="pv-tabs" role="tablist" aria-label="Product screens" aria-orientation="vertical">
-    ${VIEWS.map(([t, d], i) => `<button type="button" role="tab" id="pv-t${i}" aria-controls="pv-p${i}"><b>${t}</b><span>${d}</span></button>`).join('')}
-  </div>
-  <div class="pv-panes">${VIEWS.map(([, , v], i) => `<div role="tabpanel" id="pv-p${i}" aria-labelledby="pv-t${i}">${v}</div>`).join('')}</div>
-  <a class="btn-xl mark" href="/products/ai-quality-management/">Explore the product</a>
-</div>`;
 
 const STATS_BAND = `
 <section class="stats-band">
@@ -142,31 +135,34 @@ const home = {
   description: 'AI quality management for 100% of calls, chats and emails in any language on your existing CCaaS. Softphone, agent workspace and agent assist coming soon.',
   jsonLd: [orgJsonLd(), websiteJsonLd(), homeFaq.jsonLd],
   body: `
-<section class="hero">
-  <div class="hero-t">
-    <h1>No call goes unheard</h1>
-    <p class="hero-sub">AI quality management for contact centers. Every call scored on your scorecard, in the languages your customers speak.</p>
-    <div class="acts">
-      <a class="btn-xl primary" href="/contact/">Book a demo</a>
-      <a class="btn-xl outline" href="#product">See the product</a>
+<div class="story" id="story">
+  <section class="hero">
+    <div>
+      <h1>No call goes unheard</h1>
+      <p class="hero-sub">AI quality management for contact centers. Follow one call and see everything it can tell you.</p>
+      <div class="acts">
+        <a class="btn-xl primary" href="/contact/">Book a demo</a>
+        <a class="btn-xl" href="#call">Follow the call</a>
+      </div>
     </div>
+    <div class="sy-fig" id="hero-call">
+      <div class="sy-pic"><img src="/assets/photo/caller.webp" width="1100" height="733" fetchpriority="high" alt="A customer on the phone in her kitchen" style="object-position:66% 40%"></div>
+      <button type="button" class="sy-p" hidden>Pause</button>
+      <div class="sy-card sy-call"><b>Incoming call</b><small>Card services, sample</small><div class="sy-w" aria-hidden="true">${WAVE}</div><p lang="hi">मेरा card block हो गया है</p></div>
+    </div>
+  </section>
+  <section class="sy" id="call" aria-label="One call, step by step">
+    <div class="sy-stage"></div>
+    <div>${STEPS.map(([h, t, pic, on]) => `<div class="sy-step"><div class="sy-fig">${pic}${on}</div><h2>${h}</h2><p>${t}</p></div>`).join('')}</div>
+  </section>
+</div>
+<section class="wrap">
+  <h2 class="h2">Quality first. The whole floor next</h2>
+  <div class="tiles">
+    <a class="t main c-or" href="/products/ai-quality-management/"><h3>AI Quality Management</h3><p>Every call, chat and email scored with evidence</p>${statusPill('live')}<div><img src="/assets/product/quality.webp" width="2560" height="1520" loading="lazy" alt="PolyglotCX analytics screen with sample data: total evaluations, average score, agent leaderboard and score distribution"></div></a>
+    ${PRODUCT_TILES.map(([slug, c, line]) => { const x = PRODUCTS.find((q) => q.slug === slug); return `<a class="t c-${c}" href="/products/${slug}/"><h3>${x.name}</h3><p>${line}</p>${statusPill(x.status)}</a>`; }).join('')}
   </div>
-  ${CALL_CAPTIONS}
 </section>
-<section class="stats-band">
-  <div class="stats-in tel">
-    <div class="stat"><div class="sv">100%</div><div class="sl">of calls scored, not a small sample</div></div>
-    <div class="stat"><div class="sv">40+</div><div class="sl">languages detected automatically</div></div>
-    <div class="stat"><div class="sv">~1 min</div><div class="sl">to process a five-minute call</div></div>
-    <div class="stat"><div class="sv">Your telephony</div><div class="sl">Amazon Connect, Genesys Cloud, Twilio, NICE CXone, Five9 and SIPREC recording. <a href="/integrations/">See all</a></div></div>
-  </div>
-</section>
-<section class="views" id="product">
-  <h2 class="h2">From the call to the coaching, in one place</h2>
-  ${PRODUCT_VIEWS}
-  <p class="fine">Real PolyglotCX screens with sample data</p>
-</section>
-${languageSection()}
 <section class="wrap">
   <h2 class="h2">Made for the way your team runs</h2>
   ${solutionTiles()}
@@ -1142,7 +1138,7 @@ const servicesHub = {
   jsonLd: [webPageJsonLd({ name: 'PolyglotCX Services', description: 'Professional Services and Managed Services for the contact center.', url: '/services/' })],
   body: `
 ${phero({
-  h1: 'Get to value faster &mdash; <span class="hl">with people who have run contact centers</span>',
+  h1: 'We help you launch, then keep quality running',
   lead: 'Software is half the job. PolyglotCX offers <b>Professional Services</b> to plan and deliver a contact center transformation, and <b>Managed Services</b> to run your quality operations once it is live.',
 })}
 <section class="wrap">
