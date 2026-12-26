@@ -62,7 +62,7 @@ const PIPELINE = `
 const STATS_BAND = `
 <section class="stats-band">
   <div class="stats-in">
-    <div class="stat reveal"><div class="sv">100%</div><div class="sl">of calls QA-evaluated<br><b>vs the 1&ndash;3% industry norm</b></div></div>
+    <div class="stat reveal"><div class="sv">100%</div><div class="sl">of calls QA-evaluated<br><b>not just a small sample</b></div></div>
     <div class="stat reveal"><div class="sv">~1 min</div><div class="sl">to process a 5-minute call<br><b>end-to-end</b></div></div>
     <div class="stat reveal"><div class="sv">20&rarr;2</div><div class="sl">minutes per QA review<br><b>a 90% reduction</b></div></div>
     <div class="stat reveal"><div class="sv">40+</div><div class="sl">languages auto-detected<br><b>including code-switching</b></div></div>
@@ -162,11 +162,11 @@ ${videoBlock({
 
 <section class="wrap" style="padding-top:0">
   <div class="eyebrow reveal">Why it matters</div>
-  <h2 class="h2 reveal">97% of contact-center calls are never reviewed.<br><span class="bl">That&rsquo;s where risk and opportunity hide.</span></h2>
+  <h2 class="h2 reveal">Most contact-center calls are never reviewed.<br><span class="bl">That&rsquo;s where risk and opportunity hide.</span></h2>
   <div class="cmp">
     <div class="cmp-col bad reveal">
       <div class="cmp-h"><span class="ico" data-ico="x-circle" style="width:20px;height:20px;color:var(--rose-ink)"></span> Contact centers today</div>
-      <div class="cmp-li"><span class="x">&times;</span><span>Quality teams audit <b>1&ndash;3% of calls</b> &mdash; the rest go unseen</span></div>
+      <div class="cmp-li"><span class="x">&times;</span><span>Quality teams review <b>a small sample of calls</b> &mdash; the rest go unseen</span></div>
       <div class="cmp-li"><span class="x">&times;</span><span>Agents juggle a softphone, a CRM and a knowledge base in <b>separate windows</b></span></div>
       <div class="cmp-li"><span class="x">&times;</span><span>Non-English and code-switched calls transcribe poorly &mdash; <b>or not at all</b></span></div>
       <div class="cmp-li"><span class="x">&times;</span><span>Compliance breaches surface <b>weeks later</b> in complaints and audits</span></div>
@@ -229,7 +229,7 @@ const PRODUCT_HUB_COPY = {
   'crm': 'A Customer 360 for service teams: customer profiles, interaction history and full contact-center context in one record. On the platform roadmap &mdash; today PolyglotCX integrates with your existing CRM.',
 };
 const PRODUCT_HUB_POINTS = {
-  'ai-quality-management': ['<b>100% coverage</b> of calls, chats and emails vs the 1&ndash;3% manual norm', '<b>40+ languages</b> auto-detected, code-switching included', '<b>Full QA desk</b> &mdash; random sampling, disputes, calibration and voice-bot QA'],
+  'ai-quality-management': ['<b>100% coverage</b> of calls, chats and emails, not a small manual sample', '<b>40+ languages</b> auto-detected, code-switching included', '<b>Full QA desk</b> &mdash; random sampling, disputes, calibration and voice-bot QA'],
   'realtime-agent-assist': ['<b>Live transcript</b> with per-utterance language detection', '<b>Next-best actions</b> and knowledge answers, each grounded to a source', '<b>Compliance prompts</b> before the call ends, not weeks later'],
   'softphone': ['<b>Browser-based</b> agent telephony over WebRTC &mdash; nothing to install', '<b>Screen-pop context</b> and an inline AI copilot on every call', '<b>Provider-agnostic</b> &mdash; the same abstraction layer as the rest of the platform'],
   'agent-desktop': ['<b>Voice + digital</b> in one queue, with an embedded CTI', '<b>Copilot and knowledge</b> beside every conversation', '<b>Supervisor and admin</b> without a second console'],
@@ -837,7 +837,7 @@ const SOLUTION_PAGES = {
     h1: 'AI-powered <span class="gr">contact center transformation</span>',
     lead: 'Give agents better tools and give quality teams 100% coverage &mdash; without ripping out your telephony. PolyglotCX layers AI quality management, an agent softphone and a unified workspace on top of the CCaaS you already run.',
     values: [
-      '<b>100% QA coverage</b> instead of the 1&ndash;3% you sample manually today',
+      '<b>100% QA coverage</b> instead of the small sample you review manually today',
       '<b>Multilingual by design</b> — auto language detection and code-switching',
       '<b>Evidence-backed scoring</b> supervisors and agents actually trust',
       '<b>One agent workspace</b> for voice, context and AI assistance (in development)',
@@ -911,7 +911,7 @@ const SOLUTION_PAGES = {
   <div class="eyebrow reveal">Defending quality SLAs</div>
   <h2 class="h2 reveal">Numbers a client will accept</h2>
   ${vlist([
-    '<b>100% coverage</b> &mdash; every call, chat and email scored against the client&rsquo;s scorecard, not a 1&ndash;3% sample',
+    '<b>100% coverage</b> &mdash; every call, chat and email scored against the client&rsquo;s scorecard, not just a small sample',
     '<b>Evidence in every evaluation</b> &mdash; a justification and transcript quote per criterion, checked against the transcript',
     '<b>Fair human review</b> &mdash; random samples per agent, disputes and appeals to a QA manager, and calibration with both scores kept',
     '<b>Recording consent on record</b> &mdash; every voice call carries a consent record; calls where the caller declined go to review',
@@ -1476,7 +1476,7 @@ ${phero({ eyebrow: 'Company', h1: 'Built by people who&rsquo;ve<br> <span class=
     <h2>What we are &mdash; and aren&rsquo;t</h2>
     <p>PolyglotCX is a <strong>software platform for contact center transformation</strong>: AI Quality Management, a softphone and an agent workspace, plus Professional and Managed Services to deliver and run them. <strong>PolyglotCX is not a telecommunications carrier</strong> and does not provide PSTN, SIP trunking or telephony/carrier services. Voice connectivity is provided by your existing telephony provider or CCaaS &mdash; Amazon Connect, Genesys Cloud, Twilio, or your own SIP trunk &mdash; and our products connect to it. You keep your existing telephony relationship; we don&rsquo;t replace it.</p>
     <h2>Why we built this</h2>
-    <p>Most contact-center software was designed for English-first, single-language markets and bolted multilingual support on later. Quality teams still sample 1&ndash;3% of calls by hand. Agents still work a softphone, a CRM and a knowledge base in separate windows. And AI scores that arrive without evidence are scores nobody trusts.</p>
+    <p>Most contact-center software was designed for English-first, single-language markets and bolted multilingual support on later. Quality teams still review only a small sample of calls by hand. Agents still work a softphone, a CRM and a knowledge base in separate windows. And AI scores that arrive without evidence are scores nobody trusts.</p>
     <p>PolyglotCX is designed around four gaps:</p>
     <ul>
       <li><strong>Multilingual reality.</strong> Auto language detection, native code-switching and queue-scoped custom vocabulary &mdash; accurate data in, accurate intelligence out.</li>

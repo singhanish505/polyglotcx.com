@@ -55,7 +55,7 @@ Coaching Plan
 end-to-end 0.0s
 
 100%
-of calls QA-evaluated vs the 1–3% industry norm
+of calls QA-evaluated not just a small sample
 
 ~1 min
 to process a 5-minute call end-to-end
@@ -132,11 +132,11 @@ Plus Professional & Managed Services — transformation delivery, or we run your
 
 Why it matters
 
-### 97% of contact-center calls are never reviewed. That's where risk and opportunity hide.
+### Most contact-center calls are never reviewed. That's where risk and opportunity hide.
 
 Contact centers today
 
-&times; Quality teams audit 1–3% of calls — the rest go unseen
+&times; Quality teams review a small sample of calls — the rest go unseen
 
 &times; Agents juggle a softphone, a CRM and a knowledge base in separate windows
 
@@ -246,7 +246,7 @@ AI Quality Management
 
 Automated QA for 100% of calls, chats and emails, in any language — whether a person, an AI voice bot or an IVR handled them. Every conversation becomes a transcript, a weighted QA score with a verified transcript quote behind every criterion, role-specific summaries, a CRM ticket and a coaching plan — with a full QA desk for sampling, disputes and calibration, screen-behaviour scoring and a rule engine that auto-approves, flags or escalates.
 
-100% coverage of calls, chats and emails vs the 1–3% manual norm
+100% coverage of calls, chats and emails, not a small manual sample
 40+ languages auto-detected, code-switching included
 Full QA desk — random sampling, disputes, calibration and voice-bot QA
 Explore AI Quality Management →
@@ -399,7 +399,7 @@ Automated quality assurance for 100% of calls, chats and emails, in any language
 Book a Demo → See pricing
 
 100%
-of calls QA-evaluated vs the 1–3% industry norm
+of calls QA-evaluated not just a small sample
 
 ~1 min
 to process a 5-minute call end-to-end
@@ -1357,7 +1357,7 @@ Why PolyglotCX
 
 ### What contact centers get from the platform
 
-100% QA coverage instead of the 1–3% you sample manually today
+100% QA coverage instead of the small sample you review manually today
 Multilingual by design — auto language detection and code-switching
 Evidence-backed scoring supervisors and agents actually trust
 One agent workspace for voice, context and AI assistance (in development)
@@ -1521,7 +1521,7 @@ Defending quality SLAs
 
 ### Numbers a client will accept
 
-100% coverage — every call, chat and email scored against the client's scorecard, not a 1–3% sample
+100% coverage — every call, chat and email scored against the client's scorecard, not just a small sample
 Evidence in every evaluation — a justification and transcript quote per criterion, checked against the transcript
 Fair human review — random samples per agent, disputes and appeals to a QA manager, and calibration with both scores kept
 Recording consent on record — every voice call carries a consent record; calls where the caller declined go to review
@@ -2252,7 +2252,7 @@ Why mixed-language calls break most speech analytics, and what accurate QA on th
 Read guide Guide
 
 #### AI quality assurance for BPOs in India
-Moving from 2% manual sampling to 100% AI-scored QA across clients and languages.
+Moving from small manual samples to 100% AI-scored QA across clients and languages.
 Read guide Guide
 
 #### Amazon Connect QA: automated scoring for every call
@@ -2368,7 +2368,7 @@ For a human listener this is effortless. For most speech-to-text engines it is n
 
 - Scores built on a bad transcript are bad scores. If the transcript misses that an agent read the mandatory disclosure in Hindi, the QA evaluation marks a compliant call as a failure — and the agent loses trust in the whole programme.
 
-- Sampling hides the problem. When QA teams review only 1–3% of calls, mostly in English, the multilingual calls where risk concentrates are the ones nobody hears.
+- Sampling hides the problem. When QA teams review only a small sample of calls, mostly in English, the multilingual calls where risk concentrates are the ones nobody hears.
 
 ### What accurate multilingual QA needs
 
@@ -2428,7 +2428,7 @@ BPOs win and keep clients on quality scores. Here is how to move from small manu
 
 ### The QA problem every BPO knows
 
-Most BPO QA teams still listen to a small sample of calls — the industry norm is 1–3%. That leaves roughly 97% of calls unreviewed. For a BPO this is a commercial risk as much as a quality one: clients judge you on quality SLAs, and a single missed compliance failure can cost a renewal.
+Most BPO QA teams still listen to only a small sample of calls, so most calls are never reviewed. For a BPO this is a commercial risk as much as a quality one: clients judge you on quality SLAs, and a single missed compliance failure can cost a renewal.
 
 Indian BPOs add two more pressures: many clients, each with its own scorecard and data rules, and calls in many languages, often mixed within one conversation.
 
@@ -2480,7 +2480,7 @@ PolyglotCX also offers managed QA : our specialists run the analysis, calibratio
 
 ### Frequently asked questions
 
-How much of a BPO's calls can AI QA cover? + All of them. PolyglotCX evaluates 100% of calls, chats and emails against the client's weighted scorecard, compared with the 1–3% typically covered by manual sampling.
+How much of a BPO's calls can AI QA cover? + All of them. PolyglotCX evaluates 100% of calls, chats and emails against the client's weighted scorecard, compared with the small sample that manual review typically covers.
 
 Can one deployment serve multiple BPO clients? + Yes. PolyglotCX is multi-tenant: each client gets isolated data, its own scorecards, quotas and billing, with cross-client access blocked at the API layer.
 
@@ -3585,7 +3585,7 @@ PolyglotCX is a software platform for contact center transformation : AI Quality
 
 ### Why we built this
 
-Most contact-center software was designed for English-first, single-language markets and bolted multilingual support on later. Quality teams still sample 1–3% of calls by hand. Agents still work a softphone, a CRM and a knowledge base in separate windows. And AI scores that arrive without evidence are scores nobody trusts.
+Most contact-center software was designed for English-first, single-language markets and bolted multilingual support on later. Quality teams still review only a small sample of calls by hand. Agents still work a softphone, a CRM and a knowledge base in separate windows. And AI scores that arrive without evidence are scores nobody trusts.
 
 PolyglotCX is designed around four gaps:
 

@@ -25,7 +25,7 @@ Contact: contactus@polyglotcx.com · LinkedIn: https://www.linkedin.com/company/
 
 ## Guides
 - [Hinglish Speech Analytics for Contact Centers](https://polyglotcx.com/resources/hinglish-code-switching-speech-analytics/): Why most speech analytics breaks on Hinglish and other code-switched calls, and how to run accurate, evidence-backed QA across Indian languages.
-- [AI QA for BPOs in India: A Practical Guide](https://polyglotcx.com/resources/ai-quality-assurance-for-bpos-india/): How Indian BPOs can move from 2% manual call sampling to 100% AI-scored QA across clients, campaigns and languages, without losing client trust.
+- [AI QA for BPOs in India: A Practical Guide](https://polyglotcx.com/resources/ai-quality-assurance-for-bpos-india/): How Indian BPOs can move from small manual samples to 100% AI-scored QA across clients, campaigns and languages, without losing client trust.
 - [Amazon Connect QA: Score 100% of Calls](https://polyglotcx.com/resources/amazon-connect-automated-qa/): How to add automated, evidence-backed quality management to Amazon Connect using CTR events and S3 call recordings, in any language.
 - [AI Contact Center QA: A Buyer’s Guide (2026)](https://polyglotcx.com/resources/ai-contact-center-qa-buyers-guide/): What to evaluate in automated call QA software, and the questions that expose weak vendors: coverage, evidence, languages, privacy, workflow and cost.
 - [Free Call Center QA Scorecard Template (Excel)](https://polyglotcx.com/resources/call-center-qa-scorecard-template/): Download a free call center QA scorecard template for Excel, with weights, critical items and automatic scoring, plus how to write consistent criteria.

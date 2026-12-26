@@ -8,6 +8,7 @@ export const ARTICLES = [
   /* ───────────── 1 · Hinglish / code-switching ───────────── */
   {
     slug: 'hinglish-code-switching-speech-analytics',
+    modified: '2026-12-26',
     kicker: 'Guide',
     title: 'Hinglish Speech Analytics for Contact Centers | PolyglotCX',
     description: 'Why most speech analytics breaks on Hinglish and other code-switched calls, and how to run accurate, evidence-backed QA across Indian languages.',
@@ -24,7 +25,7 @@ export const ARTICLES = [
 <li><b>One language per call.</b> Many engines are configured with a single language. When the caller switches, the transcript turns into phonetic guesses or drops words entirely.</li>
 <li><b>Product names get mangled.</b> Plan names, acronyms and brand terms are rarely in a general vocabulary, so the words that matter most for QA are the ones most often wrong.</li>
 <li><b>Scores built on a bad transcript are bad scores.</b> If the transcript misses that an agent read the mandatory disclosure in Hindi, the QA evaluation marks a compliant call as a failure &mdash; and the agent loses trust in the whole programme.</li>
-<li><b>Sampling hides the problem.</b> When QA teams review only 1&ndash;3% of calls, mostly in English, the multilingual calls where risk concentrates are the ones nobody hears.</li>
+<li><b>Sampling hides the problem.</b> When QA teams review only a small sample of calls, mostly in English, the multilingual calls where risk concentrates are the ones nobody hears.</li>
 </ul>
 
 <h2>What accurate multilingual QA needs</h2>
@@ -56,15 +57,16 @@ export const ARTICLES = [
   /* ───────────── 2 · BPOs in India ───────────── */
   {
     slug: 'ai-quality-assurance-for-bpos-india',
+    modified: '2026-12-26',
     kicker: 'Guide',
     title: 'AI QA for BPOs in India: A Practical Guide | PolyglotCX',
-    description: 'How Indian BPOs can move from 2% manual call sampling to 100% AI-scored QA across clients, campaigns and languages, without losing client trust.',
+    description: 'How Indian BPOs can move from small manual samples to 100% AI-scored QA across clients, campaigns and languages, without losing client trust.',
     h1: 'AI quality assurance for <span class="gr">BPOs in India</span>',
     lead: 'BPOs win and keep clients on quality scores. Here is how to move from small manual samples to 100% AI-scored QA across every client, campaign and language.',
-    card: 'Moving from 2% manual sampling to 100% AI-scored QA across clients and languages.',
+    card: 'Moving from small manual samples to 100% AI-scored QA across clients and languages.',
     body: `
 <h2>The QA problem every BPO knows</h2>
-<p>Most BPO QA teams still listen to a small sample of calls &mdash; the industry norm is 1&ndash;3%. That leaves roughly 97% of calls unreviewed. For a BPO this is a commercial risk as much as a quality one: clients judge you on quality SLAs, and a single missed compliance failure can cost a renewal.</p>
+<p>Most BPO QA teams still listen to only a small sample of calls, so most calls are never reviewed. For a BPO this is a commercial risk as much as a quality one: clients judge you on quality SLAs, and a single missed compliance failure can cost a renewal.</p>
 <p>Indian BPOs add two more pressures: many clients, each with its own scorecard and data rules, and calls in many languages, often mixed within one conversation.</p>
 
 <h2>What changes with AI-scored QA</h2>
@@ -99,7 +101,7 @@ export const ARTICLES = [
 <p>PolyglotCX also offers <a href="/services/managed-services/">managed QA</a>: our specialists run the analysis, calibration and reporting on your calls, so you can show results to clients before committing to a rollout. See <a href="/solutions/bpo/">PolyglotCX for BPOs</a>.</p>
 `,
     faq: [
-      ['How much of a BPO&rsquo;s calls can AI QA cover?', 'All of them. PolyglotCX evaluates 100% of calls, chats and emails against the client&rsquo;s weighted scorecard, compared with the 1&ndash;3% typically covered by manual sampling.'],
+      ['How much of a BPO&rsquo;s calls can AI QA cover?', 'All of them. PolyglotCX evaluates 100% of calls, chats and emails against the client&rsquo;s weighted scorecard, compared with the small sample that manual review typically covers.'],
       ['Can one deployment serve multiple BPO clients?', 'Yes. PolyglotCX is multi-tenant: each client gets isolated data, its own scorecards, quotas and billing, with cross-client access blocked at the API layer.'],
       ['Do we have to replace our telephony?', 'No. PolyglotCX connects to the telephony and CCaaS you already run, including Amazon Connect, Genesys Cloud CX, Twilio and SIP recording sources.'],
       ['Can we start with a pilot?', 'Yes. A managed QA pilot runs the analysis on your own call recordings so you see scores, compliance flags and coaching insights before you commit.'],
