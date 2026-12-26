@@ -2562,11 +2562,51 @@ Calls handled by an Amazon Lex bot or IVR rather than a person can be scored on 
 
 Most teams connect a source in under a day. See the Amazon Connect integration page for details.
 
-### Amazon Connect's own analytics vs PolyglotCX
+### Amazon Connect's own QA tools vs PolyglotCX
 
-Amazon Connect includes native analytics features. PolyglotCX is designed to sit alongside them when you need things like evidence quotes behind every score, a full QA desk with disputes and calibration, multi-client isolation for BPOs, a choice of speech engines for Indian languages, or the same QA programme across Connect and other telephony sources. Evaluate both against your own calls.
+Amazon Connect, which AWS now calls Amazon Connect Customer, has its own AI-scored evaluations, and they cover a lot of the same ground. We read the AWS documentation on 26 December 2026 : generative AI evaluations , self-service evaluations , random sampling , review requests , calibration , supported languages , redaction and external voice systems . "Not stated" means we could not find it on those pages, not that the product lacks it. We are PolyglotCX, so read this as a vendor's view. If anything is wrong or out of date, tell us and we will correct it.
+
+Area Amazon Connect PolyglotCX
+
+QA coverage AI evaluations of up to 100% of interactions; automated evaluations cover voice and chat 100% of calls, chats and emails
+Evidence behind scores Context, a justification and references to points in the transcript A justification and a transcript quote per criterion; each quote is checked against the transcript, and unverified quotes go to human review
+AI-scored questions Up to 10 per contact when evaluations are submitted automatically, up to 30 with Ask AI; questions answered from metrics or contact categories do not count towards the 10 Every criterion on the scorecard
+Human review workflow Random sampling per agent, review requests (appeals), acknowledgement, calibration sessions Random sampling (N calls per agent, with filters), review queue, disputes and appeals, calibration
+Bot and IVR QA Yes: touch tone, Lex bots, AI agents and custom bots within Connect Bot and IVR scorecards; containment, hand-off reasons and failed intents per bot
+Indian languages AI evaluations list Hindi, Bengali, Kannada, Malayalam, Marathi, Tamil and Telugu 40+ languages auto-detected, including code-switching such as Hinglish
+Mixed-language calls Up to five languages per voice contact, chosen in the flow; a language you did not choose cannot be transcribed accurately Detected automatically, with no list to set per call flow
+AWS Region limits AI-filled evaluations are not available for instances in Asia Pacific (Mumbai) or AWS GovCloud (US-West) Does not depend on your Connect instance's Region
+Choice of speech engine Not stated for evaluations Per organisation: Whisper-class, Sarvam (India's 22 scheduled languages) or any OpenAI-compatible endpoint
+PII redaction Transcripts, audio files and emails, in supported languages; Indian English is marked as supported, Hindi and the other Indian languages above are not Cards, IDs, phones, emails and birthdates redacted before any AI model, with an audit trail
+Calls from other phone systems Through a connector that receives a live copy of the audio over SIPREC Genesys Cloud CX, Twilio, SIP recording sources and file upload, alongside Connect
+Separate BPO clients Not stated on these pages Isolated data, scorecards, quotas and billing per client
+What you need Part of Amazon Connect; evaluating self-service contacts needs Connect Customer with unlimited AI A separate subscription; 14-day free trial, no card
+
+The Region row is about which features AWS offers where, not about where data is processed. If data location matters to you, ask every vendor, including us, where audio and transcripts go.
+
+#### When Amazon Connect's own tools may be enough
+
+- All your contacts are in Connect, and your instance is in a Region where AI evaluations are available.
+
+- Ten AI-scored questions per contact cover your scorecard.
+
+- You would rather have one vendor and one bill.
+
+#### When to look at PolyglotCX
+
+- Your Connect instance is in Mumbai and you want AI-scored evaluations.
+
+- Your customers switch languages mid-call, or you want to choose the speech engine.
+
+- You run one QA programme across Connect and other phone systems, or for several BPO clients.
+
+Whichever way you lean, score the same set of calls in both and compare the results with your QA team's. We have a similar comparison for Genesys Cloud .
+
+Amazon Connect and AWS are trademarks of Amazon.com, Inc. or its affiliates. PolyglotCX is not affiliated with Amazon.
 
 ### Frequently asked questions
+
+Does Amazon Connect have its own AI quality scoring? + Yes. AWS documents generative AI evaluations for up to 100% of interactions, with a justification and transcript references. When we read the documentation on 26 December 2026, automatically submitted evaluations were limited to 10 AI-answered questions per contact, and AI-filled evaluations were not available for instances in the Asia Pacific (Mumbai) Region.
 
 Does PolyglotCX work with Amazon Connect? + Yes. Amazon Connect posts Contact Trace Record events to PolyglotCX and PolyglotCX picks up the call recording from your S3 bucket, then scores the call automatically.
 
@@ -3057,11 +3097,46 @@ Many Genesys conversations never reach a person. When the API connector sees tha
 
 ### Genesys Cloud's own quality tools vs PolyglotCX
 
-Genesys Cloud CX includes its own quality management and analytics features. PolyglotCX is designed to sit alongside them when you need evidence quotes behind every AI score, scoring of 100% of calls, bot and IVR scorecards, a choice of speech engines for Indian languages, multi-client isolation for BPOs, or one QA programme across Genesys and other telephony. Evaluate both on your own calls.
+Genesys Cloud CX has its own quality management, including AI Scoring, and it covers a lot of the same ground. We read the Genesys help pages on 26 December 2026 : automated scoring options , AI Scoring FAQs , best practices , supported languages , disputes , calibration and redaction . "Not stated" means we could not find it on those pages, not that the product lacks it. We are PolyglotCX, so read this as a vendor's view. If anything is wrong or out of date, tell us and we will correct it.
 
-See the Genesys Cloud integration page , or our similar guide for Amazon Connect .
+Area Genesys Cloud CX PolyglotCX
+
+QA coverage Rules can score every matching interaction or a set percentage, up to a default of 50 AI-scored evaluations per agent per day (200 on request) 100% of calls, chats and emails
+Evidence behind scores An explanation for each AI answer; a transcript quote per answer is not stated A justification and a transcript quote per criterion; each quote is checked against the transcript, and unverified quotes go to human review
+AI-scored questions 20 per form by default, 50 on request; up to five answer options each Every criterion on the scorecard
+Checking the AI Agreement score against human evaluators; answers are hidden when accuracy on recent evaluations falls below 75% Every quote checked against the transcript; reviewers can correct any score
+Human review workflow Policies that assign evaluations, disputes within 45 days, calibration Random sampling (N calls per agent, with filters), review queue, disputes and appeals, calibration
+Bot and IVR QA Not stated; the AI Scoring pages describe evaluating agents Bot and IVR scorecards; containment, hand-off reasons and failed intents per bot
+Indian languages Hindi is the only Indian language listed for AI Scoring 40+ languages auto-detected, including code-switching such as Hinglish
+Choice of speech engine Not stated for AI Scoring Per organisation: Whisper-class, Sarvam (India's 22 scheduled languages) or any OpenAI-compatible endpoint
+PII redaction Payment card and personal data in recordings and transcripts, on a best-effort basis; national ID numbers for Australia, Canada, the UK and the US Cards, IDs, phones, emails and birthdates redacted before any AI model, with an audit trail
+Calls from other phone systems Not stated on these pages Amazon Connect, Twilio, SIP recording sources and file upload, alongside Genesys
+Separate BPO clients Not stated on these pages Isolated data, scorecards, quotas and billing per client
+What you need CX 2, 3 or 4, or a WEM add-on on CX 1 or CX 2, plus metered AI Experience usage; automatic scoring rules need CX 3 or the WEM add-on A separate subscription; 14-day free trial, no card
+
+#### When Genesys Cloud's own tools may be enough
+
+- All your contacts are in Genesys, mostly in languages listed for AI Scoring.
+
+- You already have CX 3 or a WEM add-on, and the daily limit per agent covers your volume.
+
+- You would rather have one vendor and one bill.
+
+#### When to look at PolyglotCX
+
+- You need Indian languages beyond Hindi, or your customers switch languages mid-call.
+
+- You want a checked transcript quote behind every score, or bots and IVRs scored as well as people.
+
+- You run one QA programme across Genesys and other phone systems, or for several BPO clients.
+
+Whichever way you lean, score the same set of calls in both and compare the results with your QA team's. See the Genesys Cloud integration page , or our similar guide for Amazon Connect .
+
+Genesys and Genesys Cloud are trademarks of Genesys. PolyglotCX is not affiliated with Genesys.
 
 ### Frequently asked questions
+
+Does Genesys Cloud have its own AI quality scoring? + Yes. Genesys Cloud AI Scoring can score every matching interaction and explains each answer. When we read the help pages on 26 December 2026, the default limits were 20 AI-scored questions per form and 50 AI-scored evaluations per agent per day, both raisable on request, and Hindi was the only Indian language listed for AI Scoring.
 
 Does PolyglotCX work with Genesys Cloud CX? + Yes. A native connector collects finished calls and recordings through the Genesys Cloud API with agent, queue and bot details, or Genesys can stream audio to PolyglotCX with AudioHook v2.
 
