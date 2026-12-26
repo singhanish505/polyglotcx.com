@@ -478,6 +478,8 @@ Structured results stream to Kafka for your CRM, BI warehouse and alerting syste
 
 Kafka/Redpanda JSON events
 
+Connecting your calls? Follow the setup guide for Amazon Connect , Genesys Cloud or Twilio .
+
 Capabilities
 
 ### One platform. Seven superpowers.
@@ -491,6 +493,8 @@ PolyglotCX evaluates every call against your weighted scorecard and quotes the e
 Evidence-backed scoring — justification plus a direct quote per criterion
 Channel-aware scorecards for human agents, AI bots and IVR flows
 Rule engine — auto-approve · flag · escalate · notify
+
+Guides: How automated call scoring works · Free QA scorecard template
 
 Opening & Greeting 9/10
 
@@ -522,6 +526,8 @@ Random sampling — N calls per agent, filtered by queue, channel, call length o
 Disputes & appeals routed to a QA manager, every decision audited
 Scorecard versions & import — bring your existing form and keep its history
 
+Guide: How many calls should QA review?
+
 03 · Voice bot & IVR QA
 
 Score your bots like you score your agents
@@ -531,6 +537,8 @@ Mark any "agent" as a person, an AI voice bot or an IVR and its calls are scored
 Containment rate with hand-off reasons and a weekly trend
 Failed and top intents , misunderstandings and caller effort — checked against the transcript
 Per-bot reports and channel-specific scorecards for bots and IVR
+
+Guide: Voice bot and IVR QA
 
 Voice bot · Card services 68% contained
 
@@ -566,6 +574,8 @@ Auto language detection — word-level timestamps and confidence
 PII redacted before any AI call — cards, IDs, phones, emails, DOBs
 Custom vocabulary scoped global → customer → queue
 
+Guides: Hinglish speech analytics · QA for Hindi-only calls · Indian and APAC languages
+
 AGT Thank you for calling. How may I help you today?
 
 CUS Haan, mera broadband plan upgrade karna hai — the FibreMax 500 one.
@@ -599,6 +609,8 @@ PolyglotCX is multi-tenant from the ground up — strict data isolation per orga
 Hard tenant isolation — cross-customer access blocked at the API layer
 Token quotas & cost tracking per customer, per month, per call
 BYOK — customers bring their own AI keys, encrypted at rest
+
+Guide: AI QA for BPOs in India
 
 Acme Insurance Professional · 38% used
 
@@ -737,6 +749,8 @@ What is Screen Behaviour QA? + Upload an agent screen recording and vision AI sc
 How does it connect to our telephony? + Native connectors for Genesys Cloud, Amazon Connect, NICE CXone, Five9 and Dynamics 365 Contact Center, plus Genesys AudioHook, Twilio callbacks, SIPREC, Kafka/Kinesis, S3 and directory watchers, REST and WebSocket. Every source is validated, deduplicated by content hash and processed identically.
 
 How fast can we go live? + A typical 5-minute call processes end-to-end, including QA scoring, in about a minute. A new organisation is onboarded in under 5 minutes and most telephony integrations connect within a day.
+
+Comparing vendors? Start with the AI contact center QA buyer's guide , or see Observe.AI vs Convin vs PolyglotCX .
 
 ### Two minutes. One call. Full intelligence.
 

@@ -92,13 +92,16 @@ const ROI = `
   </div>
 </section>`;
 
-const featHero = ({ rev, kicker, title, body, points, visual }) => `<div class="feat-hero ${rev ? 'rev ' : ''}reveal">
+// guides: [[link text, resource slug], ...] shown under the points
+const guideLink = ([text, slug]) => `<a href="/resources/${slug}/" style="color:var(--blue)">${text}</a>`;
+const featHero = ({ rev, kicker, title, body, points, visual, guides }) => `<div class="feat-hero ${rev ? 'rev ' : ''}reveal">
   ${rev ? visual : ''}
   <div>
     ${kicker ? `<div class="fh-k">${kicker}</div>` : ''}
     <div class="fh-t">${title}</div>
     <p class="fh-d">${body}</p>
-    <div class="fh-list">${points.map((x) => `<div class="fh-li"><span>${x}</span></div>`).join('')}</div>
+    <div class="fh-list">${points.map((x) => `<div class="fh-li"><span>${x}</span></div>`).join('')}</div>${guides ? `
+    <p class="fh-g">${guides.length > 1 ? 'Guides' : 'Guide'}: ${guides.map(guideLink).join(' &middot; ')}</p>` : ''}
   </div>
   ${rev ? '' : visual}
 </div>`;
@@ -365,11 +368,12 @@ ${videoBlock({
     { icon: 'bolt', title: 'Stage 7b · Rule Engine', body: 'Your policy, automated: auto-approve strong calls, flag borderline ones, escalate compliance failures, notify the right people — all logged for audit.', tags: ['AND/OR logic', 'priority order'] },
     { icon: 'signal', title: 'Stage 8 · Publisher', body: 'Structured results stream to Kafka for your CRM, BI warehouse and alerting systems — making PolyglotCX a data source, not a data silo.', tags: ['Kafka/Redpanda', 'JSON events'] },
   ], 3)}
+  <p class="sub reveal" style="margin-top:28px">Connecting your calls? Follow the setup guide for ${guideLink(['Amazon Connect', 'amazon-connect-automated-qa'])}, ${guideLink(['Genesys Cloud', 'genesys-cloud-automated-qa'])} or ${guideLink(['Twilio', 'twilio-call-recording-qa'])}.</p>
 </section>
 <section class="wrap" style="padding-top:20px">
   <div class="eyebrow reveal">Capabilities</div>
   <h2 class="h2 reveal">One platform. <span class="gr">Seven superpowers.</span></h2>
-  ${featHero({ kicker: '01 · Evidence-backed AI call scoring', title: 'Every score comes with receipts', body: 'PolyglotCX evaluates every call against your weighted scorecard and quotes the exact transcript line behind every score. Supervisors calibrate when they disagree — and the rule engine auto-approves, flags or escalates evaluations the moment they land.', points: ['<b>Evidence-backed scoring</b> — justification plus a direct quote per criterion', '<b>Channel-aware scorecards</b> for human agents, AI bots and IVR flows', '<b>Rule engine</b> — auto-approve · flag · escalate · notify'], visual: `<div class="fh-visual is-sample">
+  ${featHero({ guides: [['How automated call scoring works', 'how-automated-call-scoring-works'], ['Free QA scorecard template', 'call-center-qa-scorecard-template']], kicker: '01 · Evidence-backed AI call scoring', title: 'Every score comes with receipts', body: 'PolyglotCX evaluates every call against your weighted scorecard and quotes the exact transcript line behind every score. Supervisors calibrate when they disagree — and the rule engine auto-approves, flags or escalates evaluations the moment they land.', points: ['<b>Evidence-backed scoring</b> — justification plus a direct quote per criterion', '<b>Channel-aware scorecards</b> for human agents, AI bots and IVR flows', '<b>Rule engine</b> — auto-approve · flag · escalate · notify'], visual: `<div class="fh-visual is-sample">
     <div class="mini-row"><span class="mn">Opening &amp; Greeting</span><span class="score-pill sp-g">9/10</span></div>
     <div class="mini-row"><span class="mn">Communication Skills</span><span class="score-pill sp-g">8/10</span></div>
     <div class="mini-row"><span class="mn">Knowledge Accuracy</span><span class="score-pill sp-b">7/10</span></div>
@@ -377,13 +381,13 @@ ${videoBlock({
     <div class="mini-row"><span class="mn">Compliance Adherence</span><span class="score-pill sp-g">10/10</span></div>
     <div class="mini-row" style="background:rgba(16,185,129,.06);border-color:rgba(16,185,129,.3)"><span class="mn" style="font-weight:600">Total &middot; weighted</span><span class="score-pill sp-g">87/100 &rarr; auto-approved</span></div>
   </div>` })}
-  ${featHero({ rev: true, kicker: '02 · A complete QA desk', title: 'Sampling, disputes and calibration &mdash; built in', body: 'Scoring every call is the start, not the end. PolyglotCX runs the whole QA workflow: pick fair random samples for human review, route evaluations through a review queue, let agents dispute a score and appeal it to a QA manager, and calibrate reviewers against each other and the AI.', points: ['<b>Random sampling</b> &mdash; N calls per agent, filtered by queue, channel, call length or sentiment, with a preview and saved samples', '<b>Disputes &amp; appeals</b> routed to a QA manager, every decision audited', '<b>Scorecard versions &amp; import</b> &mdash; bring your existing form and keep its history'], visual: `<div class="fh-visual is-sample">
+  ${featHero({ rev: true, guides: [['How many calls should QA review?', 'call-center-qa-sampling-vs-100-percent-coverage']], kicker: '02 · A complete QA desk', title: 'Sampling, disputes and calibration &mdash; built in', body: 'Scoring every call is the start, not the end. PolyglotCX runs the whole QA workflow: pick fair random samples for human review, route evaluations through a review queue, let agents dispute a score and appeal it to a QA manager, and calibrate reviewers against each other and the AI.', points: ['<b>Random sampling</b> &mdash; N calls per agent, filtered by queue, channel, call length or sentiment, with a preview and saved samples', '<b>Disputes &amp; appeals</b> routed to a QA manager, every decision audited', '<b>Scorecard versions &amp; import</b> &mdash; bring your existing form and keep its history'], visual: `<div class="fh-visual is-sample">
     <div class="mini-row"><span class="mn">Sample &middot; Card services, last 14 days</span><span class="score-pill sp-b">5 per agent &middot; 60 calls</span></div>
     <div class="mini-row"><span class="mn">Review queue</span><span class="score-pill sp-y">9 waiting</span></div>
     <div class="mini-row"><span class="mn">Dispute &middot; eval #4821 &middot; Resolution</span><span class="score-pill sp-r">appealed &rarr; QA manager</span></div>
     <div class="mini-row"><span class="mn">Calibration</span><span class="score-pill sp-g">AI 72 &middot; reviewer 74</span></div>
   </div>` })}
-  ${featHero({ kicker: '03 · Voice bot &amp; IVR QA', title: 'Score your bots like you score your agents', body: 'Mark any &ldquo;agent&rdquo; as a person, an AI voice bot or an IVR and its calls are scored on a scorecard built for that kind. Calls no person took &mdash; from Amazon Connect, Genesys or a stream &mdash; are matched to the right bot automatically. The voice bot analytics add-on reads every bot call for its outcome, hand-off reason, failed intents and caller effort.', points: ['<b>Containment rate</b> with hand-off reasons and a weekly trend', '<b>Failed and top intents</b>, misunderstandings and caller effort &mdash; checked against the transcript', '<b>Per-bot reports</b> and channel-specific scorecards for bots and IVR'], visual: `<div class="fh-visual is-sample">
+  ${featHero({ guides: [['Voice bot and IVR QA', 'voice-bot-ivr-quality-assurance']], kicker: '03 · Voice bot &amp; IVR QA', title: 'Score your bots like you score your agents', body: 'Mark any &ldquo;agent&rdquo; as a person, an AI voice bot or an IVR and its calls are scored on a scorecard built for that kind. Calls no person took &mdash; from Amazon Connect, Genesys or a stream &mdash; are matched to the right bot automatically. The voice bot analytics add-on reads every bot call for its outcome, hand-off reason, failed intents and caller effort.', points: ['<b>Containment rate</b> with hand-off reasons and a weekly trend', '<b>Failed and top intents</b>, misunderstandings and caller effort &mdash; checked against the transcript', '<b>Per-bot reports</b> and channel-specific scorecards for bots and IVR'], visual: `<div class="fh-visual is-sample">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><span style="font-size:13px;font-weight:600">Voice bot &middot; Card services</span><span class="score-pill sp-g">68% contained</span></div>
     <div class="tbar"><i style="width:68%;background:var(--green)"></i><i style="width:21%;background:var(--blue)"></i><i style="width:7%;background:var(--amber)"></i><i style="width:4%;background:var(--rose)"></i></div>
     <div class="tleg"><span><i style="background:var(--green)"></i>Contained 68%</span><span><i style="background:var(--blue)"></i>Handed off 21%</span><span><i style="background:var(--amber)"></i>Unresolved 7%</span><span><i style="background:var(--rose)"></i>Abandoned 4%</span></div>
@@ -396,7 +400,7 @@ ${videoBlock({
     <div class="tleg"><span><i style="background:var(--blue)"></i>CRM 46%</span><span><i style="background:var(--purple)"></i>Knowledge 18%</span><span><i style="background:var(--green)"></i>Call Mgmt 14%</span><span><i style="background:var(--w15)"></i>Idle 12%</span><span><i style="background:var(--rose)"></i>Distraction 10%</span></div>
     <div class="mini-row" style="margin-top:14px"><span class="mn">Behaviour flags</span><span class="score-pill sp-r">distraction_detected</span></div>
   </div>` })}
-  ${featHero({ kicker: '05 · Multilingual ASR + Custom Vocabulary', title: 'Built for the way the world actually talks', body: 'Most ASR engines fall apart when a customer switches language mid-sentence. PolyglotCX detects languages automatically, handles code-switching natively, and learns your product names, acronyms and competitor terms through queue-scoped custom vocabulary. Each organisation can pick the speech engine that suits its languages.', points: ['<b>Auto language detection</b> — word-level timestamps and confidence', '<b>PII redacted before any AI call</b> — cards, IDs, phones, emails, DOBs', '<b>Custom vocabulary</b> scoped global &rarr; customer &rarr; queue'], visual: `<div class="fh-visual is-sample">
+  ${featHero({ guides: [['Hinglish speech analytics', 'hinglish-code-switching-speech-analytics'], ['QA for Hindi-only calls', 'hindi-call-quality-assurance'], ['Indian and APAC languages', 'indian-and-apac-languages-call-qa']], kicker: '05 · Multilingual ASR + Custom Vocabulary', title: 'Built for the way the world actually talks', body: 'Most ASR engines fall apart when a customer switches language mid-sentence. PolyglotCX detects languages automatically, handles code-switching natively, and learns your product names, acronyms and competitor terms through queue-scoped custom vocabulary. Each organisation can pick the speech engine that suits its languages.', points: ['<b>Auto language detection</b> — word-level timestamps and confidence', '<b>PII redacted before any AI call</b> — cards, IDs, phones, emails, DOBs', '<b>Custom vocabulary</b> scoped global &rarr; customer &rarr; queue'], visual: `<div class="fh-visual is-sample">
     <div class="transcript-line agent"><span class="tl-who">AGT</span><span class="tl-txt">Thank you for calling. How may I help you today?</span></div>
     <div class="transcript-line cust"><span class="tl-who">CUS</span><span class="tl-txt">Haan, mera <span class="hl">broadband plan</span> upgrade karna hai — the <span class="hl">FibreMax 500</span> one.</span></div>
     <div class="transcript-line agent"><span class="tl-who">AGT</span><span class="tl-txt">Sure. Can I confirm the card ending <span class="pii">[CARD ****]</span> and your number <span class="pii">[PHONE ****]</span>?</span></div>
@@ -407,7 +411,7 @@ ${videoBlock({
     <div class="mini-row"><span class="mn">Priya R. — avg score 64</span><span class="score-pill sp-r">needs coaching</span></div>
     <div class="mini-row" style="flex-direction:column;align-items:flex-start;gap:6px"><span class="mn" style="font-weight:600">AI-seeded session &middot; from eval #4821</span><span style="font-size:11.5px;color:var(--w70);line-height:1.6">Strength: warm greeting, clear ownership<br>Development: interrupting during objections<br>&rarr; Priority: complete &ldquo;active listening&rdquo; module by Fri</span></div>
   </div>` })}
-  ${featHero({ kicker: '07 · Multi-tenant, enterprise-grade', title: 'Run one platform. Serve every business unit.', body: 'PolyglotCX is multi-tenant from the ground up — strict data isolation per organisation, per-customer token quotas and billing, BYOK API keys encrypted at rest, and role-based access from agent to platform sysadmin.', points: ['<b>Hard tenant isolation</b> — cross-customer access blocked at the API layer', '<b>Token quotas &amp; cost tracking</b> per customer, per month, per call', '<b>BYOK</b> — customers bring their own AI keys, encrypted at rest'], visual: `<div class="fh-visual is-sample">
+  ${featHero({ guides: [['AI QA for BPOs in India', 'ai-quality-assurance-for-bpos-india']], kicker: '07 · Multi-tenant, enterprise-grade', title: 'Run one platform. Serve every business unit.', body: 'PolyglotCX is multi-tenant from the ground up — strict data isolation per organisation, per-customer token quotas and billing, BYOK API keys encrypted at rest, and role-based access from agent to platform sysadmin.', points: ['<b>Hard tenant isolation</b> — cross-customer access blocked at the API layer', '<b>Token quotas &amp; cost tracking</b> per customer, per month, per call', '<b>BYOK</b> — customers bring their own AI keys, encrypted at rest'], visual: `<div class="fh-visual is-sample">
     <div class="mini-row"><span class="mn">Acme Insurance</span><span class="score-pill sp-b">Professional &middot; 38% used</span></div>
     <div class="mini-row"><span class="mn">TeleSouth BPO</span><span class="score-pill sp-y">Standard &middot; 84% used</span></div>
     <div class="mini-row"><span class="mn">GovServe SG</span><span class="score-pill sp-g">Enterprise &middot; BYOK</span></div>
@@ -450,6 +454,7 @@ ${ROI}
   <div class="eyebrow reveal">Common questions</div>
   <h2 class="h2 reveal">AI Quality Management, in short</h2>
   ${aiqmFaq.html}
+  <p class="sub reveal" style="margin-top:28px">Comparing vendors? Start with the ${guideLink(['AI contact center QA buyer&rsquo;s guide', 'ai-contact-center-qa-buyers-guide'])}, or see ${guideLink(['Observe.AI vs Convin vs PolyglotCX', 'observe-ai-vs-convin-vs-polyglotcx'])}.</p>
 </section>
 ${ctaBand({ h2: 'Two minutes. One call. Full intelligence.', p: 'Watch the pipeline run on your own recording in a live demo.' })}
 `,

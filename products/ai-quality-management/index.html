@@ -191,6 +191,7 @@
   <div class="tagrow"><span class="tag">Kafka/Redpanda</span><span class="tag">JSON events</span></div>
   
 </div></div>
+  <p class="sub reveal" style="margin-top:28px">Connecting your calls? Follow the setup guide for <a href="/resources/amazon-connect-automated-qa/" style="color:var(--blue)">Amazon Connect</a>, <a href="/resources/genesys-cloud-automated-qa/" style="color:var(--blue)">Genesys Cloud</a> or <a href="/resources/twilio-call-recording-qa/" style="color:var(--blue)">Twilio</a>.</p>
 </section>
 <section class="wrap" style="padding-top:20px">
   <div class="eyebrow reveal">Capabilities</div>
@@ -202,6 +203,7 @@
     <div class="fh-t">Every score comes with receipts</div>
     <p class="fh-d">PolyglotCX evaluates every call against your weighted scorecard and quotes the exact transcript line behind every score. Supervisors calibrate when they disagree — and the rule engine auto-approves, flags or escalates evaluations the moment they land.</p>
     <div class="fh-list"><div class="fh-li"><span><b>Evidence-backed scoring</b> — justification plus a direct quote per criterion</span></div><div class="fh-li"><span><b>Channel-aware scorecards</b> for human agents, AI bots and IVR flows</span></div><div class="fh-li"><span><b>Rule engine</b> — auto-approve · flag · escalate · notify</span></div></div>
+    <p class="fh-g">Guides: <a href="/resources/how-automated-call-scoring-works/" style="color:var(--blue)">How automated call scoring works</a> &middot; <a href="/resources/call-center-qa-scorecard-template/" style="color:var(--blue)">Free QA scorecard template</a></p>
   </div>
   <div class="fh-visual is-sample">
     <div class="mini-row"><span class="mn">Opening &amp; Greeting</span><span class="score-pill sp-g">9/10</span></div>
@@ -224,6 +226,7 @@
     <div class="fh-t">Sampling, disputes and calibration &mdash; built in</div>
     <p class="fh-d">Scoring every call is the start, not the end. PolyglotCX runs the whole QA workflow: pick fair random samples for human review, route evaluations through a review queue, let agents dispute a score and appeal it to a QA manager, and calibrate reviewers against each other and the AI.</p>
     <div class="fh-list"><div class="fh-li"><span><b>Random sampling</b> &mdash; N calls per agent, filtered by queue, channel, call length or sentiment, with a preview and saved samples</span></div><div class="fh-li"><span><b>Disputes &amp; appeals</b> routed to a QA manager, every decision audited</span></div><div class="fh-li"><span><b>Scorecard versions &amp; import</b> &mdash; bring your existing form and keep its history</span></div></div>
+    <p class="fh-g">Guide: <a href="/resources/call-center-qa-sampling-vs-100-percent-coverage/" style="color:var(--blue)">How many calls should QA review?</a></p>
   </div>
   
 </div>
@@ -234,6 +237,7 @@
     <div class="fh-t">Score your bots like you score your agents</div>
     <p class="fh-d">Mark any &ldquo;agent&rdquo; as a person, an AI voice bot or an IVR and its calls are scored on a scorecard built for that kind. Calls no person took &mdash; from Amazon Connect, Genesys or a stream &mdash; are matched to the right bot automatically. The voice bot analytics add-on reads every bot call for its outcome, hand-off reason, failed intents and caller effort.</p>
     <div class="fh-list"><div class="fh-li"><span><b>Containment rate</b> with hand-off reasons and a weekly trend</span></div><div class="fh-li"><span><b>Failed and top intents</b>, misunderstandings and caller effort &mdash; checked against the transcript</span></div><div class="fh-li"><span><b>Per-bot reports</b> and channel-specific scorecards for bots and IVR</span></div></div>
+    <p class="fh-g">Guide: <a href="/resources/voice-bot-ivr-quality-assurance/" style="color:var(--blue)">Voice bot and IVR QA</a></p>
   </div>
   <div class="fh-visual is-sample">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><span style="font-size:13px;font-weight:600">Voice bot &middot; Card services</span><span class="score-pill sp-g">68% contained</span></div>
@@ -265,6 +269,7 @@
     <div class="fh-t">Built for the way the world actually talks</div>
     <p class="fh-d">Most ASR engines fall apart when a customer switches language mid-sentence. PolyglotCX detects languages automatically, handles code-switching natively, and learns your product names, acronyms and competitor terms through queue-scoped custom vocabulary. Each organisation can pick the speech engine that suits its languages.</p>
     <div class="fh-list"><div class="fh-li"><span><b>Auto language detection</b> — word-level timestamps and confidence</span></div><div class="fh-li"><span><b>PII redacted before any AI call</b> — cards, IDs, phones, emails, DOBs</span></div><div class="fh-li"><span><b>Custom vocabulary</b> scoped global &rarr; customer &rarr; queue</span></div></div>
+    <p class="fh-g">Guides: <a href="/resources/hinglish-code-switching-speech-analytics/" style="color:var(--blue)">Hinglish speech analytics</a> &middot; <a href="/resources/hindi-call-quality-assurance/" style="color:var(--blue)">QA for Hindi-only calls</a> &middot; <a href="/resources/indian-and-apac-languages-call-qa/" style="color:var(--blue)">Indian and APAC languages</a></p>
   </div>
   <div class="fh-visual is-sample">
     <div class="transcript-line agent"><span class="tl-who">AGT</span><span class="tl-txt">Thank you for calling. How may I help you today?</span></div>
@@ -294,6 +299,7 @@
     <div class="fh-t">Run one platform. Serve every business unit.</div>
     <p class="fh-d">PolyglotCX is multi-tenant from the ground up — strict data isolation per organisation, per-customer token quotas and billing, BYOK API keys encrypted at rest, and role-based access from agent to platform sysadmin.</p>
     <div class="fh-list"><div class="fh-li"><span><b>Hard tenant isolation</b> — cross-customer access blocked at the API layer</span></div><div class="fh-li"><span><b>Token quotas &amp; cost tracking</b> per customer, per month, per call</span></div><div class="fh-li"><span><b>BYOK</b> — customers bring their own AI keys, encrypted at rest</span></div></div>
+    <p class="fh-g">Guide: <a href="/resources/ai-quality-assurance-for-bpos-india/" style="color:var(--blue)">AI QA for BPOs in India</a></p>
   </div>
   <div class="fh-visual is-sample">
     <div class="mini-row"><span class="mn">Acme Insurance</span><span class="score-pill sp-b">Professional &middot; 38% used</span></div>
@@ -453,6 +459,7 @@
   <div class="eyebrow reveal">Common questions</div>
   <h2 class="h2 reveal">AI Quality Management, in short</h2>
   <div class="faq"><div class="faq-i"><button class="faq-q" type="button" aria-expanded="false">Does it evaluate chats, emails and AI voice bots too?<span aria-hidden="true">+</span></button><div class="faq-a"><div><p>Yes. Chat and email conversations are evaluated like calls, on their own scorecards. Calls handled by an AI voice bot or an IVR are scored on a bot or IVR scorecard, and the voice bot analytics add-on reports containment rate, hand-off reasons and failed intents.</p></div></div></div><div class="faq-i"><button class="faq-q" type="button" aria-expanded="false">How do we pick calls for human review?<span aria-hidden="true">+</span></button><div class="faq-a"><div><p>Reviews &rarr; Pick calls to evaluate draws N random calls per agent over a period you choose, filtered by queue, agent, call length, channel or sentiment. A preview shows the counts first, each sample is saved with its criteria, and every sampled evaluation shows how its call was picked.</p></div></div></div><div class="faq-i"><button class="faq-q" type="button" aria-expanded="false">Will supervisors trust AI scores?<span aria-hidden="true">+</span></button><div class="faq-a"><div><p>Every score carries evidence: a justification plus a direct transcript quote per criterion. Supervisors can calibrate any score, and both the AI score and the calibrated score are kept side by side.</p></div></div></div><div class="faq-i"><button class="faq-q" type="button" aria-expanded="false">How accurate is it on multilingual and code-switched calls?<span aria-hidden="true">+</span></button><div class="faq-a"><div><p>Language is auto-detected per call and mixed-language speech is transcribed natively. Custom vocabulary — product names, acronyms, competitor terms — is scoped per queue or organisation and applied at transcription time and as post-ASR correction.</p></div></div></div><div class="faq-i"><button class="faq-q" type="button" aria-expanded="false">Can summaries and coaching be in Hindi or other languages?<span aria-hidden="true">+</span></button><div class="faq-a"><div><p>Yes. Each call summary can be written in English, Hindi, another Indian language such as Tamil, Bengali or Marathi, or the language of the conversation, set per organisation or queue. Practice with an AI customer and knowledge checks from SOPs work in English, Hindi and Hinglish.</p></div></div></div><div class="faq-i"><button class="faq-q" type="button" aria-expanded="false">What is Screen Behaviour QA?<span aria-hidden="true">+</span></button><div class="faq-a"><div><p>Upload an agent screen recording and vision AI scores how the call was actually worked: CRM vs idle vs distraction time, hold overuse, after-call work duration and eight behaviour flags, with a frame-by-frame coaching timeline.</p></div></div></div><div class="faq-i"><button class="faq-q" type="button" aria-expanded="false">How does it connect to our telephony?<span aria-hidden="true">+</span></button><div class="faq-a"><div><p>Native connectors for Genesys Cloud, Amazon Connect, NICE CXone, Five9 and Dynamics 365 Contact Center, plus Genesys AudioHook, Twilio callbacks, SIPREC, Kafka/Kinesis, S3 and directory watchers, REST and WebSocket. Every source is validated, deduplicated by content hash and processed identically.</p></div></div></div><div class="faq-i"><button class="faq-q" type="button" aria-expanded="false">How fast can we go live?<span aria-hidden="true">+</span></button><div class="faq-a"><div><p>A typical 5-minute call processes end-to-end, including QA scoring, in about a minute. A new organisation is onboarded in under 5 minutes and most telephony integrations connect within a day.</p></div></div></div></div>
+  <p class="sub reveal" style="margin-top:28px">Comparing vendors? Start with the <a href="/resources/ai-contact-center-qa-buyers-guide/" style="color:var(--blue)">AI contact center QA buyer&rsquo;s guide</a>, or see <a href="/resources/observe-ai-vs-convin-vs-polyglotcx/" style="color:var(--blue)">Observe.AI vs Convin vs PolyglotCX</a>.</p>
 </section>
 <div class="cta-band reveal">
   <h2>Two minutes. One call. Full intelligence.</h2>
