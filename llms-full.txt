@@ -15,14 +15,14 @@ Pause
 Incoming call Card services, sample
 मेरा card block हो गया है
 
-#### Transcript, Hindi and English
+Transcript, Hindi and English
 मेरा card block हो गया है
 I'm sorry. Let me help you with that
 
 ### We write down every word
 In 40+ languages, detected automatically, even when a customer switches mid-sentence.
 
-#### Private details removed
+Private details removed
 May I have your date of birth?
 It's 12 March 1990 (hidden)
 
@@ -34,7 +34,7 @@ Real PolyglotCX screen, sample data
 ### We score it, with proof
 Your scorecard, applied to every call. Each mark quotes the line that earned it.
 
-#### After the call
+After the call
 Coaching plan ready
 Ticket drafted for your CRM
 
@@ -109,7 +109,7 @@ PolyglotCX layers onto the telephony and CCaaS you already run — we don't prov
 
 Open for pilots
 
-#### AI Quality Management
+### AI Quality Management
 
 Automated QA for 100% of calls, chats and emails, in any language — whether a person, an AI voice bot or an IVR handled them. Every conversation becomes a transcript, a weighted QA score with a verified transcript quote behind every criterion, role-specific summaries, a CRM ticket and a coaching plan — with a full QA desk for sampling, disputes and calibration, screen-behaviour scoring and a rule engine that auto-approves, flags or escalates.
 
@@ -130,7 +130,7 @@ every score cites a transcript line
 
 Coming soon
 
-#### Contact Center Softphone
+### Contact Center Softphone
 
 A browser-based softphone for agent calling, connected to the telephony or CCaaS you already run — not a telephony or carrier service itself. Registered over WebRTC with full call control, customer context on screen-pop and an inline AI copilot. Provider-agnostic and enterprise-secured. In active development and open to design partners.
 
@@ -149,7 +149,7 @@ Copilot · next best action Offer pro-rata refund
 
 Coming soon
 
-#### Agent Workspace
+### Agent Workspace
 
 One browser workspace for the whole interaction. An embedded softphone (connected to your existing telephony) plus chat, email and tasks in a single queue; a screen-pop with full customer context; an inline AI copilot; and one-click wrap-up that drafts the summary, disposition and CRM ticket — on top of any CCaaS. In active development.
 
@@ -168,7 +168,7 @@ Wrap-up · auto-drafted summary · disposition
 
 Coming soon
 
-#### Realtime Agent Assist
+### Realtime Agent Assist
 
 Guidance while the customer is still on the line. As the live transcript grows, Agent Assist surfaces a plain-language read of the situation, ranked next-best actions, answers grounded in your knowledge sources and compliance prompts — on top of the CCaaS agent desktop you already run, or inside the PolyglotCX Softphone and Agent Workspace. In development and open to design partners.
 
@@ -189,7 +189,7 @@ coming soon — every suggestion cites its source
 
 Roadmap
 
-#### Case Management
+### Case Management
 
 Customer cases, workflows, SLA tracking and escalation, connected to the conversations that created them. Voice-to-ticket already drafts cases from calls today; structured case management is on the platform roadmap.
 
@@ -208,7 +208,7 @@ roadmap — drafted from the call today via voice-to-ticket
 
 Roadmap
 
-#### CRM & Customer 360
+### CRM & Customer 360
 
 A Customer 360 for service teams: customer profiles, interaction history and full contact-center context in one record. On the platform roadmap — today PolyglotCX integrates with your existing CRM.
 
@@ -1196,19 +1196,19 @@ Book a demo Explore the platform
 
 Automated quality assurance, speech analytics, evidence-backed scoring and agent coaching — for 100% of calls, chats and emails, in any language.
 
-Learn more
+See AI Quality Management
 
 #### Contact Center Softphone Coming soon
 
 A browser-based softphone for agent calling — call control, customer context and an AI copilot, connected to the telephony or CCaaS you already run.
 
-Learn more
+See Contact Center Softphone
 
 #### Agent Workspace Coming soon
 
 A unified workspace bringing voice, chat, customer context, knowledge and AI assistance together in a single browser tab, on top of your existing telephony.
 
-Learn more
+See Agent Workspace
 
 ### Every person in the contact center gets something different
 
@@ -1289,13 +1289,13 @@ Book a demo Explore the platform
 
 Automated quality assurance, speech analytics, evidence-backed scoring and agent coaching — for 100% of calls, chats and emails, in any language.
 
-Learn more
+See AI Quality Management
 
 #### Agent Workspace Coming soon
 
 A unified workspace bringing voice, chat, customer context, knowledge and AI assistance together in a single browser tab, on top of your existing telephony.
 
-Learn more
+See Agent Workspace
 
 ### One deployment. Every client kept apart.
 
@@ -1380,19 +1380,19 @@ Book a demo Explore the platform
 
 Automated quality assurance, speech analytics, evidence-backed scoring and agent coaching — for 100% of calls, chats and emails, in any language.
 
-Learn more
+See AI Quality Management
 
 #### Contact Center Softphone Coming soon
 
 A browser-based softphone for agent calling — call control, customer context and an AI copilot, connected to the telephony or CCaaS you already run.
 
-Learn more
+See Contact Center Softphone
 
 #### Agent Workspace Coming soon
 
 A unified workspace bringing voice, chat, customer context, knowledge and AI assistance together in a single browser tab, on top of your existing telephony.
 
-Learn more
+See Agent Workspace
 
 ### The right people, and only them
 
@@ -1465,13 +1465,13 @@ Book a demo Explore the platform
 
 Automated quality assurance, speech analytics, evidence-backed scoring and agent coaching — for 100% of calls, chats and emails, in any language.
 
-Learn more
+See AI Quality Management
 
 #### Agent Workspace Coming soon
 
 A unified workspace bringing voice, chat, customer context, knowledge and AI assistance together in a single browser tab, on top of your existing telephony.
 
-Learn more
+See Agent Workspace
 
 ### Customers switch languages mid-sentence. We keep up
 
@@ -1536,17 +1536,17 @@ Title: Professional & Managed Contact Center Services | PolyglotCX
 
 Software is half the job. PolyglotCX offers Professional Services to plan and deliver a contact center transformation, and Managed Services to run your quality operations once it is live.
 
-#### Professional Services
+### Professional Services
 
 Contact center transformation — advisory, migration, implementation and enablement.
 
-Learn more
+See Professional Services
 
-#### Managed Services
+### Managed Services
 
 We run your quality operations — calibration, reporting and compliance escalation.
 
-Learn more
+See Managed Services
 
 ### Built by CCaaS practitioners, not just software engineers
 

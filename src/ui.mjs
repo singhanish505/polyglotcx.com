@@ -34,9 +34,9 @@ export function section({ h2, sub, body }) {
 export function cardGrid(cards, cols = 3) {
   return `<div class="grid${cols}">${cards.map(cardHtml).join('')}</div>`;
 }
-export function cardHtml({ title, body, tags, link }) {
+export function cardHtml({ title, body, tags, link, level = 3 }) {
   return `<div class="card">
-  <h3 class="card-t">${title}</h3>
+  <h${level} class="card-t">${title}</h${level}>
   <div class="card-d">${body}</div>
   ${tags ? `<div class="tagrow">${tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>` : ''}
   ${link ? `<a class="card-link" href="${link[1]}">${link[0]}</a>` : ''}

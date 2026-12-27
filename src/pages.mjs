@@ -54,16 +54,16 @@ const stepPhoto = (name, alt, at) => `<div class="sy-pic"><img src="/assets/phot
 const STEPS = [
   ['We write down every word', 'In 40+ languages, detected automatically, even when a customer switches mid-sentence.',
     stepPhoto('home', 'Contact center agents wearing headsets', '66% 30%'),
-    '<div class="sy-card"><h3>Transcript, Hindi and English</h3><div class="sy-b" lang="hi">मेरा card block हो गया है</div><div class="sy-b a">I&rsquo;m sorry. Let me help you with that</div></div>'],
+    '<div class="sy-card"><p class="sy-l">Transcript, Hindi and English</p><div class="sy-b" lang="hi">मेरा card block हो गया है</div><div class="sy-b a">I&rsquo;m sorry. Let me help you with that</div></div>'],
   ['We hide what is private', 'Detected card numbers, IDs, phone numbers and birthdates are removed before any AI model reads the call.',
     stepPhoto('products', 'An agent on a call at a desk', '72% 40%'),
-    '<div class="sy-card"><h3>Private details removed</h3><div class="sy-b a">May I have your date of birth?</div><div class="sy-b">It&rsquo;s <span class="sy-r" aria-hidden="true">12 March 1990</span><span class="sr">(hidden)</span></div></div>'],
+    '<div class="sy-card"><p class="sy-l">Private details removed</p><div class="sy-b a">May I have your date of birth?</div><div class="sy-b">It&rsquo;s <span class="sy-r" aria-hidden="true">12 March 1990</span><span class="sr">(hidden)</span></div></div>'],
   ['We score it, with proof', 'Your scorecard, applied to every call. Each mark quotes the line that earned it.',
     '<div class="sy-pic sy-shot"><img src="/assets/product/eval-m.webp" width="760" height="1711" loading="lazy" alt="PolyglotCX evaluation screen: 88.3 out of 100, with a score, a reason and a quote for each criterion"></div>',
     '<span class="sy-note">Real PolyglotCX screen, sample data</span>'],
   ['Your team gets better', 'A coaching plan for the agent, a ticket for the case, and a reviewer who can correct any score.',
     stepPhoto('resources', 'Two colleagues talking across a desk', '60% 40%'),
-    `<div class="sy-card"><h3>After the call</h3><div class="sy-t">${TICK}Coaching plan ready</div><div class="sy-t">${TICK}Ticket drafted for your CRM</div></div>`],
+    `<div class="sy-card"><p class="sy-l">After the call</p><div class="sy-t">${TICK}Coaching plan ready</div><div class="sy-t">${TICK}Ticket drafted for your CRM</div></div>`],
 ];
 const PRODUCT_TILES = [
   ['softphone', 'ye', 'Agent calling in the browser, on your telephony'], ['agent-desktop', 'mi', 'Voice, chat, context and knowledge in one tab'],
@@ -107,10 +107,11 @@ const ROI = `
 
 // guides: [[link text, resource slug], ...] shown under the points
 const guideLink = ([text, slug]) => `<a href="/resources/${slug}/">${text}</a>`;
-const featHero = ({ kicker, title, body, points, visual, guides }) => `<div class="feat-hero">
+// level: heading level, so a page never jumps from h1 to h3
+const featHero = ({ level = 3, kicker, title, body, points, visual, guides }) => `<div class="feat-hero">
   <div>
     ${kicker ? `<div class="fh-k">${kicker}</div>` : ''}
-    <h3 class="fh-t">${title}</h3>
+    <h${level} class="fh-t">${title}</h${level}>
     <p class="fh-d">${body}</p>
     <ul class="fh-list">${points.map((x) => `<li>${x}</li>`).join('')}</ul>${guides ? `
     <p class="fh-g">${guides.length > 1 ? 'Guides' : 'Guide'}: ${guides.map(guideLink).join(', ')}</p>` : ''}
@@ -259,6 +260,7 @@ ${phero({
 })}
 <section class="wrap">
   ${PRODUCTS.map((p) => featHero({
+    level: 2,
     kicker: statusPill(p.status),
     title: p.name,
     body: PRODUCT_HUB_COPY[p.slug],
@@ -973,7 +975,7 @@ ${phero({ h1: d.h1, lead: d.lead, extra: `<div class="acts"><a class="btn-xl pri
   <h2 class="h2">Where to start</h2>
   ${cardGrid(d.products.map((ps) => {
     const p = PRODUCTS.find((x) => x.slug === ps);
-    return { title: `${p.name} <span class="st">${statusLabel(p.status)}</span>`, body: PRODUCT_LONG[ps], link: ['Learn more', `/products/${ps}/`] };
+    return { title: `${p.name} <span class="st">${statusLabel(p.status)}</span>`, body: PRODUCT_LONG[ps], link: [`See ${p.name}`, `/products/${ps}/`] };
   }), 3)}
 </section>${d.extra ? '\n' + d.extra : ''}
 ${ctaBand({ h2: `See PolyglotCX for ${d.audience}`, p: 'A 30-minute session mapped to your environment, your telephony and your reporting.' })}
@@ -1143,8 +1145,8 @@ ${phero({
 })}
 <section class="wrap">
   ${cardGrid(SERVICES.map((s) => ({
-    title: s.name, body: s.desc,
-    link: ['Learn more', `/services/${s.slug}/`],
+    title: s.name, body: s.desc, level: 2,
+    link: [`See ${s.name}`, `/services/${s.slug}/`],
   })), 2)}
   <div class="mg-band">
     <div>
