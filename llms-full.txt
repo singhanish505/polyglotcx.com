@@ -4,42 +4,48 @@
 URL: https://polyglotcx.com/
 Title: AI Contact Center QA & Transformation Platform | PolyglotCX
 
-## No call goes unheard
+## You check a few calls. AI checks them all
 
-AI quality management for contact centers. Follow one call and see everything it can tell you.
+AI quality management for contact centers. PolyglotCX listens to every customer call in 40+ languages, scores it against your scorecard and shows each agent what to improve. No call goes unheard.
 
-Book a demo
-Follow the call
+Book a demo See what you get
 
-Pause
-Incoming call Card services, sample
-मेरा card block हो गया है
+Customers call in any language AI listens and scores Your team gets
 
-Transcript, Hindi and English
-मेरा card block हो गया है
-I'm sorry. Let me help you with that
+मेरा कार्ड ब्लॉक हो गया है My card is blocked నా కార్డ్ బ్లాక్ అయింది Mera card block हो गया है Kartu saya diblokir Quality score, sample 87 out of 100
 
-### We write down every word
-In 40+ languages, detected automatically, even when a customer switches mid-sentence.
+Sample data Pause
 
-Private details removed
-May I have your date of birth?
-It's 12 March 1990 (hidden)
+### Customers switch languages mid-sentence. We keep up
+The language is detected automatically, and the scorecard stays the same whichever one was spoken.
 
-### We hide what is private
-Detected card numbers, IDs, phone numbers and birthdates are removed before any AI model reads the call.
+मेरा कार्ड ब्लॉक हो गया है My card is blocked என் கார்டு பிளாக் ஆகிவிட்டது Mera card block हो गया है আমার কার্ড ব্লক হয়ে গেছে నా కార్డ్ బ్లాక్ అయింది मेरा कार्ड ब्लॉक हो गया है My card is blocked என் கார்டு பிளாக் ஆகிவிட்டது Mera card block हो गया है আমার কার্ড ব্লক হয়ে গেছে నా కార్డ్ బ్లాక్ అయింది
+
+ನನ್ನ ಕಾರ್ಡ್ ಬ್ಲಾಕ್ ಆಗಿದೆ എന്റെ കാർഡ് ബ്ലോക്ക് ആയി ਮੇਰਾ ਕਾਰਡ ਬਲਾਕ ਹੋ ਗਿਆ ਹੈ મારું કાર્ડ બ્લોક થઈ ગયું છે माझे कार्ड ब्लॉक झाले आहे Kartu saya diblokir ನನ್ನ ಕಾರ್ಡ್ ಬ್ಲಾಕ್ ಆಗಿದೆ എന്റെ കാർഡ് ബ്ലോക്ക് ആയി ਮੇਰਾ ਕਾਰਡ ਬਲਾਕ ਹੋ ਗਿਆ ਹੈ મારું કાર્ડ બ્લોક થઈ ગયું છે माझे कार्ड ब्लॉक झाले आहे Kartu saya diblokir
+
+Sample phrases Pause
+
+### Every call comes out as three things your team can use
+
+#### A score, with its proof
+Your scorecard, applied to every call. Each mark has a reason and quotes the line that earned it.
 
 Real PolyglotCX screen, sample data
 
-### We score it, with proof
-Your scorecard, applied to every call. Each mark quotes the line that earned it.
+#### A ticket, already written
+The case is drafted from the call, ready for your CRM.
 
-After the call
-Coaching plan ready
-Ticket drafted for your CRM
+Request Card blocked, needs a new one
+Priority 2
+Next step Confirm delivery address
+Sample data
 
-### Your team gets better
-A coaching plan for the agent, a ticket for the case, and a reviewer who can correct any score.
+#### A plan to get better
+What the agent did well, and the one thing to work on next.
+
+- Did well Checked who was calling before sharing details
+- Work on Say how long the new card will take
+Sample data
 
 ### Quality first. The whole floor next
 

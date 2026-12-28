@@ -1,9 +1,9 @@
 import { SITE, navHtml, footerHtml, breadcrumbHtml, breadcrumbJsonLd } from './nav.mjs';
-import { esc, SCRIPT_FONTS } from './ui.mjs';
+import { esc, SCRIPT_FONTS, flow, flowSlim } from './ui.mjs';
 import { createHash } from 'node:crypto';
 
 const FONTS =
-  'https://fonts.googleapis.com/css2?family=Sora:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap';
+  'https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600;700&family=Noto+Sans+Devanagari:wght@500;600&display=swap';
 
 // Runs before paint: the legacy hash-route redirect (old SPA links like /#platform).
 const HASH_REDIRECT = `<script>(function(){var m={platform:"/products/ai-quality-management/",phone:"/products/softphone/",desktop:"/products/agent-desktop/",products:"/products/",integrations:"/integrations/",pricing:"/pricing/",managed:"/services/managed-services/",services:"/services/",why:"/company/",contact:"/contact/",home:"/"};var h=location.hash.replace('#','');if(h&&m[h])location.replace(m[h]);})();</script>`;
@@ -40,12 +40,38 @@ const jsonLdString = (j) => JSON.stringify(j, (k, v) => (typeof v === 'string' ?
 
 // route part or page slug → [colour, photograph]
 const LOOK = {
-  products: ['or', 'products'], 'ai-quality-management': ['or', 'products'], softphone: ['ye', 'contact'], 'agent-desktop': ['mi', 'integrations'],
-  'realtime-agent-assist': ['bl', 'contact-center'], 'case-management': ['sa', 'resources'], crm: ['pi', 'caller'],
-  solutions: ['ye', 'bpo'], 'contact-center': ['mi', 'contact-center'], bpo: ['ye', 'bpo'], enterprise: ['bl', 'enterprise'], government: ['pi', 'government'],
-  services: ['mi', 'services'], integrations: ['bl', 'integrations'], resources: ['ye', 'resources'], company: ['pi', 'home'], contact: ['or', 'contact'],
+  products: ['blue', 'products'], 'ai-quality-management': ['blue', 'products'], softphone: ['pink', 'contact'], 'agent-desktop': ['orange', 'integrations'],
+  'realtime-agent-assist': ['green', 'contact-center'], 'case-management': ['yellow', 'resources'], crm: ['ink', 'caller'],
+  solutions: ['blue', 'bpo'], 'contact-center': ['blue', 'contact-center'], bpo: ['yellow', 'bpo'], enterprise: ['orange', 'enterprise'], government: ['green', 'government'],
+  services: ['blue', 'services'], integrations: ['blue', 'integrations'], resources: ['blue', 'resources'], company: ['blue', 'home'], contact: ['blue', 'contact'],
 };
-const HEX = { or: '#FF6B3D', ye: '#FFC93D', mi: '#7FD3B2', bl: '#8FBDF3', pi: '#F5A8C4', sa: '#EADFCF' };
+// What flows in and what comes out, in each page head: five labels, then [small label, result, line colour]
+const SCORE = ['Quality score, sample', '87 out of 100', 'green'];
+const FLOWS = {
+  products: { ins: ['Calls', 'Chats', 'Emails', 'Voice bots', 'Screens'], out: ['Shared by every product', 'One platform', 'blue'] },
+  'ai-quality-management': { ins: ['Calls', 'Chats', 'Emails', 'Voice bots', 'IVR'], out: SCORE },
+  softphone: { ins: ['Amazon Connect', 'Genesys', 'Dynamics 365', 'Your SIP trunk', 'Customer details'], out: ['Coming soon', 'One softphone', 'pink'] },
+  'agent-desktop': { ins: ['Voice', 'Chat', 'Email', 'Tasks', 'Customer history'], out: ['Coming soon', 'One queue', 'orange'] },
+  'realtime-agent-assist': { ins: ['Live transcript', 'Customer intent', 'Your knowledge', 'Compliance rules', 'Customer details'], out: ['Next best action, sample', 'Offer one-time shift', 'green'] },
+  'case-management': { ins: ['Call', 'Transcript', 'Action items', 'Priority', 'Evidence'], out: ['Case, sample', 'Billing, priority 2', 'orange'] },
+  crm: { ins: ['Calls', 'Chats', 'Emails', 'Tickets', 'Sentiment'], out: ['On the roadmap', 'One customer record', 'blue'] },
+  solutions: { ins: ['Contact centers', 'BPOs', 'Enterprises', 'Public sector', 'Any language'], out: ['For every team', 'One clear standard', 'blue'] },
+  'contact-center': { ins: ['Billing', 'Sales', 'Support', 'Renewals', 'Complaints'], out: SCORE },
+  bpo: { ins: ['Client A', 'Client B', 'Client C', 'Client D', 'Client E'], out: ['For each client', 'Its own scorecard', 'orange'] },
+  enterprise: { ins: ['Retail', 'Cards', 'Loans', 'Insurance', 'Support'], out: ['Across regions', 'One clear standard', 'blue'] },
+  government: { ins: ['English', 'Hindi', 'Tamil', 'Bengali', 'Kannada'], out: ['Whichever is spoken', 'The same scorecard', 'green'] },
+  services: { ins: ['Advisory', 'Migration', 'Setup', 'Training', 'Calibration'], out: ['After launch', 'Quality that keeps running', 'green'] },
+  'professional-services': { ins: ['Advisory', 'Migration', 'Integration', 'Setup', 'Training'], out: ['At the end', 'A team that runs it', 'green'] },
+  'managed-services': { ins: ['Sampling', 'Calibration', 'Reporting', 'Coaching', 'Escalation'], out: ['Every week', 'Your QA desk, run for you', 'green'] },
+  integrations: { ins: ['Amazon Connect', 'Genesys Cloud', 'Twilio', 'NICE CXone', 'SIPREC'], out: ['Every source', 'One pipeline', 'blue'] },
+  'amazon-connect': { ins: ['Contact record', 'S3 recording', 'Agent', 'Queue', 'Language'], out: SCORE },
+  'genesys-cloud': { ins: ['Finished calls', 'Audio stream', 'Agent', 'Queue', 'Bot'], out: SCORE },
+  twilio: { ins: ['Callback', 'Signature check', 'Recording', 'Call details', 'Language'], out: SCORE },
+  resources: { ins: ['Scorecards', 'Hinglish', 'Call scoring', 'BPOs', 'Voice bots'], out: ['Guides', 'Plain answers', 'blue'] },
+  pricing: { ins: ['Transcription', 'Scoring', 'Coaching', 'Analytics', 'Summaries'], out: ['On every plan', 'The full pipeline', 'blue'] },
+  company: { ins: ['Languages', 'Evidence', 'Screens', 'Coaching', 'Privacy'], out: ['What we are building', 'One clear standard', 'blue'] },
+  contact: { ins: ['Your recording', 'Your scorecard', 'Your languages', 'Your telephony', 'Your questions'], out: ['In 30 minutes', 'Scored in front of you', 'green'] },
+};
 
 /**
  * @param {object} p
@@ -67,18 +93,16 @@ export function renderPage(p) {
     .map((j) => `<script type="application/ld+json">${jsonLdString(j)}</script>`)
     .join('\n');
 
-  const fonts = /class="(tile|phr)/.test(p.body) ? [FONTS, SCRIPT_FONTS] : [FONTS];
-  // Breadcrumbs sit in the coloured page head when the page has one.
+  const fonts = /class="(tile|phr|mq)/.test(p.body) ? [FONTS, SCRIPT_FONTS] : [FONTS];
+  // Breadcrumbs sit in the page head when the page has one.
   const HEAD = '<section class="phero">';
   const crumbs = p.breadcrumbs ? breadcrumbHtml(p.breadcrumbs) : '';
-  const main = p.body.includes(HEAD) ? p.body.replace(HEAD, HEAD + crumbs) : crumbs + p.body;
+  const [, part, slug] = p.path.split('/');
+  const figure = FLOWS[slug || part] ? flow(FLOWS[slug || part]) : flowSlim();
+  const main = (p.body.includes(HEAD) ? p.body.replace(HEAD, HEAD + crumbs) : crumbs + p.body).replace('<!--flow-->', figure);
   // Each part of the site has its own colour and photograph (.c-* and .s-* in styles.css, assets/photo).
   // The About page shows agents at work: a portrait there would read as one of the founders.
-  const [, part, slug] = p.path.split('/');
-  const [colour, scene] = LOOK[slug] || LOOK[part] || (p.path === '/' ? ['or', 'caller'] : ['ye', 'contact']);
-  const head = p.path === '/' || p.body.includes(HEAD);
-  const pre = (f, m) => `<link rel="preload" as="image" type="image/webp" href="/assets/photo/${f}.webp"${m ? ` media="(${m})"` : ''}>\n`;
-  const photo = !head ? '' : scene === 'caller' ? pre(scene) : pre(scene + '-s', 'max-width:700px') + pre(scene, 'min-width:700.1px');
+  const [colour, scene] = LOOK[slug] || LOOK[part] || ['blue', 'contact'];
 
   return `<!doctype html>
 <html lang="en">
@@ -91,7 +115,7 @@ export function renderPage(p) {
 <meta name="description" content="${esc(p.description)}">
 <link rel="canonical" href="${canonical}">
 <meta name="robots" content="${p.noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large'}">
-<meta name="theme-color" content="${HEX[colour]}">
+<meta name="theme-color" content="#FFFFFF">
 <meta property="og:type" content="${p.ogType || 'website'}">
 <meta property="og:site_name" content="PolyglotCX">
 <meta property="og:title" content="${esc(p.title)}">
@@ -116,7 +140,7 @@ ${HASH_REDIRECT}
 <link rel="preload" as="style" href="${FONTS}">
 ${fonts.map((f) => `<link rel="stylesheet" href="${esc(f)}" media="print" onload="${FONT_ONLOAD}">`).join('\n')}
 <noscript>${fonts.map((f) => `<link rel="stylesheet" href="${esc(f)}">`).join('')}</noscript>
-${photo}<link rel="stylesheet" href="/assets/styles.css">
+<link rel="stylesheet" href="/assets/styles.css">
 ${jsonLdTags}
 </head>
 <body class="s-${scene} c-${colour}">

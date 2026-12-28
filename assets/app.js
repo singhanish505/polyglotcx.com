@@ -48,40 +48,45 @@
     names.forEach(function (b, i) { b.addEventListener('click', function () { pick(i); }); });
   }
 
-  /* ─────────── HOMEPAGE: follow one call ───────────
-     The page colour follows the step being read. On wide screens the pictures move into one stage that stays put. */
-  function initStory() {
-    var story = document.getElementById('story');
-    if (!story) return;
-    var box = story.querySelector('.sy'), stage = box.querySelector('.sy-stage');
-    var steps = [].slice.call(box.querySelectorAll('.sy-step')), figs = steps.map(function (s) { return s.querySelector('.sy-fig'); });
-    var colours = ['--or', '--ye', '--mi', '--bl', '--pi'], wide = window.matchMedia('(min-width:961px)'), at = -2;
-    function follow() {
-      var line = window.innerHeight * (wide.matches ? 0.55 : 0.6), i = -1;
-      steps.forEach(function (s, k) { if (s.getBoundingClientRect().top < line) i = k; });
-      if (story.getBoundingClientRect().bottom < 80) i = steps.length; // past the story the menu bar is white
-      if (i === at) return;
-      at = i;
-      document.body.style.setProperty('--c', i === steps.length ? '#fff' : 'var(' + colours[i + 1] + ')');
-      var shown = Math.min(steps.length - 1, Math.max(0, i));
-      steps.forEach(function (s, k) {
-        s.classList.toggle('on', k === shown);
-        figs[k].classList.toggle('on', wide.matches ? k === shown : k <= shown);
-        figs[k].classList.toggle('past', wide.matches && k < shown);
+  /* ─────────── HOMEPAGE: many voices ───────────
+     Phrases ride coloured lines into the mark; a score, a ticket and a coaching plan come out. Redrawn when the width changes.
+     With reduced motion nothing moves: phrases rest on their lines. */
+  function initVoices() {
+    var st = document.getElementById('voices');
+    if (!st) return;
+    var box = st.querySelector('.in');
+    var PH = ['मेरा कार्ड ब्लॉक हो गया है', 'My card is blocked', 'என் கார்டு பிளாக் ஆகிவிட்டது', 'Mera card block हो गया है', 'আমার কার্ড ব্লক হয়ে গেছে', 'నా కార్డ్ బ్లాక్ అయింది', 'ನನ್ನ ಕಾರ್ಡ್ ಬ್ಲಾಕ್ ಆಗಿದೆ', 'എന്റെ കാർഡ് ബ്ലോക്ക് ആയി', 'ਮੇਰਾ ਕਾਰਡ ਬਲਾਕ ਹੋ ਗਿਆ ਹੈ', 'મારું કાર્ડ બ્લોક થઈ ગયું છે', 'माझे कार्ड ब्लॉक झाले आहे', 'Kartu saya diblokir'];
+    var LG = '<svg viewBox="0 0 48 44" width="36" aria-hidden="true"><path fill="#fff" d="M9 3h15a8 8 0 018 8v11a8 8 0 01-8 8h-7L8 38v-8a8 8 0 01-7-8V11a8 8 0 018-8z"/><g fill="#14183A"><rect x="7" y="11" width="3.4" height="11" rx="1.7"/><rect x="12.6" y="7.5" width="3.4" height="18" rx="1.7"/><rect x="18.2" y="12.5" width="3.4" height="9" rx="1.7"/><rect x="23.8" y="9" width="3.4" height="15" rx="1.7"/></g><rect x="34" y="6" width="13" height="9" rx="4.5" fill="#FF8B3D"/><rect x="33.5" y="21.5" width="12.5" height="9.5" rx="4.75" fill="#10A37B"/></svg>';
+    var C = ['#2446E8', '#FF8B3D', '#E8467C', '#10A37B', '#FFC42E'];
+    var OUT = [['Quality score', '87 out of 100', '#10A37B'], ['Ticket created', 'Card blocked, priority 2', '#2446E8'], ['Coaching plan', '1 thing to improve', '#E8467C']];
+    var next = 5, width = window.innerWidth;
+    function build() {
+      var m = innerWidth < 900, W = m ? 375 : 1440, H = m ? 700 : 560, hx = m ? 187 : 760, hy = m ? 330 : 280;
+      var k = m ? Math.min(1.6, innerWidth / 375) : Math.max(0.68, innerWidth / 1440), s = '', b = '';
+      box.style.cssText = 'width:' + W + 'px;height:' + H + 'px;margin-left:' + (-W / 2) + 'px;transform:scale(' + k + ')';
+      C.forEach(function (c, i) {
+        var x = 20 + i * 84, y = 40 + i * 120;
+        var p = m ? 'M' + x + ' -30 C' + x + ' 130 ' + hx + ' 150 ' + hx + ' ' + hy : 'M-160 ' + y + ' C260 ' + y + ' 430 ' + hy + ' ' + hx + ' ' + hy;
+        s += '<path d="' + p + '" stroke="' + c + '"/>';
+        if (!m || i % 2 === 0) b += '<div class="bb' + (i === 1 || i === 4 ? ' dk' : '') + '" style="background:' + c + ";offset-path:path('" + p + "');--at:" + [30, 52, 24, 46, 34][i] + '%;animation-delay:' + -([0, 2, 4, 1, 3][i] * 2.4 + 0.6) + 's">' + PH[i] + '</div>';
       });
+      OUT.forEach(function (o, i) {
+        var y = m ? 430 + i * 68 : 80 + i * 150;
+        if (!m) s += '<path class="d" d="M' + hx + ' ' + hy + ' C' + (hx + 140) + ' ' + hy + ' ' + (hx + 140) + ' ' + (y + 44) + ' ' + (hx + 260) + ' ' + (y + 44) + '" stroke="' + o[2] + '"/>';
+        b += '<div class="cd" style="--c:' + o[2] + ';left:' + (m ? 22 : hx + 262) + 'px;top:' + y + 'px;' + (m ? 'width:330px;padding:7px 16px;' : '') + 'animation-delay:' + i * 0.5 + 's"><small>' + o[0] + '</small><b' + (m ? ' style="font-size:18px;line-height:1.2"' : '') + '>' + o[1] + '</b></div>';
+      });
+      box.innerHTML = '<svg width="' + W + '" height="' + H + '">' + s + '</svg>' + b + '<div class="hub" style="left:' + hx + 'px;top:' + hy + 'px;' + (m ? 'width:96px;height:96px;margin:-48px;border-radius:28px' : '') + '">' + LG + '</div>';
     }
-    function place() {
-      figs.forEach(function (f, k) { if (wide.matches) stage.appendChild(f); else steps[k].insertBefore(f, steps[k].firstChild); });
-      at = -2; follow();
-    }
-    box.classList.add('js');
-    place();
-    wide.addEventListener('change', place);
-    window.addEventListener('scroll', follow, { passive: true });
-    window.addEventListener('resize', follow);
-    var hero = document.getElementById('hero-call'), btn = hero.querySelector('.sy-p');
-    btn.hidden = false;
-    btn.addEventListener('click', function () { btn.textContent = hero.classList.toggle('off') ? 'Play' : 'Pause'; });
+    st.addEventListener('animationiteration', function (e) { if (e.target.classList.contains('bb')) e.target.textContent = PH[next++ % PH.length]; });
+    build();
+    window.addEventListener('resize', function () { if (window.innerWidth !== width) { width = window.innerWidth; build(); } });
+  }
+  function initPause() {
+    if (REDUCED) return;
+    document.querySelectorAll('.pz[data-for]').forEach(function (btn) {
+      btn.hidden = false;
+      btn.addEventListener('click', function () { btn.textContent = document.getElementById(btn.dataset.for).classList.toggle('stop') ? 'Play' : 'Pause'; });
+    });
   }
 
   /* ─────────── PRODUCT PAGE: one call through the eight stages ───────────
@@ -145,7 +150,7 @@
         e.target.classList.add('in');
       });
     }, { rootMargin: '0px 0px -6% 0px' });
-    document.querySelectorAll('.wrap>.h2,.trust>.h2,.trust dl>div,.t,.sol,.card,.int-c,.res-card,.feat-hero>*,.stat,.cmp-col,.price-c,.pl,.plat-c,.vid-frame,.roi,.mg-band,.platform>*').forEach(function (el) {
+    document.querySelectorAll('.wrap>.h2,.trust>.h2,.trust dl>div,.ou,.rw,.flow-end,.sol,.card,.int-c,.res-card,.feat-hero>*,.stat,.cmp-col,.price-c,.pl,.plat-c,.vid-frame,.roi,.mg-band,.platform>*').forEach(function (el) {
       if (el.getBoundingClientRect().top < window.innerHeight) return;
       var i = [].indexOf.call(el.parentElement.children, el);
       el.style.setProperty('--i', el.matches('.h2') ? 0 : i % 4);
@@ -355,7 +360,8 @@
     var d = document;
     initNav();
     initFaq(d);
-    initStory();
+    initVoices();
+    initPause();
     initPipeline();
     initPhrases();
     initArrivals();

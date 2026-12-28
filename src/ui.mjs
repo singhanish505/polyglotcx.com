@@ -4,6 +4,27 @@ import { SITE, SOLUTIONS, statusLabel } from './nav.mjs';
 export const esc = (s = '') =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+// ── voices: many coloured lines flow into the mark and one result comes out ──
+// The homepage runs the moving version (initVoices in app.js). Every other page has this drawn version: lines and labels
+// arrive once and rest. Coordinates are percentages, so the figure stretches with the page without a script.
+const MARK = '<svg viewBox="0 0 48 44" aria-hidden="true"><path fill="#fff" d="M9 3h15a8 8 0 018 8v11a8 8 0 01-8 8h-7L8 38v-8a8 8 0 01-7-8V11a8 8 0 018-8z"/><g fill="#14183A"><rect x="7" y="11" width="3.4" height="11" rx="1.7"/><rect x="12.6" y="7.5" width="3.4" height="18" rx="1.7"/><rect x="18.2" y="12.5" width="3.4" height="9" rx="1.7"/><rect x="23.8" y="9" width="3.4" height="15" rx="1.7"/></g><rect x="34" y="6" width="13" height="9" rx="4.5" fill="#FF8B3D"/><rect x="33.5" y="21.5" width="12.5" height="9.5" rx="4.75" fill="#10A37B"/></svg>';
+const LINES = ['blue', 'orange', 'pink', 'green', 'yellow'];
+const curve = (p) => `M${p[0]} C${p[1]} ${p[2]} ${p[3]}`;
+const point = (p, t) => [0, 1].map((k) => { const [a, b, c, d] = p.map((q) => q[k]); const m = 1 - t; return (m * m * m * a + 3 * m * m * t * b + 3 * m * t * t * c + t * t * t * d).toFixed(1); });
+const lines = (paths, cls, extra = '') => `<svg class="${cls}" viewBox="0 0 100 100" preserveAspectRatio="none">${paths.map((p, i) => `<path class="l-${LINES[i]}" d="${curve(p)}"/>`).join('')}${extra}</svg>`;
+const WIDE = [8, 29, 50, 71, 92].map((y) => [[0, y], [18, y], [40, 50], [58, 50]]);
+const TALL = [6, 28, 50, 72, 94].map((x) => [[x, 0], [x, 34], [50, 28], [50, 60]]);
+export function flow({ ins, out: [label, value, colour] }) {
+  const tags = ins.map((t, i) => {
+    const [x, y] = point(WIDE[i], [0.52, 0.27, 0.46, 0.27, 0.52][i]), [mx, my] = point(TALL[i], [0.3, 0, 0.12, 0, 0.42][i]);
+    return `<b class="b-${LINES[i]}" style="--x:${x}%;--y:${y}%;--mx:${mx}%;--my:${my}%;--i:${i}">${t}</b>`;
+  }).join('');
+  return `<div class="flow" aria-hidden="true">${lines(WIDE, 'f-w', `<path class="l-${colour} f-o" d="M58 50 L88 50"/>`)}${lines(TALL, 'f-t', `<path class="l-${colour} f-o" d="M50 60 L50 90"/>`)}${tags}<span class="hub">${MARK}</span><p class="b-out o-${colour}"><small>${label}</small>${value}</p></div>`;
+}
+// lines only, joining into one: guides and legal pages
+export const flowSlim = () => `<div class="flow slim" aria-hidden="true">${lines([10, 30, 50, 70, 90].map((y) => [[0, y], [18, y], [40, 50], [58, 50]]), 'f-a', '<path class="l-blue" d="M58 50 L100 50"/>')}</div>`;
+const flowEnd = `<div class="flow-end" aria-hidden="true">${lines([4, 27, 50, 73, 96].map((y) => [[100, y], [66, y], [44, 50], [0, 50]]), 'f-a')}<span class="hub">${MARK}</span></div>`;
+
 // ── page hero (inner pages) ──
 export function phero({ eyebrow, h1, lead, extra = '' }) {
   return `<section class="phero">
@@ -15,6 +36,7 @@ export function phero({ eyebrow, h1, lead, extra = '' }) {
     ${lead ? `<p class="phero-l">${lead}</p>` : ''}
     ${extra}
   </div>
+  <!--flow-->
 </section>`;
 }
 
@@ -54,6 +76,7 @@ export function ctaBand({ h2, p, cta = ['Book a demo', '/contact/'] }) {
   <h2>${h2}</h2>
   <div><p>${p}</p>
   <a class="btn-xl mark" href="${cta[1]}">${cta[0]}</a></div>
+  ${flowEnd}
 </section>`;
 }
 
@@ -76,8 +99,17 @@ const SCRIPTS = [
 // Google Fonts sends only the characters named in text=, so ten scripts stay a small download.
 // layout.mjs links this on pages that contain the phrases or the letter tiles.
 export const SCRIPT_FONTS = 'https://fonts.googleapis.com/css2?' +
-  ['Latin', 'Devanagari', 'Tamil', 'Bangla', 'Telugu', 'Kannada', 'Malayalam', 'Gurmukhi', 'Gujarati', 'Odia'].map((f) => `family=Anek+${f}:wght@500`).join('&') +
+  ['Devanagari', 'Tamil', 'Bengali', 'Telugu', 'Kannada', 'Malayalam', 'Gurmukhi', 'Gujarati', 'Oriya'].map((f) => `family=Noto+Sans+${f}:wght@600`).join('&') +
   '&display=swap&text=' + encodeURIComponent([...new Set(SCRIPTS.map((x) => x[0] + x[3]).join(''))].sort().join(''));
+
+// ── homepage: two rows of the same request, moving in opposite directions ──
+const said = (n) => SCRIPTS.find((x) => x[1] === n);
+const ROWS = [['Hindi', 'English', 'Tamil', 'Hinglish', 'Bengali', 'Telugu'].map(said), [...['Kannada', 'Malayalam', 'Punjabi', 'Gujarati', 'Marathi'].map(said), ['', 'Indonesian', 'id', 'Kartu saya diblokir']]];
+export const languageBand = () => `<section class="lang" id="languages">
+  <div class="lang-t"><h2>Customers switch languages <span class="nb">mid-sentence.</span> We keep up</h2><p>The language is detected automatically, and the scorecard stays the same whichever one was spoken.</p></div>
+  ${ROWS.map((row) => `<div class="mq">${[0, 1].map((copy) => row.map(([, , l, t]) => `<span lang="${l}"${copy ? ' aria-hidden="true"' : ''}>${t}</span>`).join('')).join('')}</div>`).join('\n  ')}
+  <div class="lang-t lang-b"><span>Sample phrases</span><button type="button" class="pz" data-for="languages" hidden>Pause</button></div>
+</section>`;
 
 // One phrase shows at a time (app.js); without scripts all of them are listed.
 const SPOKEN = ['Hinglish', 'Hindi', 'Tamil', 'Bengali', 'Telugu', 'Kannada', 'Marathi', 'English'].map((n) => SCRIPTS.find((x) => x[1] === n));
@@ -96,7 +128,7 @@ const SOLUTION_LINES = {
   'contact-center': 'Coach every agent from the calls they actually took.', bpo: 'Separate scorecards and reports for every client.',
   enterprise: 'Roles, single sign-on and one standard across regions.', government: 'Multilingual service with a clear record of every decision.',
 };
-const SOLUTION_COLOURS = { 'contact-center': 'mi', bpo: 'ye', enterprise: 'bl', government: 'pi' };
+const SOLUTION_COLOURS = { 'contact-center': 'blue', bpo: 'yellow', enterprise: 'orange', government: 'green' };
 export const solutionTiles = () => `<div class="sols">${SOLUTIONS.map((s) => `<a class="sol c-${SOLUTION_COLOURS[s.slug]}" href="/solutions/${s.slug}/"><img src="/assets/photo/${s.slug}-s.webp" width="900" height="600" loading="lazy" alt=""><span><b>${s.name}</b><em>${SOLUTION_LINES[s.slug]}</em></span></a>`).join('')}</div>`;
 
 export const scriptStrip = `<div class="tile-strip" aria-hidden="true">${SCRIPTS.slice(0, 11).map(([k, , l, , c]) => `<b class="tile ${c}" lang="${l}">${k}</b>`).join('')}</div>`;

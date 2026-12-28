@@ -3,6 +3,7 @@ import {
   phero, section, ctaBand, cardGrid, cardHtml, vlist, faq, statusPill,
   orgJsonLd, websiteJsonLd, softwareAppJsonLd, webPageJsonLd, serviceJsonLd,
   videoBlock, videoJsonLd, languageSection, solutionTiles, scriptStrip,
+  flow, languageBand,
 } from './ui.mjs';
 import { PLATFORM_FIGURE } from './platform-figure.mjs';
 import { ARTICLES, ARTICLE_PAGES } from './articles.mjs';
@@ -47,28 +48,11 @@ const PIPELINE = `
   </div>
 </div>`;
 
-// Homepage: one sample call, followed step by step. [heading, text, picture, white card or note on it]
-const WAVE = Array.from({ length: 30 }, (_, i) => `<i style="--h:${(0.25 + 0.75 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.6))).toFixed(2)};animation-delay:-${((i * 0.37) % 1).toFixed(2)}s"></i>`).join('');
-const TICK = '<svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="#127A54"/><path d="M8 14.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const stepPhoto = (name, alt, at) => `<div class="sy-pic"><img src="/assets/photo/${name}.webp" width="1600" height="1066" loading="lazy" alt="${alt}" style="object-position:${at}"></div>`;
-const STEPS = [
-  ['We write down every word', 'In 40+ languages, detected automatically, even when a customer switches mid-sentence.',
-    stepPhoto('home', 'Contact center agents wearing headsets', '66% 30%'),
-    '<div class="sy-card"><p class="sy-l">Transcript, Hindi and English</p><div class="sy-b" lang="hi">मेरा card block हो गया है</div><div class="sy-b a">I&rsquo;m sorry. Let me help you with that</div></div>'],
-  ['We hide what is private', 'Detected card numbers, IDs, phone numbers and birthdates are removed before any AI model reads the call.',
-    stepPhoto('products', 'An agent on a call at a desk', '72% 40%'),
-    '<div class="sy-card"><p class="sy-l">Private details removed</p><div class="sy-b a">May I have your date of birth?</div><div class="sy-b">It&rsquo;s <span class="sy-r" aria-hidden="true">12 March 1990</span><span class="sr">(hidden)</span></div></div>'],
-  ['We score it, with proof', 'Your scorecard, applied to every call. Each mark quotes the line that earned it.',
-    '<div class="sy-pic sy-shot"><img src="/assets/product/eval-m.webp" width="760" height="1711" loading="lazy" alt="PolyglotCX evaluation screen: 88.3 out of 100, with a score, a reason and a quote for each criterion"></div>',
-    '<span class="sy-note">Real PolyglotCX screen, sample data</span>'],
-  ['Your team gets better', 'A coaching plan for the agent, a ticket for the case, and a reviewer who can correct any score.',
-    stepPhoto('resources', 'Two colleagues talking across a desk', '60% 40%'),
-    `<div class="sy-card"><p class="sy-l">After the call</p><div class="sy-t">${TICK}Coaching plan ready</div><div class="sy-t">${TICK}Ticket drafted for your CRM</div></div>`],
-];
-const PRODUCT_TILES = [
-  ['softphone', 'ye', 'Agent calling in the browser, on your telephony'], ['agent-desktop', 'mi', 'Voice, chat, context and knowledge in one tab'],
-  ['realtime-agent-assist', 'bl', 'Guidance while the customer is on the line'], ['case-management', 'sa', 'Cases drafted from the call that created them'],
-  ['crm', 'pi', 'Customer history with contact center context'],
+// Homepage rows: [slug, colour, line]. The hub shows each product in the same colour.
+const PRODUCT_ROWS = [
+  ['ai-quality-management', 'blue', 'Every call, chat and email scored with evidence'], ['softphone', 'pink', 'Agent calling in the browser, on your telephony'],
+  ['agent-desktop', 'orange', 'Voice, chat, context and knowledge in one tab'], ['realtime-agent-assist', 'green', 'Guidance while the customer is on the line'],
+  ['case-management', 'yellow', 'Cases drafted from the call that created them'], ['crm', 'ink', 'Customer history with contact center context'],
 ];
 
 const EVAL_SHOT = `<picture><source media="(max-width:700px)" srcset="/assets/product/eval-m.webp" width="760" height="1711"><img src="/assets/product/eval.webp" width="1452" height="1250" loading="lazy" alt="PolyglotCX evaluation screen: 88.3 out of 100, with a score, a reason and a quote for greeting, verification, empathy, resolution, accuracy and closing"></picture>`;
@@ -108,7 +92,7 @@ const ROI = `
 // guides: [[link text, resource slug], ...] shown under the points
 const guideLink = ([text, slug]) => `<a href="/resources/${slug}/">${text}</a>`;
 // level: heading level, so a page never jumps from h1 to h3
-const featHero = ({ level = 3, kicker, title, body, points, visual, guides }) => `<div class="feat-hero">
+const featHero = ({ level = 3, colour, kicker, title, body, points, visual, guides }) => `<div class="feat-hero${colour ? ` c-${colour}` : ''}">
   <div>
     ${kicker ? `<div class="fh-k">${kicker}</div>` : ''}
     <h${level} class="fh-t">${title}</h${level}>
@@ -136,35 +120,30 @@ const home = {
   description: 'AI quality management for 100% of calls, chats and emails in any language on your existing CCaaS. Softphone, agent workspace and agent assist coming soon.',
   jsonLd: [orgJsonLd(), websiteJsonLd(), homeFaq.jsonLd],
   body: `
-<div class="story" id="story">
-  <section class="hero">
-    <div>
-      <h1>No call goes unheard</h1>
-      <p class="hero-sub">AI quality management for contact centers. Follow one call and see everything it can tell you.</p>
-      <div class="acts">
-        <a class="btn-xl primary" href="/contact/">Book a demo</a>
-        <a class="btn-xl" href="#call">Follow the call</a>
-      </div>
-    </div>
-    <div class="sy-fig" id="hero-call">
-      <div class="sy-pic"><img src="/assets/photo/caller.webp" width="1100" height="733" fetchpriority="high" alt="A customer on the phone in her kitchen" style="object-position:66% 40%"></div>
-      <button type="button" class="sy-p" hidden>Pause</button>
-      <div class="sy-card sy-call"><b>Incoming call</b><small>Card services, sample</small><div class="sy-w" aria-hidden="true">${WAVE}</div><p lang="hi">मेरा card block हो गया है</p></div>
-    </div>
-  </section>
-  <section class="sy" id="call" aria-label="One call, step by step">
-    <div class="sy-stage"></div>
-    <div>${STEPS.map(([h, t, pic, on]) => `<div class="sy-step"><div class="sy-fig">${pic}${on}</div><h2>${h}</h2><p>${t}</p></div>`).join('')}</div>
-  </section>
+<div class="hd">
+  <h1>You check a few calls. <span>AI checks them all</span></h1>
+  <div><p><b>AI quality management for contact centers.</b> PolyglotCX listens to every customer call in 40+ languages, scores it against your scorecard and shows each agent what to improve. No call goes unheard.</p>
+    <div class="acts"><a class="btn-xl primary" href="/contact/">Book a demo</a><a class="btn-xl" href="#outcomes">See what you get</a></div></div>
 </div>
-<section class="wrap">
-  <h2 class="h2">Quality first. The whole floor next</h2>
-  <div class="tiles">
-    <a class="t main c-or" href="/products/ai-quality-management/"><h3>AI Quality Management</h3><p>Every call, chat and email scored with evidence</p>${statusPill('live')}<div><img src="/assets/product/quality.webp" width="2560" height="1520" loading="lazy" alt="PolyglotCX analytics screen with sample data: total evaluations, average score, agent leaderboard and score distribution"></div></a>
-    ${PRODUCT_TILES.map(([slug, c, line]) => { const x = PRODUCTS.find((q) => q.slug === slug); return `<a class="t c-${c}" href="/products/${slug}/"><h3>${x.name}</h3><p>${line}</p>${statusPill(x.status)}</a>`; }).join('')}
+<div class="vs-c"><span>Customers call in any language</span><span>AI listens and scores</span><span>Your team gets</span></div>
+<section class="vs" id="voices" aria-label="Animation: customers speaking different languages flow into PolyglotCX and come out as a score, a ticket and a coaching plan. Sample data."><div class="in"></div><noscript>${flow({ ins: ['मेरा कार्ड ब्लॉक हो गया है', 'My card is blocked', 'నా కార్డ్ బ్లాక్ అయింది', 'Mera card block हो गया है', 'Kartu saya diblokir'], out: ['Quality score, sample', '87 out of 100', 'green'] })}</noscript><span class="vs-n">Sample data</span><button type="button" class="pz" data-for="voices" hidden>Pause</button></section>
+${languageBand()}
+<section class="wrap" id="outcomes">
+  <h2 class="h2">Every call comes out as three things your team can use</h2>
+  <div class="outs">
+    <div class="ou o-green"><div class="ou-t"><h3>A score, with its proof</h3><p>Your scorecard, applied to every call. Each mark has a reason and quotes the line that earned it.</p></div>
+      <div class="ou-s">${EVAL_SHOT}</div><small>Real PolyglotCX screen, sample data</small></div>
+    <div class="ou o-blue"><h3>A ticket, already written</h3><p>The case is drafted from the call, ready for your CRM.</p>
+      <dl><div><dt>Request</dt><dd>Card blocked, needs a new one</dd></div><div><dt>Priority</dt><dd>2</dd></div><div><dt>Next step</dt><dd>Confirm delivery address</dd></div></dl><small>Sample data</small></div>
+    <div class="ou o-pink"><h3>A plan to get better</h3><p>What the agent did well, and the one thing to work on next.</p>
+      <ul><li><b>Did well</b>Checked who was calling before sharing details</li><li><b>Work on</b>Say how long the new card will take</li></ul><small>Sample data</small></div>
   </div>
 </section>
 <section class="wrap">
+  <h2 class="h2">Quality first. The whole floor next</h2>
+  <div class="rows">${PRODUCT_ROWS.map(([slug, c, line]) => { const x = PRODUCTS.find((q) => q.slug === slug); return `<a class="rw c-${c}" href="/products/${slug}/"><i aria-hidden="true"></i><h3>${x.name}</h3><p>${line}</p>${statusPill(x.status)}</a>`; }).join('')}</div>
+</section>
+<section class="wrap tint">
   <h2 class="h2">Made for the way your team runs</h2>
   ${solutionTiles()}
 </section>
@@ -261,6 +240,7 @@ ${phero({
 <section class="wrap">
   ${PRODUCTS.map((p) => featHero({
     level: 2,
+    colour: PRODUCT_ROWS.find(([slug]) => slug === p.slug)[1],
     kicker: statusPill(p.status),
     title: p.name,
     body: PRODUCT_HUB_COPY[p.slug],
