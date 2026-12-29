@@ -11,12 +11,12 @@ const CARET = `<svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="cu
 export const PRODUCTS = [
   { slug: 'ai-quality-management', name: 'AI Quality Management', short: 'AI Quality Management',
     desc: 'Automated QA, speech analytics and evidence-backed scoring.', status: 'live' },
+  { slug: 'realtime-agent-assist', name: 'Realtime Agent Assist', short: 'Agent Assist',
+    desc: 'The right step and what must be said, while the customer is on the line.', status: 'live' },
   { slug: 'softphone', name: 'Contact Center Softphone', short: 'Softphone',
     desc: 'Browser-based agent calling that connects to the telephony you already run.', status: 'dev' },
   { slug: 'agent-desktop', name: 'Agent Workspace', short: 'Agent Workspace',
     desc: 'Unified workspace: voice, digital, context and AI assistance.', status: 'dev' },
-  { slug: 'realtime-agent-assist', name: 'Realtime Agent Assist', short: 'Agent Assist',
-    desc: 'Live guidance, knowledge and compliance prompts while the customer is on the line.', status: 'dev' },
   { slug: 'case-management', name: 'Case Management', short: 'Case Management',
     desc: 'Customer cases, workflows, SLA tracking and escalation.', status: 'road' },
   { slug: 'crm', name: 'CRM & Customer 360', short: 'CRM / Customer 360',
@@ -43,7 +43,7 @@ export const INTEGRATIONS = [
   { slug: 'twilio', name: 'Twilio', desc: 'Signed RecordingStatusCallback ingestion.' },
 ];
 
-const STATUS_LABEL = { live: 'Open for pilots', dev: 'Coming soon', road: 'Roadmap' };
+const STATUS_LABEL = { live: 'Available on request', dev: 'Coming soon', road: 'Roadmap' };
 export const statusLabel = (s) => STATUS_LABEL[s] || '';
 
 const npLink = (href, title, desc, dot) =>
@@ -126,13 +126,13 @@ export function footerHtml() {
   <div class="foot-g">
     <div>
       <a class="logo" href="/" aria-label="PolyglotCX home">${LOGO_SVG}<span class="logo-t">PolyglotCX</span></a>
-      <p class="foot-d">PolyglotCX is a contact center transformation platform &mdash; AI quality management, a softphone, an agent workspace and realtime agent assist that connect to the telephony and CCaaS you already run. AI Quality Management is built and open for pilots; Softphone, Agent Workspace and Realtime Agent Assist are in active development, with Case Management and CRM on the roadmap. PolyglotCX is a software provider, not a telecommunications carrier.</p>
+      <p class="foot-d">PolyglotCX is a contact center transformation platform &mdash; AI quality management, a softphone, an agent workspace and realtime agent assist that connect to the telephony and CCaaS you already run. AI Quality Management and Realtime Agent Assist are built and available on request; Softphone and Agent Workspace are in active development, with Case Management and CRM on the roadmap. PolyglotCX is a software provider, not a telecommunications carrier.</p>
     </div>
     ${col('Products', [
       ['AI Quality Management', '/products/ai-quality-management/'],
+      ['Realtime Agent Assist', '/products/realtime-agent-assist/'],
       ['Contact Center Softphone', '/products/softphone/'],
       ['Agent Workspace', '/products/agent-desktop/'],
-      ['Realtime Agent Assist', '/products/realtime-agent-assist/'],
       ['Case Management', '/products/case-management/'],
       ['CRM &amp; Customer 360', '/products/crm/'],
       ['All products', '/products/'],

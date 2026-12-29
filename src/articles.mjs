@@ -28,7 +28,7 @@ export const ARTICLES = [
 <li><b>One language per call.</b> Many engines are configured with a single language. When the caller switches, the transcript turns into phonetic guesses or drops words entirely.</li>
 <li><b>Product names get mangled.</b> Plan names, acronyms and brand terms are rarely in a general vocabulary, so the words that matter most for QA are the ones most often wrong.</li>
 <li><b>Scores built on a bad transcript are bad scores.</b> If the transcript misses that an agent read the mandatory disclosure in Hindi, the QA evaluation marks a compliant call as a failure &mdash; and the agent loses trust in the whole programme.</li>
-<li><b>Sampling hides the problem.</b> When QA teams review only a small sample of calls, mostly in English, the multilingual calls where risk concentrates are the ones nobody hears.</li>
+<li><b>Sampling hides the problem.</b> When QA teams review only a small sample of calls, mostly in English, the multilingual calls where risk concentrates are the ones nobody hears. See <a href="/resources/call-center-qa-sampling-vs-100-percent-coverage/">what a small sample of calls misses</a>.</li>
 </ul>
 
 <h2>What accurate multilingual QA needs</h2>
@@ -69,7 +69,7 @@ export const ARTICLES = [
     card: 'Moving from small manual samples to 100% AI-scored QA across clients and languages.',
     body: `
 <h2>The QA problem every BPO knows</h2>
-<p>Most BPO QA teams still listen to only a small sample of calls, so most calls are never reviewed. For a BPO this is a commercial risk as much as a quality one: clients judge you on quality SLAs, and a single missed compliance failure can cost a renewal.</p>
+<p>Most BPO QA teams still listen to only a small sample of calls, so most calls are never reviewed. For a BPO this is a commercial risk as much as a quality one: clients judge you on quality SLAs, and a single missed compliance failure can cost a renewal. Our guide to <a href="/resources/call-center-qa-sampling-vs-100-percent-coverage/">sampling vs 100% coverage</a> shows the arithmetic.</p>
 <p>Indian BPOs add two more pressures: many clients, each with its own scorecard and data rules, and calls in many languages, often mixed within one conversation.</p>
 
 <h2>What changes with AI-scored QA</h2>
@@ -150,7 +150,7 @@ export const ARTICLES = [
 <li>Configure CTR event delivery to the PolyglotCX ingestion endpoint with your tenant API key.</li>
 <li>Grant read access to the recording bucket.</li>
 <li>Import your scorecard and map Connect queues to lines of business.</li>
-<li>Run a calibration week: QA analysts review a random sample alongside the AI.</li>
+<li>Run a calibration week: QA analysts review a random sample alongside the AI. Our guide explains <a href="/resources/call-center-qa-sampling-vs-100-percent-coverage/">why a small sample is not enough on its own</a>.</li>
 </ul>
 <p>Expect to connect a source in under a day. See the <a href="/integrations/amazon-connect/">Amazon Connect integration page</a> for details.</p>
 
@@ -222,7 +222,7 @@ export const ARTICLES = [
 <p>Ask exactly when PII is redacted. The safe answer is <b>before any language model sees the transcript</b>, with an audit trail. Ask about recording consent, encryption of keys at rest, role-based access and how long audit logs are kept.</p>
 
 <h2>5. Is it a QA workflow or just a scoring engine?</h2>
-<p>Real QA programmes need random sampling for human review, disputes and appeals, reviewer&ndash;AI calibration, scorecard versioning and rules that auto-approve, flag or escalate. Without these, the AI&rsquo;s output ends up in a spreadsheet.</p>
+<p>Real QA programmes need random sampling for human review, disputes and appeals, reviewer&ndash;AI calibration, scorecard versioning and rules that auto-approve, flag or escalate. Without these, the AI&rsquo;s output ends up in a spreadsheet. If you are deciding how much people should still check, read <a href="/resources/call-center-qa-sampling-vs-100-percent-coverage/">how many calls QA should review</a>.</p>
 
 <h2>6. Does it close the coaching loop?</h2>
 <p>Scores should turn into coaching plans, sessions and tracked action items, and the system should flag agents who need attention.</p>
@@ -313,7 +313,7 @@ export const ARTICLES = [
 <p>Pick ten recent calls. Have every reviewer score them independently, then compare. Where scores differ, the criterion wording is usually the cause: rewrite it and repeat. Do this when you launch a form and then on a regular cadence, because policies and reviewers both drift.</p>
 
 <h2>Using this template with AI scoring</h2>
-<p>The rules above are exactly what makes a scorecard work for automated QA: one observable behaviour per line, clear scales and explicit critical items. In <a href="/products/ai-quality-management/">PolyglotCX AI Quality Management</a> you import your existing form, keep its version history, and every call, chat and email is scored against it with a justification and a transcript quote for each criterion. Rules can auto-approve strong evaluations, flag borderline ones and escalate compliance failures, and reviewers calibrate the AI on a random sample, with both scores kept side by side.</p>
+<p>The rules above are exactly what makes a scorecard work for automated QA: one observable behaviour per line, clear scales and explicit critical items. In <a href="/products/ai-quality-management/">PolyglotCX AI Quality Management</a> you import your existing form, keep its version history, and every call, chat and email is scored against it with a justification and a transcript quote for each criterion. Rules can auto-approve strong evaluations, flag borderline ones and escalate compliance failures, and reviewers calibrate the AI on a random sample, with both scores kept side by side. Not sure how big that sample should be? See <a href="/resources/call-center-qa-sampling-vs-100-percent-coverage/">how many calls QA should review</a>.</p>
 `,
     faq: [
       ['What should a call center QA scorecard include?', 'Opening and identity verification, understanding the customer&rsquo;s need, accurate resolution, compliance items such as mandatory disclosures, communication quality and closing, each with a weight and a clear scoring scale.'],
@@ -447,6 +447,7 @@ export const ARTICLES = [
   {
     slug: 'observe-ai-vs-convin-vs-polyglotcx',
     date: '2026-12-21',
+    modified: '2026-12-29',
     kicker: 'Comparison',
     title: 'Observe.AI vs Convin vs PolyglotCX | AI QA Compared',
     description: 'A side-by-side look at AI QA from Observe.AI, Convin and PolyglotCX, based only on each vendor’s public pages, with the questions to ask in a pilot.',
@@ -471,7 +472,7 @@ export const ARTICLES = [
 <tr><td>Bring your own AI key</td><td>Not stated</td><td>Not stated</td><td>Yes, keys encrypted at rest</td></tr>
 <tr><td>PII redaction</td><td>PII, PCI and PHI masked before the model</td><td>Not stated</td><td>Cards, IDs, phones, emails and birthdates redacted before any AI model, with an audit trail</td></tr>
 <tr><td>Named telephony integrations</td><td>Not named on the QA page (CRM, CCaaS and API integrations described generally)</td><td>Not named on the QA pages</td><td>Amazon Connect, Genesys Cloud CX, Twilio and SIP recording sources</td></tr>
-<tr><td>Real-time agent assist</td><td>Offered as a separate product</td><td>Offered (live agent assist, in-call compliance)</td><td><b>Coming soon</b>, in development and open to design partners</td></tr>
+<tr><td>Real-time agent assist</td><td>Offered as a separate product</td><td>Offered (live agent assist, in-call compliance)</td><td><b>Available on request</b>: approved steps and a must-say checklist during the call, matched by phrase, in English and Hindi, on Amazon Connect or a live transcript feed</td></tr>
 <tr><td>Security certifications listed</td><td>Not listed on the QA page (links to a trust center)</td><td>SOC 2 Type II, ISO 27001, HIPAA, GDPR-ready and CCPA badges on the comparison page</td><td>None listed publicly yet</td></tr>
 <tr><td>Trial</td><td>Not stated</td><td>Free trial available</td><td>14-day free trial on request, no card</td></tr>
 </tbody></table></div>
@@ -487,7 +488,7 @@ export const ARTICLES = [
 
 <h2>Where another vendor may suit you better</h2>
 <ul>
-<li><b>You need real-time agent assist today.</b> Both Observe.AI and Convin describe live assist products. PolyglotCX&rsquo;s <a href="/products/realtime-agent-assist/">Realtime Agent Assist</a> is still in development.</li>
+<li><b>Real-time agent assist is your main need.</b> Both Observe.AI and Convin describe live assist products. PolyglotCX&rsquo;s <a href="/products/realtime-agent-assist/">Realtime Agent Assist</a> is new and available on request. It shows your own approved steps rather than AI-written suggestions, in English and Hindi.</li>
 <li><b>You need specific certifications on paper now.</b> Convin lists several on its site. Ask each vendor for current reports before you decide.</li>
 <li><b>You want one vendor for AI voice agents as well as QA.</b> Both other vendors describe AI voice agent products.</li>
 </ul>
@@ -508,7 +509,7 @@ export const ARTICLES = [
     faq: [
       ['What are the alternatives to Observe.AI for automated QA?', 'Vendors offering automated contact center QA include Convin and PolyglotCX, among others. Compare them on evidence behind scores, human review workflow, languages, data privacy and the integrations you need, using your own recordings.'],
       ['How is PolyglotCX different from Observe.AI and Convin?', 'PolyglotCX backs every criterion with a transcript quote checked against the transcript, includes a full QA desk with sampling, disputes and calibration, scores voice bots and IVRs, and lets each organisation choose its speech engine and bring its own AI key.'],
-      ['Does PolyglotCX offer real-time agent assist?', 'Not yet. Realtime Agent Assist is in development and open to design partners. AI Quality Management is open for pilots.'],
+      ['Does PolyglotCX offer real-time agent assist?', 'Yes, it is available on request. Realtime Agent Assist shows agents approved steps and a must-say checklist during the call, in English and Hindi, on Amazon Connect or any system that can send a live transcript.'],
       ['How was this comparison made?', 'From each vendor&rsquo;s public product pages, read on 20 December 2026. Items marked not stated were not found on those pages and may still exist; confirm with the vendor.'],
     ],
   },
@@ -559,6 +560,7 @@ export const ARTICLES = [
 <li>Role-specific summaries, a coaching plan and, optionally, a CRM-ready ticket.</li>
 <li>Rules that auto-approve, flag or escalate, and a QA desk for sampling, disputes and calibration.</li>
 </ul>
+<p>If you score only a share of calls today, our guide compares <a href="/resources/call-center-qa-sampling-vs-100-percent-coverage/">QA sampling with 100% coverage</a>.</p>
 
 <h2>Genesys Cloud&rsquo;s own quality tools vs PolyglotCX</h2>
 <p>Genesys Cloud CX has its own quality management, including AI Scoring, and it covers a lot of the same ground. We read the Genesys help pages on <b>26 December 2026</b>: <a href="https://help.genesys.cloud/articles/automated-scoring-options-in-evaluation-forms/" rel="nofollow noopener" target="_blank">automated scoring options</a>, <a href="https://help.genesys.cloud/faqs/category/ai-scoring/" rel="nofollow noopener" target="_blank">AI Scoring FAQs</a>, <a href="https://help.genesys.cloud/articles/ai-scoring-best-practices/" rel="nofollow noopener" target="_blank">best practices</a>, <a href="https://help.genesys.cloud/articles/genesys-cloud-supported-languages/" rel="nofollow noopener" target="_blank">supported languages</a>, <a href="https://help.genesys.cloud/articles/manage-disputed-evaluations/" rel="nofollow noopener" target="_blank">disputes</a>, <a href="https://help.genesys.cloud/articles/conduct-calibration/" rel="nofollow noopener" target="_blank">calibration</a> and <a href="https://help.genesys.cloud/articles/enable-automatic-redaction-of-sensitive-information/" rel="nofollow noopener" target="_blank">redaction</a>. &ldquo;Not stated&rdquo; means we could not find it on those pages, <b>not</b> that the product lacks it. We are PolyglotCX, so read this as a vendor&rsquo;s view. If anything is wrong or out of date, <a href="/contact/">tell us</a> and we will correct it.</p>
@@ -634,7 +636,7 @@ export const ARTICLES = [
 <li>Set the recording status callback (<code>recordingStatusCallback</code>) to your PolyglotCX address, for completed recordings.</li>
 <li>Give PolyglotCX your Twilio Account SID and Auth Token. They are used to check signatures and to download recordings, and are never shown again.</li>
 <li>Import your scorecard and choose the organisation and queue setup for Twilio calls.</li>
-<li>Run a calibration week: QA analysts review a random sample alongside the AI.</li>
+<li>Run a calibration week: QA analysts review a random sample alongside the AI. See <a href="/resources/call-center-qa-sampling-vs-100-percent-coverage/">what sampling catches and what it misses</a>.</li>
 </ul>
 
 <h2>Agents and queues</h2>
@@ -711,7 +713,7 @@ export const ARTICLES = [
 <p>Automation changes what QA analysts do; it does not remove them.</p>
 <ul>
 <li><b>Review policy:</b> you choose which AI evaluations a person checks first &mdash; all of them, a random percentage, those below a score, or those where the AI is unsure.</li>
-<li><b>Random samples:</b> draw N calls per agent, filtered by queue, channel, call length or sentiment, for human review alongside the AI.</li>
+<li><b>Random samples:</b> draw N calls per agent, filtered by queue, channel, call length or sentiment, for human review alongside the AI. Here is <a href="/resources/call-center-qa-sampling-vs-100-percent-coverage/">what a sample can and cannot tell you</a>.</li>
 <li><b>Calibration:</b> reviewers score the same calls independently, compare with each other and with the AI, and both the AI score and the reviewed score are kept.</li>
 <li><b>Disputes and appeals:</b> an agent can dispute specific items with a comment and a time in the call; a reviewer must justify each decision, and an appeal goes to a different QA manager, whose decision is final.</li>
 </ul>

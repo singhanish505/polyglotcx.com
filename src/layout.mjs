@@ -52,7 +52,7 @@ const FLOWS = {
   'ai-quality-management': { ins: ['Calls', 'Chats', 'Emails', 'Voice bots', 'IVR'], out: SCORE },
   softphone: { ins: ['Amazon Connect', 'Genesys', 'Dynamics 365', 'Your SIP trunk', 'Customer details'], out: ['Coming soon', 'One softphone', 'pink'] },
   'agent-desktop': { ins: ['Voice', 'Chat', 'Email', 'Tasks', 'Customer history'], out: ['Coming soon', 'One queue', 'orange'] },
-  'realtime-agent-assist': { ins: ['Live transcript', 'Customer intent', 'Your knowledge', 'Compliance rules', 'Customer details'], out: ['Next best action, sample', 'Offer one-time shift', 'green'] },
+  'realtime-agent-assist': { ins: ['Customer&rsquo;s words', 'Agent&rsquo;s words', 'Your procedures', 'Must-say items', 'English and Hindi'], out: ['Right step, sample', 'Block the card first', 'green'] },
   'case-management': { ins: ['Call', 'Transcript', 'Action items', 'Priority', 'Evidence'], out: ['Case, sample', 'Billing, priority 2', 'orange'] },
   crm: { ins: ['Calls', 'Chats', 'Emails', 'Tickets', 'Sentiment'], out: ['On the roadmap', 'One customer record', 'blue'] },
   solutions: { ins: ['Contact centers', 'BPOs', 'Enterprises', 'Public sector', 'Any language'], out: ['For every team', 'One clear standard', 'blue'] },

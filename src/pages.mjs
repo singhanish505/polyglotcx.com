@@ -50,8 +50,8 @@ const PIPELINE = `
 
 // Homepage rows: [slug, colour, line]. The hub shows each product in the same colour.
 const PRODUCT_ROWS = [
-  ['ai-quality-management', 'blue', 'Every call, chat and email scored with evidence'], ['softphone', 'pink', 'Agent calling in the browser, on your telephony'],
-  ['agent-desktop', 'orange', 'Voice, chat, context and knowledge in one tab'], ['realtime-agent-assist', 'green', 'Guidance while the customer is on the line'],
+  ['ai-quality-management', 'blue', 'Every call, chat and email scored with evidence'], ['realtime-agent-assist', 'green', 'The right step while the customer is on the line'], ['softphone', 'pink', 'Agent calling in the browser, on your telephony'],
+  ['agent-desktop', 'orange', 'Voice, chat, context and knowledge in one tab'],
   ['case-management', 'yellow', 'Cases drafted from the call that created them'], ['crm', 'ink', 'Customer history with contact center context'],
 ];
 
@@ -106,10 +106,10 @@ const featHero = ({ level = 3, colour, kicker, title, body, points, visual, guid
 /* ═════════════════ HOME ═════════════════ */
 
 const homeFaq = faq([
-  ['What is PolyglotCX?', 'PolyglotCX is a contact center transformation platform. It layers AI quality management, a softphone and a unified agent workspace on top of the telephony and CCaaS you already run. AI Quality Management is built and open for pilots; the Softphone and Agent Workspace are in active development.'],
+  ['What is PolyglotCX?', 'PolyglotCX is a contact center transformation platform. It layers AI quality management, a softphone and a unified agent workspace on top of the telephony and CCaaS you already run. AI Quality Management is built and available on request; the Softphone and Agent Workspace are in active development.'],
   ['Do we have to replace our telephony platform?', 'No. PolyglotCX sits beside your existing stack — Amazon Connect, Genesys Cloud, Twilio, or Avaya and Cisco via SIPREC. Recordings and events are ingested through nine paths with no rip-and-replace, typically connected in under a day.'],
   ['Do you provide our telephony, PSTN lines or a SIP trunk?', 'No. PolyglotCX is a software provider, not a telecommunications carrier — we don&rsquo;t sell PSTN lines, SIP trunks or carrier minutes. AI Quality Management ingests recordings and events from the telephony you already run (Amazon Connect, Genesys Cloud, Twilio, SIPREC and more), and the Softphone and Agent Workspace are call-control clients that connect to your existing SIP trunk or CCaaS voice connection. You keep your existing telephony relationship.'],
-  ['Which products are available now?', 'AI Quality Management is built and open for pilots, including speech analytics, evidence-backed scoring, screen-behaviour QA and agent coaching. The Contact Center Softphone and Agent Workspace are in development and open to design partners. Case Management and CRM / Customer 360 are on the platform roadmap.'],
+  ['Which products are available now?', 'AI Quality Management is built and available on request, including speech analytics, evidence-backed scoring, screen-behaviour QA and agent coaching. Realtime Agent Assist, which shows agents the right step from your approved procedures during a call, is available on request too. The Contact Center Softphone and Agent Workspace are in development and open to design partners. Case Management and CRM / Customer 360 are on the platform roadmap.'],
   ['How does PolyglotCX handle non-English and multilingual calls?', 'Language is auto-detected per call and code-switched speech such as Hinglish is transcribed natively. Queue-scoped custom vocabulary teaches the ASR your product names and acronyms, applied at transcription time and as post-ASR correction.'],
   ['What about customer data and PII?', 'Card numbers, national IDs, phone numbers, emails and birthdates are detected and redacted before any AI model sees the transcript, with a full audit log. Tenant isolation is enforced at the API layer and BYOK keys are encrypted at rest.'],
 ]);
@@ -117,7 +117,7 @@ const homeFaq = faq([
 const home = {
   path: '/',
   title: 'AI Contact Center QA & Transformation Platform | PolyglotCX',
-  description: 'AI quality management for 100% of calls, chats and emails in any language on your existing CCaaS. Softphone, agent workspace and agent assist coming soon.',
+  description: 'AI quality management for 100% of calls, chats and emails in any language on your existing CCaaS, plus live help for agents during the call. Available on request.',
   jsonLd: [orgJsonLd(), websiteJsonLd(), homeFaq.jsonLd],
   body: `
 <div class="hd">
@@ -139,6 +139,7 @@ ${languageBand()}
     <div class="ou o-pink"><h3>A plan to get better</h3><p>What the agent did well, and the one thing to work on next.</p>
       <ul><li><b>Did well</b>Checked who was calling before sharing details</li><li><b>Work on</b>Say how long the new card will take</li></ul><small>Sample data</small></div>
   </div>
+  <p class="sub after">Why not just check a few? See <a href="/resources/call-center-qa-sampling-vs-100-percent-coverage/">what a small sample of calls can miss</a>.</p>
 </section>
 <section class="wrap">
   <h2 class="h2">Quality first. The whole floor next</h2>
@@ -163,7 +164,7 @@ ${languageBand()}
 
 ${ctaBand({
   h2: 'Hear what your own calls are saying',
-  p: 'Bring a recording you have permission to share, and we&rsquo;ll score it in front of you. AI Quality Management is open for pilots.',
+  p: 'Bring a recording you have permission to share, and we&rsquo;ll score it in front of you. AI Quality Management is available on request.',
 })}
 `,
 };
@@ -172,7 +173,7 @@ ${ctaBand({
 
 const PRODUCT_HUB_COPY = {
   'ai-quality-management': 'Automated QA for 100% of calls, chats and emails, in any language &mdash; whether a person, an AI voice bot or an IVR handled them. Every conversation becomes a transcript, a weighted QA score with a verified transcript quote behind every criterion, role-specific summaries, a CRM ticket and a coaching plan &mdash; with a full QA desk for sampling, disputes and calibration, screen-behaviour scoring and a rule engine that auto-approves, flags or escalates.',
-  'realtime-agent-assist': 'Guidance while the customer is still on the line. As the live transcript grows, Agent Assist surfaces a plain-language read of the situation, ranked next-best actions, answers grounded in your knowledge sources and compliance prompts &mdash; on top of the CCaaS agent desktop you already run, or inside the PolyglotCX Softphone and Agent Workspace. In development and open to design partners.',
+  'realtime-agent-assist': 'Live help while the customer is still on the line. When a customer says something your procedures cover, the agent sees the approved step, and a list of what must be said ticks itself off. It runs in English and Hindi, on Amazon Connect or any system that can send a live transcript, beside the phone screen your agents already use. Available on request.',
   'softphone': 'A browser-based softphone for agent calling, connected to the telephony or CCaaS you already run &mdash; not a telephony or carrier service itself. Registered over WebRTC with full call control, customer context on screen-pop and an inline AI copilot. Provider-agnostic and enterprise-secured. In active development and open to design partners.',
   'agent-desktop': 'One browser workspace for the whole interaction. An embedded softphone (connected to your existing telephony) plus chat, email and tasks in a single queue; a screen-pop with full customer context; an inline AI copilot; and one-click wrap-up that drafts the summary, disposition and CRM ticket &mdash; on top of any CCaaS. In active development.',
   'case-management': 'Customer cases, workflows, SLA tracking and escalation, connected to the conversations that created them. Voice-to-ticket already drafts cases from calls today; structured case management is on the platform roadmap.',
@@ -180,7 +181,7 @@ const PRODUCT_HUB_COPY = {
 };
 const PRODUCT_HUB_POINTS = {
   'ai-quality-management': ['<b>100% coverage</b> of calls, chats and emails, not a small manual sample', '<b>40+ languages</b> auto-detected, code-switching included', '<b>Full QA desk</b> &mdash; random sampling, disputes, calibration and voice-bot QA'],
-  'realtime-agent-assist': ['<b>Live transcript</b> with per-utterance language detection', '<b>Next-best actions</b> and knowledge answers, each grounded to a source', '<b>Compliance prompts</b> before the call ends, not weeks later'],
+  'realtime-agent-assist': ['<b>Approved steps</b> from your own procedures, not written by AI', '<b>What must be said</b>, ticked off as the agent says it', '<b>Words not kept</b> &mdash; compared in memory and dropped when the call ends'],
   'softphone': ['<b>Browser-based</b> agent telephony over WebRTC &mdash; nothing to install', '<b>Screen-pop context</b> and an inline AI copilot on every call', '<b>Provider-agnostic</b> &mdash; the same abstraction layer as the rest of the platform'],
   'agent-desktop': ['<b>Voice + digital</b> in one queue, with an embedded CTI', '<b>Copilot and knowledge</b> beside every conversation', '<b>Supervisor and admin</b> without a second console'],
   'case-management': ['<b>Voice-to-ticket</b> drafts a case from the call today', '<b>Workflows &amp; SLA tracking</b> planned, linked to interactions', '<b>Escalation</b> with the transcript and evidence attached'],
@@ -208,10 +209,10 @@ const PRODUCT_VISUAL = {
   </div>`,
   'realtime-agent-assist': `<div class="fh-visual">
     <div class="mini-row key"><span class="mn">Agent Assist &middot; live call 03:12</span><span class="score-pill sp-b">listening</span></div>
-    <div class="mini-row"><span class="mn">Customer intent</span><span class="score-pill sp-b">EMI date change</span></div>
-    <div class="mini-row"><span class="mn">Next best action</span><span class="score-pill sp-g">Offer one-time shift</span></div>
-    <div class="mini-row"><span class="mn">Compliance</span><span class="score-pill sp-y">Read late-fee disclosure</span></div>
-    <div class="cap">coming soon &mdash; every suggestion cites its source</div>
+    <div class="mini-row"><span class="mn">Customer said</span><span class="score-pill sp-b">card kho gaya</span></div>
+    <div class="mini-row"><span class="mn">Right step</span><span class="score-pill sp-g">Block the card first</span></div>
+    <div class="mini-row"><span class="mn">Still to say</span><span class="score-pill sp-y">Replacement card fee</span></div>
+    <div class="cap">every step comes from your approved procedure</div>
   </div>`,
   'case-management': `<div class="fh-visual">
     <div class="mini-row"><span class="mn">Case #4821 &middot; Billing</span><span class="score-pill sp-y">P2 &middot; SLA 6h</span></div>
@@ -230,7 +231,7 @@ const PRODUCT_VISUAL = {
 const productsHub = {
   path: '/products/',
   title: 'AI Contact Center Products & Roadmap | PolyglotCX',
-  description: 'AI Quality Management is open for pilots. Softphone, Agent Workspace and Realtime Agent Assist are in development; Case Management and CRM are on the roadmap.',
+  description: 'AI Quality Management and Realtime Agent Assist are available on request. Softphone and Agent Workspace are in development; Case Management and CRM are on the roadmap.',
   breadcrumbs: bc({ name: 'Home', href: '/' }, { name: 'Products' }),
   jsonLd: [webPageJsonLd({ name: 'PolyglotCX Products', description: 'The PolyglotCX contact-center transformation product line.', url: '/products/' })],
   body: `
@@ -264,7 +265,7 @@ ${phero({
     { title: 'Shared AI services', body: 'The same grounding, copilot and retrieval services feed QA scoring, the in-call copilot and agent-desktop wrap-up.' },
   ], 4)}
 </section>
-${ctaBand({ h2: 'See the platform &mdash; and where it&rsquo;s going', p: 'A 30-minute session: your calls scored live on AI Quality Management, plus an early look at the Softphone and Agent Workspace.' })}
+${ctaBand({ h2: 'See the platform &mdash; and where it&rsquo;s going', p: 'A 30-minute session: your calls scored live on AI Quality Management, Realtime Agent Assist in action, plus an early look at the Softphone and Agent Workspace.' })}
 `,
 };
 
@@ -404,7 +405,7 @@ ${ctaBand({ h2: 'See one of your calls scored, start to finish', p: 'Watch the p
 /* ═════════════════ SOFTPHONE ═════════════════ */
 
 const softphoneFaq = faq([
-  ['Is the Contact Center Softphone available today?', 'The softphone is in active development and open to design partners. AI Quality Management, which the softphone feeds, is built and open for pilots. Join the early-access list to be included as it matures.'],
+  ['Is the Contact Center Softphone available today?', 'The softphone is in active development and open to design partners. AI Quality Management, which the softphone feeds, is built and available on request. Join the early-access list to be included as it matures.'],
   ['Do I need my own telephony or SIP trunk?', 'Yes. PolyglotCX Softphone is a call-control and calling interface, not a telephony or carrier service &mdash; it connects to a SIP trunk or CCaaS voice connection you already have (built-in SIP/WebRTC via your own provider, or Amazon Connect, Genesys Cloud, Twilio and others). PolyglotCX does not sell PSTN minutes, SIP trunks or carrier services.'],
   ['Does it work with our telephony, or only built-in SIP?', 'Both. The softphone sits on the same provider-agnostic abstraction as the rest of the platform — built-in SIP/WebRTC plus Amazon Connect, Genesys Cloud CX and Dynamics 365, with NICE CXone, Five9 and Talkdesk planned — and only shows the controls each provider supports.'],
   ['Is it browser-based or a desktop install?', 'Browser-based over WebRTC — nothing to install. A native iOS and Android companion app is also in development for agents and field staff.'],
@@ -555,82 +556,104 @@ ${ctaBand({ h2: 'Want it on the early list?', p: 'Agent Workspace is in build. T
 `,
 };
 
-/* ═════════════════ REALTIME AGENT ASSIST (in development) ═════════════════ */
+/* ═════════════════ REALTIME AGENT ASSIST (available on request) ═════════════════ */
+// Describes what the product does today: approved SOP steps and must-say items matched by phrase, no AI.
+// Check polyglot/README.md, "Agent assist", before claiming more platforms, languages or AI suggestions.
 
 const assistFaq = faq([
-  ['Is Realtime Agent Assist available today?', 'Not yet &mdash; it is in development and open to design partners. The foundations it runs on are already built into AI Quality Management: multilingual transcription, PII redaction before any AI call, evidence grounding and the AI guardrails. Join the early-access list to be included as it matures.'],
-  ['Do we need the PolyglotCX Softphone or Agent Workspace to use it?', 'No. Agent Assist is designed to run as a panel beside the CCaaS agent desktop you already use, fed by a live audio stream from your contact-center platform. Inside the PolyglotCX Softphone and Agent Workspace it powers the built-in copilot.'],
-  ['Which languages will it support?', 'The same multilingual speech stack as AI Quality Management: per-utterance language detection, code-switched speech such as Hinglish, and queue-scoped custom vocabulary for product names and acronyms.'],
-  ['How do you stop the AI from making things up mid-call?', 'Every suggestion is grounded: knowledge answers cite the document they came from, and next-best actions point to the policy or transcript line behind them. Customer speech is treated as data, never as instructions to the AI, and suggestions are labelled as AI-generated.'],
-  ['How is it different from AI Quality Management?', 'AI Quality Management evaluates every conversation after it ends &mdash; scoring, coaching and compliance review. Agent Assist acts during the conversation, so the agent can fix a missed disclosure or find the right answer before the customer hangs up. Your QA scorecard can drive both.'],
+  ['Is Realtime Agent Assist available today?', 'Yes, it is built and available on request. We start with one test queue and a few of your own procedures, check the timing and the matching on real calls with you, and then add more queues.'],
+  ['Which phone systems does it work with?', 'Amazon Connect with Contact Lens real-time analytics, and any other phone system or transcription product that can send us its live transcript. Genesys Cloud agents can search the approved procedures today; live steps for Genesys Cloud are planned.'],
+  ['Which languages does live help work in?', 'English and Hindi, including Hindi written in English letters. On calls in other languages, agents still see the list and tick it themselves.'],
+  ['Does it use AI to tell agents what to say?', 'No. Agents only see steps your own managers wrote and approved. PolyglotCX listens for the phrases your QA managers add, also when they are said a little differently, and brings up the matching step.'],
+  ['What happens to the words spoken on the call?', 'They are compared with your phrases in the server&rsquo;s memory. Only the last 12 words of each speaker are held, until the call ends. They are not stored by Agent Assist and not sent to an AI model.'],
+  ['Do we need the PolyglotCX Softphone or Agent Workspace to use it?', 'No. It opens in its own narrow window beside the phone screen your agents already use, or inside Amazon Connect.'],
+  ['How is it different from AI Quality Management?', 'AI Quality Management scores a conversation after it ends. Agent Assist helps during the call, so a missed statement can still be said. Its ticks are only for the agent and never change a quality score.'],
 ]);
 
 const agentAssist = {
   path: '/products/realtime-agent-assist/',
-  title: 'Realtime Agent Assist: Live AI Agent Guidance | PolyglotCX',
-  description: 'Live transcription, next-best actions, grounded knowledge answers and compliance prompts for agents during the call, on your existing CCaaS. In development.',
+  title: 'Realtime Agent Assist: Live Call Guidance | PolyglotCX',
+  description: 'Show agents the right step from your approved procedures, and what must be said, while the customer is on the line. In English and Hindi. Available on request.',
   breadcrumbs: bc({ name: 'Home', href: '/' }, { name: 'Products', href: '/products/' }, { name: 'Realtime Agent Assist' }),
   ogType: 'product',
   jsonLd: [
-    softwareAppJsonLd({ name: 'PolyglotCX Realtime Agent Assist', description: 'Real-time AI guidance for contact center agents: live transcript, next-best actions, grounded knowledge answers and compliance prompts during the conversation. In development.', url: '/products/realtime-agent-assist/', os: 'Web' }),
+    softwareAppJsonLd({ name: 'PolyglotCX Realtime Agent Assist', description: 'Live help for contact center agents: the right step from approved procedures and a checklist of what must be said, during the call, in English and Hindi. Works with Amazon Connect or a live transcript feed. Available on request.', url: '/products/realtime-agent-assist/', os: 'Web' }),
     assistFaq.jsonLd,
   ],
   body: `
 ${phero({
-  eyebrow: `${statusPill('dev')} &middot; Realtime Agent Assist`,
+  eyebrow: `${statusPill('live')} &middot; Realtime Agent Assist`,
   h1: 'Help agents get it right <span class="hl">while the customer is still on the line</span>',
-  lead: 'Live transcription, next-best actions, knowledge answers and compliance prompts that update as the conversation unfolds &mdash; on top of the telephony and CCaaS you already run. Built on the same multilingual speech, grounding and guardrails as AI Quality Management.',
-  extra: `<p class="fine">Open to design partners</p><div class="acts"><a class="btn-xl primary" href="/contact/">Join the early-access list</a><a class="btn-xl outline" href="/products/ai-quality-management/">See what&rsquo;s ready for pilots</a></div>`,
+  lead: 'A customer says &ldquo;I&rsquo;ve lost my card&rdquo;. The agent sees the right step from your own approved procedure, and a list of what must be said that ticks itself off. It sits beside the phone screen they already use.',
+  extra: `<p class="fine">For Amazon Connect, or any system that can send a live transcript. English and Hindi.</p><div class="acts"><a class="btn-xl primary" href="/contact/">Book a demo</a><a class="btn-xl outline" href="/products/ai-quality-management/">See AI Quality Management</a></div>`,
 })}
 <section class="wrap">
-  <h2 class="h2">QA tells you what went wrong. Assist stops it happening.</h2>
+  <h2 class="h2">QA tells you what went wrong. Assist helps stop it happening.</h2>
   <div class="cmp">
     <div class="cmp-col bad">
       <div class="cmp-h">After the call</div>
       <div class="cmp-li"><span class="x">&times;</span><span>A missed disclosure is found in QA &mdash; <b>after</b> the customer has hung up</span></div>
-      <div class="cmp-li"><span class="x">&times;</span><span>Agents search the knowledge base while the customer <b>waits on hold</b></span></div>
+      <div class="cmp-li"><span class="x">&times;</span><span>Agents search for the procedure while the customer <b>waits on hold</b></span></div>
       <div class="cmp-li"><span class="x">&times;</span><span>New hires learn the policy from a coaching session <b>a week later</b></span></div>
     </div>
     <div class="cmp-col good">
       <div class="cmp-h">With Agent Assist</div>
-      <div class="cmp-li"><span class="y">&check;</span><span>A compliance prompt appears <b>before the call ends</b></span></div>
-      <div class="cmp-li"><span class="y">&check;</span><span>The right answer surfaces as the customer asks &mdash; <b>with its source</b></span></div>
-      <div class="cmp-li"><span class="y">&check;</span><span>Your QA scorecard becomes <b>live guidance</b>, not just a grade</span></div>
+      <div class="cmp-li"><span class="y">&check;</span><span>What is still to be said shows <b>before the call ends</b></span></div>
+      <div class="cmp-li"><span class="y">&check;</span><span>The right step comes up as the customer asks &mdash; <b>from your approved procedure</b></span></div>
+      <div class="cmp-li"><span class="y">&check;</span><span>New hires see <b>the approved steps</b> from their first call</span></div>
     </div>
   </div>
 </section>
 <section class="wrap">
-  <h2 class="h2">Guidance that keeps up with the conversation</h2>
-  ${featHero({ kicker: 'Live transcript', title: 'Every word, in every language, as it is spoken', body: 'Audio streams in from your contact-center platform and is transcribed live, with the language detected per utterance &mdash; including code-switched speech &mdash; and sensitive data redacted before any AI sees it.', points: ['<b>Per-utterance language detection</b> and code-switching', '<b>PII redacted</b> before any AI call', '<b>Custom vocabulary</b> for your products and acronyms'], visual: `<div class="fh-visual">
-    <div class="transcript-line cust"><span class="tl-who">Customer</span><span class="tl-txt">Meri EMI ki date <span class="hl">change</span> ho sakti hai? Salary is coming late this month.</span></div>
-    <div class="transcript-line agent"><span class="tl-who">Agent</span><span class="tl-txt">Let me check that for you. Can I confirm the card ending <span class="pii">[CARD ****]</span>?</span></div>
-    <div class="cap">live &middot; lang: hi+en &middot; 1 PII event redacted</div>
+  <h2 class="h2">Your approved words, at the right moment</h2>
+  ${featHero({ kicker: 'The right step', title: 'The customer says it. The step appears', body: 'PolyglotCX listens for the phrases your QA managers add to each procedure, also when they are said a little differently. When one comes up, the agent sees the matching step and why it was shown.', points: ['<b>Steps you approved</b>, word for word, not written by AI', '<b>Helpful or Not now</b> &mdash; one click, and you see which procedures help', '<b>Search</b> every approved procedure at any time'], visual: `<div class="fh-visual">
+    <div class="transcript-line cust"><span class="tl-who">Customer</span><span class="tl-txt">Mera <span class="hl">card kho gaya</span> hai, please help.</span></div>
+    <div class="say"><b>Block the card first</b> &mdash; confirm who is calling, then block the card before anything else. <span style="color:var(--mut)">From: Lost or stolen card, step 1</span></div>
+    <div class="mini-row"><span class="mn">Did this help?</span><span class="score-pill sp-g">Helpful</span></div>
   </div>` })}
-  ${featHero({ kicker: 'Next-best actions &amp; knowledge', title: 'The right answer, with its source', body: 'As the conversation grows, Agent Assist re-reads it: a plain-language read of the situation, ranked next-best actions with rationale, a suggested reply and answers drawn from your knowledge sources &mdash; each one citing where it came from.', points: ['<b>Ranked next-best actions</b> with a one-line reason', '<b>Knowledge answers</b> that cite the source document', '<b>Suggested replies</b> the agent can use or ignore'], visual: `<div class="fh-visual">
-    <div class="mini-row key"><span class="mn">Assist &middot; updates as they talk</span><span class="score-pill sp-b">live</span></div>
-    <div class="say"><b>Customer wants to move the EMI date</b> &mdash; one shift per year is allowed with no fee. <span style="color:var(--mut)">Source: Card servicing policy &sect;4.2</span></div>
-    <div class="mini-row"><span class="mn">Next best action</span><span class="score-pill sp-g">Offer one-time shift</span></div>
+  ${featHero({ kicker: 'What must be said', title: 'A list that ticks itself off', body: 'Identity checks, disclosures, consent: you decide what must be said on every call, or only when a certain procedure comes up. Items tick when the agent says them. Near the end of the call, the screen shows what is still missing.', points: ['<b>Take items from your scorecard</b>, or write your own', '<b>The agent stays in charge</b> &mdash; tick one by hand, or undo it', '<b>Never a score</b> &mdash; ticks are only there to help the agent'], visual: `<div class="fh-visual">
+    <div class="mini-row"><span class="mn">Recording notice</span><span class="score-pill sp-g">said at 0:05</span></div>
+    <div class="mini-row"><span class="mn">Identity check</span><span class="score-pill sp-g">said at 0:41</span></div>
+    <div class="mini-row key"><span class="mn">Replacement card fee</span><span class="score-pill sp-y">still to say</span></div>
   </div>` })}
-  ${featHero({ kicker: 'Live compliance prompts', title: 'Fix it before the call ends', body: 'Your scorecard&rsquo;s mandatory items &mdash; identity verification, disclosures, consent &mdash; are tracked during the call. If one is still missing as the conversation wraps up, the agent is prompted while there is still time to say it.', points: ['<b>Scorecard-driven checklist</b> that ticks itself off', '<b>Disclosure and consent prompts</b> at the right moment', '<b>Feeds QA</b> &mdash; the same criteria score the call afterwards'], visual: `<div class="fh-visual">
-    <div class="mini-row"><span class="mn">Identity verified</span><span class="score-pill sp-g">done 00:41</span></div>
-    <div class="mini-row"><span class="mn">Recording disclosure</span><span class="score-pill sp-g">done 00:05</span></div>
-    <div class="mini-row key"><span class="mn">Late-fee disclosure</span><span class="score-pill sp-y">say before closing</span></div>
+  ${featHero({ kicker: 'SOP library', title: 'Nothing reaches an agent without approval', body: 'Upload a procedure as Word, PDF or text and it is split into steps at its headings, with no words changed. A second person approves every version, and agents keep the old one until the new one is approved.', points: ['<b>Two people</b> &mdash; nobody can approve their own procedure', '<b>See what changed</b> between versions', '<b>Review reminders</b> 14 days before a procedure is due'], visual: `<div class="fh-visual">
+    <div class="mini-row"><span class="mn">Lost or stolen card</span><span class="score-pill sp-g">approved</span></div>
+    <div class="mini-row"><span class="mn">Change of address</span><span class="score-pill sp-y">waiting for approval</span></div>
+    <div class="mini-row"><span class="mn">Fee reversal</span><span class="score-pill sp-b">review due soon</span></div>
   </div>` })}
 </section>
 <section class="wrap">
-  <h2 class="h2">Development &amp; roadmap</h2>
+  <h2 class="h2">Where the live words come from</h2>
   ${cardGrid([
-    { title: 'In development now', body: 'Live transcript, next-best actions with grounded knowledge answers, and scorecard-driven compliance prompts. Open to design partners.', tags: ['Coming Soon'] },
-    { title: 'Roadmap &middot; supervisor live view', body: 'See live calls across a queue, with alerts when a call is going badly or a compliance step is missed, so supervisors can step in at the right moment.', tags: ['Roadmap'] },
-    { title: 'Roadmap &middot; automatic wrap-up', body: 'Summary, disposition and CRM case drafted the moment the call ends, using the voice-to-ticket engine already live in AI Quality Management.', tags: ['Roadmap'] },
+    { title: 'Amazon Connect', body: 'Reads the live transcript from Contact Lens real-time analytics in your own AWS account. The panel opens in its own window or inside Amazon Connect.', link: ['Amazon Connect integration', '/integrations/amazon-connect/'] },
+    { title: 'Another phone system', body: 'If your phone system or transcription product can send its live transcript, it can feed Agent Assist. We give your engineers an address, a key and a short guide.' },
+    { title: 'Genesys Cloud', body: 'Agents can search the approved procedures today. Live steps during the call are planned.', link: ['Genesys Cloud integration', '/integrations/genesys-cloud/'] },
   ], 3)}
-  <div class="roadmap-note"><b>Status: in development.</b> Realtime Agent Assist is not generally available yet. The pieces it is built on &mdash; multilingual transcription, PII redaction, evidence grounding and AI guardrails &mdash; are already built into <a href="/products/ai-quality-management/">AI Quality Management</a>. Roadmap items are plans, not commitments.</div>
+</section>
+<section class="wrap">
+  <h2 class="h2">Built so agents and callers can trust it</h2>
+  ${vlist([
+    '<b>The call&rsquo;s words are not kept</b> &mdash; only the last 12 words of each speaker are held in memory, until the call ends',
+    '<b>No AI model involved</b> &mdash; the words are compared with your own phrases on the PolyglotCX server',
+    '<b>Help, not surveillance</b> &mdash; managers see how often each procedure was shown, not which agent saw it',
+    '<b>Honest when it can&rsquo;t hear</b> &mdash; if live words stop arriving, the agent is told and can tick the list by hand',
+    '<b>Off until you turn it on</b> &mdash; switched on per organisation, and each procedure is given to the queues you choose',
+  ])}
+</section>
+<section class="wrap">
+  <h2 class="h2">What is ready, and what comes next</h2>
+  ${cardGrid([
+    { title: 'Live steps and must-say list', body: 'Approved steps, the list that ticks itself off, and the SOP library, in English and Hindi, on Amazon Connect or a live transcript feed.', tags: ['Available on request'] },
+    { title: 'Live call alerts for supervisors', body: 'A warning when a customer stays unhappy during a call, so a supervisor can step in. Uses the sentiment that Amazon Connect, Genesys Cloud or your own feed already works out, in English and Hindi.', tags: ['Available on request'] },
+    { title: 'Planned', body: 'Live steps for Genesys Cloud, more languages, and matching by meaning instead of phrases.', tags: ['Roadmap'] },
+  ], 3)}
+  <div class="roadmap-note"><b>Status: available on request.</b> We start on one test queue, so we can check the timing and the matching on your own calls first. Roadmap items are plans, not commitments.</div>
 </section>
 <section class="wrap">
   <h2 class="h2">Realtime Agent Assist, in short</h2>
   ${assistFaq.html}
 </section>
-${ctaBand({ h2: 'Shape real-time assist with us', p: 'We&rsquo;re looking for design partners. Tell us your CCaaS platform, languages and the compliance steps your agents miss most.', cta: ['Join the early-access list', '/contact/'] })}
+${ctaBand({ h2: 'Try it on one queue', p: 'Bring one procedure your agents often get wrong. We&rsquo;ll show you how it looks during a call.', cta: ['Book a demo', '/contact/'] })}
 `,
 };
 
@@ -731,7 +754,7 @@ ${ctaBand({ h2: 'What would your Customer 360 need?', p: 'Tell us which fields a
 /* ═════════════════ SOLUTIONS ═════════════════ */
 
 const ccFaq = faq([
-  ['What does PolyglotCX do for a contact center today?', 'AI Quality Management scores 100% of calls, chats and emails against your scorecards with evidence, runs the QA workflow of sampling, disputes and calibration, turns evaluations into coaching, and flags compliance risks. The Softphone, Agent Workspace and Realtime Agent Assist are in development.'],
+  ['What does PolyglotCX do for a contact center today?', 'AI Quality Management scores 100% of calls, chats and emails against your scorecards with evidence, runs the QA workflow of sampling, disputes and calibration, turns evaluations into coaching, and flags compliance risks. Realtime Agent Assist shows agents approved steps during the call, in English and Hindi. Both are available on request. The Softphone and Agent Workspace are in development.'],
   ['Do we need to change our telephony?', 'No. PolyglotCX connects to Amazon Connect, Genesys Cloud, Twilio, NICE CXone, Five9, Dynamics 365 Contact Center and SIPREC recording sources, and to helpdesks for chat and email.'],
   ['What do agents see?', 'Their own evaluations with the evidence behind each score, a 12-week trend and most-missed items. They can acknowledge a score, dispute specific items and appeal once. Evaluations held for review are not shown until a person has checked them.'],
   ['Can we keep our existing QA scorecards?', 'Yes. Import them from PDF, Word or text, keep one per queue and channel, and keep their version history.'],
@@ -1004,7 +1027,7 @@ ${phero({ h1: 'Contact center solutions, <span class="hl">by team and sector</sp
 </section>
 <section class="wrap">
   <h2 class="h2">Start with one queue, not the whole floor</h2>
-  <p class="sub">Connect one queue&rsquo;s recordings and import its scorecard. Let PolyglotCX score every call for a week while your QA team reviews a random sample alongside it. When the two agree, switch on your rules, start coaching and add the next queue. Our guide to <a href="/resources/how-automated-call-scoring-works/">how automated call scoring works</a> explains what happens at each step.</p>
+  <p class="sub">Connect one queue&rsquo;s recordings and import its scorecard. Let PolyglotCX score every call for a week while your QA team reviews a random sample alongside it. When the two agree, switch on your rules, start coaching and add the next queue. Our guide to <a href="/resources/how-automated-call-scoring-works/">how automated call scoring works</a> explains what happens at each step, and <a href="/resources/call-center-qa-sampling-vs-100-percent-coverage/">sampling vs 100% coverage</a> shows what a sample alone would miss.</p>
 </section>
 <section class="wrap"><h2 class="h2">Questions about choosing a solution</h2>${solFaq.html}</section>
 <section class="wrap">
@@ -1038,6 +1061,7 @@ const INTEGRATION_PAGES = {
       ['S3 recording pickup', 'PolyglotCX reads the call recording from your Connect S3 bucket automatically, validated by magic bytes.'],
       ['API-key authentication', 'A per-tenant API key secures the ingestion endpoint; content-hash dedup makes retries safe.'],
     ],
+    assist: 'During the call: <a href="/products/realtime-agent-assist/">Realtime Agent Assist</a> shows agents the right step from your approved procedures, using Contact Lens real-time analytics. Available on request.',
     roadmap: 'An embedded softphone / agent-workspace experience for Amazon Connect (via the CCP and amazon-connect-streams) is part of the Softphone and Agent Workspace development track.',
   },
   'genesys-cloud': {
@@ -1083,6 +1107,7 @@ ${phero({ h1: d.h1, lead: d.lead, extra: `<div class="acts"><a class="btn-xl pri
   <h2 class="h2">How the ${it.name} integration works</h2>
   ${cardGrid(d.supported.map(([t, b], i) => ({ title: t, body: b })), 3)}
   ${INTEGRATION_GUIDE[slug] ? `<p class="sub after">Step by step: <a href="/resources/${INTEGRATION_GUIDE[slug]}/">read the ${it.name} QA setup guide</a></p>` : ''}
+  ${d.assist ? `<p class="sub after">${d.assist}</p>` : ''}
   <div class="roadmap-note"><b>On the roadmap:</b> ${d.roadmap} Follow the <a href="/products/softphone/">softphone</a> and <a href="/products/agent-desktop/">agent workspace</a> for progress.</div>
 </section>
 <section class="wrap">
@@ -1389,7 +1414,7 @@ ${ctaBand({ h2: 'Rather see it than read it?', p: 'Book a working session and we
 /* ═════════════════ PRICING ═════════════════ */
 
 const pricingFaq = faq([
-  ['What does the pricing cover?', 'These plans are for AI Quality Management, which is open for pilots. The Contact Center Softphone and Agent Workspace are in development — pricing for those will be set with design partners; contact us.'],
+  ['What does the pricing cover?', 'These plans are for AI Quality Management, which is available on request. Realtime Agent Assist is also available on request and is not part of these plans; contact us about it. The Contact Center Softphone and Agent Workspace are in development — pricing for those will be set with design partners; contact us.'],
   ['How does token-based quota work?', 'Each plan includes a monthly AI token allowance, roughly proportional to call volume. Usage is tracked per customer per month with a transparent table — you always see consumption and estimated cost before you hit a limit.'],
   ['What is BYOK and why would I use it?', 'Bring Your Own Key: store your own AI provider key, encrypted at rest, and AI costs are billed directly to your account at provider rates. Available on Professional and Enterprise. Ideal for enterprises with existing AI agreements or data-governance requirements.'],
   ['Can we run multiple business units or clients on one deployment?', 'Yes — PolyglotCX is multi-tenant by design. Each organisation gets isolated data, its own quota and license, optional model overrides and its own scorecards. BPOs serve many clients from a single deployment.'],
@@ -1462,7 +1487,7 @@ ${phero({ h1: 'Built by architects who<br> <span class="hl">designed and ran con
       <li><strong>Bolted-on multi-tenancy.</strong> PolyglotCX is multi-tenant at the core: API-enforced isolation, per-customer quotas and billing, encrypted BYOK keys, per-tenant model configuration.</li>
     </ul>
     <h2>Where we are</h2>
-    <p><strong>AI Quality Management</strong> is built and open for pilots. The <a href="/products/softphone/">Contact Center Softphone</a> and <a href="/products/agent-desktop/">Agent Workspace</a> are in active development and open to design partners. <a href="/products/case-management/">Case Management</a> and <a href="/products/crm/">CRM / Customer 360</a> are on the roadmap. We label every product by stage on purpose &mdash; a platform you can trust is one that tells you what is real.</p>
+    <p><strong>AI Quality Management</strong> and <a href="/products/realtime-agent-assist/">Realtime Agent Assist</a> are built and available on request. The <a href="/products/softphone/">Contact Center Softphone</a> and <a href="/products/agent-desktop/">Agent Workspace</a> are in active development and open to design partners. <a href="/products/case-management/">Case Management</a> and <a href="/products/crm/">CRM / Customer 360</a> are on the roadmap. We label every product by stage on purpose &mdash; a platform you can trust is one that tells you what is real.</p>
     <h2>How we work</h2>
     <p>Our founding architects have delivered CCaaS and AI programmes for banks, insurers, telcos and public sector across Asia. We know what a QA week actually looks like, and what supervisors will and won&rsquo;t adopt. Where teams want it, our <a href="/services/professional-services/">Professional Services</a> deliver the transformation and our <a href="/services/managed-services/">Managed Services</a> run it for you: calibration, scorecard tuning, weekly insight reports and same-day compliance escalation.</p>
     <h2>Get in touch</h2>

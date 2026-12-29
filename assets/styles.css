@@ -220,7 +220,7 @@ main>.crumbs{padding:20px var(--px) 0}
 
 /* ── home: products as rows; the row fills with the product's colour ── */
 .rows{margin:40px -20px 0}
-.rw{display:grid;grid-template-columns:40px 1.2fr 2fr 150px;gap:20px;align-items:center;padding:17px 20px;border-radius:18px;transition:background-color .25s,color .25s}
+.rw{display:grid;grid-template-columns:40px 1.2fr 2fr 160px;gap:20px;align-items:center;padding:17px 20px;border-radius:18px;transition:background-color .25s,color .25s}
 .rw i{width:40px;height:40px;border-radius:13px 13px 13px 3px;background:var(--c);transition:transform .35s cubic-bezier(.2,1.4,.4,1),background-color .25s}
 .rw h3{font-size:20px;line-height:1.2;letter-spacing:-.01em}.rw .st{text-align:right;font-size:16px;color:inherit}
 .rw:is(:hover,:focus-visible){background:var(--c);color:var(--t)}.rw:is(:hover,:focus-visible) i{background:#fff;transform:rotate(-10deg) scale(1.12)}
@@ -588,7 +588,7 @@ footer{padding:72px var(--px) 40px;background:var(--deep);color:var(--on-deep)}
   .foot-g{grid-template-columns:repeat(4,1fr)}.foot-g>:first-child{grid-column:1/-1}
   .plat-strip{grid-template-columns:1fr 1fr}
 }
-@media(max-width:1080px){.rw{grid-template-columns:40px 1.3fr 1.6fr 130px;gap:18px}.rw h3{font-size:19px}}
+@media(max-width:1080px){.rw{grid-template-columns:40px 1.3fr 1.6fr 160px;gap:18px}.rw h3{font-size:19px}}
 @media(max-width:899px){
   .talk,.feat-hero,.roi,.mg-band,.platform,.outs{grid-template-columns:minmax(0,1fr)}
   .talk>img{min-height:0;height:340px}
