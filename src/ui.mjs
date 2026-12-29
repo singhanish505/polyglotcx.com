@@ -224,7 +224,7 @@ export const DEMO_VIDEO = {
   name: 'PolyglotCX AI Quality Management in 73 seconds',
   description: 'How PolyglotCX transcribes every call in any language, scores 100% of calls with evidence, turns evaluations into coaching plans and writes findings back to your CRM.',
   duration: 'PT1M13S',
-  uploadDate: '2026-12-13',
+  uploadDate: '2026-12-13T20:07:54+08:00',
 };
 
 export function videoBlock({ h2, sub } = {}) {
