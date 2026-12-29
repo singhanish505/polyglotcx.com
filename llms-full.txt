@@ -4,26 +4,26 @@
 URL: https://polyglotcx.com/
 Title: AI Contact Center QA & Transformation Platform | PolyglotCX
 
+AI quality management for contact centers
+
 ## You check a few calls. AI checks them all
 
-AI quality management for contact centers. PolyglotCX listens to every customer call in 40+ languages, scores it against your scorecard and shows each agent what to improve. No call goes unheard.
+PolyglotCX listens to every customer call in 40+ languages, scores it against your scorecard and shows each agent what to improve. No call goes unheard.
 
 Book a demo See what you get
 
 Customers call in any language AI listens and scores Your team gets
 
-मेरा कार्ड ब्लॉक हो गया है My card is blocked నా కార్డ్ బ్లాక్ అయింది Mera card block हो गया है Kartu saya diblokir Quality score, sample 87 out of 100
-
-Sample data Pause
+Sample data
 
 ### Customers switch languages mid-sentence. We keep up
 The language is detected automatically, and the scorecard stays the same whichever one was spoken.
 
-मेरा कार्ड ब्लॉक हो गया है My card is blocked என் கார்டு பிளாக் ஆகிவிட்டது Mera card block हो गया है আমার কার্ড ব্লক হয়ে গেছে నా కార్డ్ బ్లాక్ అయింది मेरा कार्ड ब्लॉक हो गया है My card is blocked என் கார்டு பிளாக் ஆகிவிட்டது Mera card block हो गया है আমার কার্ড ব্লক হয়ে গেছে నా కార్డ్ బ్లాక్ అయింది
+मेरा कार्ड ब्लॉक हो गया है My card is blocked என் கார்டு பிளாக் ஆகிவிட்டது Mera card block हो गया है আমার কার্ড ব্লক হয়ে গেছে నా కార్డ్ బ్లాక్ అయింది
 
-ನನ್ನ ಕಾರ್ಡ್ ಬ್ಲಾಕ್ ಆಗಿದೆ എന്റെ കാർഡ് ബ്ലോക്ക് ആയി ਮੇਰਾ ਕਾਰਡ ਬਲਾਕ ਹੋ ਗਿਆ ਹੈ મારું કાર્ડ બ્લોક થઈ ગયું છે माझे कार्ड ब्लॉक झाले आहे Kartu saya diblokir ನನ್ನ ಕಾರ್ಡ್ ಬ್ಲಾಕ್ ಆಗಿದೆ എന്റെ കാർഡ് ബ്ലോക്ക് ആയി ਮੇਰਾ ਕਾਰਡ ਬਲਾਕ ਹੋ ਗਿਆ ਹੈ મારું કાર્ડ બ્લોક થઈ ગયું છે माझे कार्ड ब्लॉक झाले आहे Kartu saya diblokir
+ನನ್ನ ಕಾರ್ಡ್ ಬ್ಲಾಕ್ ಆಗಿದೆ എന്റെ കാർഡ് ബ്ലോക്ക് ആയി ਮੇਰਾ ਕਾਰਡ ਬਲਾਕ ਹੋ ਗਿਆ ਹੈ મારું કાર્ડ બ્લોક થઈ ગયું છે माझे कार्ड ब्लॉक झाले आहे Kartu saya diblokir
 
-Sample phrases Pause
+Sample phrases
 
 ### Every call comes out as three things your team can use
 
@@ -87,17 +87,17 @@ Can a score be challenged? Yes. Agents can dispute it, reviewers can correct it,
 
 ### Before you ask&hellip;
 
-What is PolyglotCX? + PolyglotCX is a contact center transformation platform. It layers AI quality management, a softphone and a unified agent workspace on top of the telephony and CCaaS you already run. AI Quality Management is built and open for pilots; the Softphone and Agent Workspace are in active development.
+What is PolyglotCX? PolyglotCX is a contact center transformation platform. It layers AI quality management, a softphone and a unified agent workspace on top of the telephony and CCaaS you already run. AI Quality Management is built and open for pilots; the Softphone and Agent Workspace are in active development.
 
-Do we have to replace our telephony platform? + No. PolyglotCX sits beside your existing stack — Amazon Connect, Genesys Cloud, Twilio, or Avaya and Cisco via SIPREC. Recordings and events are ingested through nine paths with no rip-and-replace, typically connected in under a day.
+Do we have to replace our telephony platform? No. PolyglotCX sits beside your existing stack — Amazon Connect, Genesys Cloud, Twilio, or Avaya and Cisco via SIPREC. Recordings and events are ingested through nine paths with no rip-and-replace, typically connected in under a day.
 
-Do you provide our telephony, PSTN lines or a SIP trunk? + No. PolyglotCX is a software provider, not a telecommunications carrier — we don't sell PSTN lines, SIP trunks or carrier minutes. AI Quality Management ingests recordings and events from the telephony you already run (Amazon Connect, Genesys Cloud, Twilio, SIPREC and more), and the Softphone and Agent Workspace are call-control clients that connect to your existing SIP trunk or CCaaS voice connection. You keep your existing telephony relationship.
+Do you provide our telephony, PSTN lines or a SIP trunk? No. PolyglotCX is a software provider, not a telecommunications carrier — we don't sell PSTN lines, SIP trunks or carrier minutes. AI Quality Management ingests recordings and events from the telephony you already run (Amazon Connect, Genesys Cloud, Twilio, SIPREC and more), and the Softphone and Agent Workspace are call-control clients that connect to your existing SIP trunk or CCaaS voice connection. You keep your existing telephony relationship.
 
-Which products are available now? + AI Quality Management is built and open for pilots, including speech analytics, evidence-backed scoring, screen-behaviour QA and agent coaching. The Contact Center Softphone and Agent Workspace are in development and open to design partners. Case Management and CRM / Customer 360 are on the platform roadmap.
+Which products are available now? AI Quality Management is built and open for pilots, including speech analytics, evidence-backed scoring, screen-behaviour QA and agent coaching. The Contact Center Softphone and Agent Workspace are in development and open to design partners. Case Management and CRM / Customer 360 are on the platform roadmap.
 
-How does PolyglotCX handle non-English and multilingual calls? + Language is auto-detected per call and code-switched speech such as Hinglish is transcribed natively. Queue-scoped custom vocabulary teaches the ASR your product names and acronyms, applied at transcription time and as post-ASR correction.
+How does PolyglotCX handle non-English and multilingual calls? Language is auto-detected per call and code-switched speech such as Hinglish is transcribed natively. Queue-scoped custom vocabulary teaches the ASR your product names and acronyms, applied at transcription time and as post-ASR correction.
 
-What about customer data and PII? + Card numbers, national IDs, phone numbers, emails and birthdates are detected and redacted before any AI model sees the transcript, with a full audit log. Tenant isolation is enforced at the API layer and BYOK keys are encrypted at rest.
+What about customer data and PII? Card numbers, national IDs, phone numbers, emails and birthdates are detected and redacted before any AI model sees the transcript, with a full audit log. Tenant isolation is enforced at the API layer and BYOK keys are encrypted at rest.
 
 ### Hear what your own calls are saying
 
@@ -298,22 +298,22 @@ Download the video
 
 Every call — from any source, in any language — flows through the same intelligence pipeline and lands as structured, evidence-backed output your team can act on immediately.
 
-- 1 Transcribe words, times and language
-- 2 Diarize who said what
-- 3 Redact PII before any AI model
-- 4 Summarise four readers, one pass
-- 5 Ground claims checked to quotes
-- 6 Ticket P2, billing
-- 7 QA score 87/100
-- 8 Rules auto-approve
+- Transcribe words, times and language
+- Diarize who said what
+- Redact PII before any AI model
+- Summarise four readers, one pass
+- Ground claims checked to quotes
+- Ticket P2, billing
+- QA score 87/100
+- Rules auto-approve
 
-Billing call, sample data Hindi and English detected Pause
+Billing call, sample data Hindi and English detected
 
 00:04 Customer मेरा March का payment दो बार कट गया है।
 
 00:09 Agent I can see both charges. Which number can we reach you on?
 
-00:15 Customer 98765 01234 phone removed Refund कब तक आएगा?
+00:15 Customer phone removed Refund कब तक आएगा?
 
 00:21 Agent Within five working days. I'm raising it now.
 
@@ -465,8 +465,6 @@ Most ASR engines fall apart when a customer switches language mid-sentence. Poly
 
 Guides: Hinglish speech analytics , QA for Hindi-only calls , Indian and APAC languages
 
-अ அ a অ అ ಅ അ ਅ અ ଅ म
-
 Agent Thank you for calling. How may I help you today?
 
 Customer Haan, mera broadband plan upgrade karna hai — the FibreMax 500 one.
@@ -617,21 +615,21 @@ Set how callers are told per organisation. Each call gets a consent record from 
 
 ### AI Quality Management, in short
 
-Does it evaluate chats, emails and AI voice bots too? + Yes. Chat and email conversations are evaluated like calls, on their own scorecards. Calls handled by an AI voice bot or an IVR are scored on a bot or IVR scorecard, and the voice bot analytics add-on reports containment rate, hand-off reasons and failed intents.
+Does it evaluate chats, emails and AI voice bots too? Yes. Chat and email conversations are evaluated like calls, on their own scorecards. Calls handled by an AI voice bot or an IVR are scored on a bot or IVR scorecard, and the voice bot analytics add-on reports containment rate, hand-off reasons and failed intents.
 
-How do we pick calls for human review? + Reviews → Pick calls to evaluate draws N random calls per agent over a period you choose, filtered by queue, agent, call length, channel or sentiment. A preview shows the counts first, each sample is saved with its criteria, and every sampled evaluation shows how its call was picked.
+How do we pick calls for human review? Reviews → Pick calls to evaluate draws N random calls per agent over a period you choose, filtered by queue, agent, call length, channel or sentiment. A preview shows the counts first, each sample is saved with its criteria, and every sampled evaluation shows how its call was picked.
 
-Will supervisors trust AI scores? + Every score carries evidence: a justification plus a direct transcript quote per criterion. Supervisors can calibrate any score, and both the AI score and the calibrated score are kept side by side.
+Will supervisors trust AI scores? Every score carries evidence: a justification plus a direct transcript quote per criterion. Supervisors can calibrate any score, and both the AI score and the calibrated score are kept side by side.
 
-How accurate is it on multilingual and code-switched calls? + Language is auto-detected per call and mixed-language speech is transcribed natively. Custom vocabulary — product names, acronyms, competitor terms — is scoped per queue or organisation and applied at transcription time and as post-ASR correction.
+How accurate is it on multilingual and code-switched calls? Language is auto-detected per call and mixed-language speech is transcribed natively. Custom vocabulary — product names, acronyms, competitor terms — is scoped per queue or organisation and applied at transcription time and as post-ASR correction.
 
-Can summaries and coaching be in Hindi or other languages? + Yes. Each call summary can be written in English, Hindi, another Indian language such as Tamil, Bengali or Marathi, or the language of the conversation, set per organisation or queue. Practice with an AI customer and knowledge checks from SOPs work in English, Hindi and Hinglish.
+Can summaries and coaching be in Hindi or other languages? Yes. Each call summary can be written in English, Hindi, another Indian language such as Tamil, Bengali or Marathi, or the language of the conversation, set per organisation or queue. Practice with an AI customer and knowledge checks from SOPs work in English, Hindi and Hinglish.
 
-What is Screen Behaviour QA? + Upload an agent screen recording and vision AI scores how the call was actually worked: CRM vs idle vs distraction time, hold overuse, after-call work duration and eight behaviour flags, with a frame-by-frame coaching timeline.
+What is Screen Behaviour QA? Upload an agent screen recording and vision AI scores how the call was actually worked: CRM vs idle vs distraction time, hold overuse, after-call work duration and eight behaviour flags, with a frame-by-frame coaching timeline.
 
-How does it connect to our telephony? + Native connectors for Genesys Cloud, Amazon Connect, NICE CXone, Five9 and Dynamics 365 Contact Center, plus Genesys AudioHook, Twilio callbacks, SIPREC, Kafka/Kinesis, S3 and directory watchers, REST and WebSocket. Every source is validated, deduplicated by content hash and processed identically.
+How does it connect to our telephony? Native connectors for Genesys Cloud, Amazon Connect, NICE CXone, Five9 and Dynamics 365 Contact Center, plus Genesys AudioHook, Twilio callbacks, SIPREC, Kafka/Kinesis, S3 and directory watchers, REST and WebSocket. Every source is validated, deduplicated by content hash and processed identically.
 
-How fast can we go live? + A typical 5-minute call processes end-to-end, including QA scoring, in about a minute. A new organisation is onboarded in under 5 minutes and most telephony integrations connect within a day.
+How fast can we go live? A typical 5-minute call processes end-to-end, including QA scoring, in about a minute. A new organisation is onboarded in under 5 minutes and most telephony integrations connect within a day.
 
 Comparing vendors? Start with the AI contact center QA buyer's guide , or see Observe.AI vs Convin vs PolyglotCX .
 
@@ -770,17 +768,17 @@ High-priority call pushes wake a locked device and bypass Do-Not-Disturb on Andr
 
 ### Contact Center Softphone, in short
 
-Is the Contact Center Softphone available today? + The softphone is in active development and open to design partners. AI Quality Management, which the softphone feeds, is built and open for pilots. Join the early-access list to be included as it matures.
+Is the Contact Center Softphone available today? The softphone is in active development and open to design partners. AI Quality Management, which the softphone feeds, is built and open for pilots. Join the early-access list to be included as it matures.
 
-Do I need my own telephony or SIP trunk? + Yes. PolyglotCX Softphone is a call-control and calling interface, not a telephony or carrier service — it connects to a SIP trunk or CCaaS voice connection you already have (built-in SIP/WebRTC via your own provider, or Amazon Connect, Genesys Cloud, Twilio and others). PolyglotCX does not sell PSTN minutes, SIP trunks or carrier services.
+Do I need my own telephony or SIP trunk? Yes. PolyglotCX Softphone is a call-control and calling interface, not a telephony or carrier service — it connects to a SIP trunk or CCaaS voice connection you already have (built-in SIP/WebRTC via your own provider, or Amazon Connect, Genesys Cloud, Twilio and others). PolyglotCX does not sell PSTN minutes, SIP trunks or carrier services.
 
-Does it work with our telephony, or only built-in SIP? + Both. The softphone sits on the same provider-agnostic abstraction as the rest of the platform — built-in SIP/WebRTC plus Amazon Connect, Genesys Cloud CX and Dynamics 365, with NICE CXone, Five9 and Talkdesk planned — and only shows the controls each provider supports.
+Does it work with our telephony, or only built-in SIP? Both. The softphone sits on the same provider-agnostic abstraction as the rest of the platform — built-in SIP/WebRTC plus Amazon Connect, Genesys Cloud CX and Dynamics 365, with NICE CXone, Five9 and Talkdesk planned — and only shows the controls each provider supports.
 
-Is it browser-based or a desktop install? + Browser-based over WebRTC — nothing to install. A native iOS and Android companion app is also in development for agents and field staff.
+Is it browser-based or a desktop install? Browser-based over WebRTC — nothing to install. A native iOS and Android companion app is also in development for agents and field staff.
 
-What does the AI copilot do on a call? + As the live transcript grows the copilot surfaces a read of the situation, ranked next-best actions, a suggested reply and compliance alerts, each grounded to a source document.
+What does the AI copilot do on a call? As the live transcript grows the copilot surfaces a read of the situation, ranked next-best actions, a suggested reply and compliance alerts, each grounded to a source document.
 
-How is it different from the Agent Workspace? + Same backend and copilot, different scope. The Softphone is a focused agent calling client; the Agent Workspace is the full omnichannel workspace with digital channels, wrap-up and supervisor tools.
+How is it different from the Agent Workspace? Same backend and copilot, different scope. The Softphone is a focused agent calling client; the Agent Workspace is the full omnichannel workspace with digital channels, wrap-up and supervisor tools.
 
 ### Be first on the softphone
 
@@ -903,15 +901,15 @@ Monitor Whisper Barge
 
 ### Agent Workspace, in short
 
-When is Agent Workspace available? + Agent Workspace is in active build and open to design partners. Join the early-access list to be included ahead of general availability.
+When is Agent Workspace available? Agent Workspace is in active build and open to design partners. Join the early-access list to be included ahead of general availability.
 
-Does it replace our CCaaS agent interface? + It runs on top of it. Agent Workspace uses the same provider-agnostic abstraction as the softphone — built-in SIP/WebRTC plus Amazon Connect, Genesys and Dynamics 365, with NICE CXone, Five9 and Talkdesk planned — and only renders the controls each provider supports.
+Does it replace our CCaaS agent interface? It runs on top of it. Agent Workspace uses the same provider-agnostic abstraction as the softphone — built-in SIP/WebRTC plus Amazon Connect, Genesys and Dynamics 365, with NICE CXone, Five9 and Talkdesk planned — and only renders the controls each provider supports.
 
-Voice only, or digital channels too? + Voice plus chat, email and tasks in one interaction queue, with an embedded WebRTC softphone for the voice path.
+Voice only, or digital channels too? Voice plus chat, email and tasks in one interaction queue, with an embedded WebRTC softphone for the voice path.
 
-How is it different from the Softphone? + Same backend, same context and copilot — different scope. The Softphone is focused agent telephony; Agent Workspace is the full browser workspace for agents, supervisors and admins.
+How is it different from the Softphone? Same backend, same context and copilot — different scope. The Softphone is focused agent telephony; Agent Workspace is the full browser workspace for agents, supervisors and admins.
 
-Does it feed AI Quality Management? + Yes. Every interaction handled in Agent Workspace flows into the same QA pipeline — transcript, scoring, coaching and tickets — automatically.
+Does it feed AI Quality Management? Yes. Every interaction handled in Agent Workspace flows into the same QA pipeline — transcript, scoring, coaching and tickets — automatically.
 
 ### Want it on the early list?
 
@@ -1024,15 +1022,15 @@ Status: in development. Realtime Agent Assist is not generally available yet. Th
 
 ### Realtime Agent Assist, in short
 
-Is Realtime Agent Assist available today? + Not yet — it is in development and open to design partners. The foundations it runs on are already built into AI Quality Management: multilingual transcription, PII redaction before any AI call, evidence grounding and the AI guardrails. Join the early-access list to be included as it matures.
+Is Realtime Agent Assist available today? Not yet — it is in development and open to design partners. The foundations it runs on are already built into AI Quality Management: multilingual transcription, PII redaction before any AI call, evidence grounding and the AI guardrails. Join the early-access list to be included as it matures.
 
-Do we need the PolyglotCX Softphone or Agent Workspace to use it? + No. Agent Assist is designed to run as a panel beside the CCaaS agent desktop you already use, fed by a live audio stream from your contact-center platform. Inside the PolyglotCX Softphone and Agent Workspace it powers the built-in copilot.
+Do we need the PolyglotCX Softphone or Agent Workspace to use it? No. Agent Assist is designed to run as a panel beside the CCaaS agent desktop you already use, fed by a live audio stream from your contact-center platform. Inside the PolyglotCX Softphone and Agent Workspace it powers the built-in copilot.
 
-Which languages will it support? + The same multilingual speech stack as AI Quality Management: per-utterance language detection, code-switched speech such as Hinglish, and queue-scoped custom vocabulary for product names and acronyms.
+Which languages will it support? The same multilingual speech stack as AI Quality Management: per-utterance language detection, code-switched speech such as Hinglish, and queue-scoped custom vocabulary for product names and acronyms.
 
-How do you stop the AI from making things up mid-call? + Every suggestion is grounded: knowledge answers cite the document they came from, and next-best actions point to the policy or transcript line behind them. Customer speech is treated as data, never as instructions to the AI, and suggestions are labelled as AI-generated.
+How do you stop the AI from making things up mid-call? Every suggestion is grounded: knowledge answers cite the document they came from, and next-best actions point to the policy or transcript line behind them. Customer speech is treated as data, never as instructions to the AI, and suggestions are labelled as AI-generated.
 
-How is it different from AI Quality Management? + AI Quality Management evaluates every conversation after it ends — scoring, coaching and compliance review. Agent Assist acts during the conversation, so the agent can fix a missed disclosure or find the right answer before the customer hangs up. Your QA scorecard can drive both.
+How is it different from AI Quality Management? AI Quality Management evaluates every conversation after it ends — scoring, coaching and compliance review. Agent Assist acts during the conversation, so the agent can fix a missed disclosure or find the right answer before the customer hangs up. Your QA scorecard can drive both.
 
 ### Shape real-time assist with us
 
@@ -1087,11 +1085,11 @@ Optionally, a private note is added to the case with the score, scorecard and re
 Status: roadmap. We are not selling a case-management product today. If customer-service case management is on your evaluation list, talk to us — design-partner input shapes what we build first, and voice-to-ticket is already built.
 
 ### Case management FAQ
-Does PolyglotCX have case management today? + Not as a product. Native case management is on the roadmap. Today, voice-to-ticket drafts a structured ticket from every call, and connectors work with the helpdesk you already run.
+Does PolyglotCX have case management today? Not as a product. Native case management is on the roadmap. Today, voice-to-ticket drafts a structured ticket from every call, and connectors work with the helpdesk you already run.
 
-Which helpdesks does PolyglotCX work with? + Salesforce Service Cloud, Dynamics 365 Customer Service, ServiceNow, Zendesk and Freshdesk today, with Zoho Desk and HubSpot connectors in testing.
+Which helpdesks does PolyglotCX work with? Salesforce Service Cloud, Dynamics 365 Customer Service, ServiceNow, Zendesk and Freshdesk today, with Zoho Desk and HubSpot connectors in testing.
 
-Can QA results be written back to a case? + Yes, optionally. A private note with the score, scorecard and reason is added once the score is final, labelled as AI-generated or reviewed by a person.
+Can QA results be written back to a case? Yes, optionally. A private note with the score, scorecard and reason is added once the score is final, labelled as AI-generated or reviewed by a person.
 
 ### Tell us how you run cases today
 
@@ -1137,11 +1135,11 @@ Voice-to-ticket already publishes structured results to your CRM and BI warehous
 Status: roadmap. PolyglotCX does not ship a CRM today. If a contact-center Customer 360 matters to your evaluation, talk to us — and use the integrations to push PolyglotCX context into your current CRM now.
 
 ### CRM FAQ
-Does PolyglotCX include a CRM? + Not today. A contact-center CRM and Customer 360 is on the roadmap. PolyglotCX works with the CRM you already run.
+Does PolyglotCX include a CRM? Not today. A contact-center CRM and Customer 360 is on the roadmap. PolyglotCX works with the CRM you already run.
 
-How does PolyglotCX get data into my CRM? + Each call produces a structured ticket and a CRM-ready summary. Results are published over Kafka, and QA notes can be written to Salesforce, Dynamics 365, ServiceNow, Zendesk and Freshdesk cases.
+How does PolyglotCX get data into my CRM? Each call produces a structured ticket and a CRM-ready summary. Results are published over Kafka, and QA notes can be written to Salesforce, Dynamics 365, ServiceNow, Zendesk and Freshdesk cases.
 
-Can we influence what the Customer 360 includes? + Yes. Design-partner input shapes the roadmap; tell us which fields and signals your agents need.
+Can we influence what the Customer 360 includes? Yes. Design-partner input shapes the roadmap; tell us which fields and signals your agents need.
 
 ### What would your Customer 360 need?
 
@@ -1158,6 +1156,54 @@ Title: Contact Center Solutions by Team & Sector | PolyglotCX
 The same platform, framed around the outcomes each kind of organisation needs — from quality coverage in an enterprise contact center to multi-client reporting in a BPO.
 
 Contact Centers Coach every agent from the calls they actually took. BPO & Outsourcers Separate scorecards and reports for every client. Enterprise Roles, single sign-on and one standard across regions. Government & Public Sector Multilingual service with a clear record of every decision.
+
+### Which one sounds like you?
+
+#### You run your own contact center
+
+Your analysts can only listen to a small sample. Score every call, chat and email instead, let people check the AI's work in about two minutes per review, and turn the results into coaching.
+
+Contact center QA
+
+#### You run calls for other companies
+
+Each client is its own organisation, with its own scorecard, usage quota and reports. Each client's users see only their own organisation, and requests across clients are blocked at the API.
+
+QA for BPOs
+
+#### Security has to approve it first
+
+Single sign-on, two-step sign-in and roles that separate duties: admins can set up the platform but cannot change a score. Personal data is redacted before any AI model sees a transcript.
+
+Enterprise controls
+
+#### You answer to the public
+
+Citizens call in many languages and decisions get questioned. 40+ languages are detected automatically, every score shows its evidence, and every transcript view is logged.
+
+Public sector contact centers
+
+### What every team gets
+
+- Every conversation scored — calls, chats and emails, against your own scorecard
+- Proof behind each score — a reason and a transcript quote, linked to the moment in the recording
+- A fair process for agents — they can dispute a score, and appeal once to a different QA manager
+- Coaching from real calls — a session can be created straight from an evaluation
+- Personal data protected — redacted before AI sees it, and silenced in the stored recording
+- A record of who did what — changes, sign-ins and transcript views, kept for at least 180 days
+
+### Start with one queue, not the whole floor
+
+Connect one queue's recordings and import its scorecard. Let PolyglotCX score every call for a week while your QA team reviews a random sample alongside it. When the two agree, switch on your rules, start coaching and add the next queue. Our guide to how automated call scoring works explains what happens at each step.
+
+### Questions about choosing a solution
+Can one organisation use more than one of these solutions? Yes. Every solution runs on the same platform, so an enterprise can keep business units apart the way a BPO keeps clients apart, and a public body can use the same single sign-on and audit log as an enterprise.
+
+Which phone systems does PolyglotCX work with? Amazon Connect, Genesys Cloud, Twilio, NICE CXone, Five9, Dynamics 365 Contact Center, SIPREC recording sources or a file drop. You keep the phone system you already run.
+
+Do we have to rewrite our scorecards? No. Import the forms you use today from PDF, Word or text. You can keep one per queue and channel, and every version is kept.
+
+Can it run in our own cloud account? Yes, as a dedicated deployment in your own AWS account and region. AI scoring uses a cloud AI service, and transcripts are redacted before they are sent, so ask us about AI processing location if that matters to you.
 
 ### Need help getting there? Services
 
@@ -1256,13 +1302,13 @@ Screen Behaviour QA shows how calls were actually worked: CRM, idle and distract
 Connect one queue's recordings, import its scorecard and let PolyglotCX score every call for a week while your QA team reviews a random sample alongside it. Once AI and reviewers agree, switch on rules, start coaching from the AI's plans, and add the next queue. Read how automated call scoring works and sampling vs 100% coverage before you start.
 
 ### What contact centers ask us
-What does PolyglotCX do for a contact center today? + AI Quality Management scores 100% of calls, chats and emails against your scorecards with evidence, runs the QA workflow of sampling, disputes and calibration, turns evaluations into coaching, and flags compliance risks. The Softphone, Agent Workspace and Realtime Agent Assist are in development.
+What does PolyglotCX do for a contact center today? AI Quality Management scores 100% of calls, chats and emails against your scorecards with evidence, runs the QA workflow of sampling, disputes and calibration, turns evaluations into coaching, and flags compliance risks. The Softphone, Agent Workspace and Realtime Agent Assist are in development.
 
-Do we need to change our telephony? + No. PolyglotCX connects to Amazon Connect, Genesys Cloud, Twilio, NICE CXone, Five9, Dynamics 365 Contact Center and SIPREC recording sources, and to helpdesks for chat and email.
+Do we need to change our telephony? No. PolyglotCX connects to Amazon Connect, Genesys Cloud, Twilio, NICE CXone, Five9, Dynamics 365 Contact Center and SIPREC recording sources, and to helpdesks for chat and email.
 
-What do agents see? + Their own evaluations with the evidence behind each score, a 12-week trend and most-missed items. They can acknowledge a score, dispute specific items and appeal once. Evaluations held for review are not shown until a person has checked them.
+What do agents see? Their own evaluations with the evidence behind each score, a 12-week trend and most-missed items. They can acknowledge a score, dispute specific items and appeal once. Evaluations held for review are not shown until a person has checked them.
 
-Can we keep our existing QA scorecards? + Yes. Import them from PDF, Word or text, keep one per queue and channel, and keep their version history.
+Can we keep our existing QA scorecards? Yes. Import them from PDF, Word or text, keep one per queue and channel, and keep their version history.
 
 ### See PolyglotCX for contact centers
 
@@ -1345,15 +1391,15 @@ Amazon Connect, Genesys Cloud CX, Twilio, NICE CXone, Five9, Dynamics 365 Contac
 Connect one campaign's recordings, import its scorecard, score 100% of its calls and calibrate against your QA team for a week. Then show the client full-coverage results before you scale to the next. Our guide to AI QA for BPOs has a 30-day plan, and Managed Services can run calibration and reporting for you.
 
 ### What BPOs ask us
-Can one PolyglotCX deployment serve many BPO clients? + Yes. In BPO mode each client is its own organisation with isolated data, its own scorecards, quotas and settings. Your platform team works across clients, each client's users see only their own organisation, and cross-client requests are blocked at the API.
+Can one PolyglotCX deployment serve many BPO clients? Yes. In BPO mode each client is its own organisation with isolated data, its own scorecards, quotas and settings. Your platform team works across clients, each client's users see only their own organisation, and cross-client requests are blocked at the API.
 
-Can each client use its own QA scorecard? + Yes. Import a client's existing form from PDF, Word or text and keep it client-specific with its version history, or share a global scorecard across clients. Each campaign queue can have its own call and chat/email scorecards.
+Can each client use its own QA scorecard? Yes. Import a client's existing form from PDF, Word or text and keep it client-specific with its version history, or share a global scorecard across clients. Each campaign queue can have its own call and chat/email scorecards.
 
-Can a client keep its AI usage on its own key? + Yes. A client can bring its own AI key (BYOK), encrypted at rest, and usage is tracked against per-client quotas.
+Can a client keep its AI usage on its own key? Yes. A client can bring its own AI key (BYOK), encrypted at rest, and usage is tracked against per-client quotas.
 
-How do clients see results? + A client admin sees their own organisation's reports, evaluations and disputes. Evaluations can be searched and exported to CSV, and Managed Services can produce weekly insight reports for you.
+How do clients see results? A client admin sees their own organisation's reports, evaluations and disputes. Evaluations can be searched and exported to CSV, and Managed Services can produce weekly insight reports for you.
 
-Which telephony do your BPO clients need? + PolyglotCX connects to Amazon Connect, Genesys Cloud CX, Twilio, NICE CXone, Five9, Dynamics 365 Contact Center and SIPREC recording sources, configured per client organisation.
+Which telephony do your BPO clients need? PolyglotCX connects to Amazon Connect, Genesys Cloud CX, Twilio, NICE CXone, Five9, Dynamics 365 Contact Center and SIPREC recording sources, configured per client organisation.
 
 ### See PolyglotCX for BPOs & outsourcers
 
@@ -1430,15 +1476,15 @@ Every change, every sign-in and every read of sensitive data — viewing a trans
 For regulated organisations, PolyglotCX can run as a dedicated deployment in your own AWS account and region, with encrypted storage, off-server backups and alarms. AI scoring uses a cloud AI service, and transcripts are redacted before they are sent; talk to us about where AI processing runs for your deployment.
 
 ### What security teams ask us
-Does PolyglotCX support single sign-on? + Yes. Each organisation can use OpenID Connect single sign-on with Microsoft Entra ID, Okta, Google Workspace or any OIDC provider, and password sign-in can be switched off for its users.
+Does PolyglotCX support single sign-on? Yes. Each organisation can use OpenID Connect single sign-on with Microsoft Entra ID, Okta, Google Workspace or any OIDC provider, and password sign-in can be switched off for its users.
 
-Is personal data removed before AI processing? + Yes. Card numbers, codes and government IDs are always redacted before any AI model sees a transcript, plus whatever your organisation's policy adds, and redacted words are silenced in the stored recording.
+Is personal data removed before AI processing? Yes. Card numbers, codes and government IDs are always redacted before any AI model sees a transcript, plus whatever your organisation's policy adds, and redacted words are silenced in the stored recording.
 
-What does the audit log record? + Every change, every sign-in and every read of sensitive data, such as viewing a transcript or playing a recording, with user, role, organisation, action and time. It is kept for at least 180 days, with an append-only copy.
+What does the audit log record? Every change, every sign-in and every read of sensitive data, such as viewing a transcript or playing a recording, with user, role, organisation, action and time. It is kept for at least 180 days, with an append-only copy.
 
-Can PolyglotCX run in our own cloud account? + Yes. PolyglotCX can be deployed into your own AWS account and region as a dedicated deployment, with encrypted storage and off-server backups. AI scoring uses a cloud AI service on redacted transcripts; ask us about AI processing location.
+Can PolyglotCX run in our own cloud account? Yes. PolyglotCX can be deployed into your own AWS account and region as a dedicated deployment, with encrypted storage and off-server backups. AI scoring uses a cloud AI service on redacted transcripts; ask us about AI processing location.
 
-Who can change an evaluation score? + Only supervisors for their own queues and QA managers for the organisation. Admins configure the platform and can read everything, but cannot change a score.
+Who can change an evaluation score? Only supervisors for their own queues and QA managers for the organisation. Admins configure the platform and can read everything, but cannot change a score.
 
 ### See PolyglotCX for enterprises
 
@@ -1490,8 +1536,6 @@ See Agent Workspace
 - Marathi: माझे कार्ड ब्लॉक झाले आहे
 - English: My card is blocked
 
-Hinglish Hindi Tamil Bengali Telugu Kannada Marathi English Pause
-
 40+ languages are detected automatically, and the scorecard stays the same whichever one was spoken.
 
 ### Quality you can show, in every language
@@ -1520,13 +1564,13 @@ Self-service lines are scored on their own scorecards, with containment, hand-of
 PolyglotCX can run as a dedicated deployment in your own cloud account and region. AI scoring uses a cloud AI service, and transcripts are redacted before they are sent; talk to us about AI processing location requirements for your programme.
 
 ### What public bodies ask us
-Can PolyglotCX handle Indian languages and mixed-language calls? + Yes. 40+ languages are detected automatically, including calls that switch languages, and Sarvam can be chosen as the speech engine for India's 22 scheduled languages.
+Can PolyglotCX handle Indian languages and mixed-language calls? Yes. 40+ languages are detected automatically, including calls that switch languages, and Sarvam can be chosen as the speech engine for India's 22 scheduled languages.
 
-How are citizens' personal details protected? + Government IDs, card numbers and other personal data are redacted before any AI model sees the transcript, including digits in Indian scripts, and redacted words are silenced in the stored recording.
+How are citizens' personal details protected? Government IDs, card numbers and other personal data are redacted before any AI model sees the transcript, including digits in Indian scripts, and redacted words are silenced in the stored recording.
 
-Can we show how a score was reached? + Yes. Every criterion has a justification and a transcript quote checked against the transcript, linked to the moment in the recording.
+Can we show how a score was reached? Yes. Every criterion has a justification and a transcript quote checked against the transcript, linked to the moment in the recording.
 
-How long is data kept? + Each organisation sets its own retention periods for recordings, transcripts, summaries and whole calls, which can be locked. The audit log is always kept for at least 180 days.
+How long is data kept? Each organisation sets its own retention periods for recordings, transcripts, summaries and whole calls, which can be locked. The audit log is always kept for at least 180 days.
 
 ### See PolyglotCX for government & public sector teams
 
@@ -1553,6 +1597,47 @@ See Professional Services
 We run your quality operations — calibration, reporting and compliance escalation.
 
 See Managed Services
+
+### Which one do you need?
+
+#### Professional Services, to get you live
+
+&check; You are changing something : a new phone platform, a new QA process, or both
+
+&check; What we do : assessment, platform choice and migration, setup, integrations and training
+
+&check; How long : in stages, so value lands early; a wider transformation is typically a few months
+
+&check; You end up with : a team that can run it without us
+
+#### Managed Services, to keep it running
+
+&check; You are short of QA people , or want yours coaching instead of scoring
+
+&check; What we do : run the platform, check the AI's scores, report and escalate risks
+
+&check; How long : ongoing, and typically in full operation inside the first month
+
+&check; You end up with : a quality desk that reports to you every week
+
+### A normal week with Managed Services
+
+- We check the AI — our QA specialists review a set of evaluations and calibrate the scores
+- We tune the rules — so that only evaluations you can trust are approved automatically
+- We watch for risk — serious compliance issues reach your named contacts the same day, with the quote attached
+- We report — a weekly summary of agent results, compliance trends, coaching priorities and root causes
+- We keep coaching moving — sessions, follow-ups and action items in the Coaching Hub
+
+### Questions about our services
+Do we need services to use PolyglotCX? No. Your own team can run the platform. Services are there if you want help planning and setting it up, or would like us to run the weekly quality work for you.
+
+Can we start with one service and move to the other? Yes. Professional Services can hand over to Managed Services once you are live, or to your own team if you prefer to run it yourselves.
+
+Can you advise us without a PolyglotCX deployment? Yes. Professional Services is usually delivered around PolyglotCX, but the advisory and operating-model work can stand on its own.
+
+Do we lose control if you run it for us? No. You keep full access to the platform and every evaluation, with weekly reviews and shared dashboards.
+
+How is the work scoped? By your call volumes, languages and compliance needs. It starts with a short call about your current systems, your quality process and your goals.
 
 ### Built by CCaaS practitioners, not just software engineers
 
@@ -1619,13 +1704,13 @@ Rollout planning, calibration workshops and success metrics to make the transfor
 
 ### Professional Services, in short
 
-What does a contact center transformation engagement cover? + Typically: a current-state assessment, a target operating model, CCaaS platform selection or migration, PolyglotCX implementation (ingestion, scorecards, rules, vocabulary), integration engineering, and training and change management for supervisors and agents.
+What does a contact center transformation engagement cover? Typically: a current-state assessment, a target operating model, CCaaS platform selection or migration, PolyglotCX implementation (ingestion, scorecards, rules, vocabulary), integration engineering, and training and change management for supervisors and agents.
 
-Do you only work with PolyglotCX customers? + Professional Services is usually delivered around a PolyglotCX deployment, but the advisory and operating-model work stands on its own. Talk to us about your situation.
+Do you only work with PolyglotCX customers? Professional Services is usually delivered around a PolyglotCX deployment, but the advisory and operating-model work stands on its own. Talk to us about your situation.
 
-How long does a typical engagement run? + A focused implementation is a few weeks to first scored calls. A broader transformation — migrating CCaaS, redesigning QA and rolling out coaching — is typically a few months, run in stages so value lands early.
+How long does a typical engagement run? A focused implementation is a few weeks to first scored calls. A broader transformation — migrating CCaaS, redesigning QA and rolling out coaching — is typically a few months, run in stages so value lands early.
 
-Who delivers the work? + Practitioners who have built and run contact-center and CCaaS programmes for banks, insurers, telcos and public sector — not a generalist body shop.
+Who delivers the work? Practitioners who have built and run contact-center and CCaaS programmes for banks, insurers, telcos and public sector — not a generalist body shop.
 
 ### Plan your transformation with us
 
@@ -1681,15 +1766,15 @@ Compliance escalation SLA Same day
 
 ### Managed Services, in short
 
-What exactly do you run? + Platform operations, weekly human calibration of AI evaluations, rule-engine tuning, executive insight reporting, and same-day triage and escalation of high-severity compliance risks — with the evidence quote attached.
+What exactly do you run? Platform operations, weekly human calibration of AI evaluations, rule-engine tuning, executive insight reporting, and same-day triage and escalation of high-severity compliance risks — with the evidence quote attached.
 
-Do we lose visibility if you manage it? + No. You keep full access to the platform and every evaluation. Managed Services is an operating layer on top, with weekly reviews and shared dashboards.
+Do we lose visibility if you manage it? No. You keep full access to the platform and every evaluation. Managed Services is an operating layer on top, with weekly reviews and shared dashboards.
 
-Can you also design and run coaching programs? + Yes. We design coaching programs in the Coaching Hub — enrollment, session cadence and action-item follow-through — informed by your evaluation data.
+Can you also design and run coaching programs? Yes. We design coaching programs in the Coaching Hub — enrollment, session cadence and action-item follow-through — informed by your evaluation data.
 
-How fast can you take over? + From telephony connection to first scored call in days. Full managed operation, including calibrated scorecards and reporting, is typically running inside the first month.
+How fast can you take over? From telephony connection to first scored call in days. Full managed operation, including calibrated scorecards and reporting, is typically running inside the first month.
 
-Is it a fixed scope? + Engagements are scoped to your volumes, languages and compliance needs, with a monthly cadence and clear SLAs for calibration and escalation.
+Is it a fixed scope? Engagements are scoped to your volumes, languages and compliance needs, with a monthly cadence and clear SLAs for calibration and escalation.
 
 ### QA coverage without the headcount
 
@@ -2107,8 +2192,6 @@ Guide · Published 2026-12-15
 
 Indian customers rarely stay in one language for a whole call. Here is why that breaks most speech analytics, and what accurate QA on mixed-language calls actually needs.
 
-अ அ a অ అ ಅ അ ਅ અ ଅ म
-
 ### What code-switching looks like on a real call
 
 Code-switching is moving between languages inside one conversation, often inside one sentence. In Indian contact centers it is the norm, not the exception: a customer says "Haan, mera broadband plan upgrade karna hai — the FibreMax 500 one" and the agent answers in English. Hinglish (Hindi–English) is the most common pattern, but the same happens with Tamil, Telugu, Kannada, Bengali, Marathi and others mixed with English.
@@ -2157,13 +2240,13 @@ Pick one queue with a high share of mixed-language calls. Run a few hundred rece
 
 ### Frequently asked questions
 
-What is Hinglish speech analytics? + Speech analytics that can transcribe and analyse calls where speakers mix Hindi and English, often in the same sentence, without losing words or meaning when the language switches.
+What is Hinglish speech analytics? Speech analytics that can transcribe and analyse calls where speakers mix Hindi and English, often in the same sentence, without losing words or meaning when the language switches.
 
-Which Indian languages does PolyglotCX support? + PolyglotCX auto-detects 40+ languages and handles code-switching. Organisations can choose Sarvam as the speech engine for India's 22 scheduled languages, or a Whisper-class or OpenAI-compatible engine.
+Which Indian languages does PolyglotCX support? PolyglotCX auto-detects 40+ languages and handles code-switching. Organisations can choose Sarvam as the speech engine for India's 22 scheduled languages, or a Whisper-class or OpenAI-compatible engine.
 
-Can AI QA score a call that switches between languages? + Yes, if the transcript is accurate. PolyglotCX scores every call against your weighted scorecard and backs each criterion with a quote from the transcript, so reviewers can verify the score on mixed-language calls.
+Can AI QA score a call that switches between languages? Yes, if the transcript is accurate. PolyglotCX scores every call against your weighted scorecard and backs each criterion with a quote from the transcript, so reviewers can verify the score on mixed-language calls.
 
-Is customer data protected on multilingual calls? + Cards, national IDs, phone numbers, emails and birthdates are redacted before any AI model sees the transcript, with an audit trail of every redaction.
+Is customer data protected on multilingual calls? Cards, national IDs, phone numbers, emails and birthdates are redacted before any AI model sees the transcript, with an audit trail of every redaction.
 
 ### See it on your own calls
 
@@ -2235,13 +2318,13 @@ PolyglotCX also offers managed QA : our specialists run the analysis, calibratio
 
 ### Frequently asked questions
 
-How much of a BPO's calls can AI QA cover? + All of them. PolyglotCX evaluates 100% of calls, chats and emails against the client's weighted scorecard, compared with the small sample that manual review typically covers.
+How much of a BPO's calls can AI QA cover? All of them. PolyglotCX evaluates 100% of calls, chats and emails against the client's weighted scorecard, compared with the small sample that manual review typically covers.
 
-Can one deployment serve multiple BPO clients? + Yes. PolyglotCX is multi-tenant: each client gets isolated data, its own scorecards, quotas and billing, with cross-client access blocked at the API layer.
+Can one deployment serve multiple BPO clients? Yes. PolyglotCX is multi-tenant: each client gets isolated data, its own scorecards, quotas and billing, with cross-client access blocked at the API layer.
 
-Do we have to replace our telephony? + No. PolyglotCX connects to the telephony and CCaaS you already run, including Amazon Connect, Genesys Cloud CX, Twilio and SIP recording sources.
+Do we have to replace our telephony? No. PolyglotCX connects to the telephony and CCaaS you already run, including Amazon Connect, Genesys Cloud CX, Twilio and SIP recording sources.
 
-Can we start with a pilot? + Yes. A managed QA pilot runs the analysis on your own call recordings so you see scores, compliance flags and coaching insights before you commit.
+Can we start with a pilot? Yes. A managed QA pilot runs the analysis on your own call recordings so you see scores, compliance flags and coaching insights before you commit.
 
 ### See it on your own calls
 
@@ -2347,15 +2430,15 @@ Amazon Connect and AWS are trademarks of Amazon.com, Inc. or its affiliates. Pol
 
 ### Frequently asked questions
 
-Does Amazon Connect have its own AI quality scoring? + Yes. AWS documents generative AI evaluations for up to 100% of interactions, with a justification and transcript references. When we read the documentation on 26 December 2026, automatically submitted evaluations were limited to 10 AI-answered questions per contact, and AI-filled evaluations were not available for instances in the Asia Pacific (Mumbai) Region.
+Does Amazon Connect have its own AI quality scoring? Yes. AWS documents generative AI evaluations for up to 100% of interactions, with a justification and transcript references. When we read the documentation on 26 December 2026, automatically submitted evaluations were limited to 10 AI-answered questions per contact, and AI-filled evaluations were not available for instances in the Asia Pacific (Mumbai) Region.
 
-Does PolyglotCX work with Amazon Connect? + Yes. Amazon Connect posts Contact Trace Record events to PolyglotCX and PolyglotCX picks up the call recording from your S3 bucket, then scores the call automatically.
+Does PolyglotCX work with Amazon Connect? Yes. Amazon Connect posts Contact Trace Record events to PolyglotCX and PolyglotCX picks up the call recording from your S3 bucket, then scores the call automatically.
 
-Do I need to change my Amazon Connect contact flows? + Only if recording is not already on. Amazon Connect records a call when its flow includes a Set recording and analytics behavior block, so add that block to the flows you want scored. Nothing else about how calls are handled needs to change. Then deliver CTR events to the ingestion endpoint and grant read access to the recording bucket.
+Do I need to change my Amazon Connect contact flows? Only if recording is not already on. Amazon Connect records a call when its flow includes a Set recording and analytics behavior block, so add that block to the flows you want scored. Nothing else about how calls are handled needs to change. Then deliver CTR events to the ingestion endpoint and grant read access to the recording bucket.
 
-Can it score Amazon Lex bot and IVR calls? + Yes. Calls no person took can be matched to the right bot and scored on a bot-specific scorecard, with containment and hand-off analysis.
+Can it score Amazon Lex bot and IVR calls? Yes. Calls no person took can be matched to the right bot and scored on a bot-specific scorecard, with containment and hand-off analysis.
 
-How long does setup take? + Expect to connect a source in under a day, then to spend a week calibrating scores with their QA team.
+How long does setup take? Expect to connect a source in under a day, then to spend a week calibrating scores with their QA team.
 
 ### See it on your own calls
 
@@ -2427,11 +2510,11 @@ PolyglotCX was built around these questions. See how AI Quality Management answe
 
 ### Frequently asked questions
 
-What is AI contact center QA? + Software that transcribes and evaluates customer conversations automatically against a quality scorecard, so every call can be scored instead of a small manual sample.
+What is AI contact center QA? Software that transcribes and evaluates customer conversations automatically against a quality scorecard, so every call can be scored instead of a small manual sample.
 
-What should I look for in AI QA software? + Evidence behind every score, transparent cost per call, support for your languages, PII redaction before any AI model, a full QA workflow, coaching, and support for your telephony and bots.
+What should I look for in AI QA software? Evidence behind every score, transparent cost per call, support for your languages, PII redaction before any AI model, a full QA workflow, coaching, and support for your telephony and bots.
 
-How do I test an AI QA vendor? + Run a pilot on your own recordings, including your hardest calls, and compare the AI scores with your QA team's scores on the same calls.
+How do I test an AI QA vendor? Run a pilot on your own recordings, including your hardest calls, and compare the AI scores with your QA team's scores on the same calls.
 
 ### See it on your own calls
 
@@ -2521,13 +2604,13 @@ The rules above are exactly what makes a scorecard work for automated QA: one ob
 
 ### Frequently asked questions
 
-What should a call center QA scorecard include? + Opening and identity verification, understanding the customer's need, accurate resolution, compliance items such as mandatory disclosures, communication quality and closing, each with a weight and a clear scoring scale.
+What should a call center QA scorecard include? Opening and identity verification, understanding the customer's need, accurate resolution, compliance items such as mandatory disclosures, communication quality and closing, each with a weight and a clear scoring scale.
 
-How many criteria should a QA scorecard have? + Ten to fifteen is enough for most queues. More criteria add review time and dilute the items that matter most.
+How many criteria should a QA scorecard have? Ten to fifteen is enough for most queues. More criteria add review time and dilute the items that matter most.
 
-How should compliance items be scored? + As critical pass or fail items. A failed critical item fails the call regardless of the total score, instead of being outweighed by other criteria.
+How should compliance items be scored? As critical pass or fail items. A failed critical item fails the call regardless of the total score, instead of being outweighed by other criteria.
 
-Can AI score calls against our own scorecard? + Yes. PolyglotCX imports your existing scorecard and scores 100% of calls, chats and emails against it, with a justification and transcript quote for every criterion.
+Can AI score calls against our own scorecard? Yes. PolyglotCX imports your existing scorecard and scores 100% of calls, chats and emails against it, with a justification and transcript quote for every criterion.
 
 ### See it on your own calls
 
@@ -2600,13 +2683,13 @@ Take one queue and one month of calls. Score them all with AI, have your QA team
 
 ### Frequently asked questions
 
-How many calls should QA review per agent? + Manual programmes commonly review between two and ten calls per agent per month. For an agent who takes 880 calls a month, that is about 0.2–1.1% of them. That is enough to coach on habits but too few to reliably catch rare compliance failures.
+How many calls should QA review per agent? Manual programmes commonly review between two and ten calls per agent per month. For an agent who takes 880 calls a month, that is about 0.2–1.1% of them. That is enough to coach on habits but too few to reliably catch rare compliance failures.
 
-How long does it take to manually QA a call? + Around 20 minutes for a typical call, including listening, re-listening to key moments and completing the scorecard. Checking an AI evaluation with evidence quotes takes about 2 minutes.
+How long does it take to manually QA a call? Around 20 minutes for a typical call, including listening, re-listening to key moments and completing the scorecard. Checking an AI evaluation with evidence quotes takes about 2 minutes.
 
-Is a random sample of calls statistically reliable? + For habits that appear on most calls, yes. For rare events it is not: if an agent fails a compliance step on 5% of calls, a 4-call sample misses it about 81% of the time.
+Is a random sample of calls statistically reliable? For habits that appear on most calls, yes. For rare events it is not: if an agent fails a compliance step on 5% of calls, a 4-call sample misses it about 81% of the time.
 
-Does 100% AI QA remove the need for human reviewers? + No. Reviewers move from scoring to checking a random sample, handling disputes, calibrating the AI and coaching agents.
+Does 100% AI QA remove the need for human reviewers? No. Reviewers move from scoring to checking a random sample, handling disputes, calibrating the AI and coaching agents.
 
 ### See it on your own calls
 
@@ -2680,13 +2763,13 @@ Take one week of calls from your busiest bot. Score them all, then read the twen
 
 ### Frequently asked questions
 
-What is voice bot QA? + Quality assurance for conversations handled by an AI voice bot or IVR in production: scoring real customer calls for intent recognition, task completion, accuracy, compliance, caller effort and hand-off quality.
+What is voice bot QA? Quality assurance for conversations handled by an AI voice bot or IVR in production: scoring real customer calls for intent recognition, task completion, accuracy, compliance, caller effort and hand-off quality.
 
-How is voice bot QA different from voice bot testing? + Testing uses scripted calls before launch to check the bot works as designed. QA scores real customer calls in production to check whether the design works for customers.
+How is voice bot QA different from voice bot testing? Testing uses scripted calls before launch to check the bot works as designed. QA scores real customer calls in production to check whether the design works for customers.
 
-Is containment rate a good measure of bot quality? + Not on its own. Callers who give up and hang up count as contained, so containment should be read alongside outcomes, hand-off reasons and caller effort.
+Is containment rate a good measure of bot quality? Not on its own. Callers who give up and hang up count as contained, so containment should be read alongside outcomes, hand-off reasons and caller effort.
 
-Can PolyglotCX score Amazon Lex or Genesys bot calls? + Yes. Calls no person took are matched to the right bot automatically and scored on a bot or IVR scorecard, with containment, hand-off reasons and failed intents reported per bot.
+Can PolyglotCX score Amazon Lex or Genesys bot calls? Yes. Calls no person took are matched to the right bot automatically and scored on a bot or IVR scorecard, with containment, hand-off reasons and failed intents reported per bot.
 
 ### See it on your own calls
 
@@ -2769,13 +2852,13 @@ Observe.AI and Convin are trademarks of their respective owners. PolyglotCX is n
 
 ### Frequently asked questions
 
-What are the alternatives to Observe.AI for automated QA? + Vendors offering automated contact center QA include Convin and PolyglotCX, among others. Compare them on evidence behind scores, human review workflow, languages, data privacy and the integrations you need, using your own recordings.
+What are the alternatives to Observe.AI for automated QA? Vendors offering automated contact center QA include Convin and PolyglotCX, among others. Compare them on evidence behind scores, human review workflow, languages, data privacy and the integrations you need, using your own recordings.
 
-How is PolyglotCX different from Observe.AI and Convin? + PolyglotCX backs every criterion with a transcript quote checked against the transcript, includes a full QA desk with sampling, disputes and calibration, scores voice bots and IVRs, and lets each organisation choose its speech engine and bring its own AI key.
+How is PolyglotCX different from Observe.AI and Convin? PolyglotCX backs every criterion with a transcript quote checked against the transcript, includes a full QA desk with sampling, disputes and calibration, scores voice bots and IVRs, and lets each organisation choose its speech engine and bring its own AI key.
 
-Does PolyglotCX offer real-time agent assist? + Not yet. Realtime Agent Assist is in development and open to design partners. AI Quality Management is open for pilots.
+Does PolyglotCX offer real-time agent assist? Not yet. Realtime Agent Assist is in development and open to design partners. AI Quality Management is open for pilots.
 
-How was this comparison made? + From each vendor's public product pages, read on 20 December 2026. Items marked not stated were not found on those pages and may still exist; confirm with the vendor.
+How was this comparison made? From each vendor's public product pages, read on 20 December 2026. Items marked not stated were not found on those pages and may still exist; confirm with the vendor.
 
 ### See it on your own calls
 
@@ -2877,15 +2960,15 @@ Genesys and Genesys Cloud are trademarks of Genesys. PolyglotCX is not affiliate
 
 ### Frequently asked questions
 
-Does Genesys Cloud have its own AI quality scoring? + Yes. Genesys Cloud AI Scoring can score every matching interaction and explains each answer. When we read the help pages on 26 December 2026, the default limits were 20 AI-scored questions per form and 50 AI-scored evaluations per agent per day, both raisable on request, and Hindi was the only Indian language listed for AI Scoring.
+Does Genesys Cloud have its own AI quality scoring? Yes. Genesys Cloud AI Scoring can score every matching interaction and explains each answer. When we read the help pages on 26 December 2026, the default limits were 20 AI-scored questions per form and 50 AI-scored evaluations per agent per day, both raisable on request, and Hindi was the only Indian language listed for AI Scoring.
 
-Does PolyglotCX work with Genesys Cloud CX? + Yes. A native connector collects finished calls and recordings through the Genesys Cloud API with agent, queue and bot details, or Genesys can stream audio to PolyglotCX with AudioHook v2.
+Does PolyglotCX work with Genesys Cloud CX? Yes. A native connector collects finished calls and recordings through the Genesys Cloud API with agent, queue and bot details, or Genesys can stream audio to PolyglotCX with AudioHook v2.
 
-What Genesys permissions does the connector need? + An OAuth client with the Client Credentials grant and a role with analytics conversation detail view, recording view, recording segment view, routing queue view and directory user view. It only reads.
+What Genesys permissions does the connector need? An OAuth client with the Client Credentials grant and a role with analytics conversation detail view, recording view, recording segment view, routing queue view and directory user view. It only reads.
 
-Can it score Genesys bot and IVR calls? + Yes. When no person joined a conversation, the connector records the bot flow or IVR that handled it and PolyglotCX scores it on a bot or IVR scorecard, with containment and hand-off analysis.
+Can it score Genesys bot and IVR calls? Yes. When no person joined a conversation, the connector records the bot flow or IVR that handled it and PolyglotCX scores it on a bot or IVR scorecard, with containment and hand-off analysis.
 
-Which Genesys regions are supported? + The connector lets you pick your Genesys Cloud region, including the Americas, EMEA and Asia Pacific regions such as Mumbai, Sydney, Tokyo, Dublin and Frankfurt.
+Which Genesys regions are supported? The connector lets you pick your Genesys Cloud region, including the Americas, EMEA and Asia Pacific regions such as Mumbai, Sydney, Tokyo, Dublin and Frankfurt.
 
 ### See it on your own calls
 
@@ -2953,13 +3036,13 @@ See the Twilio integration page , or our guides for Amazon Connect and Genesys C
 
 ### Frequently asked questions
 
-How do I send Twilio recordings to PolyglotCX? + Set the recording status callback for your recorded calls to your PolyglotCX address. Each completed recording is then collected, transcribed and scored automatically.
+How do I send Twilio recordings to PolyglotCX? Set the recording status callback for your recorded calls to your PolyglotCX address. Each completed recording is then collected, transcribed and scored automatically.
 
-Is the Twilio callback secure? + Yes. Every callback must carry a valid Twilio signature, callbacks from other Twilio accounts are refused, and recordings are downloaded only from Twilio using your Account SID and Auth Token.
+Is the Twilio callback secure? Yes. Every callback must carry a valid Twilio signature, callbacks from other Twilio accounts are refused, and recordings are downloaded only from Twilio using your Account SID and Auth Token.
 
-What happens to long recordings? + PolyglotCX answers Twilio immediately and downloads the recording in the background, retrying for about two and a half hours if needed, so long calls are not lost to Twilio's callback timeout.
+What happens to long recordings? PolyglotCX answers Twilio immediately and downloads the recording in the background, retrying for about two and a half hours if needed, so long calls are not lost to Twilio's callback timeout.
 
-Can scores be broken down by agent? + The Twilio callback does not identify the agent. To score by agent and queue, send the agent's login and queue name with each recording through the PolyglotCX ingestion API.
+Can scores be broken down by agent? The Twilio callback does not identify the agent. To score by agent and queue, send the agent's login and queue name with each recording through the PolyglotCX ingestion API.
 
 ### See it on your own calls
 
@@ -3067,15 +3150,15 @@ Everything described above is how PolyglotCX AI Quality Management scores calls,
 
 ### Frequently asked questions
 
-How does AI score a customer service call? + The call is transcribed and redacted, then a language model scores each criterion on your scorecard with a justification, a transcript quote and a confidence level. Quotes are checked against the transcript, and the scores are combined using your weights and rules.
+How does AI score a customer service call? The call is transcribed and redacted, then a language model scores each criterion on your scorecard with a justification, a transcript quote and a confidence level. Quotes are checked against the transcript, and the scores are combined using your weights and rules.
 
-How accurate is automated call scoring? + It depends on your transcripts, your scorecard wording and your calls. Measure it by having two reviewers score the same calls independently, then comparing the AI with each reviewer per criterion.
+How accurate is automated call scoring? It depends on your transcripts, your scorecard wording and your calls. Measure it by having two reviewers score the same calls independently, then comparing the AI with each reviewer per criterion.
 
-What happens when the AI is unsure? + In PolyglotCX each criterion carries a confidence level. A low-confidence answer, an unverified quote or a criterion the AI could not score sends the evaluation to a person before it counts.
+What happens when the AI is unsure? In PolyglotCX each criterion carries a confidence level. A low-confidence answer, an unverified quote or a criterion the AI could not score sends the evaluation to a person before it counts.
 
-Can agents challenge an AI score? + Yes. Agents can dispute specific items with a comment and a time in the call. A reviewer must justify each decision, and an appeal goes to a different QA manager.
+Can agents challenge an AI score? Yes. Agents can dispute specific items with a comment and a time in the call. A reviewer must justify each decision, and an appeal goes to a different QA manager.
 
-Can someone on the call manipulate the AI score? + PolyglotCX treats the conversation as data, never instructions. Lines that look like an attempt to instruct the AI are detected, and that evaluation always goes to a person.
+Can someone on the call manipulate the AI score? PolyglotCX treats the conversation as data, never instructions. Lines that look like an attempt to instruct the AI are detected, and that evaluation always goes to a person.
 
 ### See it on your own calls
 
@@ -3092,8 +3175,6 @@ Guide · Published 2026-12-21
 ## Call QA in Indian and APAC languages: a practical guide
 
 QA is only as good as the transcript underneath it. Here is how to choose a speech engine for the languages you serve, what changes with Indian scripts and code-mixed calls, and how to test before you trust the scores.
-
-अ அ a অ అ ಅ അ ਅ અ ଅ म
 
 ### Why language coverage decides QA quality
 
@@ -3179,15 +3260,15 @@ PolyglotCX AI Quality Management runs this whole pipeline, and for BPOs each cli
 
 ### Frequently asked questions
 
-Which Indian languages can PolyglotCX transcribe? + With Sarvam as the speech engine, all 22 scheduled languages plus English, including code-mixed speech. The Whisper-class engine, which keeps audio on the PolyglotCX server, covers 14 Indian languages plus English, including Hindi, Bengali, Tamil, Telugu, Marathi, Gujarati, Kannada, Malayalam and Punjabi.
+Which Indian languages can PolyglotCX transcribe? With Sarvam as the speech engine, all 22 scheduled languages plus English, including code-mixed speech. The Whisper-class engine, which keeps audio on the PolyglotCX server, covers 14 Indian languages plus English, including Hindi, Bengali, Tamil, Telugu, Marathi, Gujarati, Kannada, Malayalam and Punjabi.
 
-Does call audio leave our server? + With the Whisper-class engine, no. With Sarvam or an external OpenAI-compatible service, the recording is sent to that service for transcription, so choose it only where your contracts and data rules allow.
+Does call audio leave our server? With the Whisper-class engine, no. With Sarvam or an external OpenAI-compatible service, the recording is sent to that service for transcription, so choose it only where your contracts and data rules allow.
 
-Is personal data redacted in Indian scripts? + Yes. Digits in nine Indian scripts and digits said as words are matched, government IDs such as Aadhaar and PAN are always removed, and names and addresses given after common cues in Hindi, Marathi, Tamil, Telugu, Kannada, Malayalam and Bengali are redacted. Review a sample, because names said with no cue can be missed.
+Is personal data redacted in Indian scripts? Yes. Digits in nine Indian scripts and digits said as words are matched, government IDs such as Aadhaar and PAN are always removed, and names and addresses given after common cues in Hindi, Marathi, Tamil, Telugu, Kannada, Malayalam and Bengali are redacted. Review a sample, because names said with no cue can be missed.
 
-Does PolyglotCX support APAC languages outside India? + Whisper-class models cover many APAC languages, including Mandarin, Japanese, Korean, Thai, Vietnamese, Indonesian, Malay and Tagalog, and you can connect a specialised engine through an OpenAI-compatible endpoint. Quality varies by language, so test each one on your own calls.
+Does PolyglotCX support APAC languages outside India? Whisper-class models cover many APAC languages, including Mandarin, Japanese, Korean, Thai, Vietnamese, Indonesian, Malay and Tagalog, and you can connect a specialised engine through an OpenAI-compatible endpoint. Quality varies by language, so test each one on your own calls.
 
-Do we need a separate scorecard for each language? + No. One scorecard per queue and channel can score calls in any language. Bilingual reviewers are needed to calibrate, because evidence quotes are in the language that was spoken.
+Do we need a separate scorecard for each language? No. One scorecard per queue and channel can score calls in any language. Bilingual reviewers are needed to calibrate, because evidence quotes are in the language that was spoken.
 
 ### See it on your own calls
 
@@ -3204,8 +3285,6 @@ Guide · Published 2026-12-21
 ## QA for Hindi-only calls: what changes and how to test it
 
 Many customers in north and central India speak Hindi from the first word to the last. QA built for English, or even for Hinglish, misses things on these calls. Here is what to set up and how to check it before you trust the scores.
-
-अ அ a অ అ ಅ അ ਅ અ ଅ म
 
 ### Hindi-only calls are a different problem from Hinglish
 
@@ -3301,17 +3380,17 @@ PolyglotCX AI Quality Management runs this pipeline on 100% of calls. For other 
 
 ### Frequently asked questions
 
-Can PolyglotCX score calls that are entirely in Hindi? + Yes. Both the Whisper-class engine, which keeps audio on the PolyglotCX server, and Sarvam transcribe Hindi, and the same scorecards score Hindi, Hinglish and English calls.
+Can PolyglotCX score calls that are entirely in Hindi? Yes. Both the Whisper-class engine, which keeps audio on the PolyglotCX server, and Sarvam transcribe Hindi, and the same scorecards score Hindi, Hinglish and English calls.
 
-Why would a Hindi call be transcribed as Urdu? + Spoken Hindi and Urdu are very close, so an engine detecting the language on its own can choose Urdu and write the call in Urdu script. Set the organisation's expected language to Hindi to stop this.
+Why would a Hindi call be transcribed as Urdu? Spoken Hindi and Urdu are very close, so an engine detecting the language on its own can choose Urdu and write the call in Urdu script. Set the organisation's expected language to Hindi to stop this.
 
-Do we need a separate scorecard for Hindi calls? + No. Items describe behaviour, so one scorecard works across languages. Add the approved Hindi wording to disclosure items, and describe courtesy in terms of respectful forms such as आप, not only English phrases.
+Do we need a separate scorecard for Hindi calls? No. Items describe behaviour, so one scorecard works across languages. Add the approved Hindi wording to disclosure items, and describe courtesy in terms of respectful forms such as आप, not only English phrases.
 
-Is personal data redacted on Hindi calls? + Yes. Cards, security codes, Aadhaar and PAN are always redacted, digits read one by one in Devanagari or Roman letters are caught, and names and addresses given after cues such as “मेरा नाम” and “मेरा पता” are removed. Numbers read in pairs, such as “चौंतीस छप्पन”, are not caught by the digit rule, so test how your customers read numbers out.
+Is personal data redacted on Hindi calls? Yes. Cards, security codes, Aadhaar and PAN are always redacted, digits read one by one in Devanagari or Roman letters are caught, and names and addresses given after cues such as “मेरा नाम” and “मेरा पता” are removed. Numbers read in pairs, such as “चौंतीस छप्पन”, are not caught by the digit rule, so test how your customers read numbers out.
 
-Can summaries, practice and training be in Hindi? + Yes. Call summaries can be written in Hindi, English or the language of the conversation, per organisation or queue. Agents can practise with an AI customer in Hindi, Hinglish or English, and knowledge checks written from your SOPs can be in the same three languages.
+Can summaries, practice and training be in Hindi? Yes. Call summaries can be written in Hindi, English or the language of the conversation, per organisation or queue. Agents can practise with an AI customer in Hindi, Hinglish or English, and knowledge checks written from your SOPs can be in the same three languages.
 
-Are the evidence quotes in Hindi? + Yes. Each score's evidence is a quote from the transcript, checked against it, so it is in the language that was spoken. Calibrate with reviewers who read Hindi.
+Are the evidence quotes in Hindi? Yes. Each score's evidence is a quote from the transcript, checked against it, so it is in the language that was spoken. Calibrate with reviewers who read Hindi.
 
 ### See it on your own calls
 
@@ -3383,15 +3462,15 @@ Volumes are indicative, based on typical 5-minute calls. Quotas are token-based 
 
 ### Fair questions, straight answers
 
-What does the pricing cover? + These plans are for AI Quality Management, which is open for pilots. The Contact Center Softphone and Agent Workspace are in development — pricing for those will be set with design partners; contact us.
+What does the pricing cover? These plans are for AI Quality Management, which is open for pilots. The Contact Center Softphone and Agent Workspace are in development — pricing for those will be set with design partners; contact us.
 
-How does token-based quota work? + Each plan includes a monthly AI token allowance, roughly proportional to call volume. Usage is tracked per customer per month with a transparent table — you always see consumption and estimated cost before you hit a limit.
+How does token-based quota work? Each plan includes a monthly AI token allowance, roughly proportional to call volume. Usage is tracked per customer per month with a transparent table — you always see consumption and estimated cost before you hit a limit.
 
-What is BYOK and why would I use it? + Bring Your Own Key: store your own AI provider key, encrypted at rest, and AI costs are billed directly to your account at provider rates. Available on Professional and Enterprise. Ideal for enterprises with existing AI agreements or data-governance requirements.
+What is BYOK and why would I use it? Bring Your Own Key: store your own AI provider key, encrypted at rest, and AI costs are billed directly to your account at provider rates. Available on Professional and Enterprise. Ideal for enterprises with existing AI agreements or data-governance requirements.
 
-Can we run multiple business units or clients on one deployment? + Yes — PolyglotCX is multi-tenant by design. Each organisation gets isolated data, its own quota and license, optional model overrides and its own scorecards. BPOs serve many clients from a single deployment.
+Can we run multiple business units or clients on one deployment? Yes — PolyglotCX is multi-tenant by design. Each organisation gets isolated data, its own quota and license, optional model overrides and its own scorecards. BPOs serve many clients from a single deployment.
 
-Is there a commitment? + Trials are set up with you on request: free for 14 days, with no card. Paid plans are monthly; enterprise terms are annual with SLAs. You keep your data either way.
+Is there a commitment? Trials are set up with you on request: free for 14 days, with no card. Paid plans are monthly; enterprise terms are annual with SLAs. You keep your data either way.
 
 ### Not sure which plan fits?
 

@@ -42,7 +42,7 @@ const jsonLdString = (j) => JSON.stringify(j, (k, v) => (typeof v === 'string' ?
 const LOOK = {
   products: ['blue', 'products'], 'ai-quality-management': ['blue', 'products'], softphone: ['pink', 'contact'], 'agent-desktop': ['orange', 'integrations'],
   'realtime-agent-assist': ['green', 'contact-center'], 'case-management': ['yellow', 'resources'], crm: ['ink', 'caller'],
-  solutions: ['blue', 'bpo'], 'contact-center': ['blue', 'contact-center'], bpo: ['yellow', 'bpo'], enterprise: ['orange', 'enterprise'], government: ['green', 'government'],
+  solutions: ['blue', 'home'], 'contact-center': ['blue', 'contact-center'], bpo: ['yellow', 'bpo'], enterprise: ['orange', 'enterprise'], government: ['green', 'government'],
   services: ['blue', 'services'], integrations: ['blue', 'integrations'], resources: ['blue', 'resources'], company: ['blue', 'home'], contact: ['blue', 'contact'],
 };
 // What flows in and what comes out, in each page head: five labels, then [small label, result, line colour]

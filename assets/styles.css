@@ -125,7 +125,7 @@ mark.on,.tl-txt .hl{background:var(--mark);border-radius:4px;-webkit-box-decorat
 .vs-c span{position:absolute;white-space:nowrap}.vs-c span:nth-child(1){left:var(--px)}.vs-c span:nth-child(2){left:52.78%;transform:translateX(-50%)}.vs-c span:nth-child(3){left:70.97%}
 @media(max-width:899.9px){.vs-c span:nth-child(n+2){display:none}.vs-c{height:auto;margin-top:28px;text-align:center}.vs-c span:nth-child(1){position:static}}
 .hd h1{font-size:clamp(33px,3.8vw,55px);line-height:1.02;letter-spacing:-.035em}
-.hd p{font-size:17px;color:var(--mut)}.hd .acts{margin-top:24px}
+.hd p{font-size:17px;color:var(--mut)}.hd .hd-k{margin-bottom:14px;font-weight:600;color:var(--ink)}.hd .acts{margin-top:24px}
 .vs{position:relative;height:max(380.8px,38.889vw);overflow:hidden;margin-top:12px}
 .vs .in{position:absolute;left:50%;top:0;transform-origin:top center}
 .vs .in>svg{position:absolute;inset:0;overflow:visible}.vs .in>svg path{fill:none;stroke-width:5;stroke-linecap:round}
@@ -387,7 +387,7 @@ a.res-card:hover :is(p,.rk,.st){color:var(--on-deep-mut)}
 .cmp-li .x{color:var(--red)}
 .cmp-col.good{background:var(--deep);color:var(--on-deep)}
 .good .cmp-li{border-color:var(--deep-3);color:var(--on-deep-mut)}.good .cmp-li :is(b,a){color:var(--on-deep)}
-.cmp-li .y{color:var(--ok-l)}
+.cmp-li .y{color:var(--blue)}.good .cmp-li .y{color:var(--ok-l)}
 .good a:focus-visible{outline-color:var(--on-deep)}
 
 /* feature: words left, the product right */

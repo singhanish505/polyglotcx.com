@@ -121,8 +121,9 @@ const home = {
   jsonLd: [orgJsonLd(), websiteJsonLd(), homeFaq.jsonLd],
   body: `
 <div class="hd">
-  <h1>You check a few calls. <span>AI checks them all</span></h1>
-  <div><p><b>AI quality management for contact centers.</b> PolyglotCX listens to every customer call in 40+ languages, scores it against your scorecard and shows each agent what to improve. No call goes unheard.</p>
+  <div><p class="hd-k">AI quality management for contact centers</p>
+    <h1>You check a few calls. <span>AI checks them all</span></h1></div>
+  <div><p>PolyglotCX listens to every customer call in 40+ languages, scores it against your scorecard and shows each agent what to improve. No call goes unheard.</p>
     <div class="acts"><a class="btn-xl primary" href="/contact/">Book a demo</a><a class="btn-xl" href="#outcomes">See what you get</a></div></div>
 </div>
 <div class="vs-c"><span>Customers call in any language</span><span>AI listens and scores</span><span>Your team gets</span></div>
@@ -963,16 +964,50 @@ ${ctaBand({ h2: `See PolyglotCX for ${d.audience}`, p: 'A 30-minute session mapp
   };
 }
 
+const solFaq = faq([
+  ['Can one organisation use more than one of these solutions?', 'Yes. Every solution runs on the same platform, so an enterprise can keep business units apart the way a BPO keeps clients apart, and a public body can use the same single sign-on and audit log as an enterprise.'],
+  ['Which phone systems does PolyglotCX work with?', 'Amazon Connect, Genesys Cloud, Twilio, NICE CXone, Five9, Dynamics 365 Contact Center, SIPREC recording sources or a file drop. You keep the phone system you already run.'],
+  ['Do we have to rewrite our scorecards?', 'No. Import the forms you use today from PDF, Word or text. You can keep one per queue and channel, and every version is kept.'],
+  ['Can it run in our own cloud account?', 'Yes, as a dedicated deployment in your own AWS account and region. AI scoring uses a cloud AI service, and transcripts are redacted before they are sent, so ask us about AI processing location if that matters to you.'],
+]);
+
 const solutionsHub = {
   path: '/solutions/',
   title: 'Contact Center Solutions by Team & Sector | PolyglotCX',
   description: 'PolyglotCX solutions for contact centers, BPOs, enterprise and government: AI quality management, agent tooling and multilingual analytics.',
   breadcrumbs: bc({ name: 'Home', href: '/' }, { name: 'Solutions' }),
-  jsonLd: [webPageJsonLd({ name: 'PolyglotCX Solutions', description: 'Contact center solutions by team and sector.', url: '/solutions/' })],
+  jsonLd: [webPageJsonLd({ name: 'PolyglotCX Solutions', description: 'Contact center solutions by team and sector.', url: '/solutions/' }), solFaq.jsonLd],
   body: `
 ${phero({ h1: 'Contact center solutions, <span class="hl">by team and sector</span>', lead: 'The same platform, framed around the outcomes each kind of organisation needs &mdash; from quality coverage in an enterprise contact center to multi-client reporting in a BPO.' })}
 <section class="wrap">
   ${solutionTiles()}
+</section>
+<section class="wrap">
+  <h2 class="h2">Which one sounds like you?</h2>
+  ${cardGrid([
+    { title: 'You run your own contact center', body: 'Your analysts can only listen to a small sample. Score every call, chat and email instead, let people check the AI&rsquo;s work in about two minutes per review, and turn the results into coaching.', link: ['Contact center QA', '/solutions/contact-center/'] },
+    { title: 'You run calls for other companies', body: 'Each client is its own organisation, with its own scorecard, usage quota and reports. Each client&rsquo;s users see only their own organisation, and requests across clients are blocked at the API.', link: ['QA for BPOs', '/solutions/bpo/'] },
+    { title: 'Security has to approve it first', body: 'Single sign-on, two-step sign-in and roles that separate duties: admins can set up the platform but cannot change a score. Personal data is redacted before any AI model sees a transcript.', link: ['Enterprise controls', '/solutions/enterprise/'] },
+    { title: 'You answer to the public', body: 'Citizens call in many languages and decisions get questioned. 40+ languages are detected automatically, every score shows its evidence, and every transcript view is logged.', link: ['Public sector contact centers', '/solutions/government/'] },
+  ], 2)}
+</section>
+<section class="wrap">
+  <h2 class="h2">What every team gets</h2>
+  ${vlist([
+    '<b>Every conversation scored</b> &mdash; calls, chats and emails, against your own scorecard',
+    '<b>Proof behind each score</b> &mdash; a reason and a transcript quote, linked to the moment in the recording',
+    '<b>A fair process for agents</b> &mdash; they can dispute a score, and appeal once to a different QA manager',
+    '<b>Coaching from real calls</b> &mdash; a session can be created straight from an evaluation',
+    '<b>Personal data protected</b> &mdash; redacted before AI sees it, and silenced in the stored recording',
+    '<b>A record of who did what</b> &mdash; changes, sign-ins and transcript views, kept for at least 180 days',
+  ])}
+</section>
+<section class="wrap">
+  <h2 class="h2">Start with one queue, not the whole floor</h2>
+  <p class="sub">Connect one queue&rsquo;s recordings and import its scorecard. Let PolyglotCX score every call for a week while your QA team reviews a random sample alongside it. When the two agree, switch on your rules, start coaching and add the next queue. Our guide to <a href="/resources/how-automated-call-scoring-works/">how automated call scoring works</a> explains what happens at each step.</p>
+</section>
+<section class="wrap"><h2 class="h2">Questions about choosing a solution</h2>${solFaq.html}</section>
+<section class="wrap">
   <div class="mg-band">
     <div>
       <h2 class="h3">Need help getting there? Services</h2>
@@ -1112,12 +1147,20 @@ ${ctaBand({ h2: 'Don&rsquo;t see your platform?', p: 'If it can produce an audio
 
 /* ═════════════════ SERVICES ═════════════════ */
 
+const svcFaq = faq([
+  ['Do we need services to use PolyglotCX?', 'No. Your own team can run the platform. Services are there if you want help planning and setting it up, or would like us to run the weekly quality work for you.'],
+  ['Can we start with one service and move to the other?', 'Yes. Professional Services can hand over to Managed Services once you are live, or to your own team if you prefer to run it yourselves.'],
+  ['Can you advise us without a PolyglotCX deployment?', 'Yes. Professional Services is usually delivered around PolyglotCX, but the advisory and operating-model work can stand on its own.'],
+  ['Do we lose control if you run it for us?', 'No. You keep full access to the platform and every evaluation, with weekly reviews and shared dashboards.'],
+  ['How is the work scoped?', 'By your call volumes, languages and compliance needs. It starts with a short call about your current systems, your quality process and your goals.'],
+]);
+
 const servicesHub = {
   path: '/services/',
   title: 'Professional & Managed Contact Center Services | PolyglotCX',
   description: 'Professional Services for contact center transformation (advisory, CCaaS migration, implementation) and Managed Services to run your QA operations.',
   breadcrumbs: bc({ name: 'Home', href: '/' }, { name: 'Services' }),
-  jsonLd: [webPageJsonLd({ name: 'PolyglotCX Services', description: 'Professional Services and Managed Services for the contact center.', url: '/services/' })],
+  jsonLd: [webPageJsonLd({ name: 'PolyglotCX Services', description: 'Professional Services and Managed Services for the contact center.', url: '/services/' }), svcFaq.jsonLd],
   body: `
 ${phero({
   h1: 'We help you launch, then keep quality running',
@@ -1128,6 +1171,38 @@ ${phero({
     title: s.name, body: s.desc, level: 2,
     link: [`See ${s.name}`, `/services/${s.slug}/`],
   })), 2)}
+</section>
+<section class="wrap">
+  <h2 class="h2">Which one do you need?</h2>
+  <div class="cmp">
+    <div class="cmp-col">
+      <h3 class="cmp-h">Professional Services, to get you live</h3>
+      <div class="cmp-li"><span class="y">&check;</span><span><b>You are changing something</b>: a new phone platform, a new QA process, or both</span></div>
+      <div class="cmp-li"><span class="y">&check;</span><span><b>What we do</b>: assessment, platform choice and migration, setup, integrations and training</span></div>
+      <div class="cmp-li"><span class="y">&check;</span><span><b>How long</b>: in stages, so value lands early; a wider transformation is typically a few months</span></div>
+      <div class="cmp-li"><span class="y">&check;</span><span><b>You end up with</b>: a team that can run it without us</span></div>
+    </div>
+    <div class="cmp-col">
+      <h3 class="cmp-h">Managed Services, to keep it running</h3>
+      <div class="cmp-li"><span class="y">&check;</span><span><b>You are short of QA people</b>, or want yours coaching instead of scoring</span></div>
+      <div class="cmp-li"><span class="y">&check;</span><span><b>What we do</b>: run the platform, check the AI&rsquo;s scores, report and escalate risks</span></div>
+      <div class="cmp-li"><span class="y">&check;</span><span><b>How long</b>: ongoing, and typically in full operation inside the first month</span></div>
+      <div class="cmp-li"><span class="y">&check;</span><span><b>You end up with</b>: a quality desk that reports to you every week</span></div>
+    </div>
+  </div>
+</section>
+<section class="wrap">
+  <h2 class="h2">A normal week with Managed Services</h2>
+  ${vlist([
+    '<b>We check the AI</b> &mdash; our QA specialists review a set of evaluations and calibrate the scores',
+    '<b>We tune the rules</b> &mdash; so that only evaluations you can trust are approved automatically',
+    '<b>We watch for risk</b> &mdash; serious compliance issues reach your named contacts the same day, with the quote attached',
+    '<b>We report</b> &mdash; a weekly summary of agent results, compliance trends, coaching priorities and root causes',
+    '<b>We keep coaching moving</b> &mdash; sessions, follow-ups and action items in the Coaching Hub',
+  ])}
+</section>
+<section class="wrap"><h2 class="h2">Questions about our services</h2>${svcFaq.html}</section>
+<section class="wrap">
   <div class="mg-band">
     <div>
       <h2 class="h3">Built by CCaaS practitioners, not just software engineers</h2>

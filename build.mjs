@@ -97,7 +97,11 @@ const decode = (t) => t
   .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&rsquo;|&lsquo;/g, "'").replace(/&ldquo;|&rdquo;/g, '"')
   .replace(/&mdash;/g, '—').replace(/&ndash;/g, '–').replace(/&middot;/g, '·').replace(/&rarr;/g, '→').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"');
 const toText = (html) => decode(html
-  .replace(/<(script|style|svg)[\s\S]*?<\/\1>/g, ' ')
+  .replace(/<(script|style|svg|noscript)[\s\S]*?<\/\1>/g, ' ')
+  // decoration and controls say nothing useful as plain text: repeated marquee phrases, icons, Pause buttons
+  .replace(/<(div|span|i)\b[^>]*aria-hidden="true"[^>]*>(?:(?!<\1\b)[\s\S])*?<\/\1>/g, ' ')
+  .replace(/<div class="phr-n"[\s\S]*?<\/div>/g, ' ')
+  .replace(/<button\b[^>]*class="pz"[\s\S]*?<\/button>/g, ' ')
   .replace(/<h([1-3])[^>]*>/g, (m, l) => '\n\n' + '#'.repeat(Number(l) + 1) + ' ')
   .replace(/<\/(p|li|h[1-6]|div|section|article)>/g, '\n')
   .replace(/<li[^>]*>/g, '- ')

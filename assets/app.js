@@ -58,6 +58,8 @@
     var PH = ['मेरा कार्ड ब्लॉक हो गया है', 'My card is blocked', 'என் கார்டு பிளாக் ஆகிவிட்டது', 'Mera card block हो गया है', 'আমার কার্ড ব্লক হয়ে গেছে', 'నా కార్డ్ బ్లాక్ అయింది', 'ನನ್ನ ಕಾರ್ಡ್ ಬ್ಲಾಕ್ ಆಗಿದೆ', 'എന്റെ കാർഡ് ബ്ലോക്ക് ആയി', 'ਮੇਰਾ ਕਾਰਡ ਬਲਾਕ ਹੋ ਗਿਆ ਹੈ', 'મારું કાર્ડ બ્લોક થઈ ગયું છે', 'माझे कार्ड ब्लॉक झाले आहे', 'Kartu saya diblokir'];
     var LG = '<svg viewBox="0 0 48 44" width="36" aria-hidden="true"><path fill="#fff" d="M9 3h15a8 8 0 018 8v11a8 8 0 01-8 8h-7L8 38v-8a8 8 0 01-7-8V11a8 8 0 018-8z"/><g fill="#14183A"><rect x="7" y="11" width="3.4" height="11" rx="1.7"/><rect x="12.6" y="7.5" width="3.4" height="18" rx="1.7"/><rect x="18.2" y="12.5" width="3.4" height="9" rx="1.7"/><rect x="23.8" y="9" width="3.4" height="15" rx="1.7"/></g><rect x="34" y="6" width="13" height="9" rx="4.5" fill="#FF8B3D"/><rect x="33.5" y="21.5" width="12.5" height="9.5" rx="4.75" fill="#10A37B"/></svg>';
     var C = ['#2446E8', '#FF8B3D', '#E8467C', '#10A37B', '#FFC42E'];
+    // the pink and green bubbles are a shade darker than their lines, so white text reads clearly (at least 4.5:1)
+    var BUBBLE = ['#2446E8', '#FF8B3D', '#D12F68', '#0D7E5F', '#FFC42E'];
     var OUT = [['Quality score', '87 out of 100', '#10A37B'], ['Ticket created', 'Card blocked, priority 2', '#2446E8'], ['Coaching plan', '1 thing to improve', '#E8467C']];
     var next = 5, width = window.innerWidth;
     function build() {
@@ -68,7 +70,7 @@
         var x = 20 + i * 84, y = 40 + i * 120;
         var p = m ? 'M' + x + ' -30 C' + x + ' 130 ' + hx + ' 150 ' + hx + ' ' + hy : 'M-160 ' + y + ' C260 ' + y + ' 430 ' + hy + ' ' + hx + ' ' + hy;
         s += '<path d="' + p + '" stroke="' + c + '"/>';
-        if (!m || i % 2 === 0) b += '<div class="bb' + (i === 1 || i === 4 ? ' dk' : '') + '" style="background:' + c + ";offset-path:path('" + p + "');--at:" + [30, 52, 24, 46, 34][i] + '%;animation-delay:' + -([0, 2, 4, 1, 3][i] * 2.4 + 0.6) + 's">' + PH[i] + '</div>';
+        if (!m || i % 2 === 0) b += '<div class="bb' + (i === 1 || i === 4 ? ' dk' : '') + '" style="background:' + BUBBLE[i] + ";offset-path:path('" + p + "');--at:" + [30, 52, 24, 46, 34][i] + '%;animation-delay:' + -([0, 2, 4, 1, 3][i] * 2.4 + 0.6) + 's">' + PH[i] + '</div>';
       });
       OUT.forEach(function (o, i) {
         var y = m ? 430 + i * 68 : 80 + i * 150;
