@@ -930,7 +930,7 @@ Available on request · Realtime Agent Assist
 A customer says "I've lost my card". The agent sees the right step from your own approved procedure, and a list of what must be said that ticks itself off. It sits beside the phone screen they already use.
 
 For Amazon Connect, or any system that can send a live transcript. English and Hindi.
-Book a demo See AI Quality Management
+Book a demo See how it works
 
 ### QA tells you what went wrong. Assist helps stop it happening.
 
@@ -949,6 +949,8 @@ With Agent Assist
 &check; The right step comes up as the customer asks — from your approved procedure
 
 &check; New hires see the approved steps from their first call
+
+Want every call scored afterwards too? See AI Quality Management .
 
 ### Your approved words, at the right moment
 

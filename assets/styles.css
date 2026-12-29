@@ -24,7 +24,7 @@
   --r:14px;--r-tile:24px;
   --ease:cubic-bezier(.2,.8,.2,1);
 }
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:104px;-webkit-text-size-adjust:100%;overflow-x:clip}
 body{background:var(--paper);color:var(--ink);font-family:var(--f);font-size:16px;font-weight:500;line-height:1.5;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3,.sv,.price-v,.logo-t,.pn,.faq-q,.cmp-h,.trust dt,.flow b,.b-out{font-weight:600;text-wrap:balance}
 p{text-wrap:pretty}

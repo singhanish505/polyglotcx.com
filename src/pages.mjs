@@ -585,7 +585,7 @@ ${phero({
   eyebrow: `${statusPill('live')} &middot; Realtime Agent Assist`,
   h1: 'Help agents get it right <span class="hl">while the customer is still on the line</span>',
   lead: 'A customer says &ldquo;I&rsquo;ve lost my card&rdquo;. The agent sees the right step from your own approved procedure, and a list of what must be said that ticks itself off. It sits beside the phone screen they already use.',
-  extra: `<p class="fine">For Amazon Connect, or any system that can send a live transcript. English and Hindi.</p><div class="acts"><a class="btn-xl primary" href="/contact/">Book a demo</a><a class="btn-xl outline" href="/products/ai-quality-management/">See AI Quality Management</a></div>`,
+  extra: `<p class="fine">For Amazon Connect, or any system that can send a live transcript. English and Hindi.</p><div class="acts"><a class="btn-xl primary" href="/contact/">Book a demo</a><a class="btn-xl outline" href="#how-it-works">See how it works</a></div>`,
 })}
 <section class="wrap">
   <h2 class="h2">QA tells you what went wrong. Assist helps stop it happening.</h2>
@@ -603,8 +603,9 @@ ${phero({
       <div class="cmp-li"><span class="y">&check;</span><span>New hires see <b>the approved steps</b> from their first call</span></div>
     </div>
   </div>
+  <p class="sub after">Want every call scored afterwards too? See <a href="/products/ai-quality-management/">AI Quality Management</a>.</p>
 </section>
-<section class="wrap">
+<section class="wrap" id="how-it-works">
   <h2 class="h2">Your approved words, at the right moment</h2>
   ${featHero({ kicker: 'The right step', title: 'The customer says it. The step appears', body: 'PolyglotCX listens for the phrases your QA managers add to each procedure, also when they are said a little differently. When one comes up, the agent sees the matching step and why it was shown.', points: ['<b>Steps you approved</b>, word for word, not written by AI', '<b>Helpful or Not now</b> &mdash; one click, and you see which procedures help', '<b>Search</b> every approved procedure at any time'], visual: `<div class="fh-visual">
     <div class="transcript-line cust"><span class="tl-who">Customer</span><span class="tl-txt">Mera <span class="hl">card kho gaya</span> hai, please help.</span></div>
