@@ -1697,7 +1697,7 @@ Rollout planning, calibration workshops and success metrics to make the transfor
 
 - CCaaS delivery experience across banking, insurance, telco and public sector in Asia
 - Provider-agnostic — advice that isn't tied to one telephony vendor
-- Staged delivery — first scored calls in weeks, not a big-bang cutover
+- Staged delivery — first scored call in less than a week, not a big-bang cutover
 - Evidence-first QA design — scorecards and rules supervisors will actually trust
 - Multilingual by default — built for real, code-switched customer conversations
 - Hand-off to Managed Services if you'd rather we keep running it
@@ -1708,7 +1708,7 @@ What does a contact center transformation engagement cover? Typically: a current
 
 Do you only work with PolyglotCX customers? Professional Services is usually delivered around a PolyglotCX deployment, but the advisory and operating-model work stands on its own. Talk to us about your situation.
 
-How long does a typical engagement run? A focused implementation is a few weeks to first scored calls. A broader transformation — migrating CCaaS, redesigning QA and rolling out coaching — is typically a few months, run in stages so value lands early.
+How long does a typical engagement run? A focused implementation reaches its first scored call in less than a week. A broader transformation — migrating CCaaS, redesigning QA and rolling out coaching — is typically a few months, run in stages so value lands early.
 
 Who delivers the work? Practitioners who have built and run contact-center and CCaaS programmes for banks, insurers, telcos and public sector — not a generalist body shop.
 
@@ -1752,7 +1752,7 @@ We design and run coaching programs in the Coaching Hub — enrollment, session 
 
 #### Onboarding & migration
 
-From telephony connection to first scored call in days. We handle source integration, scorecard build and team training.
+From telephony connection to first scored call in less than a week. We handle source integration, scorecard build and team training.
 
 ### Built by architects who designed and ran contact centers — not just software
 
@@ -1772,7 +1772,7 @@ Do we lose visibility if you manage it? No. You keep full access to the platform
 
 Can you also design and run coaching programs? Yes. We design coaching programs in the Coaching Hub — enrollment, session cadence and action-item follow-through — informed by your evaluation data.
 
-How fast can you take over? From telephony connection to first scored call in days. Full managed operation, including calibrated scorecards and reporting, is typically running inside the first month.
+How fast can you take over? From telephony connection to first scored call in less than a week. Full managed operation, including calibrated scorecards and reporting, is typically running inside the first month.
 
 Is it a fixed scope? Engagements are scoped to your volumes, languages and compliance needs, with a monthly cadence and clear SLAs for calibration and escalation.
 

@@ -1223,7 +1223,7 @@ ${ctaBand({ h2: 'Tell us where you are on the journey', p: 'A short call on your
 const psFaq = faq([
   ['What does a contact center transformation engagement cover?', 'Typically: a current-state assessment, a target operating model, CCaaS platform selection or migration, PolyglotCX implementation (ingestion, scorecards, rules, vocabulary), integration engineering, and training and change management for supervisors and agents.'],
   ['Do you only work with PolyglotCX customers?', 'Professional Services is usually delivered around a PolyglotCX deployment, but the advisory and operating-model work stands on its own. Talk to us about your situation.'],
-  ['How long does a typical engagement run?', 'A focused implementation is a few weeks to first scored calls. A broader transformation — migrating CCaaS, redesigning QA and rolling out coaching — is typically a few months, run in stages so value lands early.'],
+  ['How long does a typical engagement run?', 'A focused implementation reaches its first scored call in less than a week. A broader transformation — migrating CCaaS, redesigning QA and rolling out coaching — is typically a few months, run in stages so value lands early.'],
   ['Who delivers the work?', 'Practitioners who have built and run contact-center and CCaaS programmes for banks, insurers, telcos and public sector — not a generalist body shop.'],
 ]);
 
@@ -1259,7 +1259,7 @@ ${phero({
   ${vlist([
     '<b>CCaaS delivery experience</b> across banking, insurance, telco and public sector in Asia',
     '<b>Provider-agnostic</b> &mdash; advice that isn&rsquo;t tied to one telephony vendor',
-    '<b>Staged delivery</b> &mdash; first scored calls in weeks, not a big-bang cutover',
+    '<b>Staged delivery</b> &mdash; first scored call in less than a week, not a big-bang cutover',
     '<b>Evidence-first QA design</b> &mdash; scorecards and rules supervisors will actually trust',
     '<b>Multilingual by default</b> &mdash; built for real, code-switched customer conversations',
     '<b>Hand-off to Managed Services</b> if you&rsquo;d rather we keep running it',
@@ -1277,7 +1277,7 @@ const msFaq = faq([
   ['What exactly do you run?', 'Platform operations, weekly human calibration of AI evaluations, rule-engine tuning, executive insight reporting, and same-day triage and escalation of high-severity compliance risks &mdash; with the evidence quote attached.'],
   ['Do we lose visibility if you manage it?', 'No. You keep full access to the platform and every evaluation. Managed Services is an operating layer on top, with weekly reviews and shared dashboards.'],
   ['Can you also design and run coaching programs?', 'Yes. We design coaching programs in the Coaching Hub — enrollment, session cadence and action-item follow-through — informed by your evaluation data.'],
-  ['How fast can you take over?', 'From telephony connection to first scored call in days. Full managed operation, including calibrated scorecards and reporting, is typically running inside the first month.'],
+  ['How fast can you take over?', 'From telephony connection to first scored call in less than a week. Full managed operation, including calibrated scorecards and reporting, is typically running inside the first month.'],
   ['Is it a fixed scope?', 'Engagements are scoped to your volumes, languages and compliance needs, with a monthly cadence and clear SLAs for calibration and escalation.'],
 ]);
 
@@ -1305,7 +1305,7 @@ ${phero({
     { title: 'Insight reporting', body: 'Weekly executive summaries: agent leaderboards, compliance trends, coaching priorities and root-cause themes across your queues.' },
     { title: 'Compliance watch', body: 'High-severity risks are triaged and escalated to your named contacts within agreed SLAs &mdash; with the evidence quote attached.' },
     { title: 'Coaching program design', body: 'We design and run coaching programs in the Coaching Hub &mdash; enrollment, session cadence and action-item follow-through.' },
-    { title: 'Onboarding &amp; migration', body: 'From telephony connection to first scored call in days. We handle source integration, scorecard build and team training.' },
+    { title: 'Onboarding &amp; migration', body: 'From telephony connection to first scored call in less than a week. We handle source integration, scorecard build and team training.' },
   ], 3)}
   <div class="mg-band">
     <div>
